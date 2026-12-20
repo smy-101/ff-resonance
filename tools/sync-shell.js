@@ -1,0 +1,179 @@
+#!/usr/bin/env node
+/* =====================================================================
+   tools/sync-shell.js —— 同步各页面的「壳」（零依赖，只需要 Node）
+   ---------------------------------------------------------------------
+   站点本身不需要构建：这个脚本只维护每个 HTML 页面里由标记注释包起来的
+   三个壳区块，页面正文（标记之外的部分）始终是手写的、直接改即可。
+
+     <!--ffrs:head--> … <!--/ffrs:head-->        <head> 里的 title / 字体 / 样式 / 脚本
+     <!--ffrs:shell--> … <!--/ffrs:shell-->      skip link、图标精灵、侧栏、topbar、<main> 开始
+     <!--ffrs:close--> … <!--/ffrs:close-->      </main>、页脚、收尾标签
+
+   壳的内容来自：
+     assets/data/site.js      nav（侧栏）、pages（标题 / 面包屑 / 当前导航项 / 页脚来源）、sources
+     tools/shell/*.html       模板（{{title}} {{desc}} {{crumb}} {{nav}} {{sources}} …）
+
+   什么时候运行：
+     - 改了 site.js 里的 nav / pages / sources 之后：node tools/sync-shell.js
+     - 新增页面：先在 site.js 的 pages 里加一条，运行本脚本会生成只含壳的骨架，
+       然后直接编辑那个 HTML 的正文。
+
+   用法：
+     node tools/sync-shell.js            写入有变化的页面，并列出校验结果
+     node tools/sync-shell.js --check    只校验、不写（CI / 提交前用）
+   ===================================================================== */
+'use strict';
+
+const fs = require('fs');
+const path = require('path');
+const vm = require('vm');
+
+const ROOT = path.resolve(__dirname, '..');
+const SHELL = path.join(__dirname, 'shell');
+const CHECK_ONLY = process.argv.includes('--check');
+
+/* ---------- 读数据：assets/data 下所有脚本按文件名顺序在沙盒里执行 ---------- */
+function loadData() {
+  const dir = path.join(ROOT, 'assets', 'data');
+  const files = [];
+  (function walk(d) {
+    fs.readdirSync(d, { withFileTypes: true }).forEach(e => {
+      const p = path.join(d, e.name);
+      if (e.isDirectory()) walk(p); else if (e.name.endsWith('.js')) files.push(p);
+    });
+  })(dir);
+  files.sort();
+  const sandbox = { window: {} };
+  files.forEach(f => vm.runInNewContext(fs.readFileSync(f, 'utf8'), sandbox, { filename: f }));
+  return { data: sandbox.window.FFRS_DATA || {}, files: files.map(f => path.relative(ROOT, f).split(path.sep).join('/')) };
+}
+
+/* ---------- 小工具 ---------- */
+const esc = s => String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;');
+const rel = p => path.relative(ROOT, p).split(path.sep).join('/');
+const BLOCK = { head: ['<!--ffrs:head-->', '<!--/ffrs:head-->'], shell: ['<!--ffrs:shell-->', '<!--/ffrs:shell-->'], close: ['<!--ffrs:close-->', '<!--/ffrs:close-->'] };
+const BLOCK_RE = {};
+Object.keys(BLOCK).forEach(k => { BLOCK_RE[k] = new RegExp(BLOCK[k][0].replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '[\\s\\S]*?' + BLOCK[k][1].replace(/[.*+?^${}()|[\]\\]/g, '\\$&')); });
+
+/* ---------- 壳的各个片段 ---------- */
+function navHtml(D, current) {
+  return D.nav.map(g => {
+    const items = g.items.map(it => {
+      const cur = it.key === current ? ' aria-current="page"' : '';
+      const cls = 'nav__link' + (it.num ? ' nav__link--num' : '');
+      const label = it.num ? '<b class="num" aria-hidden="true">' + esc(it.num) + '</b><span>' + esc(it.label) + '</span>' : esc(it.label);
+      return '      <li><a class="' + cls + '" href="' + esc(it.href) + '"' + cur + '>' + label + '</a></li>';
+    }).join('\n');
+    return `  <div class="nav__group" data-nav="${esc(g.key)}">
+    <div class="nav__h"><button type="button" class="nav__toggle" aria-expanded="true" aria-controls="nav-${esc(g.key)}">${esc(g.label)}<svg class="ico nav__chev" aria-hidden="true"><use href="#i-chevron"/></svg></button></div>
+    <div class="nav__items" id="nav-${esc(g.key)}"><ul class="nav__list${g.key === 'walkthrough' ? ' nav__list--chapters' : ''}">
+${items}
+    </ul></div>
+  </div>`;
+  }).join('\n');
+}
+function sourcesHtml(D, ids) {
+  return (ids || []).map(id => {
+    const s = D.sources.filter(x => x.id === id)[0];
+    if (!s) throw new Error('页脚来源 id 不存在：' + id);
+    return `          <li><a href="${esc(s.url)}" target="_blank" rel="noopener noreferrer">${esc(s.label)}<svg class="ico ico--sm" aria-hidden="true"><use href="#i-external"/></svg><span class="sr-only">（新窗口打开）</span></a></li>`;
+  }).join('\n');
+}
+function render(tpl, vars) {
+  return tpl.replace(/\{\{(\w+)\}\}/g, (m, k) => {
+    if (!(k in vars)) throw new Error('模板变量缺失：' + k);
+    return vars[k];
+  });
+}
+function buildPage(D, scripts, page, content) {
+  const head = render(fs.readFileSync(path.join(SHELL, 'head.html'), 'utf8'), {
+    title: esc(page.title), desc: esc(page.desc), scripts: scripts.map(s => `<script src="${s}" defer></script>`).join('\n')
+  });
+  const crumb = page.crumb.join(' › ');
+  const shell = render(fs.readFileSync(path.join(SHELL, 'shell-open.html'), 'utf8'), {
+    nav: navHtml(D, page.nav), crumb: esc(crumb), updated: esc(D.site.updated)
+  });
+  const close = render(fs.readFileSync(path.join(SHELL, 'shell-close.html'), 'utf8'), {
+    sources: sourcesHtml(D, page.sources), updated: esc(D.site.updated), version: esc(D.site.version)
+  });
+  const pageId = page.file.replace(/\.html?$/, '');
+  const bodyAttrs = ' data-page="' + esc(pageId) + '"' + (page.chapter ? ' data-chapter="' + Number(page.chapter) + '"' : '');
+  return `<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+${BLOCK.head[0]}
+${head.trim()}
+${BLOCK.head[1]}
+</head>
+<body${bodyAttrs}>
+${BLOCK.shell[0]}
+${shell.trim()}
+${BLOCK.shell[1]}
+${content.replace(/^\n+|\n+$/g, '')}
+${BLOCK.close[0]}
+${close.trim()}
+${BLOCK.close[1]}
+</body>
+</html>
+`;
+}
+
+/* ---------- 校验 ---------- */
+function validate(D) {
+  const problems = [];
+  const files = new Set(D.pages.map(p => p.file));
+  const navKeys = new Set();
+  D.nav.forEach(g => g.items.forEach(it => { if (!it.soft) navKeys.add(it.key); }));
+  D.pages.forEach(p => { if (!navKeys.has(p.nav)) problems.push(p.file + '：pages.nav="' + p.nav + '" 不在 nav 里'); });
+  const walkNav = (items, where) => items.forEach(it => {
+    const f = it.href.split('#')[0];
+    if (f && !files.has(f)) problems.push('导航「' + it.label + '」指向不存在的页面 ' + f);
+  });
+  D.nav.forEach(g => walkNav(g.items));
+  (D.pageAnchors || []).forEach(a => { const f = a.href.split('#')[0]; if (!files.has(f)) problems.push('搜索入口「' + a.title + '」指向不存在的页面 ' + f); });
+  const srcIds = new Set(D.sources.map(s => s.id));
+  D.sources.forEach(s => { if (!D.sourceGroups.some(g => g.id === s.group)) problems.push('来源 ' + s.id + ' 的分组不存在：' + s.group); });
+  D.pages.forEach(p => (p.sources || []).forEach(id => { if (!srcIds.has(id)) problems.push(p.file + '：页脚来源 id 不存在 ' + id); }));
+  const navHrefs = new Set();
+  D.nav.forEach(g => g.items.forEach(it => navHrefs.add(it.key)));
+  const unused = [...navKeys].filter(k => !D.pages.some(p => p.nav === k));
+  if (unused.length) problems.push('这些导航项没有任何页面标记为当前页（链接会永远不高亮）：' + unused.join('、'));
+  return problems;
+}
+
+/* ---------- 主流程 ---------- */
+function main() {
+  const { data: D, files } = loadData();
+  if (!D.nav || !D.pages || !D.sources) { console.error('✗ site.js 里缺少 nav / pages / sources'); process.exit(1); }
+  const problems = validate(D);
+  const scripts = files.filter(f => f.startsWith('assets/data/')).concat(['assets/app.js', 'assets/pages.js']);
+  const written = [], unchanged = [];
+  D.pages.forEach(page => {
+    const file = path.join(ROOT, page.file);
+    const exists = fs.existsSync(file);
+    let content = '';
+    if (exists) {
+      const old = fs.readFileSync(file, 'utf8');
+      if (!Object.keys(BLOCK_RE).every(k => BLOCK_RE[k].test(old))) {
+        problems.push(page.file + '：缺少 ffrs 标记注释，跳过（为避免覆盖手写内容）');
+        return;
+      }
+      const a = old.indexOf(BLOCK.shell[1]), b = old.indexOf(BLOCK.close[0]);
+      if (a < 0 || b < 0 || b < a) { problems.push(page.file + '：标记顺序不对，跳过'); return; }
+      content = old.slice(a + BLOCK.shell[1].length, b);
+    }
+    const out = buildPage(D, scripts, page, content);
+    if (exists && fs.readFileSync(file, 'utf8') === out) { unchanged.push(page.file); return; }
+    if (!CHECK_ONLY) fs.writeFileSync(file, out);
+    written.push((exists ? '更新 ' : '生成 ') + page.file);
+  });
+  written.forEach(w => console.log('  ' + w));
+  console.log((CHECK_ONLY ? '校验' : '同步') + '：' + D.pages.length + ' 个页面，' + (CHECK_ONLY ? '需要更新 ' : '已写入 ') + written.length + '，未变化 ' + unchanged.length);
+  if (problems.length) {
+    problems.forEach(p => console.error('✗ ' + p));
+    process.exitCode = 1;
+  } else {
+    console.log('✓ 校验通过：导航与搜索入口都指向存在的页面，页脚来源 id 齐全。');
+  }
+}
+main();

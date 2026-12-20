@@ -1,0 +1,392 @@
+/* =====================================================================
+   assets/data/site.js —— 站点结构数据（手写）：导航、页面清单、资料来源、
+   术语四语对照、更新记录、待采集清单
+   ---------------------------------------------------------------------
+   - nav / pages 同时被 tools/sync-shell.js 用来生成各页面的壳
+     （<head>、侧栏、topbar、页脚），改这里之后运行 node tools/sync-shell.js。
+   - sources 是资料来源总目录（research/00 §三）；页脚按 pages[].sources 取用。
+   ===================================================================== */
+(function () {
+  'use strict';
+  var F = window.FFRS_DATA = window.FFRS_DATA || {};
+
+  F.site = {
+    name: '共鸣攻略手记',
+    game: '最终幻想：共鸣',
+    gameEn: 'FINAL FANTASY RESONANCE',
+    updated: '2026-12-20',
+    version: 'v1.0'
+  };
+
+  /* ---------------------------------------------------------------------
+     侧栏导航。key 用来在 pages[].nav 里标记当前页；num 是两位像素序号
+     --------------------------------------------------------------------- */
+  F.nav = [
+    { key: 'overview', label: '总览', items: [
+      { key: 'home', label: '首页', href: 'index.html' }
+    ] },
+    { key: 'walkthrough', label: '流程攻略', items: [
+      { key: 'chapters', label: '章节一览', href: 'index.html#chapters', soft: true },
+      { key: 'ch1', label: '探究的开端', num: '01', href: 'chapter-1.html' },
+      { key: 'ch2', label: '天空永远是如此湛蓝', num: '02', href: 'chapter-2.html' },
+      { key: 'ch3', label: '水都的守护者们', num: '03', href: 'chapter-3.html' },
+      { key: 'ch4', label: '向这面旗帜起誓', num: '04', href: 'chapter-4.html' },
+      { key: 'ch5', label: '时间留下的伤痕', num: '05', href: 'chapter-5.html' },
+      { key: 'ch6', label: '明镜', num: '06', href: 'chapter-6.html' },
+      { key: 'ch7', label: '夙愿的尽头', num: '07', href: 'chapter-7.html' },
+      { key: 'ch8', label: '生命之梦的终结', num: '08', href: 'chapter-8.html' }
+    ] },
+    { key: 'systems', label: '系统与养成', items: [
+      { key: 'battle', label: '战斗系统', href: 'battle.html' },
+      { key: 'characters', label: '角色', href: 'characters.html' },
+      { key: 'espers', label: '幻兽', href: 'espers.html' },
+      { key: 'trials', label: '试炼 · 竞技场 · 强敌', href: 'bosses.html#cat-arena', soft: true }
+    ] },
+    { key: 'database', label: '图鉴与资料', items: [
+      { key: 'visions', label: '幻兵图鉴', href: 'visions.html' },
+      { key: 'bosses', label: 'BOSS 与怪物', href: 'bosses.html' },
+      { key: 'equipment', label: '装备与能力', href: 'equipment.html' },
+      { key: 'library', label: '资料库', href: 'library.html' }
+    ] },
+    { key: 'progress', label: '个人进度', items: [
+      { key: 'checklist', label: '收集清单', href: 'checklist.html' }
+    ] }
+  ];
+
+  /* ---------------------------------------------------------------------
+     页面清单：title 用于 <title>；desc 是 meta description；
+     crumb 是 topbar 与页面头共用的面包屑；nav = 当前导航项；
+     sources = 页脚列出的来源 id（见下面的 sources）；
+     search = 全局搜索「页面」类的别名
+     --------------------------------------------------------------------- */
+  var W = '流程攻略';
+  F.pages = [
+    { file: 'index.html', title: '首页', nav: 'home', crumb: ['总览', '首页'],
+      desc: '《最终幻想：共鸣》个人攻略手记：流程、战斗系统、幻兵图鉴与收集清单的入口。',
+      sources: ['se-jp', 'ps-hk', 'steam', 'ffwiki-zh', 'indietome', 'ithome-launch'],
+      search: ['概览', '数字速览', '游戏概览', '快速入口', '章节一览', '八章', '全章节'] },
+
+    { file: 'chapter-1.html', title: '第 1 章 · 探究的开端', nav: 'ch1', crumb: [W, '第 1 章 · 探究的开端'], chapter: 1,
+      desc: '《最终幻想：共鸣》第 1 章「探究的开端」首领弱点表、目标时间线、首领卡与收集触发点。',
+      sources: ['indietome-8', 'indietome-ch1', 'vaagame', 'ffwiki-zh-walkthrough', 'gamersky-walkthrough', 'ffwiki-zh-tips'],
+      search: ['Tailing the Truth', '探求のはじまり', '第1章', '第一章', '流程', '攻略', 'walkthrough'] },
+    { file: 'chapter-2.html', title: '第 2 章 · 天空永远是如此湛蓝', nav: 'ch2', crumb: [W, '第 2 章 · 天空永远是如此湛蓝'], chapter: 2,
+      desc: '《最终幻想：共鸣》第 2 章「天空永远是如此湛蓝」首领弱点表、路线摘要与本章收集。',
+      sources: ['indietome-8', 'vaagame', 'ffwiki-zh-guides', 'ffwiki-zh-walkthrough', 'gamersky-walkthrough'],
+      search: ['Eternal Blue', '空の青さは変わらない', '第2章', '第二章', '迪尔纳特', '迪尔马基亚', '天风之维利亚斯'] },
+    { file: 'chapter-3.html', title: '第 3 章 · 水都的守护者们', nav: 'ch3', crumb: [W, '第 3 章 · 水都的守护者们'], chapter: 3,
+      desc: '《最终幻想：共鸣》第 3 章「水都的守护者们」首领弱点表、路线摘要与本章收集。',
+      sources: ['indietome-8', 'vaagame', 'ffwiki-zh-guides', 'ffwiki-zh-walkthrough', 'gamersky-walkthrough'],
+      search: ['Wardens of the Aquapolis', '水の都を守る者', '第3章', '第三章', '奥尔德里昂', '水都', '利维亚桑', '水华之维利亚斯'] },
+    { file: 'chapter-4.html', title: '第 4 章 · 向这面旗帜起誓', nav: 'ch4', crumb: [W, '第 4 章 · 向这面旗帜起誓'], chapter: 4,
+      desc: '《最终幻想：共鸣》第 4 章「向这面旗帜起誓」首领弱点表、路线摘要与本章收集。',
+      sources: ['indietome-8', 'vaagame', 'ffwiki-zh-guides', 'ffwiki-zh-walkthrough', 'gamersky-walkthrough'],
+      search: ['Banner Oath', 'この旗に誓って', '第4章', '第四章', '佐尔达多', '帝都', '劫火之维利亚斯', '杰科'] },
+    { file: 'chapter-5.html', title: '第 5 章 · 时间留下的伤痕', nav: 'ch5', crumb: [W, '第 5 章 · 时间留下的伤痕'], chapter: 5,
+      desc: '《最终幻想：共鸣》第 5 章「时间留下的伤痕」首领弱点表、路线摘要与本章收集。',
+      sources: ['indietome-8', 'vaagame', 'ffwiki-zh-guides', 'ffwiki-zh-walkthrough', 'gamersky-walkthrough'],
+      search: ['Scars of Time', '時の爪痕', '第5章', '第五章', '密西迪亚', '王土之维利亚斯', '魔人菲娜'] },
+    { file: 'chapter-6.html', title: '第 6 章 · 明镜', nav: 'ch6', crumb: [W, '第 6 章 · 明镜'], chapter: 6,
+      desc: '《最终幻想：共鸣》第 6 章「明镜」首领弱点表、路线摘要与本章收集。',
+      sources: ['indietome-8', 'vaagame', 'ffwiki-zh-guides', 'ffwiki-zh-walkthrough', 'gamersky-walkthrough'],
+      search: ['Tranquility', '明鏡', '第6章', '第六章', '格罗诺亚', '冰刃之维利亚斯', '奥丁的幻影'] },
+    { file: 'chapter-7.html', title: '第 7 章 · 夙愿的尽头', nav: 'ch7', crumb: [W, '第 7 章 · 夙愿的尽头'], chapter: 7,
+      desc: '《最终幻想：共鸣》第 7 章「夙愿的尽头」首领弱点表、路线摘要与本章收集。',
+      sources: ['indietome-8', 'vaagame', 'ffwiki-zh-guides', 'ffwiki-zh-walkthrough', 'gamersky-walkthrough'],
+      search: ['Reckoning', '悲願の果てに', '第7章', '第七章', '法尔姆', '五维利亚斯再战', '水晶塔'] },
+    { file: 'chapter-8.html', title: '第 8 章 · 生命之梦的终结', nav: 'ch8', crumb: [W, '第 8 章 · 生命之梦的终结'], chapter: 8,
+      desc: '《最终幻想：共鸣》第 8 章「生命之梦的终结」首领弱点表、路线摘要与本章收集。',
+      sources: ['indietome-8', 'vaagame', 'ffwiki-zh-guides', 'ffwiki-zh-walkthrough', 'gamersky-walkthrough'],
+      search: ['生命の夢の終わりに', '第8章', '第八章', '水晶塔', '苏尔', '但丁'] },
+
+    { file: 'battle.html', title: '战斗系统', nav: 'battle', crumb: ['系统与养成', '战斗系统'],
+      desc: '《最终幻想：共鸣》战斗系统：行动顺序、弱点、破防槽、全面破防、追加阶段与共鸣，职能与敌人特性速查。',
+      sources: ['ffwiki-zh-combat', 'ffwiki-zh-tips', 'gamersky-combat', '18183-combat', 'ffrwiki-battle', 'ffwiki-zh-combat2'],
+      search: ['战斗循环', '职能', '系统', '破防', '共鸣', 'battle'] },
+    { file: 'characters.html', title: '角色', nav: 'characters', crumb: ['系统与养成', '角色'],
+      desc: '《最终幻想：共鸣》8 名可操作角色：职能、武器与属性、加入章节、极限技与推荐幻兵；魔人菲娜默认折叠。',
+      sources: ['se-jp', 'ps-hk', 'indietome-growth', 'questnotes-chars', 'ffrwiki-chars'],
+      search: ['同伴', '队伍', '雷因', 'character', 'キャラクター'] },
+    { file: 'espers.html', title: '幻兽', nav: 'espers', crumb: ['系统与养成', '幻兽'],
+      desc: '《最终幻想：共鸣》9 只幻兽：属性、地点、获得方法、战斗数值与代表招式。',
+      sources: ['ffwiki-zh-guides', 'vgtip', 'kamigame', 'appmedia', 'game8-jp'],
+      search: ['召唤兽', 'Esper', '幻獣', '9 只', '塞壬', '拉姆', '巴哈姆特'] },
+    { file: 'visions.html', title: '幻兵图鉴', nav: 'visions', crumb: ['图鉴与资料', '幻兵图鉴'],
+      desc: '《最终幻想：共鸣》26 具幻兵：职能、获取方式、所在祠堂或支线、共鸣技与觉醒素材。',
+      sources: ['ffwiki-zh-visions', 'indietome-growth', 'questnotes-visions', 'ali213-visions', '3dm-visions', 'gamenowwhat'],
+      search: ['Vision', 'ビジョン', '幻影', '图鉴', '26 具', '克劳德', '蒂娜'] },
+    { file: 'bosses.html', title: 'BOSS 与怪物', nav: 'bosses', crumb: ['图鉴与资料', 'BOSS 与怪物'],
+      desc: '《最终幻想：共鸣》首领弱点总表：主线 8 章、幻兽试炼、竞技场、终盘 BOSS、十二武具守护者、洞窟之主、原野稀有 BOSS 的等级、弱点、耐性 / 吸收 / 无效、破防槽与危险行动。',
+      sources: ['ffwiki-zh-guides', 'ffwiki-zh-db', 'juyev', 'indietome-8', 'game8-jp', 'game-tier'],
+      search: ['BOSS', '首领', '首领弱点', '弱点表', '怪物', '竞技场', '试炼', '强敌', '洞窟之主', '十二武具', '瓮'] },
+    { file: 'equipment.html', title: '装备与能力', nav: 'equipment', crumb: ['图鉴与资料', '装备与能力'],
+      desc: '《最终幻想：共鸣》装备、道具、素材与能力示例表：武器防具类型、魔石与坚钢石、极限技与共鸣。',
+      sources: ['juyev', 'ffwiki-zh-db', 'game8-jp', 'kamigame'],
+      search: ['武器', '防具', '道具', '素材', '魔石', '坚钢石', '能力', '极限技', '卷轴'] },
+    { file: 'checklist.html', title: '收集清单', nav: 'checklist', crumb: ['个人进度', '收集清单'],
+      desc: '《最终幻想：共鸣》收集清单：石板碎片 99（按地点分组）、幻兵 26、幻兽 9，进度保存在本机；附魔石来源。',
+      sources: ['ffwiki-zh-db', 'indietome', 'juyev', 'vgtip', 'vaagame', 'kamigame'],
+      search: ['进度', '勾选', '收集', '石板碎片', 'checklist'] },
+    { file: 'library.html', title: '资料库', nav: 'library', crumb: ['图鉴与资料', '资料库'],
+      desc: '《最终幻想：共鸣》资料库：资料来源（简中 / 英文 / 日文）、术语四语对照表、更新记录与待采集清单。',
+      sources: ['se-jp', 'ffwiki-zh', 'indietome', 'game8-jp'],
+      search: ['来源', '术语', '术语表', '更新记录', '待采集', '链接', 'glossary'] }
+  ];
+
+  /* 全局搜索里额外的页面入口（带锚点） */
+  F.pageAnchors = [
+    { title: '首领弱点表 · 竞技场', alias: ['竞技场', '欧米茄'], href: 'bosses.html#cat-arena', sum: '竞技场 10 场的等级、弱点与危险行动' },
+    { title: '首领弱点表 · 十二武具的守护者', alias: ['十二武具', '试炼', '极致试炼'], href: 'bosses.html#cat-twelve', sum: '12 位守护者，每位两战' },
+    { title: '首领弱点表 · 洞窟之主', alias: ['洞窟之主'], href: 'bosses.html#cat-cave', sum: '14 只洞窟强力怪物与击倒报酬' },
+    { title: '首领弱点表 · 终盘 BOSS', alias: ['强敌', '究极神兵', '萨菲罗斯', '吉尔伽美什'], href: 'bosses.html#cat-endgame', sum: '通关前后与可选强敌' },
+    { title: '幻兽试炼', alias: ['泰坦', '伊弗利特', '希瓦', '巴哈姆特'], href: 'bosses.html#cat-esper-trial', sum: '四只幻兽的试炼数据' },
+    { title: '石板碎片清单', alias: ['石板', '99 个', '忘却之宫'], href: 'checklist.html#tab-slate', sum: '48 处地点、99 个碎片，按章节分组勾选' },
+    { title: '魔石来源', alias: ['魔石', '魔石碎片', '魔石结晶', '觉醒素材'], href: 'checklist.html#tab-magicite', sum: '逐章的魔石来源' },
+    { title: '幻兽清单', alias: ['幻兽进度'], href: 'checklist.html#tab-esper', sum: '9 只幻兽勾选' },
+    { title: '成就', alias: ['奖杯', 'trophy'], href: 'checklist.html#tab-ach', sum: '成就清单待采集' }
+  ];
+
+  /* ---------------------------------------------------------------------
+     只用于全局搜索的词条：关键术语与别名。href 必须指向真实存在的页与 id
+     --------------------------------------------------------------------- */
+  F.searchTerms = [
+    { t: '破防', alias: ['Break', 'ブレイク', '击溃', '击破', '失衡'], href: 'battle.html#loop-gauge', sum: '清空敌人破防槽后的状态：该回合无法行动，防御崩溃。' },
+    { t: '破防槽', alias: ['stagger gauge', '击破槽', '失衡槽'], href: 'battle.html#loop-gauge', sum: '敌人 HP 条下方的槽，打弱点削得最快。' },
+    { t: '追加阶段', alias: ['Bonus Phase', '奖励阶段'], href: 'battle.html#loop-bonus', sum: '破防后获得的额外行动。' },
+    { t: '全面破防', alias: ['Full Break', '全破防'], href: 'battle.html#loop-fullbreak', sum: '同一回合内所有敌人破防。' },
+    { t: '共鸣', alias: ['Resonance', '共鳴', 'SELECT RESONANCE'], href: 'battle.html#loop-resonance', sum: '幻兵的终结技，在追加阶段末尾发动。' },
+    { t: '行动顺序条', alias: ['顺序条', 'TURN ORDER'], href: 'battle.html#loop-order', sum: '蓝 = 我方，红 = 敌方，速度决定顺序。' },
+    { t: '弱点', alias: ['分析', '耐性'], href: 'battle.html#loop-weakness', sum: '初始「？」，命中一次后暴露；「分析」直接看。' },
+    { t: '破防预估', alias: ['子弹图标'], href: 'battle.html#loop', sum: '两行数字：HP 伤害 / 破防伤害。' },
+    { t: '伤害与破防倍率', alias: ['倍率', '×1.5', '×3'], href: 'bosses.html#howto', sum: '弱点 ×1.5 / 普通 ×1 / 耐性 ×0.5；破防槽 ×3 / ×1 / ×0.5。' },
+    { t: '危险行动', alias: ['大招'], href: 'bosses.html#howto', sum: '首领的强力招式：出招前要么破防打断，要么防御。' },
+    { t: '幻兵', alias: ['Vision', 'ビジョン', '幻影', '幻象', '幻灵'], href: 'visions.html', sum: '历代英雄意志的结晶，每人装备 1 具。' },
+    { t: '幻兵水晶', alias: ['Vision Crystal'], href: 'battle.html#m-visions', sum: '装备在角色身上的幻兵载体。' },
+    { t: '光之祠堂', alias: ['Sanctum', '光の祠', '圣祠', '圣所', '圣域'], href: 'visions.html#notes', sum: '取得幻兵的地点，每座 3 问，怎么答都给。' },
+    { t: '幻兽', alias: ['Esper', '幻獣', '召唤兽'], href: 'espers.html', sum: '9 只。城镇传闻 → 地图显示住处 → 挑战 → 缔结。' },
+    { t: '幻兽试炼', alias: ['试炼'], href: 'espers.html#trials', sum: '拉姆、泰坦、伊弗利特、希瓦、巴哈姆特与奥丁的幻影的战斗数据。' },
+    { t: '精通点数', alias: ['MRP', 'Mastery Points', '精通等级', '精通奖励', 'Mastery Rank'], href: 'battle.html#m-visions', sum: '装备幻兵赢战斗获得，提升精通等级。' },
+    { t: '极限技', alias: ['Limit Burst', 'リミットバースト', '无尽驱动', '深红突袭'], href: 'battle.html#m-limit', sum: '角色专属必杀，随等级解锁。' },
+    { t: '魔石', alias: ['魔石碎片', '魔石结晶', 'Magicite', '觉醒素材'], href: 'checklist.html#tab-magicite', sum: '幻兵觉醒素材；逐章来源见收集清单。' },
+    { t: '石板碎片', alias: ['Tablet Shard', '石板', '石板のカケラ'], href: 'checklist.html#tab-slate', sum: '99 个，48 处地点，按章节分组勾选。' },
+    { t: '忘却之宫', alias: ['失忆公主', '回忆节点'], href: 'checklist.html#tab-slate', sum: '石板碎片 28 / 60 / 99 个开启回忆与结局。' },
+    { t: '坚钢石', alias: ['精金', 'Adamantite', 'アダマンタイト'], href: 'checklist.html#tab-magicite', sum: '艾琳用来打造武器；已知来源是石板碎片 80、89 的宝箱。' },
+    { t: '红宝石碎片', alias: ['红玉洞窟'], href: 'espers.html#e-carbuncle', sum: '卡邦库尔：先读石碑，再按顺序拿 3 个碎片。' },
+    { t: '职能', alias: ['Role', 'ロール', 'Commando', 'Breaker', 'Sentinel', 'Medic', '突击者', '破防者', '守护者', '医疗者', '弱化者'], href: 'battle.html#roles', sum: '六种职能是提示不是限制；换幻兵 = 换职能。' },
+    { t: '难度', alias: ['轻松', '普通', '专家'], href: 'battle.html#m-other', sum: '三种难度内容相同，随时切换；卡 BOSS 先降难度。' },
+    { t: '状态异常', alias: ['中毒', '失明', '混乱', '睡眠', '魅惑', '狂暴', '即死', '复原', '万能药'], href: 'battle.html#status', sum: '「复原」或万能药可解；混乱 / 睡眠被物理打一下会醒。' },
+    { t: '弱化效果', alias: ['弱守', '缓慢', '护盾', '急速'], href: 'battle.html#debuff', sum: '复原无效，只能等结束或用相反强化抵消。' },
+    { t: '敌人特性', alias: ['钢蝠', '浮游之眼', '死化奇美拉', '绿色史莱姆', '小仙人掌', '哥布林'], href: 'battle.html#traits', sum: '第 1 章常见敌人特性速查表。' },
+    { t: '维利亚斯', alias: ['Veritas', 'ヴェリアス'], href: 'bosses.html#cat-story', sum: '敌方铠甲军团，前缀有常暗 / 天风 / 王土 / 冰刃 / 水华 / 劫火。' },
+    { t: '拉比斯', alias: ['Lapis'], href: 'index.html#overview', sum: '故事舞台，由多座元素水晶维系。' },
+    { t: '对话选项', alias: ['力量', '体力', '魔力', '精神'], href: 'chapter-1.html#collectibles', sum: '剧情对话选项永久加能力值，没有错选。' },
+    { t: '陆行鸟', alias: ['chocobo'], href: 'chapter-1.html#step-12', sum: '柯尔村借用，可绕开格兰珀特岛的蚁狮伏击。' },
+    { t: '存档点', alias: ['魔法阵'], href: 'chapter-1.html#collectibles', sum: '第 1 个在城堡大厅左侧地面紫色魔法阵。' },
+    { t: '光之莫古力', alias: ['莫古力', '觉醒'], href: 'chapter-1.html#collectibles', sum: '第 1 章后回格兰珀特找光之莫古力做幻兵觉醒。' },
+    { t: '火遁 / 冰遁 / 雷遁卷轴', alias: ['卷轴', '火遁', '冰遁', '雷遁'], href: 'equipment.html#tab-gear', sum: '各 BOSS 前的宝箱给的卷轴 = 弱点提示。' },
+    { t: '竞技场', alias: ['Colosseum', 'コロシアム'], href: 'bosses.html#cat-arena', sum: '王都格兰谢尔特，第 4 章开放，推荐 Lv25 到 Lv99。' },
+    { t: '十二武具的守护者', alias: ['十二武具', '守护者', '极致试炼'], href: 'bosses.html#cat-twelve', sum: '12 位，每位两战：试炼 Lv50 / 极致试炼 Lv75。' },
+    { t: '洞窟之主', alias: ['Cave Master'], href: 'bosses.html#cat-cave', sum: '14 只洞窟强力怪物，击倒报酬多为魔石。' },
+    { t: '瓮', alias: ['黄瓮', '绿瓮', '红瓮', '蓝瓮', '紫瓮', '白瓮'], href: 'bosses.html#cat-urn', sum: '无弱点，破防槽 9,999。' },
+    { t: '新手技巧', alias: ['常见失误', '失误'], href: 'battle.html#tips', sum: '七条技巧与第 1 章十个常见失误。' },
+    { t: '术语表', alias: ['四语对照', '繁中', 'glossary'], href: 'library.html#glossary', sum: '简中 / 繁中 / 英文 / 日文对照。' },
+    { t: '资料来源', alias: ['来源', '转载规则', '引用'], href: 'library.html#sources', sum: '按简中 / 英文 / 日文分组的外站清单。' }
+  ];
+
+  /* ---------------------------------------------------------------------
+     资料来源总目录（research/00 §三）。group：official / zh / en / ja；
+     kind（简中组内再分）：wiki / media / news。note：使用方式与提醒。
+     --------------------------------------------------------------------- */
+  F.sourceGroups = [
+    { id: 'official', label: '官方', desc: '事实与官方截图；截图为宣传素材，个人站内使用并标注来源。' },
+    { id: 'zh', label: '简体中文', desc: 'ffresonance.wiki 站方声明禁止把文字、带水印地图与图片转用到其他网站或应用——只做事实参考，本站文字全部自写。媒体文章同样只取事实。' },
+    { id: 'en', label: '英文', desc: '英文术语以 ffresonance.wiki 英文版为准；更新快的站点用来核对最新版本数据。' },
+    { id: 'ja', label: '日文', desc: '日文最全、更新最勤的一批；部分页面有 Cloudflare 验证，需要用浏览器打开。' }
+  ];
+  F.sources = [
+    /* 官方 */
+    { id: 'se-jp', group: 'official', label: 'SE 日本官网（系统、角色、截图最全）', url: 'https://www.jp.square-enix.com/FFRS/' },
+    { id: 'se-asia', group: 'official', label: 'SE 亚洲繁中页', url: 'https://www.square-enix.com/asia/newsportal/zh-CHT/tw/FFRS/', note: '核对官方繁中译名时看这里' },
+    { id: 'ps-hk', group: 'official', label: 'PlayStation 香港（简中商品说明，术语参考）', url: 'https://www.playstation.com/zh-hans-hk/games/final-fantasy-resonance/' },
+    { id: 'steam', group: 'official', label: 'Steam 商店（截图、配置）', url: 'https://store.steampowered.com/app/3259780/FINAL_FANTASY_RESONANCE/' },
+    { id: 'ff-portal', group: 'official', label: 'FF 门户 发售公告', url: 'https://jp.finalfantasy.com/news/6039/' },
+
+    /* 简中 · 攻略 wiki / 资料库 */
+    { id: 'ffwiki-zh', group: 'zh', kind: 'wiki', label: 'ffresonance.wiki 简中（最系统）', url: 'https://ffresonance.wiki/zh-hans/', note: '流程、BOSS 59 场、幻兵 26、怪物图鉴 409、能力 561、互动地图 104 处、玩法指南 45 课；只做事实参考' },
+    { id: 'ffwiki-zh-guides', group: 'zh', kind: 'wiki', label: 'ffresonance.wiki 攻略索引', url: 'https://ffresonance.wiki/zh-hans/guides/', note: '首领弱点、9 只幻兽、石板碎片与魔石等指南都在这里' },
+    { id: 'ffwiki-zh-combat', group: 'zh', kind: 'wiki', label: 'ffresonance.wiki 新手战斗', url: 'https://ffresonance.wiki/zh-hans/guides/ff-resonance-combat-for-beginners/' },
+    { id: 'ffwiki-zh-tips', group: 'zh', kind: 'wiki', label: 'ffresonance.wiki 新手技巧', url: 'https://ffresonance.wiki/zh-hans/guides/ff-resonance-beginner-tips/' },
+    { id: 'ffwiki-zh-visions', group: 'zh', kind: 'wiki', label: 'ffresonance.wiki 幻兵 26 具位置', url: 'https://ffresonance.wiki/zh-hans/guides/ff-resonance-all-visions-locations/' },
+    { id: 'ffwiki-zh-walkthrough', group: 'zh', kind: 'wiki', label: 'ffresonance.wiki 流程攻略', url: 'https://ffresonance.wiki/zh-hans/guides/ff-resonance-walkthrough/' },
+    { id: 'ffwiki-zh-db', group: 'zh', kind: 'wiki', label: 'ffresonance.wiki 资料库', url: 'https://ffresonance.wiki/zh-hans/database/' },
+    { id: 'ffwiki-zh-combat2', group: 'zh', kind: 'wiki', label: 'ffresonance.wiki 战斗与系统', url: 'https://ffresonance.wiki/zh-hans/game/combat/' },
+    { id: 'indietome', group: 'zh', kind: 'wiki', label: 'IndieTome 简中（八章流程、角色成长、石板清单可勾选）', url: 'https://indietome.com/zh-cn/games/final-fantasy-resonance/' },
+    { id: 'indietome-8', group: 'zh', kind: 'wiki', label: 'IndieTome 八章汇总', url: 'https://indietome.com/zh-cn/games/final-fantasy-resonance/section-19/' },
+    { id: 'indietome-ch1', group: 'zh', kind: 'wiki', label: 'IndieTome 第 1 章', url: 'https://indietome.com/zh-cn/games/final-fantasy-resonance/chapter-1/' },
+    { id: 'indietome-growth', group: 'zh', kind: 'wiki', label: 'IndieTome 角色成长表', url: 'https://indietome.com/zh-cn/games/final-fantasy-resonance/section-03/' },
+    { id: 'juyev', group: 'zh', kind: 'wiki', label: 'juyev 资料库（BOSS 99、装备 112、怪物 320、幻影 26、召唤兽 9）', url: 'https://juyev.com/zh/games/ffrs/' },
+    { id: 'questnotes-chars', group: 'zh', kind: 'wiki', label: 'questnotes 角色页（版本更新勤）', url: 'https://questnotes.app/ff-resonance/characters/' },
+    { id: 'questnotes-visions', group: 'zh', kind: 'wiki', label: 'questnotes 幻兵页', url: 'https://questnotes.app/ff-resonance/visions/' },
+    { id: 'ffrwiki-battle', group: 'zh', kind: 'wiki', label: 'finalfantasyresonance.wiki 战斗系统', url: 'https://finalfantasyresonance.wiki/zh-CN/battle-system' },
+    { id: 'ffrwiki-chars', group: 'zh', kind: 'wiki', label: 'finalfantasyresonance.wiki 角色', url: 'https://finalfantasyresonance.wiki/zh-CN/characters' },
+    { id: 'vaagame', group: 'zh', kind: 'wiki', label: 'VAAGAME 流程（完成点 177 处）', url: 'https://vaagame.com/zh-CN/games/final-fantasy-resonance/walkthrough' },
+    { id: 'gamenowwhat', group: 'zh', kind: 'wiki', label: 'Game. Now What? 幻兵解锁位置', url: 'https://gamenowwhat.com/zh-cn/ff-resonance/vision-unlock-locations/' },
+
+    /* 简中 · 国内媒体攻略 */
+    { id: 'gamersky', group: 'zh', kind: 'media', label: '游民星空 专题', url: 'https://www.gamersky.com/z/final-fantasy-resonance/', note: '攻略汇总：https://www.gamersky.com/z/final-fantasy-resonance/handbook/' },
+    { id: 'gamersky-walkthrough', group: 'zh', kind: 'media', label: '游民星空 全流程图文攻略（Game8 / IGN 来源）', url: 'https://www.gamersky.com/handbook/202610/2234220.shtml' },
+    { id: 'gamersky-combat', group: 'zh', kind: 'media', label: '游民星空 战斗系统指南', url: 'https://www.gamersky.com/handbook/202610/2233449.shtml' },
+    { id: 'ali213', group: 'zh', kind: 'media', label: '游侠 攻略专区', url: 'https://gl-ali.gamehub.wiki/z/155849/' },
+    { id: 'ali213-visions', group: 'zh', kind: 'media', label: '游侠 幻兵全收集', url: 'https://gl.ali213.net/html/2026-10/1818297.html' },
+    { id: '18183-visions', group: 'zh', kind: 'media', label: '18183 幻象解锁', url: 'https://www.18183.com/gonglue/202610/9066564.html' },
+    { id: '18183-combat', group: 'zh', kind: 'media', label: '18183 战斗系统', url: 'https://www.18183.com/gonglue/202610/9071903.html' },
+    { id: '3dm-visions', group: 'zh', kind: 'media', label: '3DM 幻兵祠堂位置', url: 'https://www.3dmgame.com/gl/3991931.html' },
+    { id: 'playblackbox', group: 'zh', kind: 'media', label: '玩黑盒 全流程（Game8）', url: 'https://playblackbox.com/guides/2234220/' },
+    { id: 'vgtip', group: 'zh', kind: 'media', label: 'VGTip 幻兵幻兽全收集', url: 'https://vgtip.3loumao.org/article/zui-zhong-huan-xiang-gong-ming-quan.html' },
+    { id: 'game735', group: 'zh', kind: 'media', label: 'game735 繁中战斗', url: 'https://www.game735.com/thread-528369-1-1.html' },
+
+    /* 简中 · 新闻 / 评测 */
+    { id: 'ign-cn', group: 'zh', kind: 'news', label: 'IGN 中国 评测 8 分', url: 'https://www.ign.com.cn/final-fantasy-resonance/63504/zui-zhong-huan-xiang-gong-ming-you-xi-ping-ce-8-fen-ign-zhong-guo' },
+    { id: 'ithome-launch', group: 'zh', kind: 'news', label: 'IT之家 发售报道', url: 'https://www.ithome.com/1/016/506.htm' },
+    { id: 'ithome-preorder', group: 'zh', kind: 'news', label: 'IT之家 预购', url: 'https://www.ithome.com/0/962/177.htm' },
+    { id: 'baike', group: 'zh', kind: 'news', label: '百度百科（制作人 / 总监、时长另记）', url: 'https://baike.baidu.com/item/%E6%9C%80%E7%BB%88%E5%B9%BB%E6%83%B3%EF%BC%9A%E5%85%B1%E9%B8%A3/67938713' },
+    { id: 'taptap', group: 'zh', kind: 'news', label: 'TapTap（Steam 价格 / 好评率）', url: 'https://www.taptap.cn/app/893986' },
+
+    /* 英文 */
+    { id: 'ffwiki-en', group: 'en', label: 'ffresonance.wiki 英文版（与简中版同站，英文术语以此为准）', url: 'https://ffresonance.wiki/', note: 'https://ffresonance.wiki/guides/ 、https://ffresonance.wiki/database/' },
+    { id: 'fextralife', group: 'en', label: 'Fextralife Wiki（Walkthrough 分章）', url: 'https://finalfantasyresonance.wiki.fextralife.com/Walkthrough' },
+    { id: 'game8-en', group: 'en', label: 'Game8 英文（更新到 11 月下旬）', url: 'https://game8.co/games/Final-Fantasy-Resonance' },
+    { id: 'ign-en', group: 'en', label: 'IGN Wiki 英文原版（游民全流程即本地化自此；Casey Defreitas）', url: 'https://www.ign.com/wikis/final-fantasy-resonance', note: '拦截脚本，需浏览器打开' },
+    { id: 'fandom', group: 'en', label: 'Final Fantasy Fandom Wiki（系列资料、评级、版本）', url: 'https://finalfantasy.fandom.com/wiki/Final_Fantasy_Resonance', note: 'Cloudflare，需浏览器；文字默认 CC BY-SA 3.0，以站点页脚为准' },
+    { id: 'vorxu', group: 'en', label: 'vorxu（流程 + 幻兵 + 资料库，图多）', url: 'https://vorxu.com/final-fantasy-resonance' },
+    { id: 'lumgg', group: 'en', label: 'LUM.GG（幻兵强度榜，英文职能名）', url: 'https://lum.gg/final-fantasy-resonance' },
+    { id: 'pixelforge', group: 'en', label: 'PixelForge Guides（八章 + 石板碎片按顺序）', url: 'https://www.pixelforgeguides.com/final-fantasy-resonance-walkthrough.html' },
+    { id: 'codex', group: 'en', label: 'FF Resonance Codex（角色 / 配装）', url: 'https://ffresonancecodex.com/characters' },
+    { id: 'gamefaqs-faq', group: 'en', label: 'GameFAQs 纯文本完整攻略「Visions of Lapis」v2.6.1（sinzero311，2026-11-24）', url: 'https://gamefaqs.gamespot.com/pc/665568-final-fantasy-resonance/faqs/82921', note: '网页版 visions-of-lapis.pages.dev' },
+    { id: 'gamefaqs-board', group: 'en', label: 'GameFAQs 板块（稀有偷窃物等讨论）', url: 'https://gamefaqs.gamespot.com/boards/665570-final-fantasy-resonance' },
+
+    /* 日文 */
+    { id: 'game8-jp', group: 'ja', label: 'game8.jp（日文最全、更新最勤；最强榜 / 石板 / 魔石 / アダマンタイト / 古びた装備）', url: 'https://game8.jp/ffrs' },
+    { id: 'kamigame', group: 'ja', label: '神ゲー攻略 kamigame（地图系收集：光の祠、石板のカケラ、魔石、幻獣、アダマンタイト、隠された宝、洞窟；十二武具の間；コロシアム）', url: 'https://kamigame.jp/ffrs/index.html' },
+    { id: 'h1g', group: 'ja', label: 'ヘイグ h1g（MediaWiki 有志 wiki，3,320+ 页：任务、怪物、ロール、状态异常、奖杯 / Steam 成就）', url: 'https://h1g.jp/ffrs/', note: 'Cloudflare，需浏览器' },
+    { id: 'appmedia', group: 'ja', label: 'AppMedia（流程图、选择枝差异、十二武具の間、コロシアム、盗む、MR / 升级 / 金策）', url: 'https://appmedia.jp/ffrs' },
+    { id: 'ffwiki-ja', group: 'ja', label: 'ffresonance.wiki 日文版', url: 'https://ffresonance.wiki/ja/' },
+    { id: 'gamerch', group: 'ja', label: 'Gamerch（章节攻略图表，按 BOSS 分段）', url: 'https://gamerch.com/ffrs/', note: 'https://gamerch.com/ffrs/1010866' },
+    { id: 'syoyougame', group: 'ja', label: 'syoyougame（系统说明清晰：タイムライン制、素早さ重要）', url: 'https://syoyougame.jp/ffrs', note: 'https://syoyougame.jp/ffrs/5271910082' },
+    { id: 'jpgamez', group: 'ja', label: 'JPGameZ（各章概要 + 主要 BOSS + 推荐等级）', url: 'https://jpgamez.com/ffrswiki/' },
+    { id: 'game-tier', group: 'ja', label: 'game-tier（アルテマウェポン HP 390 万等强敌）', url: 'https://game-tier.com/ffrs/' }
+  ];
+
+  /* ---------------------------------------------------------------------
+     术语四语对照（research/00 §二）。zh 本站用；alias 其他译法；
+     tw 繁中——官方繁中译名尚未采集，全部待核；en / ja 只列已核实的。
+     --------------------------------------------------------------------- */
+  F.glossary = [
+    { cat: '战斗', zh: '破防', alias: '击溃、击破、失衡', tw: null, en: 'Break', ja: 'ブレイク', note: '清空敌人破防槽后的状态' },
+    { cat: '战斗', zh: '破防槽', alias: '击破槽、失衡槽', tw: null, en: 'stagger gauge', ja: null, note: '敌人 HP 条下方' },
+    { cat: '战斗', zh: '追加阶段', alias: '奖励阶段', tw: null, en: 'Bonus Phase（待核）', ja: null, note: '破防后获得的额外行动' },
+    { cat: '战斗', zh: '全面破防', alias: '全破防', tw: null, en: 'Full Break', ja: null, note: '同一回合内所有敌人破防' },
+    { cat: '战斗', zh: '共鸣', alias: '—', tw: null, en: 'Resonance', ja: '共鳴', note: '幻兵的终结技，追加阶段末尾发动' },
+    { cat: '战斗', zh: '极限技', alias: '—', tw: null, en: 'Limit Burst', ja: 'リミットバースト', note: '角色专属必杀' },
+    { cat: '战斗', zh: '职能', alias: '职业、角色定位', tw: null, en: 'Role', ja: 'ロール', note: '六种，译名两套并存，以游戏内为准' },
+    { cat: '战斗', zh: '攻击者 / 破坏者 / 防御者 / 治疗者', alias: '突击者 / 破防者 / 守护者 / 医疗者', tw: null, en: 'Commando / Breaker / Sentinel / Medic', ja: null, note: '媒体译法依次对应' },
+    { cat: '战斗', zh: '强化者 / 阻碍者', alias: '强化者 / 弱化者', tw: null, en: '待核', ja: null, note: '另两职英文名待核' },
+    { cat: '战斗', zh: '危险行动', alias: '—', tw: null, en: null, ja: null, note: '首领的强力招式；出招前要么破防打断，要么防御（名称来自首领弱点表）' },
+    { cat: '幻兵', zh: '幻兵', alias: '幻影、幻象、幻灵', tw: null, en: 'Vision', ja: 'ビジョン', note: '历代英雄意志的结晶，每人装备 1 具' },
+    { cat: '幻兵', zh: '幻兵水晶', alias: '—', tw: null, en: 'Vision Crystal', ja: null, note: '装备在角色身上' },
+    { cat: '幻兵', zh: '光之祠堂', alias: '圣祠、圣所、圣域', tw: null, en: 'Sanctum', ja: '光の祠', note: '取得幻兵的地点' },
+    { cat: '幻兵', zh: '精通点数 MRP', alias: 'Mastery Points', tw: null, en: 'MRP', ja: 'MRP', note: '装备幻兵战斗获得' },
+    { cat: '幻兵', zh: '精通等级 / 精通奖励', alias: 'Mastery', tw: null, en: 'Mastery Rank', ja: 'MR', note: '被动能力，换装后仍可用' },
+    { cat: '幻兽', zh: '幻兽', alias: '召唤兽', tw: null, en: 'Esper', ja: '幻獣', note: '9 只' },
+    { cat: '收集', zh: '魔石碎片 / 魔石 / 魔石结晶', alias: '魔法石', tw: null, en: 'Magicite (Shard / Cryst)', ja: '魔石', note: '幻兵觉醒素材' },
+    { cat: '收集', zh: '石板碎片', alias: '石板、Tablet Fragment', tw: null, en: 'Tablet Shard', ja: '石板のカケラ', note: '99 个' },
+    { cat: '收集', zh: '坚钢石（精金）', alias: '—', tw: null, en: 'Adamantite', ja: 'アダマンタイト', note: '艾琳用来打造武器' },
+    { cat: '收集', zh: '竞技场', alias: '—', tw: null, en: 'Colosseum', ja: 'コロシアム', note: '王都格兰谢尔特' },
+    { cat: '收集', zh: '十二武具', alias: '传奇武具', tw: null, en: 'Twelve Weapons（待核）', ja: '十二武具の間', note: '共 12？（待核）' },
+    { cat: '收集', zh: '洞窟之主', alias: '—', tw: null, en: 'Cave Master（待核）', ja: null, note: '各洞窟的强力怪物' },
+    { cat: '剧情', zh: '维利亚斯', alias: '—', tw: null, en: 'Veritas', ja: 'ヴェリアス', note: '敌方铠甲军团，前缀有常暗 / 天风 / 王土 / 冰刃 / 水华 / 劫火' },
+    { cat: '剧情', zh: '常暗 / 天风 / 王土 / 冰刃 / 水华 / 劫火', alias: '—', tw: null, en: 'Dark / Wind / Earth / Frost / Water / Flame（待核）', ja: '常闇 / 天風 / 王土 / 氷刃 / 水華 / 劫火', note: '依次对应' },
+    { cat: '剧情', zh: '拉比斯', alias: '—', tw: null, en: 'Lapis', ja: null, note: '世界名' },
+    { cat: '剧情', zh: 'ACTIVE TIME CHAT', alias: 'ATC、队伍聊天', tw: null, en: 'ACTIVE TIME CHAT', ja: null, note: '56 处' }
+  ];
+
+  /* 章节标题对照（research/00） */
+  F.chapterNames = [
+    { n: 1, zh: '探究的开端', tw: null, en: 'Tailing the Truth', ja: '探求のはじまり' },
+    { n: 2, zh: '天空永远是如此湛蓝', tw: null, en: 'Eternal Blue', ja: '空の青さは変わらない' },
+    { n: 3, zh: '水都的守护者们', tw: null, en: 'Wardens of the Aquapolis', ja: '水の都を守る者' },
+    { n: 4, zh: '向这面旗帜起誓', tw: null, en: 'Banner Oath', ja: 'この旗に誓って' },
+    { n: 5, zh: '时间留下的伤痕', tw: null, en: 'Scars of Time', ja: '時の爪痕' },
+    { n: 6, zh: '明镜', tw: null, en: 'Tranquility', ja: '明鏡' },
+    { n: 7, zh: '夙愿的尽头', tw: null, en: 'Reckoning', ja: '悲願の果てに' },
+    { n: 8, zh: '生命之梦的终结', tw: null, en: null, ja: '生命の夢の終わりに' }
+  ];
+
+  /* 转载与引用规则（research/00 §一） */
+  F.citeRules = [
+    { src: 'Square Enix 官网 / PS Store / Steam 页面', how: '事实、官方截图', note: '截图为宣传素材，个人站内使用并标注来源' },
+    { src: 'ffresonance.wiki', how: '只做事实参考', note: '站方声明禁止把文字、带水印地图与图片转用到其他网站或应用；本站文字全部自写，不搬其图' },
+    { src: 'Final Fantasy Fandom Wiki', how: '可署名转载', note: '文字默认 CC BY-SA 3.0（署名 + 相同方式共享，以站点页脚为准）' },
+    { src: '游民星空、IGN、游侠、3DM、18183 等', how: '事实参考 + 链接', note: '文章有版权，同样只取事实、自写文案' },
+    { src: 'Game8 / Fextralife / kamigame / AppMedia 等', how: '事实参考 + 链接', note: '更新最快，用来核对最新版本数据' },
+    { src: 'IndieTome、questnotes、juyev、VAAGAME 等', how: '事实参考 + 链接', note: '同上' }
+  ];
+
+  /* 游戏基本信息（research/01） */
+  F.gameInfo = [
+    { k: '名称', v: '最终幻想：共鸣', sub: 'FINAL FANTASY RESONANCE / ファイナルファンタジー レゾナンス（简称 FFRS）' },
+    { k: '开发 · 发行', v: 'Square Enix × Lancarse / Square Enix', sub: '制作人 / 总监：中岛启辅 / 古屋海斗（据百度百科）' },
+    { k: '发售', v: '2026-10-22', sub: 'Switch 2、Switch、PS5、Xbox Series X|S、Xbox on PC；Steam 2026-10-23' },
+    { k: '官宣', v: '2026 年 6 月任天堂直面会', sub: null },
+    { k: '平台补充', v: 'Switch / Switch 2 / PS5 有实体版，Xbox 仅数字版', sub: '已通过 Steam Deck 验证；PC 用 Denuvo' },
+    { k: '价格', v: 'Steam 国区标准版 ¥268，数字豪华版 ¥348', sub: null },
+    { k: '语言', v: '支持简体中文界面与字幕', sub: '主线全语音' },
+    { k: '类型', v: 'HD-2D 回合制指令 RPG', sub: '系列首款 HD-2D 作品' },
+    { k: '商业模式', v: '纯买断，无抽卡、无内购', sub: null },
+    { k: '体验版', v: '2026-09-04 起配信', sub: '收录开场到第 1 章，存档可继承到正式版' },
+    { k: '难度', v: '轻松 / 普通 / 专家', sub: '随时切换，内容相同' },
+    { k: '分级', v: 'ESRB E10+ / CERO 15+ / PEGI 12', sub: '据 Fandom' },
+    { k: '时长', v: '主线约 40 小时', sub: '主线 + 支线约 55 小时，全收集约 66 小时（HowLongToBe）；百度百科另记主线 30–40、全收集 60–80 小时' },
+    { k: '评价', v: 'IGN 中国 8/10；游民星空 8.5', sub: 'Steam 好评率约 96%（TapTap 页显示，约 9000 篇评测）' },
+    { k: '更新', v: '2026-12-13', sub: '可跳过共鸣动画、修正竞技场报酬（ffresonance.wiki 新闻）' }
+  ];
+
+  /* 数字速览（research/01） */
+  F.gameNumbers = [
+    { k: '主线章节', v: '8' }, { k: '可操作角色', v: '8' }, { k: '幻兵', v: '26' }, { k: '幻兽', v: '9' },
+    { k: '石板碎片', v: '99' }, { k: 'BOSS 战', v: '59' }, { k: '怪物图鉴', v: '409 条' }, { k: '能力', v: '561 项' },
+    { k: '地点', v: '104 处' }, { k: '玩法指南课程', v: '45 节' }, { k: 'ACTIVE TIME CHAT', v: '56 处' }, { k: '100% 完成点', v: '177 处' }
+  ];
+
+  /* 更新记录 */
+  F.changelog = [
+    { date: '2026-12-20', title: '第一轮：建站', items: [
+      '17 个页面上线：首页、8 章流程、战斗系统、幻兵图鉴、幻兽、角色、收集清单、BOSS 与怪物、装备与能力、资料库。',
+      '首领弱点表入库：主线 8 章 + 幻兽试炼 / 竞技场 / 终盘 BOSS / 十二武具守护者 / 洞窟之主 / 原野稀有 / 支线 / 瓮，各章页顶部都有本章弱点表。',
+      '9 只幻兽、石板碎片 48 处地点、逐章魔石来源入库；收集清单的石板部分改为按「地区 · 地点（个数）」分组勾选。',
+      '第 2–8 章只有路线摘要、首领与本章收集，目标时间线待补。'
+    ] }
+  ];
+
+  /* 待采集清单（research/04 §六 + 站内缺口） */
+  F.pending = [
+    { t: '各章 BOSS 弱点表', s: 'done', d: 'research/06 已入库。' },
+    { t: '9 只幻兽', s: 'done', d: 'research/07 已入库。' },
+    { t: '99 个石板碎片的具体位置', s: 'part', d: '已有按地点计数的清单（48 处）；每个碎片的位置描述待补。' },
+    { t: 'BOSS 的 HP 与掉落', s: 'todo', d: '目前只有幻兽与少数首领的 HP；掉落、偷窃全部待采。' },
+    { t: '第 2–8 章目标时间线', s: 'todo', d: '游戏原文目标、地点、备注与截图位；第 1 章已整理完。' },
+    { t: '各首领的出现地点', s: 'part', d: '多数首领只有名字与数值。' },
+    { t: '全部对话选项与属性加成表', s: 'todo', d: '目前只有第 1 章两处。' },
+    { t: '幻兵强度榜 / 觉醒优先级 / 最强配装', s: 'todo', d: '游民、LUM.GG、game8 有。' },
+    { t: '幻兵共鸣技与觉醒数量', s: 'part', d: '26 具里只有 2 招共鸣已核实。' },
+    { t: '武器防具数值表、能力 561 项索引', s: 'todo', d: '装备与能力页目前只有示例行。' },
+    { t: '怪物图鉴 409 条', s: 'todo', d: '目前只有第 1 章的 9 条敌人特性。' },
+    { t: '各章支线故事一览', s: 'todo', d: '名称、接取地点、章节、报酬。' },
+    { t: '坚钢石全部位置、古老装备位置、十二武具对应武器', s: 'todo', d: '日文 wiki 有「アダマンタイトの場所一覧」。' },
+    { t: '成就清单', s: 'todo', d: '177 处完成点（VAAGAME）；已知线索见收集清单的成就页。' },
+    { t: '支线幻兵的英 / 日名、特伦与莉亚的日文名', s: 'todo', d: '7 具支线幻兵的别名待补。' },
+    { t: '职能英文名（强化者、阻碍者）与两套译名的取舍', s: 'todo', d: '以游戏内实拍为准。' },
+    { t: '官方繁中术语', s: 'todo', d: '术语表繁中列全部待核；可对照 SE 亚洲繁中页。' },
+    { t: '图片', s: 'todo', d: '全部图位是占位；图位清单见 docs/image-slots.md。' }
+  ];
+})();
