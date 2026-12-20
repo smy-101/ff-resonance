@@ -1,0 +1,16 @@
+# 系统与编辑器
+.DS_Store
+Thumbs.db
+desktop.ini
+*.swp
+*~
+.vscode/
+.idea/
+
+# 本站无构建、无依赖。以防日后有人误装：
+node_modules/
+package-lock.json
+
+# 自检产物（截图、DOM 导出等）
+tools/check/out/
+*.log

@@ -1,0 +1,508 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>战斗系统 · 共鸣攻略手记</title>
+<meta name="description" content="《最终幻想：共鸣》战斗系统：行动顺序、弱点、破防槽、全面破防、追加阶段与共鸣，职能与敌人特性速查。">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2014%2013%22%3E%3Cpath%20fill%3D%22%2327437A%22%20d%3D%22M6%200h2v1h-2zM5%201h1v1h-1zM8%201h1v1h-1zM4%202h1v1h-1zM9%202h1v1h-1zM3%203h1v1h-1zM10%203h1v1h-1zM2%204h1v1h-1zM11%204h1v1h-1zM1%205h1v1h-1zM12%205h1v1h-1zM0%206h1v1h-1zM13%206h1v1h-1zM1%207h1v1h-1zM12%207h1v1h-1zM2%208h1v1h-1zM11%208h1v1h-1zM3%209h1v1h-1zM10%209h1v1h-1zM4%2010h1v1h-1zM9%2010h1v1h-1zM5%2011h1v1h-1zM8%2011h1v1h-1zM6%2012h2v1h-2z%22%2F%3E%3Cpath%20fill%3D%22%23D9FFFB%22%20d%3D%22M6%201h1v1h-1zM5%202h1v1h-1zM4%203h1v1h-1zM3%204h1v1h-1zM2%205h1v1h-1z%22%2F%3E%3Cpath%20fill%3D%22%2362E8E0%22%20d%3D%22M6%202h2v1h-2zM5%203h4v1h-4zM4%204h6v1h-6zM3%205h8v1h-8zM1%206h11v1h-11zM2%207h9v1h-9zM3%208h7v1h-7zM4%209h5v1h-5zM5%2010h3v1h-3zM6%2011h1v1h-1z%22%2F%3E%3Cpath%20fill%3D%22%232CB5B5%22%20d%3D%22M7%201h1v1h-1zM8%202h1v1h-1zM9%203h1v1h-1zM10%204h1v1h-1zM11%205h1v1h-1zM12%206h1v1h-1zM11%207h1v1h-1zM10%208h1v1h-1zM9%209h1v1h-1zM8%2010h1v1h-1zM7%2011h1v1h-1z%22%2F%3E%3Cpath%20fill%3D%22%23F3C969%22%20d%3D%22M12%200h1v1h-1zM11%201h3v1h-3zM12%202h1v1h-1z%22%2F%3E%3C%2Fsvg%3E">
+<script>try{var t=localStorage.getItem("ffrs-theme-v1");if(t==="light"||t==="dark"){document.documentElement.setAttribute("data-theme",t)}}catch(e){}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&family=Noto+Serif+SC:wght@600;700;900&family=Silkscreen:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/styles.css">
+<script src="assets/data.js" defer></script>
+<script src="assets/app.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">跳到正文</a>
+<svg xmlns="http://www.w3.org/2000/svg" class="sprite" aria-hidden="true" focusable="false"><defs><symbol id="i-crystal" viewBox="0 0 14 13"><path fill="#27437A" d="M6 0h2v1h-2zM5 1h1v1h-1zM8 1h1v1h-1zM4 2h1v1h-1zM9 2h1v1h-1zM3 3h1v1h-1zM10 3h1v1h-1zM2 4h1v1h-1zM11 4h1v1h-1zM1 5h1v1h-1zM12 5h1v1h-1zM0 6h1v1h-1zM13 6h1v1h-1zM1 7h1v1h-1zM12 7h1v1h-1zM2 8h1v1h-1zM11 8h1v1h-1zM3 9h1v1h-1zM10 9h1v1h-1zM4 10h1v1h-1zM9 10h1v1h-1zM5 11h1v1h-1zM8 11h1v1h-1zM6 12h2v1h-2z"/><path fill="#D9FFFB" d="M6 1h1v1h-1zM5 2h1v1h-1zM4 3h1v1h-1zM3 4h1v1h-1zM2 5h1v1h-1z"/><path fill="#62E8E0" d="M6 2h2v1h-2zM5 3h4v1h-4zM4 4h6v1h-6zM3 5h8v1h-8zM1 6h11v1h-11zM2 7h9v1h-9zM3 8h7v1h-7zM4 9h5v1h-5zM5 10h3v1h-3zM6 11h1v1h-1z"/><path fill="#2CB5B5" d="M7 1h1v1h-1zM8 2h1v1h-1zM9 3h1v1h-1zM10 4h1v1h-1zM11 5h1v1h-1zM12 6h1v1h-1zM11 7h1v1h-1zM10 8h1v1h-1zM9 9h1v1h-1zM8 10h1v1h-1zM7 11h1v1h-1z"/><path fill="#F3C969" d="M12 0h1v1h-1zM11 1h3v1h-3zM12 2h1v1h-1z"/></symbol><symbol id="a-fire" viewBox="0 0 8 8"><path fill="currentColor" d="M3 0h1v1h-1zM2 1h2v1h-2zM2 2h1v1h-1zM4 2h1v1h-1zM1 3h2v1h-2zM4 3h1v1h-1zM1 4h1v1h-1zM3 4h2v1h-2zM1 5h6v1h-6zM1 6h2v1h-2zM5 6h2v1h-2zM2 7h4v1h-4z"/></symbol><symbol id="a-thunder" viewBox="0 0 8 8"><path fill="currentColor" d="M4 0h2v1h-2zM3 1h2v1h-2zM2 2h2v1h-2zM1 3h5v1h-5zM3 4h2v1h-2zM2 5h2v1h-2zM1 6h2v1h-2zM1 7h1v1h-1z"/></symbol><symbol id="a-ice" viewBox="0 0 8 8"><path fill="currentColor" d="M3 0h1v1h-1zM2 1h1v1h-1zM4 1h1v1h-1zM1 2h1v1h-1zM3 2h1v1h-1zM5 2h1v1h-1zM0 3h1v1h-1zM3 3h1v1h-1zM6 3h1v1h-1zM1 4h1v1h-1zM3 4h1v1h-1zM5 4h1v1h-1zM2 5h1v1h-1zM4 5h1v1h-1zM3 6h1v1h-1z"/></symbol><symbol id="a-water" viewBox="0 0 8 8"><path fill="currentColor" d="M3 0h1v1h-1zM3 1h1v1h-1zM2 2h3v1h-3zM1 3h5v1h-5zM1 4h5v1h-5zM1 5h5v1h-5zM1 6h5v1h-5zM2 7h3v1h-3z"/></symbol><symbol id="a-wind" viewBox="0 0 8 8"><path fill="currentColor" d="M2 0h4v1h-4zM1 1h1v1h-1zM6 1h1v1h-1zM0 2h1v1h-1zM3 2h2v1h-2zM7 2h1v1h-1zM0 3h1v1h-1zM2 3h1v1h-1zM5 3h2v1h-2zM0 4h1v1h-1zM7 4h1v1h-1zM1 5h1v1h-1zM6 5h1v1h-1zM2 6h4v1h-4z"/></symbol><symbol id="a-earth" viewBox="0 0 8 8"><path fill="currentColor" d="M6 1h1v1h-1zM5 2h2v1h-2zM0 3h1v1h-1zM4 3h3v1h-3zM0 4h1v1h-1zM3 4h4v1h-4zM0 5h2v1h-2zM3 5h5v1h-5zM0 6h8v1h-8zM0 7h8v1h-8z"/></symbol><symbol id="a-light" viewBox="0 0 8 8"><path fill="currentColor" d="M3 0h1v1h-1zM3 1h1v1h-1zM1 2h1v1h-1zM3 2h1v1h-1zM5 2h1v1h-1zM2 3h3v1h-3zM0 4h7v1h-7zM2 5h3v1h-3zM1 6h1v1h-1zM3 6h1v1h-1zM5 6h1v1h-1zM3 7h1v1h-1z"/></symbol><symbol id="a-dark" viewBox="0 0 8 8"><path fill="currentColor" d="M2 0h4v1h-4zM1 1h3v1h-3zM1 2h2v1h-2zM0 3h3v1h-3zM0 4h3v1h-3zM1 5h2v1h-2zM1 6h3v1h-3zM2 7h4v1h-4z"/></symbol><symbol id="px-diamond" viewBox="0 0 7 7"><path fill="currentColor" d="M3 0h1v1h-1zM2 1h3v1h-3zM1 2h5v1h-5zM0 3h7v1h-7zM1 4h5v1h-5zM2 5h3v1h-3zM3 6h1v1h-1z"/></symbol><symbol id="r-attack" viewBox="0 0 8 8"><path fill="currentColor" d="M7 0h1v1h-1zM6 1h2v1h-2zM5 2h2v1h-2zM4 3h2v1h-2zM1 4h1v1h-1zM4 4h2v1h-2zM2 5h4v1h-4zM2 6h2v1h-2zM1 7h1v1h-1zM4 7h1v1h-1z"/></symbol><symbol id="r-break" viewBox="0 0 8 8"><path fill="currentColor" d="M3 0h2v1h-2zM2 1h1v1h-1zM5 1h1v1h-1zM1 2h1v1h-1zM3 2h1v1h-1zM6 2h1v1h-1zM0 3h1v1h-1zM3 3h1v1h-1zM7 3h1v1h-1zM0 4h1v1h-1zM2 4h1v1h-1zM7 4h1v1h-1zM1 5h1v1h-1zM6 5h1v1h-1zM2 6h4v1h-4z"/></symbol><symbol id="r-guard" viewBox="0 0 8 8"><path fill="currentColor" d="M0 0h8v1h-8zM0 1h1v1h-1zM7 1h1v1h-1zM0 2h1v1h-1zM3 2h2v1h-2zM7 2h1v1h-1zM0 3h1v1h-1zM3 3h2v1h-2zM7 3h1v1h-1zM1 4h1v1h-1zM3 4h2v1h-2zM6 4h1v1h-1zM1 5h1v1h-1zM6 5h1v1h-1zM2 6h1v1h-1zM5 6h1v1h-1zM4 7h1v1h-1z"/></symbol><symbol id="r-heal" viewBox="0 0 8 8"><path fill="currentColor" d="M3 1h2v1h-2zM3 2h2v1h-2zM1 3h6v1h-6zM1 4h6v1h-6zM3 5h2v1h-2zM3 6h2v1h-2z"/></symbol><symbol id="r-buff" viewBox="0 0 8 8"><path fill="currentColor" d="M1 0h1v1h-1zM6 0h1v1h-1zM0 1h2v1h-2zM6 1h2v1h-2zM0 2h1v1h-1zM2 2h1v1h-1zM5 2h1v1h-1zM7 2h1v1h-1zM2 3h4v1h-4zM1 4h1v1h-1zM6 4h1v1h-1zM0 5h2v1h-2zM6 5h2v1h-2zM0 6h1v1h-1zM2 6h1v1h-1zM5 6h1v1h-1zM7 6h1v1h-1zM2 7h4v1h-4z"/></symbol><symbol id="r-debuff" viewBox="0 0 8 8"><path fill="currentColor" d="M2 0h4v1h-4zM0 1h1v1h-1zM2 1h1v1h-1zM5 1h1v1h-1zM7 1h1v1h-1zM0 2h2v1h-2zM6 2h2v1h-2zM1 3h1v1h-1zM6 3h1v1h-1zM2 4h4v1h-4zM0 5h1v1h-1zM2 5h1v1h-1zM5 5h1v1h-1zM7 5h1v1h-1zM0 6h2v1h-2zM6 6h2v1h-2zM1 7h1v1h-1zM6 7h1v1h-1z"/></symbol><symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></symbol><symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></symbol><symbol id="i-close" viewBox="0 0 24 24"><path d="M5 5l14 14M19 5 5 19"/></symbol><symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.5"/><path d="M12 2.5V5M12 19v2.5M2.5 12H5M19 12h2.5M5.3 5.3l1.8 1.8M16.9 16.9l1.8 1.8M18.7 5.3l-1.8 1.8M7.1 16.9l-1.8 1.8"/></symbol><symbol id="i-moon" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M20 14.5A8.5 8.5 0 1 1 9.5 4a7 7 0 0 0 10.5 10.5z"/></symbol><symbol id="i-chevron" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></symbol><symbol id="i-chevron-r" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></symbol><symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s-6.5-5.8-6.5-10.7a6.5 6.5 0 0 1 13 0C18.5 15.2 12 21 12 21z"/><circle cx="12" cy="10.3" r="2.2"/></symbol><symbol id="i-external" viewBox="0 0 24 24"><path d="M13 4h7v7M20 4l-9 9M18 14v5.5a.5.5 0 0 1-.5.5h-11a.5.5 0 0 1-.5-.5v-11a.5.5 0 0 1 .5-.5H12"/></symbol><symbol id="i-check" viewBox="0 0 24 24"><path d="M4 12.5l5.5 5.5L20 6.5"/></symbol><symbol id="i-sort-up" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M12 5.5l5.5 6.5h-11z"/></symbol><symbol id="i-sort-down" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M12 18.5L6.5 12h11z"/></symbol><symbol id="i-arrow-up" viewBox="0 0 24 24"><path d="M12 20V5M5 12l7-7 7 7"/></symbol><symbol id="i-arrow" viewBox="0 0 24 24"><path d="M4 12h15M13 6l6 6-6 6"/></symbol><symbol id="i-picture" viewBox="0 0 24 24"><path d="M3 4.5h18v15H3zM3 16l5.5-5.5 4 4 3-3L21 17"/><circle cx="8.5" cy="8.5" r="1.6"/></symbol><symbol id="i-map" viewBox="0 0 24 24"><path d="M3 5.5l6-2 6 2 6-2v15l-6 2-6-2-6 2zM9 3.5v15M15 5.5v15"/></symbol><symbol id="i-flag" viewBox="0 0 24 24"><path d="M5.5 21V3.5M5.5 4h11l-2.6 4 2.6 4h-11"/></symbol><symbol id="i-team" viewBox="0 0 24 24"><circle cx="8.5" cy="8" r="3.5"/><path d="M2.5 20c0-3.6 2.6-6 6-6s6 2.4 6 6M16 5.2a3 3 0 0 1 0 5.6M17.5 14.3c2.4.6 4 2.7 4 5.7"/></symbol><symbol id="i-collect" viewBox="0 0 24 24"><path d="M3 3h7.5v7.5H3zM13.5 3H21v7.5h-7.5zM3 13.5h7.5V21H3zM13.5 17.5l2.8 2.8 4.7-6"/></symbol><symbol id="i-book" viewBox="0 0 24 24"><path d="M4 4.6A1.6 1.6 0 0 1 5.6 3H20v15.5H5.6A1.6 1.6 0 0 0 4 20.1zM4 19.6V4.6M20 18.5H5.6"/></symbol><symbol id="i-trophy" viewBox="0 0 24 24"><path d="M7 3.5h10V9a5 5 0 0 1-10 0zM7 5.5H3.5V8a4 4 0 0 0 3.5 4M17 5.5h3.5V8a4 4 0 0 1-3.5 4M12 14v4M8 20.5h8M9 18h6v2.5H9z"/></symbol><symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 10.5V17.5M12 7v.5"/></symbol><symbol id="i-arrow-down" viewBox="0 0 24 24"><path d="M12 4v15M5 12l7 7 7-7"/></symbol><symbol id="i-arrow-left" viewBox="0 0 24 24"><path d="M20 12H5M11 6l-6 6 6 6"/></symbol><symbol id="i-spark" viewBox="0 0 24 24"><path d="M12 2v20M2 12h20M5 5l14 14M19 5L5 19"/></symbol><symbol id="i-users" viewBox="0 0 24 24"><circle cx="12" cy="7.5" r="3.2"/><path d="M4.5 20c0-4.2 3.2-7 7.5-7s7.5 2.8 7.5 7"/></symbol><symbol id="i-bullet" viewBox="0 0 24 24"><path d="M9 21V10a3 3 0 0 1 6 0v11zM9 16.5h6M12 3v3.5"/></symbol><symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5.5l3.5 2"/></symbol><symbol id="i-list" viewBox="0 0 24 24"><path d="M8 6h13M8 12h13M8 18h13M3 6h1M3 12h1M3 18h1"/></symbol><symbol id="i-list-grid" viewBox="0 0 24 24"><path d="M3 3h7.5v7.5H3zM13.5 3H21v7.5h-7.5zM3 13.5h7.5V21H3zM13.5 13.5H21V21h-7.5z"/></symbol><symbol id="i-star" viewBox="0 0 24 24"><path d="M12 3l2.6 5.6 6.1.7-4.5 4.2 1.2 6L12 16.6 6.6 19.5l1.2-6-4.5-4.2 6.1-.7z"/></symbol><symbol id="i-reset" viewBox="0 0 24 24"><path d="M4 12a8 8 0 1 0 2.5-5.8M4 4v5h5"/></symbol></defs></svg>
+<div class="scrim" id="nav-scrim" hidden></div>
+<aside class="sidebar" id="sidebar" aria-label="站内导航">
+  <div class="sidebar__brand">
+    <a class="brand" href="index.html">
+      <svg class="brand__crystal" viewBox="0 0 14 13" aria-hidden="true" focusable="false"><use href="#i-crystal"/></svg>
+      <span class="brand__text"><span class="brand__name">共鸣攻略手记</span><span class="brand__sub">FFRS · LAPIS FIELD NOTES</span></span>
+    </a>
+    <button type="button" class="icon-btn sidebar__close" id="nav-close" aria-label="关闭导航菜单"><svg class="ico" aria-hidden="true"><use href="#i-close"/></svg></button>
+  </div>
+  <nav class="nav" aria-label="攻略分区">
+  <div class="nav__group" data-nav="overview">
+    <div class="nav__h"><button type="button" class="nav__toggle" aria-expanded="true" aria-controls="nav-overview">总览<svg class="ico nav__chev" aria-hidden="true"><use href="#i-chevron"/></svg></button></div>
+    <div class="nav__items" id="nav-overview"><ul class="nav__list">
+      <li><a class="nav__link" href="index.html">首页</a></li>
+    </ul></div>
+  </div>
+  <div class="nav__group" data-nav="walkthrough">
+    <div class="nav__h"><button type="button" class="nav__toggle" aria-expanded="true" aria-controls="nav-walkthrough">流程攻略<svg class="ico nav__chev" aria-hidden="true"><use href="#i-chevron"/></svg></button></div>
+    <div class="nav__items" id="nav-walkthrough"><ul class="nav__list">
+      <li><a class="nav__link" href="chapter-1.html">第 1 章 · 探究的开端</a></li>
+      <li><a class="nav__link" href="chapter-1.html#chapter-list">章节一览</a></li>
+    </ul></div>
+  </div>
+  <div class="nav__group" data-nav="systems">
+    <div class="nav__h"><button type="button" class="nav__toggle" aria-expanded="true" aria-controls="nav-systems">系统与养成<svg class="ico nav__chev" aria-hidden="true"><use href="#i-chevron"/></svg></button></div>
+    <div class="nav__items" id="nav-systems"><ul class="nav__list">
+      <li><a class="nav__link" href="battle.html" aria-current="page">战斗系统</a></li>
+      <li><span class="nav__link nav__planned" title="正式开发时接入">试炼与强敌 · 竞技场<span class="tag tag-planned">待建</span></span></li>
+      <li><span class="nav__link nav__planned" title="正式开发时接入">幻兽<span class="tag tag-planned">待建</span></span></li>
+      <li><span class="nav__link nav__planned" title="正式开发时接入">角色<span class="tag tag-planned">待建</span></span></li>
+    </ul></div>
+  </div>
+  <div class="nav__group" data-nav="database">
+    <div class="nav__h"><button type="button" class="nav__toggle" aria-expanded="true" aria-controls="nav-database">图鉴与资料<svg class="ico nav__chev" aria-hidden="true"><use href="#i-chevron"/></svg></button></div>
+    <div class="nav__items" id="nav-database"><ul class="nav__list">
+      <li><a class="nav__link" href="visions.html">幻兵图鉴</a></li>
+      <li><span class="nav__link nav__planned" title="正式开发时接入">BOSS 与怪物<span class="tag tag-planned">待建</span></span></li>
+      <li><span class="nav__link nav__planned" title="正式开发时接入">装备与能力<span class="tag tag-planned">待建</span></span></li>
+      <li><span class="nav__link nav__planned" title="正式开发时接入">资料库<span class="tag tag-planned">待建</span></span></li>
+    </ul></div>
+  </div>
+  <div class="nav__group" data-nav="progress">
+    <div class="nav__h"><button type="button" class="nav__toggle" aria-expanded="true" aria-controls="nav-progress">个人进度<svg class="ico nav__chev" aria-hidden="true"><use href="#i-chevron"/></svg></button></div>
+    <div class="nav__items" id="nav-progress"><ul class="nav__list">
+      <li><a class="nav__link" href="checklist.html">收集清单</a></li>
+    </ul></div>
+  </div>
+  </nav>
+  <div class="sidebar__foot">
+    <p>个人自用 · 非官方资料站</p>
+    <p>资料更新 2026-12-20</p>
+  </div>
+</aside>
+<div class="app" id="app">
+  <header class="topbar">
+    <button type="button" class="icon-btn topbar__menu" id="nav-open" aria-label="打开导航菜单" aria-controls="sidebar" aria-expanded="false"><svg class="ico" aria-hidden="true"><use href="#i-menu"/></svg></button>
+    <p class="topbar__brand">共鸣攻略手记</p>
+    <p class="topbar__crumb">系统与养成 › 战斗系统</p>
+    <div class="topbar__actions">
+      <button type="button" class="search-trigger" id="search-open" aria-haspopup="dialog"><svg class="ico" aria-hidden="true"><use href="#i-search"/></svg><span class="search-trigger__label">搜索资料</span><kbd class="kbd" id="search-kbd">Ctrl K</kbd></button>
+      <button type="button" class="icon-btn" id="theme-toggle" aria-label="切换为浅色主题"><svg class="ico ico-sun" aria-hidden="true"><use href="#i-sun"/></svg><svg class="ico ico-moon" aria-hidden="true"><use href="#i-moon"/></svg></button>
+    </div>
+  </header>
+  <main id="main" class="main" tabindex="-1">
+  <noscript><p class="notice" role="note">这本手记的时间线、首领卡、图鉴与清单由 JavaScript 渲染，请启用 JavaScript 后再打开。</p></noscript>
+  <div class="wrap">
+<header class="page-head">
+  <nav class="crumbs" aria-label="面包屑">
+    <ol>
+      <li><a href="index.html">首页</a></li>
+      <li>系统与养成</li>
+      <li><a href="battle.html" aria-current="page">战斗系统</a></li>
+    </ol>
+  </nav>
+  <p class="eyebrow">BATTLE SYSTEM</p>
+  <h1 class="page-head__title">战斗系统</h1>
+  <p class="page-head__alias">完全回合制 · 没有 ATB 槽 · 不限时</p>
+  <p class="page-head__lead">看清行动顺序，找出弱点，打弱点削破防槽，让所有敌人在同一回合破防（全面破防），再用追加阶段的额外行动放共鸣收尾。</p>
+  <ul class="page-head__meta">
+    <li class="chip"><span class="dot" aria-hidden="true"></span>6 种职能</li>
+    <li class="chip"><span class="dot" aria-hidden="true"></span>6 步循环</li>
+    <li class="chip chip--gold"><span class="dot dot--gold" aria-hidden="true"></span>第 1 章特性速查</li>
+  </ul>
+</header>
+
+<section class="section" id="loop" aria-labelledby="loop-title">
+  <div class="section__head">
+    <h2 id="loop-title"><svg class="dia" viewBox="0 0 7 7" aria-hidden="true" focusable="false"><use href="#px-diamond"/></svg>战斗循环</h2>
+    <p class="section__sub">六步走完一个回合。界面均为自绘示意，不是游戏截图；其中的数字只作示意。</p>
+  </div>
+  <ol class="loop">
+    <li class="loop__step" id="loop-order">
+      <div class="scene scene--order" role="img" aria-label="行动顺序条示意：我方与敌方单位按速度从左到右交替排列，当前行动单位上方有游标">
+        <div class="order">
+          <span class="unit is-ally is-now">雷因</span>
+          <span class="unit is-enemy">敌 A</span>
+          <span class="unit is-ally">拉斯韦尔</span>
+          <span class="unit is-enemy">敌 B</span>
+          <span class="unit is-ally">菲娜</span>
+        </div>
+        <p class="scene__cap">蓝 = 我方 · 红 = 敌方</p>
+      </div>
+      <h3 class="loop__h"><b class="num num--node" aria-hidden="true">01</b>顺序条</h3>
+      <ul class="loop__pts">
+        <li>蓝色是我方，红色是敌方，从左到右排列。</li>
+        <li>完全回合制，没有 ATB 槽，不限时。</li>
+        <li>顺序主要由速度决定：让破防赶在危险敌人行动之前。</li>
+      </ul>
+      <svg class="ico loop__arrow" aria-hidden="true"><use href="#i-arrow"/></svg>
+    </li>
+
+    <li class="loop__step" id="loop-weakness">
+      <div class="scene scene--weak" role="img" aria-label="弱点示意：八个属性里雷属性已被暴露为弱点，其余仍显示问号">
+        <div class="plate">
+          <p class="plate__name"><span>敌人</span><span class="plate__tag">分析</span></p>
+          <ul class="attrs">
+            <li class="attr is-unk" aria-hidden="true">?</li>
+            <li class="attr is-unk" aria-hidden="true">?</li>
+            <li class="attr a-thunder is-weak"><svg class="aico" aria-hidden="true"><use href="#a-thunder"/></svg></li>
+            <li class="attr is-unk" aria-hidden="true">?</li>
+            <li class="attr is-unk" aria-hidden="true">?</li>
+            <li class="attr is-unk" aria-hidden="true">?</li>
+            <li class="attr is-unk" aria-hidden="true">?</li>
+            <li class="attr is-unk" aria-hidden="true">?</li>
+          </ul>
+        </div>
+        <p class="scene__cap"><b class="cap-hi">雷</b>属性命中 1 次 → 弱点暴露</p>
+      </div>
+      <h3 class="loop__h"><b class="num num--node" aria-hidden="true">02</b>弱点</h3>
+      <ul class="loop__pts">
+        <li>弱点属性初始显示为「？」，用对应属性命中一次后暴露。</li>
+        <li>「分析」可直接看等级、HP、种族、掉落、弱点与耐性；第 1 章 莉亚、克劳德 两具幻兵自带分析。</li>
+        <li>打耐性属性：破防槽不降，甚至可能回升。</li>
+      </ul>
+      <svg class="ico loop__arrow" aria-hidden="true"><use href="#i-arrow"/></svg>
+    </li>
+
+    <li class="loop__step" id="loop-gauge">
+      <div class="scene scene--gauge" role="img" aria-label="破防槽示意：敌人 HP 条下方的破防槽正被弱点攻击削减，旁边的破防预估显示 HP 伤害与破防伤害两行">
+        <div class="plate">
+          <p class="plate__name">敌人</p>
+          <div class="pbar pbar--hp"><span style="width:74%"></span></div>
+          <div class="pbar pbar--gauge"><span style="width:38%"></span><i class="pbar__cut"></i></div>
+        </div>
+        <div class="estimate" aria-hidden="true">
+          <p class="estimate__t">破防预估</p>
+          <p><span class="k">HP 伤害</span><b>1,280</b></p>
+          <p><span class="k">破防伤害</span><b>96 <em>×3</em></b></p>
+        </div>
+      </div>
+      <h3 class="loop__h"><b class="num num--node" aria-hidden="true">03</b>破防槽</h3>
+      <ul class="loop__pts">
+        <li>每个敌人 HP 条下方有破防槽，清空即破防。</li>
+        <li>击中弱点时破防伤害 ×3：威力 17 的属性魔法打弱点，胜过威力 40 的无弱点招式。</li>
+        <li>招式图标里的子弹图标 = 破防威力，不是伤害；出招前看「破防预估」。</li>
+        <li>等级影响破防：敌人等级高时破防槽很难削动。</li>
+      </ul>
+      <svg class="ico loop__arrow" aria-hidden="true"><use href="#i-arrow"/></svg>
+    </li>
+
+    <li class="loop__step" id="loop-fullbreak">
+      <div class="scene scene--full" role="img" aria-label="全面破防示意：三个敌人的破防槽在同一回合全部清空，都处于破防状态">
+        <ul class="foes">
+          <li class="foe is-broken"><span class="foe__name">敌 A</span><span class="pbar pbar--gauge is-empty"></span><b class="stamp">BREAK</b></li>
+          <li class="foe is-broken"><span class="foe__name">敌 B</span><span class="pbar pbar--gauge is-empty"></span><b class="stamp">BREAK</b></li>
+          <li class="foe is-broken"><span class="foe__name">敌 C</span><span class="pbar pbar--gauge is-empty"></span><b class="stamp">BREAK</b></li>
+        </ul>
+        <p class="scene__banner">全面破防</p>
+      </div>
+      <h3 class="loop__h"><b class="num num--node" aria-hidden="true">04</b>全面破防</h3>
+      <ul class="loop__pts">
+        <li>同一回合内让所有敌人都破防，就是全面破防。</li>
+        <li>单体 BOSS：每次破防都是全面破防。</li>
+        <li>破防的敌人该回合无法行动，防御崩溃，受伤增加。</li>
+      </ul>
+      <svg class="ico loop__arrow" aria-hidden="true"><use href="#i-arrow"/></svg>
+    </li>
+
+    <li class="loop__step" id="loop-bonus">
+      <div class="scene scene--bonus" role="img" aria-label="追加阶段示意：顺序条末尾追加了我方三名角色各一次额外行动">
+        <div class="order order--stack">
+          <div class="order__row"><span class="unit is-ally is-done">雷因</span><span class="unit is-ally is-done">拉斯韦尔</span><span class="unit is-enemy is-skip">敌 A</span><span class="unit is-ally is-done">菲娜</span></div>
+          <div class="order__row"><span class="unit is-extra">雷因 +1</span><span class="unit is-extra">拉斯韦尔 +1</span><span class="unit is-extra">菲娜 +1</span></div>
+        </div>
+        <p class="scene__banner">追加阶段</p>
+      </div>
+      <h3 class="loop__h"><b class="num num--node" aria-hidden="true">05</b>追加阶段</h3>
+      <ul class="loop__pts">
+        <li>触发破防的角色，在回合末追加行动一次。</li>
+        <li>全面破防时，全体队员各追加行动一次。</li>
+        <li>追加阶段的最后，可以发动共鸣。</li>
+      </ul>
+      <svg class="ico loop__arrow" aria-hidden="true"><use href="#i-arrow"/></svg>
+    </li>
+
+    <li class="loop__step" id="loop-resonance">
+      <div class="scene scene--res" role="img" aria-label="共鸣轮盘示意：菱形的 SELECT RESONANCE 轮盘上，选中了克劳德所在的位置">
+        <div class="wheel">
+          <svg class="wheel__svg" viewBox="0 0 120 120" aria-hidden="true">
+            <polygon points="60,4 116,60 4,60" class="wheel__s"/>
+            <polygon points="60,4 116,60 60,116" class="wheel__s is-sel"/>
+            <polygon points="116,60 60,116 4,60" class="wheel__s"/>
+            <polygon points="60,116 4,60 60,4" class="wheel__s"/>
+          </svg>
+          <span class="wheel__l wheel__l--t">光之战士</span>
+          <span class="wheel__l wheel__l--r is-sel">克劳德</span>
+          <span class="wheel__l wheel__l--b">空位</span>
+          <span class="wheel__l wheel__l--l">空位</span>
+        </div>
+        <p class="scene__label">SELECT RESONANCE</p>
+      </div>
+      <h3 class="loop__h"><b class="num num--node" aria-hidden="true">06</b>共鸣</h3>
+      <ul class="loop__pts">
+        <li>共鸣是装备幻兵的终结技，在追加阶段末尾发动。</li>
+        <li>在 SELECT RESONANCE 菱形轮盘上选择，每个位置对应一名队员的幻兵。</li>
+        <li>例：光之战士「水晶勇者」；克劳德「凌空破 (Climhazzard)」，雷属性物理单体、高暴击。</li>
+        <li>对未破防的敌人放共鸣是浪费——它是追加阶段的回报，不是开场招式。</li>
+      </ul>
+    </li>
+  </ol>
+
+  <div class="loop-extra">
+    <article class="panel estimate-card corner" aria-labelledby="est-title">
+      <h3 class="estimate-card__title" id="est-title">破防预估怎么读</h3>
+      <div class="estimate estimate--demo" aria-hidden="true">
+        <p class="estimate__t">破防预估</p>
+        <p><span class="k">HP 伤害</span><b>1,280</b></p>
+        <p><span class="k">破防伤害</span><svg class="ico ico--sm" aria-hidden="true"><use href="#i-bullet"/></svg><b>96</b><em class="x3">弱点 ×3</em></p>
+      </div>
+      <ul class="col-list">
+        <li><b>两行数字</b><span>上行是这一击对 HP 的伤害，下行是对破防槽的伤害——想削破防槽，只看下行。</span></li>
+        <li><b>子弹图标</b><span>招式图标里的子弹代表破防威力，不是攻击威力。</span></li>
+        <li><b>×3</b><span>命中弱点时破防伤害 ×3，所以「威力 17 打弱点」胜过「威力 40 无弱点」。</span></li>
+      </ul>
+    </article>
+    <figure class="shot">
+      <div class="ph" role="img" aria-label="游戏界面截图占位图，比例 16:9，尺寸 960×540">
+        <span class="ph__in" aria-hidden="true"><svg class="ph__ico" aria-hidden="true"><use href="#i-picture"/></svg><span class="ph__type">战斗界面截图位</span><span class="ph__size">16:9 · 960×540</span></span>
+      </div>
+      <figcaption><span class="shot__cap">游戏内战斗界面：行动顺序条与破防槽</span><span class="shot__src">来源：官方截图（待置入）</span></figcaption>
+    </figure>
+  </div>
+  <p class="fine">自制示意图，非游戏截图；示意图中的数值仅用于说明读法。</p>
+</section>
+
+<section class="section" id="roles" aria-labelledby="roles-title">
+  <div class="section__head">
+    <h2 id="roles-title"><svg class="dia" viewBox="0 0 7 7" aria-hidden="true" focusable="false"><use href="#px-diamond"/></svg>职能六宫格</h2>
+    <p class="section__sub">职能是提示，不是限制。幻兵决定角色在战斗里借用的技能组——换幻兵就是换职能。</p>
+  </div>
+  <div class="roles">
+    <article class="panel role-card">
+      <div class="role-card__head">
+        <span class="role-ico" style="--role:var(--attr-fire)"><svg class="aico" aria-hidden="true"><use href="#r-attack"/></svg></span>
+        <div><h3 class="role-card__name">攻击者</h3><p class="role-card__alias">突击者 / Commando</p></div>
+      </div>
+      <p class="role-card__duty">职责：主输出</p>
+      <p class="role-card__eg">例：莉德、杰科、樱<small>幻兵 蒂娜、诺克提斯</small></p>
+    </article>
+    <article class="panel role-card">
+      <div class="role-card__head">
+        <span class="role-ico" style="--role:var(--attr-thunder)"><svg class="aico" aria-hidden="true"><use href="#r-break"/></svg></span>
+        <div><h3 class="role-card__name">破坏者</h3><p class="role-card__alias">破防者 / Breaker</p></div>
+      </div>
+      <p class="role-card__duty">职责：专攻弱点，管破防槽</p>
+      <p class="role-card__eg">例：拉斯韦尔<small>幻兵 特伦、克劳德</small></p>
+    </article>
+    <article class="panel role-card">
+      <div class="role-card__head">
+        <span class="role-ico" style="--role:var(--attr-earth)"><svg class="aico" aria-hidden="true"><use href="#r-guard"/></svg></span>
+        <div><h3 class="role-card__name">防御者</h3><p class="role-card__alias">守护者 / Sentinel</p></div>
+      </div>
+      <p class="role-card__duty">职责：承伤、护卫、给防护增益</p>
+      <p class="role-card__eg">例：雷因<small>幻兵 光之战士</small></p>
+    </article>
+    <article class="panel role-card">
+      <div class="role-card__head">
+        <span class="role-ico" style="--role:var(--attr-water)"><svg class="aico" aria-hidden="true"><use href="#r-heal"/></svg></span>
+        <div><h3 class="role-card__name">治疗者</h3><p class="role-card__alias">医疗者 / Medic</p></div>
+      </div>
+      <p class="role-card__duty">职责：治疗续航</p>
+      <p class="role-card__eg">例：菲娜<small>幻兵 莉亚</small></p>
+    </article>
+    <article class="panel role-card">
+      <div class="role-card__head">
+        <span class="role-ico" style="--role:var(--attr-wind)"><svg class="aico" aria-hidden="true"><use href="#r-buff"/></svg></span>
+        <div><h3 class="role-card__name">强化者</h3><p class="role-card__alias">英文名待核</p></div>
+      </div>
+      <p class="role-card__duty">职责：攻防、破防力等正向增益</p>
+      <p class="role-card__eg">例：尼科尔</p>
+    </article>
+    <article class="panel role-card">
+      <div class="role-card__head">
+        <span class="role-ico" style="--role:var(--attr-dark)"><svg class="aico" aria-hidden="true"><use href="#r-debuff"/></svg></span>
+        <div><h3 class="role-card__name">阻碍者</h3><p class="role-card__alias">弱化者<small>英文名待核</small></p></div>
+      </div>
+      <p class="role-card__duty">职责：给敌人上负面</p>
+      <p class="role-card__eg">例：幻兵 吉坦、艾美利亚</p>
+    </article>
+  </div>
+  <div class="notice" role="note">
+    <svg class="ico ico--sm" aria-hidden="true"><use href="#i-info"/></svg>
+    <p>职能译名两套并存，以游戏内为准（待核）。同职能搭配（雷因 + 光之战士）稳，混搭（会攻击的治疗者）也行。</p>
+  </div>
+</section>
+
+<section class="section" id="mechanics" aria-labelledby="mech-title">
+  <div class="section__head">
+    <h2 id="mech-title"><svg class="dia" viewBox="0 0 7 7" aria-hidden="true" focusable="false"><use href="#px-diamond"/></svg>机制笔记</h2>
+    <p class="section__sub">战斗之外、但直接决定战斗手感的几件事。</p>
+  </div>
+  <div class="mech-grid">
+    <article class="panel mech-card" id="m-limit">
+      <h3 class="mech-card__title">极限技</h3>
+      <p class="mech-card__alias">Limit Burst</p>
+      <p>每名角色专属的必杀技，随等级解锁。</p>
+      <ul class="col-list">
+        <li><b>雷因「无尽驱动」</b><span>Lv1 习得。火属性物理单体，对破防中的敌人伤害 +50%。</span></li>
+        <li><b>雷因「深红突袭」</b><span>Lv25 习得。</span></li>
+      </ul>
+    </article>
+    <article class="panel mech-card" id="m-choice">
+      <h3 class="mech-card__title">剧情对话选项</h3>
+      <p class="mech-card__alias">永久加能力值，没有错选</p>
+      <p>选项会永久增加力量 / 体力 / 魔力 / 精神 / 速度 / HP / MP 中的一项。</p>
+      <ul class="col-list">
+        <li><b>第 1 章 · 土之神殿</b><span>雷因：力量 +3 / 体力 +3 二选一。</span></li>
+        <li><b>第 1 章 · 塞壬之塔后</b><span>菲娜。</span></li>
+      </ul>
+      <a class="btn btn-text" href="chapter-1.html#collectibles">去第 1 章看触发点<svg class="ico ico--sm" aria-hidden="true"><use href="#i-chevron-r"/></svg></a>
+    </article>
+    <article class="panel mech-card mech-card--wide" id="m-visions">
+      <div class="mech-card__text">
+        <h3 class="mech-card__title">幻兵与成长</h3>
+        <p class="mech-card__alias">精通点数 MRP · 精通等级 · 觉醒</p>
+        <ul class="col-list">
+          <li><b>每人装备 1 具</b><span>幻兵不占回合，技能在战斗菜单的幻兵页签。</span></li>
+          <li><b>精通等级</b><span>装备幻兵赢战斗获得精通点数（MRP），精通等级提升后解锁精通奖励（被动，换装后仍可用），AP 上限也随之提高——AP 决定能装多少能力。</span></li>
+          <li><b>已习得能力</b><span>已装备幻兵习得的能力，即使没配在「能力装备」里也生效。</span></li>
+          <li><b>觉醒</b><span>用魔石碎片 / 魔石 / 魔石结晶，数量稀少；第 1 章后回格兰珀特找光之莫古力。别把使用次数平摊给 26 具，先练满主力几具。</span></li>
+        </ul>
+        <a class="btn btn-text" href="visions.html#notes">幻兵系统要点<svg class="ico ico--sm" aria-hidden="true"><use href="#i-chevron-r"/></svg></a>
+      </div>
+      <figure class="shot mech-card__fig">
+        <div class="ph" role="img" aria-label="SELECT RESONANCE 轮盘截图占位图，比例 16:9，尺寸 960×540">
+          <span class="ph__in" aria-hidden="true"><svg class="ph__ico" aria-hidden="true"><use href="#i-picture"/></svg><span class="ph__type">轮盘截图位</span><span class="ph__size">16:9 · 960×540</span></span>
+        </div>
+        <figcaption><span class="shot__cap">SELECT RESONANCE 轮盘</span><span class="shot__src">来源：官方截图（待置入）</span></figcaption>
+      </figure>
+    </article>
+    <article class="panel mech-card mech-card--span" id="m-other">
+      <h3 class="mech-card__title">战斗细节与难度</h3>
+      <ul class="col-list">
+        <li><b>全体化魔法</b><span>对单目标效果下降：群战划算，单体 BOSS 不划算。</span></li>
+        <li><b>危险行动</b><span>敌人大招前，要么破防打断，要么防御。</span></li>
+        <li><b>结算加成</b><span>有经验 / 金币 / MRP 三种加成，具体倍率未公开。</span></li>
+        <li><b>难度</b><span>轻松 / 普通 / 专家内容相同，选项里随时切换。轻松与普通的经验、金币、MRP 相同；专家战斗更难、MRP 更多。卡 BOSS 时先降难度，不亏。</span></li>
+      </ul>
+    </article>
+  </div>
+</section>
+
+<section class="section" id="traits" aria-labelledby="traits-title">
+  <div class="section__head">
+    <h2 id="traits-title"><svg class="dia" viewBox="0 0 7 7" aria-hidden="true" focusable="false"><use href="#px-diamond"/></svg>敌人特性与状态速查</h2>
+    <p class="section__sub">第 1 章常见敌人的特性（来自图鉴说明），以及状态异常与弱化的处理原则。</p>
+  </div>
+  <div class="controls" role="search" aria-label="敌人特性筛选">
+    <div class="field field--grow">
+      <label class="sr-only" for="t-q">搜索特性或示例敌人</label>
+      <svg class="ico field__ico" aria-hidden="true"><use href="#i-search"/></svg>
+      <input id="t-q" type="search" placeholder="搜索特性或示例敌人…" autocomplete="off">
+    </div>
+    <div class="select">
+      <label for="t-cat">分类</label>
+      <select id="t-cat">
+        <option value="">全部分类</option>
+        <option value="easy">易破防</option>
+        <option value="risk">高危报酬</option>
+        <option value="type">属性 / 物魔选择</option>
+        <option value="timing">行动时机 / 破防</option>
+        <option value="level">等级压制</option>
+      </select>
+    </div>
+    <p class="controls__count" aria-live="polite">显示 <b data-t-count>9</b> / 9 条</p>
+    <button type="button" class="btn btn-text" id="t-clear" hidden>清除筛选</button>
+  </div>
+  <div class="table-wrap">
+    <table class="table" id="trait-table">
+      <caption class="sr-only">第 1 章敌人特性表</caption>
+      <thead>
+        <tr>
+          <th scope="col" data-key="trait" aria-sort="none"><button type="button" class="th-sort">特性<svg class="ico ico--sm th-sort__u" aria-hidden="true"><use href="#i-sort-up"/></svg><svg class="ico ico--sm th-sort__d" aria-hidden="true"><use href="#i-sort-down"/></svg></button></th>
+          <th scope="col" data-key="enemy" aria-sort="none"><button type="button" class="th-sort">示例敌人<svg class="ico ico--sm th-sort__u" aria-hidden="true"><use href="#i-sort-up"/></svg><svg class="ico ico--sm th-sort__d" aria-hidden="true"><use href="#i-sort-down"/></svg></button></th>
+          <th scope="col" data-key="counter" aria-sort="none"><button type="button" class="th-sort">应对<svg class="ico ico--sm th-sort__u" aria-hidden="true"><use href="#i-sort-up"/></svg><svg class="ico ico--sm th-sort__d" aria-hidden="true"><use href="#i-sort-down"/></svg></button></th>
+          <th scope="col" data-key="cat" aria-sort="none"><button type="button" class="th-sort">分类<svg class="ico ico--sm th-sort__u" aria-hidden="true"><use href="#i-sort-up"/></svg><svg class="ico ico--sm th-sort__d" aria-hidden="true"><use href="#i-sort-down"/></svg></button></th>
+        </tr>
+      </thead>
+      <tbody></tbody>
+    </table>
+  </div>
+  <p class="table-hint">左右滑动查看完整表格</p>
+  <div class="empty" id="t-empty" hidden>
+    <p class="empty__t">没有匹配的特性</p>
+    <p class="empty__d">换个关键词，或者清除筛选再看全表。</p>
+    <button type="button" class="btn btn-ghost" data-clear="traits">清除筛选</button>
+  </div>
+
+  <div class="status-grid">
+    <article class="panel status-card" id="status">
+      <h3 class="status-card__title">状态异常</h3>
+      <p class="status-card__alias">中毒 · 失明 · 混乱 · 睡眠 · 魅惑 · 狂暴 · 即死 等</p>
+      <ul class="col-list">
+        <li><b>解法</b><span>「复原」或万能药。</span></li>
+        <li><b>唤醒</b><span>混乱 / 睡眠的队友，被物理打一下就会醒。</span></li>
+        <li><b>不跳回合</b><span>魅惑 / 混乱 / 狂暴不会跳过回合，只是不听指挥。</span></li>
+      </ul>
+    </article>
+    <article class="panel status-card" id="debuff">
+      <h3 class="status-card__title">弱化效果</h3>
+      <p class="status-card__alias">护盾 ↔ 弱守 · 急速 ↔ 缓慢</p>
+      <ul class="col-list">
+        <li><b>复原无效</b><span>弱化只能等它自己结束。</span></li>
+        <li><b>用强化抵消</b><span>相反的强化可以抵消：护盾对弱守，急速对缓慢。</span></li>
+      </ul>
+    </article>
+  </div>
+</section>
+
+<section class="section" id="tips" aria-labelledby="tips-title">
+  <div class="section__head">
+    <h2 id="tips-title"><svg class="dia" viewBox="0 0 7 7" aria-hidden="true" focusable="false"><use href="#px-diamond"/></svg>新手技巧与常见失误</h2>
+    <p class="section__sub">左边是通用的七条，右边是第 1 章里最容易踩的十个坑，按发生顺序排。</p>
+  </div>
+  <div class="tips-grid">
+    <article class="panel tips-card">
+      <h3 class="tips-card__title">新手技巧</h3>
+      <ol class="tips">
+        <li><svg class="ico ico--sm tips__mark" aria-hidden="true"><use href="#i-check"/></svg><span>先用「分析」查清弱点与耐性，再决定属性。</span></li>
+        <li><svg class="ico ico--sm tips__mark" aria-hidden="true"><use href="#i-check"/></svg><span>出招前看「破防预估」和子弹图标，比较破防伤害。</span></li>
+        <li><svg class="ico ico--sm tips__mark" aria-hidden="true"><use href="#i-check"/></svg><span>优先打弱点：命中弱点时破防伤害 ×3。</span></li>
+        <li><svg class="ico ico--sm tips__mark" aria-hidden="true"><use href="#i-check"/></svg><span>同一回合全面破防之后，再在追加阶段放共鸣。</span></li>
+        <li><svg class="ico ico--sm tips__mark" aria-hidden="true"><use href="#i-check"/></svg><span>集中练主力幻兵，不要把使用次数平摊给 26 具。</span></li>
+        <li><svg class="ico ico--sm tips__mark" aria-hidden="true"><use href="#i-check"/></svg><span>会看行动顺序条：在敌人大招前留好治疗或打断。</span></li>
+        <li><svg class="ico ico--sm tips__mark" aria-hidden="true"><use href="#i-check"/></svg><span>卡关先降难度，不亏——难度随时可切，内容相同。</span></li>
+      </ol>
+    </article>
+    <article class="panel tips-card">
+      <h3 class="tips-card__title">第 1 章常见失误<small>按发生顺序</small></h3>
+      <ol class="tips tips--miss">
+        <li><span class="tips__n" aria-hidden="true"></span><span>不观察就出手，拿耐性属性猛打。</span></li>
+        <li><span class="tips__n" aria-hidden="true"></span><span>三个敌人只破防一个就以为完成——拿得到追加行动，但放不出共鸣。</span></li>
+        <li><span class="tips__n" aria-hidden="true"></span><span>破防槽不动就怪属性，其实是等级不够。</span></li>
+        <li><span class="tips__n" aria-hidden="true"></span><span>对鲨鱼用魔法。</span></li>
+        <li><span class="tips__n" aria-hidden="true"></span><span>用剑砍蚁狮，还徒步走格兰珀特岛。</span></li>
+        <li><span class="tips__n" aria-hidden="true"></span><span>先清地狱骑士的骷髅。</span></li>
+        <li><span class="tips__n" aria-hidden="true"></span><span>没防魅惑就打塞壬——用僧侣念珠，或者让莉亚在场。</span></li>
+        <li><span class="tips__n" aria-hidden="true"></span><span>想用复原解弱化。</span></li>
+        <li><span class="tips__n" aria-hidden="true"></span><span>火遁 / 冰遁 / 雷遁卷轴一直放包里——BOSS 前的宝箱给什么卷轴，就是在提示它怕什么。</span></li>
+        <li><span class="tips__n" aria-hidden="true"></span><span>卡关只顾练级，不调难度。</span></li>
+      </ol>
+    </article>
+  </div>
+</section>
+  </div>
+  </main>
+  <footer class="footer">
+    <div class="wrap footer__in">
+      <section class="footer__src" aria-labelledby="src-title">
+        <h2 class="footer__title" id="src-title">资料来源</h2>
+        <ul class="src-list">
+          <li><a href="https://ffresonance.wiki/zh-hans/guides/ff-resonance-combat-for-beginners/" target="_blank" rel="noopener noreferrer">ffresonance.wiki 新手战斗<svg class="ico ico--sm" aria-hidden="true"><use href="#i-external"/></svg><span class="sr-only">（新窗口打开）</span></a></li>
+          <li><a href="https://ffresonance.wiki/zh-hans/guides/ff-resonance-beginner-tips/" target="_blank" rel="noopener noreferrer">ffresonance.wiki 新手技巧<svg class="ico ico--sm" aria-hidden="true"><use href="#i-external"/></svg><span class="sr-only">（新窗口打开）</span></a></li>
+          <li><a href="https://www.gamersky.com/handbook/202610/2233449.shtml" target="_blank" rel="noopener noreferrer">游民星空 战斗系统指南<svg class="ico ico--sm" aria-hidden="true"><use href="#i-external"/></svg><span class="sr-only">（新窗口打开）</span></a></li>
+          <li><a href="https://www.18183.com/gonglue/202610/9071903.html" target="_blank" rel="noopener noreferrer">18183 战斗系统<svg class="ico ico--sm" aria-hidden="true"><use href="#i-external"/></svg><span class="sr-only">（新窗口打开）</span></a></li>
+          <li><a href="https://finalfantasyresonance.wiki/zh-CN/battle-system" target="_blank" rel="noopener noreferrer">finalfantasyresonance.wiki 战斗系统<svg class="ico ico--sm" aria-hidden="true"><use href="#i-external"/></svg><span class="sr-only">（新窗口打开）</span></a></li>
+          <li><a href="https://ffresonance.wiki/zh-hans/game/combat/" target="_blank" rel="noopener noreferrer">ffresonance.wiki 战斗与系统<svg class="ico ico--sm" aria-hidden="true"><use href="#i-external"/></svg><span class="sr-only">（新窗口打开）</span></a></li>
+        </ul>
+      </section>
+      <div class="footer__meta">
+        <p class="footer__brand"><svg class="footer__crystal" viewBox="0 0 14 13" aria-hidden="true" focusable="false"><use href="#i-crystal"/></svg><span>共鸣攻略手记</span></p>
+        <p>个人自用攻略站，非官方；文字自写，事实引用并逐条列出来源；图片未置入，正式版仅用官方公开截图或自制示意图并标注来源。</p>
+        <p class="footer__line"><span>资料整理 2026-12-20 · 设计稿 v0.1</span><a class="footer__top" href="#main">返回顶部<svg class="ico ico--sm" aria-hidden="true"><use href="#i-arrow-up"/></svg></a></p>
+      </div>
+    </div>
+  </footer>
+</div>
+</body>
+</html>
