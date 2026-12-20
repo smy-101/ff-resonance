@@ -58,8 +58,8 @@ window.FFRS_DATA.visions09 = [
     "name": "光之战士",
     "origin": "FF",
     "role": "防御者",
-    "attrs": ["thunder", "earth"],
-    "attrsText": "雷 土",
+    "attrs": ["thunder", "earth", "light"],
+    "attrsText": "雷 土 光",
     "resonance": {
       "name": "水晶勇者",
       "desc": "全体物理；3 回合内提升自身防御与精神并赋予渐愈"
@@ -75,8 +75,7 @@ window.FFRS_DATA.visions09 = [
       ["神圣浪潮", "渐愈", "垒石剑", "暴雷剑", "暗耐性", "光之盾"],
       ["葬送先锋·改", "愈疗", "暗无效"]
     ],
-    "masterAp": 95,
-    "attrNote": "光：属性分布表列在光里，但总表没有写这一属，待核"
+    "masterAp": 95
   },
   {
     "name": "蒂娜",
@@ -197,8 +196,8 @@ window.FFRS_DATA.visions09 = [
     "name": "吉坦",
     "origin": "FFIX",
     "role": "阻碍者",
-    "attrs": ["water", "wind"],
-    "attrsText": "水 风",
+    "attrs": ["water"],
+    "attrsText": "水",
     "resonance": {
       "name": "巅峰之刃",
       "desc": "单体风属性魔法"
@@ -214,8 +213,7 @@ window.FFRS_DATA.visions09 = [
       ["能量解放·改", "盗取魔力", "顺手失明", "中毒无效"],
       ["爆裂回旋·改", "顺手混乱", "珍宝猎人"]
     ],
-    "masterAp": 90,
-    "attrNote": "风：总表写了风，但属性分布表的风名单没有它，待核"
+    "masterAp": 90
   },
   {
     "name": "弗利奥尼尔",
@@ -313,8 +311,8 @@ window.FFRS_DATA.visions09 = [
     "name": "香托托",
     "origin": "FFXI",
     "role": "攻击者",
-    "attrs": ["thunder", "water", "dark"],
-    "attrsText": "雷 水 暗",
+    "attrs": ["thunder", "water"],
+    "attrsText": "雷 水",
     "resonance": {
       "name": "巨大香托托Ⅱ",
       "desc": "单体暗属性魔法，自身极限技槽 +20%"
@@ -330,8 +328,7 @@ window.FFRS_DATA.visions09 = [
       ["救赎之镰", "暴雷", "狂水", "即死", "法力值提升 20%"],
       ["火光", "陨石", "爆发"]
     ],
-    "masterAp": 120,
-    "attrNote": "暗：总表写了暗，但属性分布表的暗名单没有它，待核"
+    "masterAp": 120
   },
   {
     "name": "雅·修特拉",

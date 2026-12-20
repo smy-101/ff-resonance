@@ -522,14 +522,16 @@ async function interactions(port, site) {
   });
 
   /* 幻兵页：初始属性筛选、按职能排序、觉醒展开、觉醒表搜索 */
-  await test('幻兵图鉴：属性筛选（光 3 具）、按职能排序（首个是蒂娜）、觉醒展开与觉醒表搜索（究极 2 具）', async () => {
+  await test('幻兵图鉴：属性筛选（光 4 具，含光之战士）、按职能排序（首个是蒂娜）、觉醒展开与觉醒表搜索（究极 2 具）', async () => {
     const p = await open('visions.html', 1280, 900, false);
     try {
       const n0 = await p.ev("document.querySelectorAll('#vision-grid .vision-card:not([hidden])').length");
       if (n0 !== 26) throw new Error('初始应显示 26 具，实际 ' + n0);
       await p.ev("(function(){ var s = document.getElementById('v-attr'); s.value = 'light'; s.dispatchEvent(new Event('change', { bubbles: true })); })()");
       const nL = await p.ev("document.querySelectorAll('#vision-grid .vision-card:not([hidden])').length");
-      if (nL !== 3) throw new Error('初始属性「光」应命中 3 具（总表 §二），实际 ' + nL);
+      if (nL !== 4) throw new Error('初始属性「光」应命中 4 具（2026-12-20 核对后的总表：莉亚、光之战士、塞西尔、弗利奥尼尔），实际 ' + nL);
+      const lightNames = await p.ev("Array.from(document.querySelectorAll('#vision-grid .vision-card:not([hidden]) .vision-card__name')).map(function (n) { return n.textContent; }).join(',')");
+      if (lightNames !== '莉亚,光之战士,弗利奥尼尔,塞西尔') throw new Error('初始属性「光」的名单不对：' + lightNames);
       await p.ev("document.getElementById('v-clear').click()");
       await p.ev("(function(){ var s = document.getElementById('v-sort'); s.value = 'role'; s.dispatchEvent(new Event('change', { bubbles: true })); })()");
       const first = await p.ev("document.querySelector('#vision-grid .vision-card:not([hidden]) .vision-card__name').textContent");
@@ -543,7 +545,7 @@ async function interactions(port, site) {
       const aw = await p.ev("document.querySelectorAll('#awake-table tbody tr:not([hidden])').length");
       if (aw !== 2) throw new Error('觉醒表搜「究极」应命中 2 具（蒂娜 究极 / 克劳德 究极奥义），实际 ' + aw);
       if (p.errors.length) throw new Error(p.errors.join('; '));
-      return '光 3 具，排序首张 ' + first + '，觉醒表 ' + aw + ' 行';
+      return '光 ' + nL + ' 具（' + lightNames + '），排序首张 ' + first + '，觉醒表 ' + aw + ' 行';
     } finally { await p.close(); }
   });
 

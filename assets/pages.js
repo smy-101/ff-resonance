@@ -940,6 +940,13 @@
   function originTag(v) {
     return el('span', { class: 'tag tag--origin', title: '原作' }, [v.origin]);
   }
+  /* 共鸣描述里写明的属性（「单体雷属性物理」「全体风属性魔法」…）：单独标成「共鸣属性」，不计入初始属性 */
+  function resoAttrOf(v) {
+    var m = /([火冰雷水风土光暗])属性/.exec(v.resonance.desc);
+    if (!m) return null;
+    for (var k in ATTR_NAME) if (ATTR_NAME[k] === m[1]) return k;
+    return null;
+  }
   function rolePickTag(v) {
     var r = roleByName(v.role);
     return r && r.rec && r.rec.pick === v.name ? el('span', { class: 'tag tag-gold', title: r.rec.reason }, ['职能推荐']) : null;
@@ -1030,6 +1037,8 @@
       });
       var attrNote = byId('attr-note');
       if (attrNote && R09.attrDistNote) { attrNote.hidden = false; attrNote.appendChild(el('span', null, [R09.attrDistNote])); }
+    var attrRule = byId('attr-rule');
+    if (attrRule) { if (R09.attrRule) attrRule.appendChild(el('span', null, [R09.attrRule])); if (R09.resoAttrNote) attrRule.appendChild(el('span', null, [R09.resoAttrNote.replace(/^- /, '')])); if (R09.heroAttrNote) attrRule.appendChild(el('span', null, [R09.heroAttrNote.replace(/^- 8 位英雄中 /, '')])); }
     }
 
     /* ---------- 26 具总表：卡片 / 表格双视图 + 分面筛选 + 排序 ---------- */
@@ -1090,10 +1099,11 @@
       b.appendChild(chips);
       b.appendChild(el('p', { class: 'vision-card__where' }, [visionWhere(v), (v.prereq || v.note || v.chapterNote) ? el('small', null, [v.prereq || [v.chapterNote, v.note].filter(Boolean).join('；')]) : null]));
       var attrP = el('p', { class: 'vision-card__attr' }, [el('span', { class: 'vision-card__lbl' }, ['初始属性']), attrsCell(v)]);
+      if (resoAttrOf(v)) attrP.appendChild(el('span', { class: 'vision-card__resoattr' }, [el('span', { class: 'vision-card__lbl' }, ['共鸣属性']), attrChip('weak', resoAttrOf(v))]));
       if (v.attrNote) attrP.appendChild(el('small', { class: 'attr-note is-tbd' }, [v.attrNote]));
       b.appendChild(attrP);
       b.appendChild(el('p', { class: 'vision-card__reso' }, [el('span', { class: 'vision-card__lbl' }, ['共鸣']),
-        el('span', null, [el('b', null, [v.resonance.name]), el('small', null, [v.resonance.desc])])]));
+        el('span', null, [el('b', null, [v.resonance.name]), resoAttrOf(v) ? attrChip('weak', resoAttrOf(v)) : null, el('small', null, [v.resonance.desc])])]));
       b.appendChild(awakeDetails(v));
       card.appendChild(b);
       grid.appendChild(card);
@@ -1104,7 +1114,10 @@
         tr.appendChild(el('td', null, [el('a', { class: 'lnk', href: '#v-' + v.slug }, [v.name]), el('small', null, [visionAlias(v)])]));
         tr.appendChild(el('td', { class: 'tn' }, [v.origin]));
         tr.appendChild(el('td', null, [v.role]));
-        var at = el('td'); at.appendChild(attrsCell(v)); if (v.attrNote) at.appendChild(el('small', { class: 'is-tbd' }, ['名单待核'])); tr.appendChild(at);
+        var at = el('td'); at.appendChild(attrsCell(v));
+        if (resoAttrOf(v)) at.appendChild(el('small', null, ['共鸣属性：' + ATTR_NAME[resoAttrOf(v)]]));
+        if (v.attrNote) at.appendChild(el('small', { class: 'is-tbd' }, ['名单待核']));
+        tr.appendChild(at);
         tr.appendChild(el('td', null, [visionMethodLabel(v), el('small', null, [A.chapterLabel(v) + ' · ' + v.place])]));
         tr.appendChild(el('td', null, [el('b', { class: 'reso-name' }, [v.resonance.name]), el('small', null, [v.resonance.desc])]));
         tr.appendChild(el('td', { class: 'tn' }, [String(v.masterAp)]));

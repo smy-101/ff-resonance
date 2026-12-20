@@ -537,6 +537,11 @@ function buildVisions09() {
     });
     if (notes.length) v.attrNote = notes.join('；');
   });
+  /* §三 的规则行（「初始属性只算能力、不含共鸣」）与英雄自身属性说明 */
+  const secAttr = sections09.find(s => /三、初始属性分布/.test(s.heading)) || { body: [] };
+  const attrRule = secAttr.body.map(l => stripBold(l.replace(/^>\s*/, ''))).filter(l => /^「初始属性」/.test(l)).join(' ');
+  const resoAttrNote = secAttr.body.map(stripBold).find(l => /^- 终极共鸣/.test(l)) || '';
+  const heroAttrNote = secAttr.body.map(stripBold).find(l => /^- 8 位英雄/.test(l)) || '';
   const attrDistNote = attrIssues.length
     ? '属性分布表（§三）与 26 具总表（§二）有 ' + attrIssues.length + ' 处对不上，已标待核：' + attrIssues.map(i => ATTR_NAME[i.attr] + '（分布表 ' + i.declaredCount + ' 具 / 总表 ' + i.derivedCount + ' 具'
       + (i.onlyDeclared.length ? '，' + i.onlyDeclared.join('、') + ' 只在分布表里' : '') + (i.onlyDerived.length ? '，' + i.onlyDerived.join('、') + ' 只在总表里' : '') + '）').join('；')
@@ -592,7 +597,7 @@ function buildVisions09() {
   });
   if (Object.keys(apMap).length !== 26) fail('大师能力 AP 表应覆盖 26 具幻兵，实际解析到 ' + Object.keys(apMap).length + ' 具');
 
-  return { date, visions, roleDefs, roleDist, roleRec, roleNotes: roleBullets, otherNotes: otherNotesLine ? [otherNotesLine] : [], patternNote, heroes, heroBuildNote, attrDist, attrDistNote, awakeAdvice, mrRules, mrGroups };
+  return { date, visions, roleDefs, roleDist, roleRec, roleNotes: roleBullets, otherNotes: otherNotesLine ? [otherNotesLine] : [], patternNote, heroes, heroBuildNote, attrDist, attrDistNote, attrRule, resoAttrNote, heroAttrNote, awakeAdvice, mrRules, mrGroups };
 }
 
 /* =====================================================================
@@ -979,7 +984,7 @@ const main = () => {
   ]);
   emit('roles09.js', 'roles09', {
     defs: V9.roleDefs, dist: V9.roleDist, recommend: V9.roleRec, roleNotes: V9.roleNotes, notes: V9.otherNotes, patternNote: V9.patternNote,
-    attrDist: V9.attrDist, attrDistNote: V9.attrDistNote, awakeAdvice: V9.awakeAdvice, mrRules: V9.mrRules, mrGroups: V9.mrGroups
+    attrDist: V9.attrDist, attrDistNote: V9.attrDistNote, attrRule: V9.attrRule, resoAttrNote: V9.resoAttrNote, heroAttrNote: V9.heroAttrNote, awakeAdvice: V9.awakeAdvice, mrRules: V9.mrRules, mrGroups: V9.mrGroups
   }, [
     '自动生成，请勿手改 —— node tools/build-data.js',
     '来源：research/09-幻兵图鉴与推荐.md §一（职能定义与分布）、§三（初始属性分布）、§四（各职能推荐）、§六（觉醒规律与推荐）、§七（MR 与 AP）（整理日期 ' + V9.date + '）'
