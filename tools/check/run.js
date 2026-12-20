@@ -342,8 +342,8 @@ async function interactions(port, site) {
       if (!opened) throw new Error('搜索弹层没有打开');
       const n = await p.ev("(() => { const i = document.getElementById('search-input'); i.value = '塞壬'; i.dispatchEvent(new Event('input', { bubbles: true })); return document.querySelectorAll('#search-results .sr').length; })()");
       if (n < 2) throw new Error('「塞壬」只匹配到 ' + n + ' 条');
-      const n2 = await p.ev("(() => { const i = document.getElementById('search-input'); i.value = 'Climhazzard'; i.dispatchEvent(new Event('input', { bubbles: true })); return document.querySelectorAll('#search-results .sr').length; })()");
-      if (n2 < 1) throw new Error('英文名「Climhazzard」搜不到');
+      const n2 = await p.ev("(() => { const i = document.getElementById('search-input'); i.value = '凌空破'; i.dispatchEvent(new Event('input', { bubbles: true })); return document.querySelectorAll('#search-results .sr').length; })()");
+      if (n2 < 1) throw new Error('共鸣名「凌空破」搜不到');
       const n3 = await p.ev("(() => { const i = document.getElementById('search-input'); i.value = 'セイレーン'; i.dispatchEvent(new Event('input', { bubbles: true })); return document.querySelectorAll('#search-results .sr').length; })()");
       if (n3 < 1) throw new Error('日文名「セイレーン」搜不到');
       const hrefs = await p.ev("Array.from(document.querySelectorAll('#search-results .sr a')).map(a => a.getAttribute('href'))");
@@ -519,6 +519,153 @@ async function interactions(port, site) {
       if (h.errors.length) throw new Error(h.errors.join('; '));
       return '首页版权标注 ' + n;
     } finally { await h.close(); }
+  });
+
+  /* 幻兵页：初始属性筛选、按职能排序、觉醒展开、觉醒表搜索 */
+  await test('幻兵图鉴：属性筛选（光 3 具）、按职能排序（首个是蒂娜）、觉醒展开与觉醒表搜索（究极 2 具）', async () => {
+    const p = await open('visions.html', 1280, 900, false);
+    try {
+      const n0 = await p.ev("document.querySelectorAll('#vision-grid .vision-card:not([hidden])').length");
+      if (n0 !== 26) throw new Error('初始应显示 26 具，实际 ' + n0);
+      await p.ev("(function(){ var s = document.getElementById('v-attr'); s.value = 'light'; s.dispatchEvent(new Event('change', { bubbles: true })); })()");
+      const nL = await p.ev("document.querySelectorAll('#vision-grid .vision-card:not([hidden])').length");
+      if (nL !== 3) throw new Error('初始属性「光」应命中 3 具（总表 §二），实际 ' + nL);
+      await p.ev("document.getElementById('v-clear').click()");
+      await p.ev("(function(){ var s = document.getElementById('v-sort'); s.value = 'role'; s.dispatchEvent(new Event('change', { bubbles: true })); })()");
+      const first = await p.ev("document.querySelector('#vision-grid .vision-card:not([hidden]) .vision-card__name').textContent");
+      if (first !== '蒂娜') throw new Error('按职能排序后第一张应是蒂娜（攻击者），实际 ' + first);
+      await p.ev("document.getElementById('v-sort').value = ''; document.getElementById('v-sort').dispatchEvent(new Event('change', { bubbles: true }));");
+      const awake = await p.ev("(function(){ var d = document.querySelector('#vision-grid .vision-card details.fold--mini'); d.open = true; return { ps: d.querySelectorAll('.awake-p').length, t: d.textContent.indexOf('觉醒 1') >= 0, sum: d.querySelector('summary').textContent }; })()");
+      if (awake.ps !== 4 || !awake.t) throw new Error('觉醒展开不完整：' + JSON.stringify(awake));
+      const ap = await p.ev("document.querySelectorAll('#mr-ap tbody tr').length");
+      if (ap !== 7) throw new Error('大师 AP 表应有 7 档，实际 ' + ap);
+      await p.ev("(function(){ var i = document.getElementById('aw-q'); i.value = '究极'; i.dispatchEvent(new Event('input', { bubbles: true })); })()");
+      const aw = await p.ev("document.querySelectorAll('#awake-table tbody tr:not([hidden])').length");
+      if (aw !== 2) throw new Error('觉醒表搜「究极」应命中 2 具（蒂娜 究极 / 克劳德 究极奥义），实际 ' + aw);
+      if (p.errors.length) throw new Error(p.errors.join('; '));
+      return '光 3 具，排序首张 ' + first + '，觉醒表 ' + aw + ' 行';
+    } finally { await p.close(); }
+  });
+
+  /* 角色页：极限技两招、推荐幻兵破防值、支援者；战斗页六职能 */
+  await test('角色与战斗页：极限技 Lv1 / Lv2、推荐幻兵破防值、支援者与六职能已确认', async () => {
+    const p = await open('characters.html', 1280, 900, false);
+    try {
+      const rain = await p.ev("document.getElementById('c-rain').textContent");
+      ['无尽驱动', '深红突袭', '破防 25', '破防 35', '诸神黄昏·改', '特伦'].forEach(function (k) { if (rain.indexOf(k) < 0) throw new Error('雷因卡片缺少「' + k + '」'); });
+      const nichol = await p.ev("document.querySelector('#c-nichol .char-card__chips .tag').textContent");
+      if (nichol !== '支援者') throw new Error('尼科尔职能应为支援者，实际 ' + nichol);
+      const rows = await p.ev("document.querySelectorAll('#char-table tbody tr').length");
+      if (rows !== 8) throw new Error('对比表应 8 行，实际 ' + rows);
+      const limNotes = await p.ev("document.querySelectorAll('#limit-notes li').length");
+      if (limNotes < 3) throw new Error('极限技槽规则条目太少：' + limNotes);
+      if (p.errors.length) throw new Error(p.errors.join('; '));
+    } finally { await p.close(); }
+    const b = await open('battle.html', 1280, 900, false);
+    try {
+      const roles = await b.ev("Array.from(document.querySelectorAll('#roles-grid .role-card')).map(function (c) { return c.querySelector('.role-card__name').textContent; }).join(',')");
+      if (roles !== '攻击者,治疗者,防御者,破坏者,支援者,阻碍者') throw new Error('战斗页六职能顺序不对：' + roles);
+      const txt = await b.ev("document.querySelector('#roles-grid').textContent");
+      if (txt.indexOf('强化者') < 0 || txt.indexOf('游戏内定义') < 0) throw new Error('职能卡缺少媒体译法或定义');
+      if (b.errors.length) throw new Error(b.errors.join('; '));
+      return '六职能：' + roles;
+    } finally { await b.close(); }
+  });
+
+  /* 装备页：饰品搜索 / 用途筛选、最强武器搜索、极限技与能力表 */
+  await test('装备与能力：饰品搜「缎带」2 件、用途「属性赋予」8 件、能力表 54 条、最强武器搜「诸神黄昏」1 行', async () => {
+    const p = await open('equipment.html', 1280, 900, false);
+    try {
+      await p.ev("document.querySelector('[data-tab=\"acc\"]').click()");
+      await p.ev("(function(){ var i = document.getElementById('ac-q'); i.value = '缎带'; i.dispatchEvent(new Event('input', { bubbles: true })); })()");
+      const a1 = await p.ev("Array.from(document.querySelectorAll('#acc-table-host tbody tr:not([hidden])')).map(function (r) { return r.cells[0].textContent; }).join(',')");
+      if (a1 !== '超级缎带,缎带') throw new Error('搜「缎带」应命中 超级缎带、缎带，实际 ' + a1);
+      await p.ev("document.getElementById('ac-clear').click()");
+      await p.ev("(function(){ var s = document.getElementById('ac-use'); s.value = '属性赋予'; s.dispatchEvent(new Event('change', { bubbles: true })); })()");
+      const a2 = await p.ev("document.querySelectorAll('#acc-table-host tbody tr:not([hidden])').length");
+      if (a2 !== 8) throw new Error('用途「属性赋予」应 8 件，实际 ' + a2);
+      await p.ev("document.getElementById('ac-clear').click()");
+      await p.ev("(function(){ var i = document.getElementById('ac-q'); i.value = '竞技场'; i.dispatchEvent(new Event('input', { bubbles: true })); })()");
+      const a3 = await p.ev("document.querySelectorAll('#acc-table-host tbody tr:not([hidden])').length");
+      if (a3 < 5) throw new Error('饰品搜「竞技场」命中太少：' + a3);
+      await p.ev("document.getElementById('ac-clear').click()");
+      await p.ev("document.querySelector('[data-tab=\"limit\"]').click()");
+      const lim = await p.ev("document.querySelectorAll('#limit-table-host tbody tr').length");
+      if (lim !== 8) throw new Error('极限技表应 8 行，实际 ' + lim);
+      await p.ev("document.querySelector('[data-tab=\"ability\"]').click()");
+      const ab = await p.ev("document.querySelectorAll('#ability-table tbody tr').length");
+      if (ab !== 54) throw new Error('能力表应 54 行（极限技 16 + 共鸣 26 + 幻兽 9 + 其他 3），实际 ' + ab);
+      await p.ev("document.querySelector('[data-tab=\"gear\"]').click()");
+      const gear = await p.ev("document.querySelectorAll('#best-gear tbody tr').length");
+      if (gear !== 8) throw new Error('最强武器表应 8 行，实际 ' + gear);
+      await p.ev("(function(){ var i = document.getElementById('g-q'); i.value = '诸神黄昏'; i.dispatchEvent(new Event('input', { bubbles: true })); })()");
+      const g1 = await p.ev("document.querySelectorAll('#best-gear tbody tr:not([hidden])').length");
+      if (g1 !== 1) throw new Error('最强武器搜「诸神黄昏」应 1 行，实际 ' + g1);
+      const twelve = await p.ev("document.querySelectorAll('#twelve-host tbody tr').length");
+      if (twelve !== 12) throw new Error('十二武具表应 12 行，实际 ' + twelve);
+      if (p.errors.length) throw new Error(p.errors.join('; '));
+      return '饰品 缎带 2 / 属性赋予 8 / 竞技场 ' + a3 + '，能力 ' + ab + '，极限技 ' + lim + '，最强武器 ' + gear + '，十二武具 ' + twelve;
+    } finally { await p.close(); }
+  });
+
+  /* 支线任务页：筛选、勾选写入本机并与收集清单共用存储、重置 */
+  await test('支线任务：第 1 章 4 个、搜「机械鸟」3 个；勾选写入本机并在收集清单显示 1 / 33；重置', async () => {
+    const p = await open('quests.html', 1280, 900, false);
+    try {
+      const all = await p.ev("document.querySelectorAll('#quest-list .quest').length");
+      if (all !== 33) throw new Error('支线应 33 个，实际 ' + all);
+      await p.ev("(function(){ var s = document.getElementById('q-ch'); s.value = '1'; s.dispatchEvent(new Event('change', { bubbles: true })); })()");
+      const c1 = await p.ev("document.querySelectorAll('#quest-list .quest:not([hidden])').length");
+      if (c1 !== 4) throw new Error('第 1 章支线应 4 个，实际 ' + c1);
+      await p.ev("document.getElementById('q-clear').click()");
+      await p.ev("(function(){ var i = document.getElementById('q-q'); i.value = '机械鸟'; i.dispatchEvent(new Event('input', { bubbles: true })); })()");
+      const c2 = await p.ev("document.querySelectorAll('#quest-list .quest:not([hidden])').length");
+      if (c2 !== 3) throw new Error('搜「机械鸟」应 3 个，实际 ' + c2);
+      await p.ev("document.getElementById('q-clear').click()");
+      await p.ev("document.querySelector('#quest-list .quest .ck input').click()");
+      await sleep(120);
+      const st = await p.ev("(function(){ var m = {}; Object.keys(localStorage).forEach(function (k) { try { var v = JSON.parse(localStorage.getItem(k)); if (v && typeof v === 'object') Object.keys(v).forEach(function (x) { if (/^quest-/.test(x)) m[x] = 1; }); } catch (e) {} }); return { keys: Object.keys(m).join(','), done: document.querySelector('[data-q-done]').textContent, g1: document.querySelector('[data-qg=\"1\"]').textContent }; })()");
+      if (st.keys !== 'quest-1' || st.done !== '1' || st.g1 !== '1 / 4') throw new Error('勾选状态不对：' + JSON.stringify(st));
+      if (p.errors.length) throw new Error(p.errors.join('; '));
+    } finally { await p.close(); }
+    const h = await open('checklist.html', 1280, 900, false);
+    try {
+      const q = await h.ev("document.querySelector('[data-sum-quest]').textContent");
+      if (q !== '1 / 33') throw new Error('收集清单应显示支线 1 / 33，实际 ' + q);
+    } finally { await h.close(); }
+    const q = await open('quests.html', 1280, 900, false);
+    try {
+      await q.ev("window.confirm = function () { return true; }; document.getElementById('q-reset').click()");
+      await sleep(100);
+      const after = await q.ev("document.querySelector('[data-q-done]').textContent");
+      if (after !== '0') throw new Error('重置后支线应为 0，实际 ' + after);
+    } finally { await q.close(); }
+    return '筛选与勾选、跨页读取、重置都正常';
+  });
+
+  /* 成就：章节奖杯默认折叠、勾选计入总进度 174、只看未完成、重置 */
+  await test('成就：章节奖杯默认折叠；勾选 1 个 → 总进度 1 / 174；只看未完成隐藏已勾选；重置', async () => {
+    const p = await open('checklist.html', 1280, 900, false);
+    try {
+      await p.ev("document.querySelector('[data-tab=\"ach\"]').click()");
+      const fold = await p.ev("(function(){ var d = document.getElementById('ach-chapter-fold'); return { open: d.open, n: d.querySelectorAll('.ck').length }; })()");
+      if (fold.open || fold.n !== 8) throw new Error('章节奖杯应默认折叠且 8 个：' + JSON.stringify(fold));
+      const total = await p.ev("document.querySelectorAll('#tab-ach .ck').length");
+      if (total !== 40) throw new Error('成就应 40 项，实际 ' + total);
+      await p.ev("document.querySelector('#ach-other-list .ck input').click()");
+      await sleep(100);
+      const st = await p.ev("({ ach: document.querySelector('[data-sum-ach]').textContent, done: document.querySelector('[data-sum-done]').textContent, total: document.querySelector('[data-sum-total]').textContent, ck: document.querySelector('[data-ck=\"ach\"]').textContent })");
+      if (st.ach !== '1 / 40' || st.done !== '1' || st.total !== '174' || st.ck !== '1') throw new Error('总进度不对：' + JSON.stringify(st));
+      await p.ev("(function(){ var cb = document.querySelector('[data-only-open=\"ach\"]'); cb.checked = true; cb.dispatchEvent(new Event('change', { bubbles: true })); })()");
+      const hidden = await p.ev("getComputedStyle(document.querySelector('#ach-other-list .ck.is-checked')).display");
+      if (hidden !== 'none') throw new Error('只看未完成没有隐藏已勾选的成就（display=' + hidden + '）');
+      await p.ev("window.confirm = function () { return true; }; document.getElementById('ck-reset').click()");
+      await sleep(100);
+      const after = await p.ev("document.querySelector('[data-sum-done]').textContent");
+      if (after !== '0') throw new Error('重置后总进度应为 0，实际 ' + after);
+      if (p.errors.length) throw new Error(p.errors.join('; '));
+      return '折叠 8 项、总 40 项、总进度 174';
+    } finally { await p.close(); }
   });
 
   return fails;

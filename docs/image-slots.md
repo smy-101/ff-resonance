@@ -354,32 +354,32 @@
 
 | # | 图位 | 尺寸 | 位置 / 所属 | 图注 | 现在用的图 | 放图用的文件名 |
 | --- | --- | --- | --- | --- | --- | --- |
-| 1 | 头像位 | 240×240 | 全部幻兵 · 克莱夫 | — | **待补** | `vision-clive.jpg（.png / .webp 也行）` |
-| 2 | 图片 | 240×240 | 全部幻兵 · 克劳德 | — | 官方图（© SQUARE ENIX · Steam 商店页） `images/official/steam/steam-08.jpg` | `vision-cloud` |
-| 3 | 头像位 | 240×240 | 全部幻兵 · 蒂娜 | — | **待补** | `vision-terra.jpg（.png / .webp 也行）` |
-| 4 | 头像位 | 240×240 | 全部幻兵 · 光之战士 | — | **待补** | `vision-warrior-of-light.jpg（.png / .webp 也行）` |
-| 5 | 头像位 | 240×240 | 全部幻兵 · 诺克提斯 | — | **待补** | `vision-noctis.jpg（.png / .webp 也行）` |
-| 6 | 头像位 | 240×240 | 全部幻兵 · 洋葱剑士 | — | **待补** | `vision-onion-knight.jpg（.png / .webp 也行）` |
-| 7 | 头像位 | 240×240 | 全部幻兵 · 吉坦 | — | **待补** | `vision-zidane.jpg（.png / .webp 也行）` |
-| 8 | 头像位 | 240×240 | 全部幻兵 · 弗利奥尼尔 | — | **待补** | `vision-firion.jpg（.png / .webp 也行）` |
-| 9 | 头像位 | 240×240 | 全部幻兵 · 斯考尔 | — | **待补** | `vision-squall.jpg（.png / .webp 也行）` |
-| 10 | 头像位 | 240×240 | 全部幻兵 · 提达 | — | **待补** | `vision-tidus.jpg（.png / .webp 也行）` |
-| 11 | 头像位 | 240×240 | 全部幻兵 · 塞西尔 | — | **待补** | `vision-cecil.jpg（.png / .webp 也行）` |
-| 12 | 头像位 | 240×240 | 全部幻兵 · 香托托 | — | **待补** | `vision-shantotto.jpg（.png / .webp 也行）` |
-| 13 | 头像位 | 240×240 | 全部幻兵 · 雅·修特拉 | — | **待补** | `vision-yshtola.jpg（.png / .webp 也行）` |
-| 14 | 头像位 | 240×240 | 全部幻兵 · 巴兹 | — | **待补** | `vision-bartz.jpg（.png / .webp 也行）` |
-| 15 | 头像位 | 240×240 | 全部幻兵 · 雷光 | — | **待补** | `vision-lightning.jpg（.png / .webp 也行）` |
-| 16 | 头像位 | 240×240 | 全部幻兵 · 梵 | — | **待补** | `vision-vaan.jpg（.png / .webp 也行）` |
-| 17 | 头像位 | 240×240 | 全部幻兵 · 特伦 | — | **待补** | `vision-tronn.jpg（.png / .webp 也行）` |
-| 18 | 头像位 | 240×240 | 全部幻兵 · 莉亚 | — | **待补** | `vision-leah.jpg（.png / .webp 也行）` |
-| 19 | 头像位 | 240×240 | 全部幻兵 · 艾琳 | — | **待补** | `vision-ailun.jpg（.png / .webp 也行）` |
-| 20 | 头像位 | 240×240 | 全部幻兵 · 艾美利亚 | — | **待补** | `vision-ameiliya.jpg（.png / .webp 也行）` |
-| 21 | 头像位 | 240×240 | 全部幻兵 · 卡米尔 | — | **待补** | `vision-kamier.jpg（.png / .webp 也行）` |
-| 22 | 头像位 | 240×240 | 全部幻兵 · 维多利亚 | — | **待补** | `vision-weiduoliya.jpg（.png / .webp 也行）` |
-| 23 | 头像位 | 240×240 | 全部幻兵 · 维鲁赫鲁姆 | — | **待补** | `vision-weiluhelumu.jpg（.png / .webp 也行）` |
-| 24 | 头像位 | 240×240 | 全部幻兵 · 彩花 | — | **待补** | `vision-caihua.jpg（.png / .webp 也行）` |
-| 25 | 头像位 | 240×240 | 全部幻兵 · 夏洛特 | — | **待补** | `vision-xialuote.jpg（.png / .webp 也行）` |
-| 26 | 头像位 | 240×240 | 全部幻兵 · 萨菲罗斯 | — | **待补** | `vision-sephiroth.jpg（.png / .webp 也行）` |
+| 1 | 头像位 | 240×240 | 26 具幻兵 · 特伦 | — | **待补** | `vision-tronn.jpg（.png / .webp 也行）` |
+| 2 | 头像位 | 240×240 | 26 具幻兵 · 莉亚 | — | **待补** | `vision-leah.jpg（.png / .webp 也行）` |
+| 3 | 头像位 | 240×240 | 26 具幻兵 · 光之战士 | — | **待补** | `vision-warrior-of-light.jpg（.png / .webp 也行）` |
+| 4 | 头像位 | 240×240 | 26 具幻兵 · 蒂娜 | — | **待补** | `vision-terra.jpg（.png / .webp 也行）` |
+| 5 | 图片 | 240×240 | 26 具幻兵 · 克劳德 | — | 官方图（© SQUARE ENIX · Steam 商店页） `images/official/steam/steam-08.jpg` | `vision-cloud` |
+| 6 | 头像位 | 240×240 | 26 具幻兵 · 克莱夫 | — | **待补** | `vision-clive.jpg（.png / .webp 也行）` |
+| 7 | 头像位 | 240×240 | 26 具幻兵 · 诺克提斯 | — | **待补** | `vision-noctis.jpg（.png / .webp 也行）` |
+| 8 | 头像位 | 240×240 | 26 具幻兵 · 洋葱剑士 | — | **待补** | `vision-onion-knight.jpg（.png / .webp 也行）` |
+| 9 | 头像位 | 240×240 | 26 具幻兵 · 吉坦 | — | **待补** | `vision-zidane.jpg（.png / .webp 也行）` |
+| 10 | 头像位 | 240×240 | 26 具幻兵 · 弗利奥尼尔 | — | **待补** | `vision-firion.jpg（.png / .webp 也行）` |
+| 11 | 头像位 | 240×240 | 26 具幻兵 · 斯考尔 | — | **待补** | `vision-squall.jpg（.png / .webp 也行）` |
+| 12 | 头像位 | 240×240 | 26 具幻兵 · 提达 | — | **待补** | `vision-tidus.jpg（.png / .webp 也行）` |
+| 13 | 头像位 | 240×240 | 26 具幻兵 · 塞西尔 | — | **待补** | `vision-cecil.jpg（.png / .webp 也行）` |
+| 14 | 头像位 | 240×240 | 26 具幻兵 · 香托托 | — | **待补** | `vision-shantotto.jpg（.png / .webp 也行）` |
+| 15 | 头像位 | 240×240 | 26 具幻兵 · 雅·修特拉 | — | **待补** | `vision-yshtola.jpg（.png / .webp 也行）` |
+| 16 | 头像位 | 240×240 | 26 具幻兵 · 巴兹 | — | **待补** | `vision-bartz.jpg（.png / .webp 也行）` |
+| 17 | 头像位 | 240×240 | 26 具幻兵 · 雷光 | — | **待补** | `vision-lightning.jpg（.png / .webp 也行）` |
+| 18 | 头像位 | 240×240 | 26 具幻兵 · 梵 | — | **待补** | `vision-vaan.jpg（.png / .webp 也行）` |
+| 19 | 头像位 | 240×240 | 26 具幻兵 · 艾琳 | — | **待补** | `vision-ailun.jpg（.png / .webp 也行）` |
+| 20 | 头像位 | 240×240 | 26 具幻兵 · 艾美利亚 | — | **待补** | `vision-ameiliya.jpg（.png / .webp 也行）` |
+| 21 | 头像位 | 240×240 | 26 具幻兵 · 卡米尔 | — | **待补** | `vision-kamier.jpg（.png / .webp 也行）` |
+| 22 | 头像位 | 240×240 | 26 具幻兵 · 维多利亚 | — | **待补** | `vision-weiduoliya.jpg（.png / .webp 也行）` |
+| 23 | 头像位 | 240×240 | 26 具幻兵 · 维鲁赫鲁姆 | — | **待补** | `vision-weiluhelumu.jpg（.png / .webp 也行）` |
+| 24 | 头像位 | 240×240 | 26 具幻兵 · 彩花 | — | **待补** | `vision-caihua.jpg（.png / .webp 也行）` |
+| 25 | 头像位 | 240×240 | 26 具幻兵 · 夏洛特 | — | **待补** | `vision-xialuote.jpg（.png / .webp 也行）` |
+| 26 | 头像位 | 240×240 | 26 具幻兵 · 萨菲罗斯 | — | **待补** | `vision-sephiroth.jpg（.png / .webp 也行）` |
 | 27 | 图片 | 960×540 | 幻兵系统要点 · 历代主角以幻兵登场：克劳德 | 历代主角以幻兵登场：克劳德 | 官方图（© SQUARE ENIX · Steam 商店页） `images/official/steam/steam-08.jpg` | `visions-cloud-scene` |
 
 ## BOSS 与怪物（`bosses.html`，1 处，1 处已有图）
@@ -392,9 +392,19 @@
 
 | # | 图位 | 尺寸 | 位置 / 所属 | 图注 | 现在用的图 | 放图用的文件名 |
 | --- | --- | --- | --- | --- | --- | --- |
-| 1 | 图片 | 960×540 |  · 菜单「装备 & 能力」：装备、幻兵、能力列表与可装备列表 | 菜单「装备 & 能力」：装备、幻兵、能力列表与可装备列表 | 官方图（© SQUARE ENIX · Steam 商店页） `images/official/steam/steam-06.jpg` | `equipment-menu` |
+| 1 | 图片 | 960×540 | 各英雄最强武器与防具武器第 1 条为最强「改」形态（伤害上限 99,999）；装备「改」防具是该种类最强 · 菜单「装备 & 能力」：装备、幻兵、能力列表与可装备列表 | 菜单「装备 & 能力」：装备、幻兵、能力列表与可装备列表 | 官方图（© SQUARE ENIX · Steam 商店页） `images/official/steam/steam-06.jpg` | `equipment-menu` |
 
 ## 收集清单（`checklist.html`，0 处）
+
+| # | 图位 | 尺寸 | 位置 / 所属 | 图注 | 现在用的图 | 放图用的文件名 |
+| --- | --- | --- | --- | --- | --- | --- |
+
+## 支线任务（`quests.html`，0 处）
+
+| # | 图位 | 尺寸 | 位置 / 所属 | 图注 | 现在用的图 | 放图用的文件名 |
+| --- | --- | --- | --- | --- | --- | --- |
+
+## 通关与奖杯（`endgame.html`，0 处）
 
 | # | 图位 | 尺寸 | 位置 / 所属 | 图注 | 现在用的图 | 放图用的文件名 |
 | --- | --- | --- | --- | --- | --- | --- |

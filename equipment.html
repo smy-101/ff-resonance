@@ -5,7 +5,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>装备与能力 · 共鸣攻略手记</title>
-<meta name="description" content="《最终幻想：共鸣》装备、道具、素材与能力示例表：武器防具类型、魔石与坚钢石、极限技与共鸣。">
+<meta name="description" content="《最终幻想：共鸣》装备与能力：8 位英雄最强武器与防具、十二武具 12 件、艾琳打造的 8 把武器与 8 个坚钢石位置、可按用途搜索的推荐饰品、极限技 Lv1 / Lv2 全表、素材与能力表。">
 <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2014%2013%22%3E%3Cpath%20fill%3D%22%2327437A%22%20d%3D%22M6%200h2v1h-2zM5%201h1v1h-1zM8%201h1v1h-1zM4%202h1v1h-1zM9%202h1v1h-1zM3%203h1v1h-1zM10%203h1v1h-1zM2%204h1v1h-1zM11%204h1v1h-1zM1%205h1v1h-1zM12%205h1v1h-1zM0%206h1v1h-1zM13%206h1v1h-1zM1%207h1v1h-1zM12%207h1v1h-1zM2%208h1v1h-1zM11%208h1v1h-1zM3%209h1v1h-1zM10%209h1v1h-1zM4%2010h1v1h-1zM9%2010h1v1h-1zM5%2011h1v1h-1zM8%2011h1v1h-1zM6%2012h2v1h-2z%22%2F%3E%3Cpath%20fill%3D%22%23D9FFFB%22%20d%3D%22M6%201h1v1h-1zM5%202h1v1h-1zM4%203h1v1h-1zM3%204h1v1h-1zM2%205h1v1h-1z%22%2F%3E%3Cpath%20fill%3D%22%2362E8E0%22%20d%3D%22M6%202h2v1h-2zM5%203h4v1h-4zM4%204h6v1h-6zM3%205h8v1h-8zM1%206h11v1h-11zM2%207h9v1h-9zM3%208h7v1h-7zM4%209h5v1h-5zM5%2010h3v1h-3zM6%2011h1v1h-1z%22%2F%3E%3Cpath%20fill%3D%22%232CB5B5%22%20d%3D%22M7%201h1v1h-1zM8%202h1v1h-1zM9%203h1v1h-1zM10%204h1v1h-1zM11%205h1v1h-1zM12%206h1v1h-1zM11%207h1v1h-1zM10%208h1v1h-1zM9%209h1v1h-1zM8%2010h1v1h-1zM7%2011h1v1h-1z%22%2F%3E%3Cpath%20fill%3D%22%23F3C969%22%20d%3D%22M12%200h1v1h-1zM11%201h3v1h-3zM12%202h1v1h-1z%22%2F%3E%3C%2Fsvg%3E">
 <script>try{var t=localStorage.getItem("ffrs-theme-v1");if(t==="light"||t==="dark"){document.documentElement.setAttribute("data-theme",t)}}catch(e){}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -17,11 +17,18 @@
 <script src="assets/data/gen/boss-groups.js" defer></script>
 <script src="assets/data/gen/bosses.js" defer></script>
 <script src="assets/data/gen/espers.js" defer></script>
+<script src="assets/data/gen/gear10.js" defer></script>
+<script src="assets/data/gen/heroes09.js" defer></script>
 <script src="assets/data/gen/images.js" defer></script>
+<script src="assets/data/gen/limits.js" defer></script>
 <script src="assets/data/gen/magicite.js" defer></script>
+<script src="assets/data/gen/quests11.js" defer></script>
+<script src="assets/data/gen/roles09.js" defer></script>
 <script src="assets/data/gen/slate.js" defer></script>
 <script src="assets/data/gen/steps.js" defer></script>
+<script src="assets/data/gen/trophies12.js" defer></script>
 <script src="assets/data/gen/urns.js" defer></script>
+<script src="assets/data/gen/visions09.js" defer></script>
 <script src="assets/data/items.js" defer></script>
 <script src="assets/data/meta.js" defer></script>
 <script src="assets/data/site.js" defer></script>
@@ -80,6 +87,8 @@
       <li><a class="nav__link" href="visions.html">幻兵图鉴</a></li>
       <li><a class="nav__link" href="bosses.html">BOSS 与怪物</a></li>
       <li><a class="nav__link" href="equipment.html" aria-current="page">装备与能力</a></li>
+      <li><a class="nav__link" href="quests.html">支线任务</a></li>
+      <li><a class="nav__link" href="endgame.html">通关与奖杯</a></li>
       <li><a class="nav__link" href="library.html">资料库</a></li>
     </ul></div>
   </div>
@@ -119,61 +128,116 @@
   </nav>
   <p class="eyebrow">EQUIPMENT &amp; ABILITIES</p>
   <h1 class="page-head__title">装备与能力</h1>
-  <p class="page-head__alias">游戏内菜单名「装备 &amp; 能力」 · 武器 · 防具 · 道具 · 素材 · 极限技 · 共鸣</p>
-  <p class="page-head__lead">资料里目前只有零星条目：武器 / 防具的 9 种类型、几件有名字的装备与道具、魔石与坚钢石、极限技与共鸣的示例。完整的武器防具数值表与 561 项能力索引待采集。</p>
+  <p class="page-head__alias">游戏内菜单名「装备 &amp; 能力」 · 武器 · 防具 · 饰品 · 极限技 · 素材 · 能力</p>
+  <p class="page-head__lead">8 位英雄的最强武器与防具、十二武具 12 件、艾琳打造的 8 把武器与 8 个坚钢石位置、78 件推荐饰品（可按用途筛选与搜索）、极限技 Lv1 / Lv2 全表，以及极限技 / 共鸣 / 幻兽招式与少量其他能力。</p>
   <ul class="page-head__meta">
-    <li class="chip chip--planned"><span class="dot" aria-hidden="true"></span>示例数据，数值待采集</li>
-    <li class="chip"><span class="dot" aria-hidden="true"></span>装备 <span data-g-count>13</span> 条示例</li>
-    <li class="chip"><span class="dot" aria-hidden="true"></span>素材 7 种</li>
+    <li class="chip"><span class="dot" aria-hidden="true"></span>最强武器防具 8 位英雄</li>
+    <li class="chip"><span class="dot" aria-hidden="true"></span>十二武具 12 件 · 三形态</li>
+    <li class="chip"><span class="dot" aria-hidden="true"></span>饰品 <span data-acc-total>78</span> 件 · 10 类用途</li>
+    <li class="chip chip--gold"><span class="dot dot--gold" aria-hidden="true"></span>极限技 16 · 能力 <span data-a-total>54</span> 条</li>
   </ul>
 </header>
 
 <div class="tabs-wrap">
   <div class="tabs" role="tablist" aria-label="装备与能力分类" data-tabs="items">
-    <button type="button" role="tab" id="tabbtn-gear" data-tab="gear" aria-selected="true" aria-controls="tab-gear" tabindex="0">装备与道具</button>
+    <button type="button" role="tab" id="tabbtn-gear" data-tab="gear" aria-selected="true" aria-controls="tab-gear" tabindex="0">武器与防具</button>
+    <button type="button" role="tab" id="tabbtn-acc" data-tab="acc" aria-selected="false" aria-controls="tab-acc" tabindex="-1">饰品<span class="tabs__n" data-acc-total>78</span></button>
+    <button type="button" role="tab" id="tabbtn-limit" data-tab="limit" aria-selected="false" aria-controls="tab-limit" tabindex="-1">极限技</button>
     <button type="button" role="tab" id="tabbtn-material" data-tab="material" aria-selected="false" aria-controls="tab-material" tabindex="-1">素材</button>
     <button type="button" role="tab" id="tabbtn-ability" data-tab="ability" aria-selected="false" aria-controls="tab-ability" tabindex="-1">能力</button>
   </div>
 
   <section class="tpanel" role="tabpanel" id="tab-gear" aria-labelledby="tabbtn-gear">
     <header class="tpanel__head">
-      <h2 class="tpanel__title">装备与道具</h2>
-      <p class="tpanel__count">显示 <b data-g-count>13</b> 条</p>
+      <h2 class="tpanel__title">武器与防具</h2>
+      <p class="tpanel__count">8 位英雄 · 十二武具 12 件 · 艾琳武器 8 把 · 坚钢石 8 处</p>
     </header>
-    <p class="tpanel__note">试炼按武器 / 防具类型各有一种，共 9 种：</p>
-    <ul class="tag-row" id="gear-types"></ul>
     <figure class="shot shot--half" data-slot="equipment-menu" data-slot-static data-type="游戏截图位" data-size="16:9 · 960×540" data-cap="菜单「装备 &amp; 能力」：装备、幻兵、能力列表与可装备列表" data-alt="菜单「装备 &amp; 能力」：菲娜 Lv.40，ROLE 治疗者，状态、装备、幻兵、能力列表与可装备列表"></figure>
-    <div class="controls" role="search" aria-label="装备筛选">
+
+    <h3 class="sub-h" id="best-gear">各英雄最强武器与防具<span class="sub-h__n">武器第 1 条为最强「改」形态（伤害上限 99,999）；装备「改」防具是该种类最强</span></h3>
+    <div class="controls" role="search" aria-label="最强装备筛选">
       <div class="field field--grow">
-        <label class="sr-only" for="g-q">搜索装备或道具</label>
+        <label class="sr-only" for="g-q">搜索英雄或装备</label>
         <svg class="ico field__ico" aria-hidden="true"><use href="#i-search"/></svg>
-        <input id="g-q" type="search" placeholder="搜索装备、道具或来源…" autocomplete="off">
+        <input id="g-q" type="search" placeholder="搜索英雄、武器或防具名…" autocomplete="off">
       </div>
       <button type="button" class="btn btn-text" id="g-clear" hidden>清除筛选</button>
     </div>
-    <div class="table-wrap">
-      <table class="table" id="gear-table">
-        <caption class="sr-only">装备与道具示例表，可排序</caption>
-        <thead>
-          <tr>
-            <th scope="col" data-key="name" aria-sort="none"><button type="button" class="th-sort">名称<svg class="ico ico--sm th-sort__u" aria-hidden="true"><use href="#i-sort-up"/></svg><svg class="ico ico--sm th-sort__d" aria-hidden="true"><use href="#i-sort-down"/></svg></button></th>
-            <th scope="col" data-key="kind" aria-sort="none"><button type="button" class="th-sort">种类<svg class="ico ico--sm th-sort__u" aria-hidden="true"><use href="#i-sort-up"/></svg><svg class="ico ico--sm th-sort__d" aria-hidden="true"><use href="#i-sort-down"/></svg></button></th>
-            <th scope="col" data-key="type" aria-sort="none"><button type="button" class="th-sort">类型<svg class="ico ico--sm th-sort__u" aria-hidden="true"><use href="#i-sort-up"/></svg><svg class="ico ico--sm th-sort__d" aria-hidden="true"><use href="#i-sort-down"/></svg></button></th>
-            <th scope="col">出处</th>
-            <th scope="col">效果 / 备注</th>
-            <th scope="col">攻击</th>
-            <th scope="col">防御</th>
-          </tr>
-        </thead>
-        <tbody></tbody>
-      </table>
-    </div>
-    <p class="table-hint">左右滑动查看完整表格</p>
+    <div id="best-gear-host"></div>
     <div class="empty" id="g-empty" hidden>
-      <p class="empty__t">没有匹配的条目</p>
+      <p class="empty__t">没有匹配的装备</p>
       <p class="empty__d">换个关键词，或者清除筛选。</p>
-      <button type="button" class="btn btn-ghost" data-clear="gear">清除筛选</button>
     </div>
+    <ul class="col-list" id="gear-notes"></ul>
+
+    <h3 class="sub-h" id="erin-gear">艾琳打造的武器<span class="sub-h__n">1 坚钢石 = 1 把，共 8 把 · 第 5 章支线「炼意者」→ 第 6 章起在飞空艇甲板打造</span></h3>
+    <div id="erin-host"></div>
+
+    <h3 class="sub-h" id="adamantite">坚钢石 8 处</h3>
+    <ul class="col-list" id="adamantite-host"></ul>
+
+    <h3 class="sub-h" id="twelve">十二武具<span class="sub-h__n">12 件，每件三形态：古老武具 → 试炼 Lv50 → 极致试炼 Lv75 觉醒为「改」</span></h3>
+    <div class="section__sub" id="twelve-intro"></div>
+    <div id="twelve-host"></div>
+
+    <details class="fold" id="other-items">
+      <summary class="spoil__sum"><span class="tag">其他</span><span class="spoil__t">资料里提到的其他道具与防具（卷轴、初始装备等）</span><svg class="ico spoil__chev" aria-hidden="true"><use href="#i-chevron"/></svg></summary>
+      <div class="spoil__body">
+        <div class="table-wrap">
+          <table class="table" id="misc-items-table">
+            <caption class="sr-only">其他道具与防具</caption>
+            <thead>
+              <tr>
+                <th scope="col">名称</th>
+                <th scope="col">种类</th>
+                <th scope="col">类型</th>
+                <th scope="col">出处</th>
+                <th scope="col">效果 / 备注</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+        <p class="table-hint">左右滑动查看完整表格</p>
+      </div>
+    </details>
+  </section>
+
+  <section class="tpanel" role="tabpanel" id="tab-acc" aria-labelledby="tabbtn-acc" hidden>
+    <header class="tpanel__head">
+      <h2 class="tpanel__title">推荐饰品</h2>
+      <p class="tpanel__count">显示 <b data-acc-count>78</b> / <span data-acc-total>78</span> 件 · 10 类用途</p>
+    </header>
+    <p class="tpanel__note">按用途分组，来自 research/10 §三。搜索可匹配饰品名、效果、获得方式与用途；同一个饰品可能只归在它最常被提到的用途下。</p>
+    <div class="controls controls--wrap" role="search" aria-label="饰品筛选">
+      <div class="field field--grow">
+        <label class="sr-only" for="ac-q">搜索饰品</label>
+        <svg class="ico field__ico" aria-hidden="true"><use href="#i-search"/></svg>
+        <input id="ac-q" type="search" placeholder="搜索饰品名、效果或获得方式（如 缎带、破防、竞技场）…" autocomplete="off">
+      </div>
+      <div class="select">
+        <label for="ac-use">用途</label>
+        <select id="ac-use"><option value="">全部用途</option></select>
+      </div>
+      <p class="controls__count" aria-live="polite">显示 <b data-acc-count>78</b> / <span data-acc-total>78</span> 件</p>
+      <button type="button" class="btn btn-text" id="ac-clear" hidden>清除筛选</button>
+    </div>
+    <div id="acc-table-host"></div>
+    <div class="empty" id="ac-empty" hidden>
+      <p class="empty__t">没有匹配的饰品</p>
+      <p class="empty__d">换个关键词，或者清除筛选再看全部。</p>
+    </div>
+    <ul class="col-list" id="acc-notes"></ul>
+  </section>
+
+  <section class="tpanel" role="tabpanel" id="tab-limit" aria-labelledby="tabbtn-limit" hidden>
+    <header class="tpanel__head">
+      <h2 class="tpanel__title">极限技</h2>
+      <p class="tpanel__count">8 位英雄 × Lv1（100%）/ Lv2（200%）</p>
+    </header>
+    <p class="tpanel__note">让敌人破防时槽 +25%，全面破防 +50%；受击也蓄槽。学会 Lv2 的英雄槽变 2 条、最多 200%，可攒满放 Lv2 或用 100% 放 Lv1。学会等级与槽规则见下方。</p>
+    <ul class="col-list" id="limit-rules"></ul>
+    <div id="limit-table-host"></div>
   </section>
 
   <section class="tpanel" role="tabpanel" id="tab-material" aria-labelledby="tabbtn-material" hidden>
@@ -181,7 +245,7 @@
       <h2 class="tpanel__title">素材</h2>
       <p class="tpanel__count">魔石、坚钢石与收集品</p>
     </header>
-    <p class="tpanel__note">魔石的逐章来源在 <a href="checklist.html#tab-magicite">收集清单 · 魔石来源</a>；石板碎片的地点在 <a href="checklist.html#tab-slate">收集清单 · 石板碎片</a>。</p>
+    <p class="tpanel__note">魔石的逐章来源在 <a href="checklist.html#tab-magicite">收集清单 · 魔石来源</a>；石板碎片的地点在 <a href="checklist.html#tab-slate">收集清单 · 石板碎片</a>；8 个坚钢石的位置见「武器与防具」页签。</p>
     <div class="table-wrap">
       <table class="table" id="material-table">
         <caption class="sr-only">素材一览</caption>
@@ -203,10 +267,10 @@
   <section class="tpanel" role="tabpanel" id="tab-ability" aria-labelledby="tabbtn-ability" hidden>
     <header class="tpanel__head">
       <h2 class="tpanel__title">能力</h2>
-      <p class="tpanel__count">显示 <b data-a-count>18</b> 条</p>
+      <p class="tpanel__count">显示 <b data-a-count>54</b> / <span data-a-total>54</span> 条</p>
     </header>
-    <p class="tpanel__note">极限技、共鸣、幻兽招式与资料里提到过的技能。能力共 561 项，完整索引待采集。</p>
-    <div class="controls" role="search" aria-label="能力筛选">
+    <p class="tpanel__note">极限技 16（8 位英雄 × Lv1 / Lv2）、共鸣 26（每具幻兵 1 招）、幻兽招式 9、其他 3。幻兵觉醒学会的能力与 MR 能力见 <a href="visions.html#awake">幻兵图鉴</a>；能力共 561 项，完整索引待采集。</p>
+    <div class="controls controls--wrap" role="search" aria-label="能力筛选">
       <div class="field field--grow">
         <label class="sr-only" for="a-q">搜索能力</label>
         <svg class="ico field__ico" aria-hidden="true"><use href="#i-search"/></svg>
@@ -216,25 +280,10 @@
         <label for="a-kind">类别</label>
         <select id="a-kind"><option value="">全部类别</option></select>
       </div>
+      <p class="controls__count" aria-live="polite">显示 <b data-a-count>54</b> / <span data-a-total>54</span> 条</p>
       <button type="button" class="btn btn-text" id="a-clear" hidden>清除筛选</button>
     </div>
-    <div class="table-wrap">
-      <table class="table" id="ability-table">
-        <caption class="sr-only">能力示例表，可排序</caption>
-        <thead>
-          <tr>
-            <th scope="col" data-key="name" aria-sort="none"><button type="button" class="th-sort">名称<svg class="ico ico--sm th-sort__u" aria-hidden="true"><use href="#i-sort-up"/></svg><svg class="ico ico--sm th-sort__d" aria-hidden="true"><use href="#i-sort-down"/></svg></button></th>
-            <th scope="col" data-key="kind" aria-sort="none"><button type="button" class="th-sort">类别<svg class="ico ico--sm th-sort__u" aria-hidden="true"><use href="#i-sort-up"/></svg><svg class="ico ico--sm th-sort__d" aria-hidden="true"><use href="#i-sort-down"/></svg></button></th>
-            <th scope="col">所属</th>
-            <th scope="col">习得</th>
-            <th scope="col">属性</th>
-            <th scope="col">效果</th>
-          </tr>
-        </thead>
-        <tbody></tbody>
-      </table>
-    </div>
-    <p class="table-hint">左右滑动查看完整表格</p>
+    <div id="ability-table-host"></div>
     <div class="empty" id="a-empty" hidden>
       <p class="empty__t">没有匹配的能力</p>
       <p class="empty__d">换个关键词，或者清除筛选。</p>
@@ -250,10 +299,12 @@
       <section class="footer__src" aria-labelledby="src-title">
         <h2 class="footer__title" id="src-title">资料来源</h2>
         <ul class="src-list">
-          <li><a href="https://juyev.com/zh/games/ffrs/" target="_blank" rel="noopener noreferrer">juyev 资料库（BOSS 99、装备 112、怪物 320、幻影 26、召唤兽 9）<svg class="ico ico--sm" aria-hidden="true"><use href="#i-external"/></svg><span class="sr-only">（新窗口打开）</span></a></li>
+          <li><a href="https://ffresonance.wiki/zh-hans/guides/" target="_blank" rel="noopener noreferrer">ffresonance.wiki 攻略索引<svg class="ico ico--sm" aria-hidden="true"><use href="#i-external"/></svg><span class="sr-only">（新窗口打开）</span></a></li>
           <li><a href="https://ffresonance.wiki/zh-hans/database/" target="_blank" rel="noopener noreferrer">ffresonance.wiki 资料库<svg class="ico ico--sm" aria-hidden="true"><use href="#i-external"/></svg><span class="sr-only">（新窗口打开）</span></a></li>
+          <li><a href="https://juyev.com/zh/games/ffrs/" target="_blank" rel="noopener noreferrer">juyev 资料库（BOSS 99、装备 112、怪物 320、幻影 26、召唤兽 9）<svg class="ico ico--sm" aria-hidden="true"><use href="#i-external"/></svg><span class="sr-only">（新窗口打开）</span></a></li>
           <li><a href="https://game8.jp/ffrs" target="_blank" rel="noopener noreferrer">game8.jp（日文最全、更新最勤；最强榜 / 石板 / 魔石 / アダマンタイト / 古びた装備）<svg class="ico ico--sm" aria-hidden="true"><use href="#i-external"/></svg><span class="sr-only">（新窗口打开）</span></a></li>
           <li><a href="https://kamigame.jp/ffrs/index.html" target="_blank" rel="noopener noreferrer">神ゲー攻略 kamigame（地图系收集：光の祠、石板のカケラ、魔石、幻獣、アダマンタイト、隠された宝、洞窟；十二武具の間；コロシアム）<svg class="ico ico--sm" aria-hidden="true"><use href="#i-external"/></svg><span class="sr-only">（新窗口打开）</span></a></li>
+          <li><a href="https://appmedia.jp/ffrs" target="_blank" rel="noopener noreferrer">AppMedia（流程图、选择枝差异、十二武具の間、コロシアム、盗む、MR / 升级 / 金策）<svg class="ico ico--sm" aria-hidden="true"><use href="#i-external"/></svg><span class="sr-only">（新窗口打开）</span></a></li>
         </ul>
       </section>
       <div class="footer__meta">

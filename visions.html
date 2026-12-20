@@ -5,7 +5,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>幻兵图鉴 · 共鸣攻略手记</title>
-<meta name="description" content="《最终幻想：共鸣》26 具幻兵：职能、获取方式、所在祠堂或支线、共鸣技与觉醒素材。">
+<meta name="description" content="《最终幻想：共鸣》26 具幻兵完整表：原作、职能、初始属性、共鸣、获取、觉醒 1–3、大师能力 AP；六职能定义与分布、初始属性分布、各职能推荐、每位英雄推荐幻兵、MR 与 AP 要点。">
 <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2014%2013%22%3E%3Cpath%20fill%3D%22%2327437A%22%20d%3D%22M6%200h2v1h-2zM5%201h1v1h-1zM8%201h1v1h-1zM4%202h1v1h-1zM9%202h1v1h-1zM3%203h1v1h-1zM10%203h1v1h-1zM2%204h1v1h-1zM11%204h1v1h-1zM1%205h1v1h-1zM12%205h1v1h-1zM0%206h1v1h-1zM13%206h1v1h-1zM1%207h1v1h-1zM12%207h1v1h-1zM2%208h1v1h-1zM11%208h1v1h-1zM3%209h1v1h-1zM10%209h1v1h-1zM4%2010h1v1h-1zM9%2010h1v1h-1zM5%2011h1v1h-1zM8%2011h1v1h-1zM6%2012h2v1h-2z%22%2F%3E%3Cpath%20fill%3D%22%23D9FFFB%22%20d%3D%22M6%201h1v1h-1zM5%202h1v1h-1zM4%203h1v1h-1zM3%204h1v1h-1zM2%205h1v1h-1z%22%2F%3E%3Cpath%20fill%3D%22%2362E8E0%22%20d%3D%22M6%202h2v1h-2zM5%203h4v1h-4zM4%204h6v1h-6zM3%205h8v1h-8zM1%206h11v1h-11zM2%207h9v1h-9zM3%208h7v1h-7zM4%209h5v1h-5zM5%2010h3v1h-3zM6%2011h1v1h-1z%22%2F%3E%3Cpath%20fill%3D%22%232CB5B5%22%20d%3D%22M7%201h1v1h-1zM8%202h1v1h-1zM9%203h1v1h-1zM10%204h1v1h-1zM11%205h1v1h-1zM12%206h1v1h-1zM11%207h1v1h-1zM10%208h1v1h-1zM9%209h1v1h-1zM8%2010h1v1h-1zM7%2011h1v1h-1z%22%2F%3E%3Cpath%20fill%3D%22%23F3C969%22%20d%3D%22M12%200h1v1h-1zM11%201h3v1h-3zM12%202h1v1h-1z%22%2F%3E%3C%2Fsvg%3E">
 <script>try{var t=localStorage.getItem("ffrs-theme-v1");if(t==="light"||t==="dark"){document.documentElement.setAttribute("data-theme",t)}}catch(e){}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -17,11 +17,18 @@
 <script src="assets/data/gen/boss-groups.js" defer></script>
 <script src="assets/data/gen/bosses.js" defer></script>
 <script src="assets/data/gen/espers.js" defer></script>
+<script src="assets/data/gen/gear10.js" defer></script>
+<script src="assets/data/gen/heroes09.js" defer></script>
 <script src="assets/data/gen/images.js" defer></script>
+<script src="assets/data/gen/limits.js" defer></script>
 <script src="assets/data/gen/magicite.js" defer></script>
+<script src="assets/data/gen/quests11.js" defer></script>
+<script src="assets/data/gen/roles09.js" defer></script>
 <script src="assets/data/gen/slate.js" defer></script>
 <script src="assets/data/gen/steps.js" defer></script>
+<script src="assets/data/gen/trophies12.js" defer></script>
 <script src="assets/data/gen/urns.js" defer></script>
+<script src="assets/data/gen/visions09.js" defer></script>
 <script src="assets/data/items.js" defer></script>
 <script src="assets/data/meta.js" defer></script>
 <script src="assets/data/site.js" defer></script>
@@ -80,6 +87,8 @@
       <li><a class="nav__link" href="visions.html" aria-current="page">幻兵图鉴</a></li>
       <li><a class="nav__link" href="bosses.html">BOSS 与怪物</a></li>
       <li><a class="nav__link" href="equipment.html">装备与能力</a></li>
+      <li><a class="nav__link" href="quests.html">支线任务</a></li>
+      <li><a class="nav__link" href="endgame.html">通关与奖杯</a></li>
       <li><a class="nav__link" href="library.html">资料库</a></li>
     </ul></div>
   </div>
@@ -108,40 +117,64 @@
   <main id="main" class="main" tabindex="-1">
   <noscript><p class="notice" role="note">这本手记的导航搜索、时间线、首领卡、图鉴与清单由 JavaScript 渲染，请启用 JavaScript 后再打开。</p></noscript>
 <!--/ffrs:shell-->
-  <div class="wrap">
+<div class="wrap">
 <header class="page-head">
   <nav class="crumbs" aria-label="面包屑">
     <ol>
       <li><a href="index.html">首页</a></li>
       <li>图鉴与资料</li>
-      <li><a href="visions.html" aria-current="page">幻兵图鉴</a></li>
+      <li aria-current="page">幻兵图鉴</li>
     </ol>
   </nav>
   <p class="eyebrow">VISIONS · 26</p>
   <h1 class="page-head__title">幻兵图鉴</h1>
   <p class="page-head__alias">Vision / ビジョン</p>
-  <p class="page-head__lead">历代英雄意志的结晶。每名角色装备 1 具，全部不会错过，通关后也可以补齐。萨菲罗斯要在漩涡洞窟打倒（<a href="bosses.html#b-sephiroth">Lv45</a>）。</p>
+  <p class="page-head__lead">26 具幻兵：职能、原作、初始属性、共鸣与觉醒 1–3 全表。每名角色装备 1 具，全部不会错过，通关后也可以补齐。光与暗最稀缺——初始只有 4 具和 3 具。</p>
   <ul class="page-head__meta">
     <li class="chip"><span class="dot" aria-hidden="true"></span>光之祠堂 16</li>
     <li class="chip"><span class="dot" aria-hidden="true"></span>剧情加入 2</li>
     <li class="chip"><span class="dot" aria-hidden="true"></span>支线报酬 7</li>
     <li class="chip"><span class="dot" aria-hidden="true"></span>战斗获得 1</li>
-    <li class="chip chip--gold"><span class="dot dot--gold" aria-hidden="true"></span>26 具全收录</li>
-    <li class="chip chip--planned"><span class="dot" aria-hidden="true"></span>共鸣技 2 / 26 已核实</li>
+    <li class="chip chip--gold"><span class="dot dot--gold" aria-hidden="true"></span>26 具 · 共鸣与觉醒已入库</li>
   </ul>
 </header>
 
+<section class="section" id="roles" aria-labelledby="roles-title">
+  <div class="section__head">
+    <h2 id="roles-title"><svg class="dia" viewBox="0 0 7 7" aria-hidden="true" focusable="false"><use href="#px-diamond"/></svg>六职能：定义、分布与推荐</h2>
+    <p class="section__sub">定义取自游戏内职能课程原文；媒体的译法只作别名。支援者只有尼科尔，没有支援者幻兵。</p>
+  </div>
+  <div id="role-rows"></div>
+  <ul class="col-list" id="role-notes"></ul>
+</section>
+
+<section class="section" id="attrs" aria-labelledby="attrs-title">
+  <div class="section__head">
+    <h2 id="attrs-title"><svg class="dia" viewBox="0 0 7 7" aria-hidden="true" focusable="false"><use href="#px-diamond"/></svg>初始属性分布</h2>
+    <p class="section__sub">装备瞬间就能用的属性（觉醒还能再学）。属性分布表与 26 具总表逐项核对过，对不上的已标待核。</p>
+  </div>
+  <div class="attr-grid" id="attr-dist"></div>
+  <p class="notice notice--warn" id="attr-note" role="note" hidden><svg class="ico ico--sm" aria-hidden="true"><use href="#i-info"/></svg><span></span></p>
+</section>
+
 <section class="section" id="visions" aria-labelledby="visions-title">
-  <h2 class="sr-only" id="visions-title">全部幻兵</h2>
-  <div class="controls controls--wrap" id="vision-controls" role="search" aria-label="幻兵筛选">
+  <div class="section__head">
+    <h2 id="visions-title"><svg class="dia" viewBox="0 0 7 7" aria-hidden="true" focusable="false"><use href="#px-diamond"/></svg>26 具幻兵</h2>
+    <p class="section__sub">卡片点开「觉醒 1–3 与大师能力」看三阶能力与 MR9 大师能力 AP。可按职能、初始属性、获取方式筛选，也可按职能 / 属性 / AP 排序。</p>
+  </div>
+  <div class="controls controls--wrap" role="search" aria-label="幻兵筛选">
     <div class="field field--grow">
       <label class="sr-only" for="v-q">搜索幻兵</label>
       <svg class="ico field__ico" aria-hidden="true"><use href="#i-search"/></svg>
-      <input id="v-q" type="search" placeholder="搜索幻兵名、英文名或职能…" autocomplete="off">
+      <input id="v-q" type="search" placeholder="搜索幻兵名、英文名、原作或共鸣…" autocomplete="off">
     </div>
     <div class="select">
       <label for="v-role">职能</label>
       <select id="v-role"><option value="">全部职能</option></select>
+    </div>
+    <div class="select">
+      <label for="v-attr">初始属性</label>
+      <select id="v-attr"><option value="">全部属性</option></select>
     </div>
     <div class="select">
       <label for="v-method">获取方式</label>
@@ -155,14 +188,16 @@
     </div>
     <div class="select">
       <label for="v-chapter">章节</label>
-      <select id="v-chapter">
-        <option value="">全部章节</option>
-        <option value="1">第 1 章</option>
-        <option value="2">第 2 章</option>
-        <option value="3">第 3 章</option>
-        <option value="4">第 4 章</option>
-        <option value="5">第 5 章</option>
-        <option value="7">第 7 章</option>
+      <select id="v-chapter"><option value="">全部章节</option></select>
+    </div>
+    <div class="select">
+      <label for="v-sort">排序</label>
+      <select id="v-sort">
+        <option value="">默认（获取顺序）</option>
+        <option value="role">按职能</option>
+        <option value="attr">按初始属性</option>
+        <option value="ap">大师 AP 低 → 高</option>
+        <option value="ap-desc">大师 AP 高 → 低</option>
       </select>
     </div>
     <div class="view-switch" role="group" aria-label="切换视图">
@@ -173,25 +208,9 @@
     <button type="button" class="btn btn-text" id="v-clear" hidden>清除筛选</button>
   </div>
 
-  <div class="vision-grid" id="vision-grid" role="list" aria-label="幻兵卡片"></div>
+  <div class="vision-grid" id="vision-grid"></div>
 
-  <div class="table-wrap" id="vision-table-wrap" hidden>
-    <table class="table table--visions" id="vision-table">
-      <caption class="sr-only">幻兵一览表，可排序</caption>
-      <thead>
-        <tr>
-          <th scope="col" data-key="name" aria-sort="none"><button type="button" class="th-sort">幻兵<svg class="ico ico--sm th-sort__u" aria-hidden="true"><use href="#i-sort-up"/></svg><svg class="ico ico--sm th-sort__d" aria-hidden="true"><use href="#i-sort-down"/></svg></button></th>
-          <th scope="col" data-key="role" aria-sort="none"><button type="button" class="th-sort">职能<svg class="ico ico--sm th-sort__u" aria-hidden="true"><use href="#i-sort-up"/></svg><svg class="ico ico--sm th-sort__d" aria-hidden="true"><use href="#i-sort-down"/></svg></button></th>
-          <th scope="col" data-key="method" aria-sort="none"><button type="button" class="th-sort">获取方式<svg class="ico ico--sm th-sort__u" aria-hidden="true"><use href="#i-sort-up"/></svg><svg class="ico ico--sm th-sort__d" aria-hidden="true"><use href="#i-sort-down"/></svg></button></th>
-          <th scope="col" data-key="chapter" aria-sort="none"><button type="button" class="th-sort">章节<svg class="ico ico--sm th-sort__u" aria-hidden="true"><use href="#i-sort-up"/></svg><svg class="ico ico--sm th-sort__d" aria-hidden="true"><use href="#i-sort-down"/></svg></button></th>
-          <th scope="col" data-key="place" aria-sort="none"><button type="button" class="th-sort">地点 / 祠堂 / 支线<svg class="ico ico--sm th-sort__u" aria-hidden="true"><use href="#i-sort-up"/></svg><svg class="ico ico--sm th-sort__d" aria-hidden="true"><use href="#i-sort-down"/></svg></button></th>
-          <th scope="col" data-key="reso" aria-sort="none"><button type="button" class="th-sort">共鸣技<svg class="ico ico--sm th-sort__u" aria-hidden="true"><use href="#i-sort-up"/></svg><svg class="ico ico--sm th-sort__d" aria-hidden="true"><use href="#i-sort-down"/></svg></button></th>
-          <th scope="col">觉醒素材</th>
-        </tr>
-      </thead>
-      <tbody></tbody>
-    </table>
-  </div>
+  <div class="table-wrap" id="vision-table-wrap" hidden></div>
   <p class="table-hint" data-table-hint hidden>左右滑动查看完整表格</p>
 
   <div class="empty" id="v-empty" hidden>
@@ -201,10 +220,55 @@
   </div>
 </section>
 
-<div class="notice notice--after" role="note">
-  <svg class="ico ico--sm" aria-hidden="true"><use href="#i-info"/></svg>
-  <p>职能译名以游戏内为准（待核）。共鸣技与觉醒数量待采集，目前只标已核实的克劳德「凌空破 (Climhazzard)」与光之战士「水晶勇者」，其余显示「待采集」。觉醒素材魔石的逐章来源在 <a href="checklist.html#tab-magicite">收集清单 · 魔石来源</a>。</p>
-</div>
+<section class="section" id="awake" aria-labelledby="awake-title">
+  <div class="section__head">
+    <h2 id="awake-title"><svg class="dia" viewBox="0 0 7 7" aria-hidden="true" focusable="false"><use href="#px-diamond"/></svg>觉醒全表（觉醒 1–3）</h2>
+    <p class="section__sub" id="awake-pattern">觉醒 1 用魔石碎片，觉醒 2 用魔石，觉醒 3 用魔石结晶。</p>
+  </div>
+  <div class="controls controls--wrap" role="search" aria-label="觉醒表筛选">
+    <div class="field field--grow">
+      <label class="sr-only" for="aw-q">搜索幻兵或能力</label>
+      <svg class="ico field__ico" aria-hidden="true"><use href="#i-search"/></svg>
+      <input id="aw-q" type="search" placeholder="搜索幻兵或能力名（如 究极、破防、救疗）…" autocomplete="off">
+    </div>
+    <p class="controls__count" aria-live="polite">显示 <b data-aw-count>26</b> / 26 具</p>
+    <button type="button" class="btn btn-text" id="aw-clear" hidden>清除筛选</button>
+  </div>
+  <div id="awake-table-host"></div>
+  <div class="empty" id="aw-empty" hidden>
+    <p class="empty__t">没有匹配的幻兵或能力</p>
+    <p class="empty__d">换个关键词，或者清除筛选再看 26 具。</p>
+  </div>
+  <h3 class="sub-h" id="awake-advice-title">觉醒推荐（编辑部观点）<span class="sub-h__n">research/09 的整理意见，供参考</span></h3>
+  <ol class="route-tips" id="awake-advice"></ol>
+</section>
+
+<section class="section" id="mr" aria-labelledby="mr-title">
+  <div class="section__head">
+    <h2 id="mr-title"><svg class="dia" viewBox="0 0 7 7" aria-hidden="true" focusable="false"><use href="#px-diamond"/></svg>精通等级（MR）与大师能力 AP</h2>
+    <p class="section__sub">带幻兵战斗得 MRP（精通点数）。MR 每阶教能力；MR9 的大师能力把 5 个 MR 能力并进 1 个栏位，比逐个装备省 20–50 AP。</p>
+  </div>
+  <ul class="col-list" id="mr-rules"></ul>
+  <div class="mr-grid">
+    <article class="panel col-card">
+      <h3 class="col-card__title">大师能力消耗 AP（MR9）</h3>
+      <div id="mr-ap"></div>
+    </article>
+    <article class="panel col-card">
+      <h3 class="col-card__title">关键 MR 能力（按作用）</h3>
+      <div id="mr-groups"></div>
+    </article>
+  </div>
+</section>
+
+<section class="section" id="hero-recommend" aria-labelledby="hero-recs-title">
+  <div class="section__head">
+    <h2 id="hero-recs-title"><svg class="dia" viewBox="0 0 7 7" aria-hidden="true" focusable="false"><use href="#px-diamond"/></svg>每位英雄推荐幻兵</h2>
+    <p class="section__sub">补职能 + 补英雄自身打不出的属性，按共鸣破防值降序；括号外的属性是这具幻兵能补的属性。</p>
+  </div>
+  <div id="hero-recs"></div>
+  <p class="notice" role="note"><svg class="ico ico--sm" aria-hidden="true"><use href="#i-info"/></svg><p id="hero-recs-note"></p></p>
+</section>
 
 <section class="section" id="notes" aria-labelledby="notes-title">
   <div class="section__head">
@@ -215,8 +279,7 @@
     <figure class="shot" data-slot="visions-cloud-scene" data-slot-static data-type="游戏截图位" data-size="16:9 · 960×540" data-cap="历代主角以幻兵登场：克劳德" data-alt="过场：克劳德的特写，身前是带电流的护手"></figure>
   </div>
 </section>
-  </div>
-  
+</div>
 <!--ffrs:close-->
 </main>
   <footer class="footer">
@@ -224,8 +287,8 @@
       <section class="footer__src" aria-labelledby="src-title">
         <h2 class="footer__title" id="src-title">资料来源</h2>
         <ul class="src-list">
+          <li><a href="https://ffresonance.wiki/zh-hans/guides/" target="_blank" rel="noopener noreferrer">ffresonance.wiki 攻略索引<svg class="ico ico--sm" aria-hidden="true"><use href="#i-external"/></svg><span class="sr-only">（新窗口打开）</span></a></li>
           <li><a href="https://ffresonance.wiki/zh-hans/guides/ff-resonance-all-visions-locations/" target="_blank" rel="noopener noreferrer">ffresonance.wiki 幻兵 26 具位置<svg class="ico ico--sm" aria-hidden="true"><use href="#i-external"/></svg><span class="sr-only">（新窗口打开）</span></a></li>
-          <li><a href="https://indietome.com/zh-cn/games/final-fantasy-resonance/section-03/" target="_blank" rel="noopener noreferrer">IndieTome 角色成长表<svg class="ico ico--sm" aria-hidden="true"><use href="#i-external"/></svg><span class="sr-only">（新窗口打开）</span></a></li>
           <li><a href="https://questnotes.app/ff-resonance/visions/" target="_blank" rel="noopener noreferrer">questnotes 幻兵页<svg class="ico ico--sm" aria-hidden="true"><use href="#i-external"/></svg><span class="sr-only">（新窗口打开）</span></a></li>
           <li><a href="https://gl.ali213.net/html/2026-10/1818297.html" target="_blank" rel="noopener noreferrer">游侠 幻兵全收集<svg class="ico ico--sm" aria-hidden="true"><use href="#i-external"/></svg><span class="sr-only">（新窗口打开）</span></a></li>
           <li><a href="https://www.3dmgame.com/gl/3991931.html" target="_blank" rel="noopener noreferrer">3DM 幻兵祠堂位置<svg class="ico ico--sm" aria-hidden="true"><use href="#i-external"/></svg><span class="sr-only">（新窗口打开）</span></a></li>

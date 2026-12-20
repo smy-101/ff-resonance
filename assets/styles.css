@@ -2606,3 +2606,137 @@ a.tag--hint:hover { border-color: var(--cyan); color: var(--cyan); }
 
 /* 透明底的图（立绘、标志）：不要底色，直接衬在页面上 */
 .ph--img.ph--alpha { background: none; }
+
+/* ---------------------------------------------------------------------
+   18. 第三轮新增组件（research/09–12）：职能定义表、属性分布、觉醒表、
+       MR / AP、推荐饰品、支线任务、奖杯与通关
+   --------------------------------------------------------------------- */
+/* 职能卡（战斗页）：定义 + 媒体译法 + 分布 + 推荐 */
+.role-card__alias small { display: inline-block; margin-left: 6px; }
+.role-card__duty { padding-top: 10px; border-top: 1px solid var(--line); }
+.role-card__eg b { color: var(--text); }
+.role-card__rec { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 2px 8px; align-items: baseline; margin: 0; padding: 10px 12px; border-radius: var(--r); background: var(--gold-soft); font-size: 14px; line-height: 1.6; color: var(--text-2); }
+.role-card__rec .tag { grid-row: 1; }
+.role-card__rec b { color: var(--text); }
+.role-card__rec span:last-child { grid-column: 1 / -1; }
+
+/* 幻兵页：职能表 / 属性分布 / 卡片加字段 / 觉醒 / MR */
+.table--roles td { vertical-align: top; }
+.table--roles td:first-child { white-space: nowrap; }
+.role-name { font: 700 16px/1.3 var(--font-display); color: var(--text); }
+.table--roles td small { min-width: 150px; }
+#role-notes { margin-top: 14px; }
+.attr-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
+.attr-card { padding: 12px 14px; border: 1px solid var(--line); border-radius: var(--r); background: var(--surface); box-shadow: var(--shadow); }
+.attr-card.is-tbd-box { border-style: dashed; border-color: var(--line-strong); }
+.attr-card__h { display: flex; align-items: baseline; gap: 8px; margin: 0 0 6px; font-size: 14px; color: var(--text-2); }
+.attr-card__h .attr-chip { height: 24px; }
+.attr-card__n { font: 700 22px/1 var(--font-display); color: var(--text); font-variant-numeric: tabular-nums; }
+.attr-card__names { margin: 0; font-size: 13px; line-height: 1.55; color: var(--text-2); }
+.notice--warn { margin-top: 14px; border-left-color: var(--gold); background: var(--gold-soft); }
+.notice--warn .ico { color: var(--gold); }
+.notice--warn[hidden] { display: none; }
+.tag--origin { border-style: dashed; color: var(--text-2); background: transparent; font-weight: 500; }
+.vision-card__attr { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; margin: 0; font-size: 14px; line-height: 1.5; color: var(--text); }
+.vision-card__attr .attr-note { flex-basis: 100%; font-size: 12px; line-height: 1.45; }
+.vision-card__reso b { color: var(--text); }
+.fold--mini { margin: 2px 0 0; box-shadow: none; }
+.fold__sum { display: flex; align-items: center; gap: 8px; min-height: 36px; padding: 6px 10px; cursor: pointer; list-style: none; font: 700 13px/1.4 var(--font-body); color: var(--text-2); }
+.fold__sum::-webkit-details-marker { display: none; }
+.fold__sum::before { content: ""; flex: none; width: 6px; height: 6px; background: var(--gold); transform: rotate(45deg); transition: transform .18s ease-out; }
+.fold[open] > .fold__sum::before { transform: rotate(0deg); }
+.fold__sum:hover { color: var(--text); }
+.fold__n { margin-left: auto; font: 500 12px/1.4 var(--font-body); color: var(--muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.fold[open] > .fold__sum { border-bottom: 1px solid var(--line); }
+.fold__body { display: grid; gap: 6px; padding: 8px 10px 12px; }
+.fold--mini .fold__sum { padding: 6px 8px; border: 1px solid var(--line); border-radius: var(--r); background: var(--surface-2); }
+.fold--mini[open] .fold__sum { border-bottom-left-radius: 0; border-bottom-right-radius: 0; }
+.fold--mini .fold__body { border: 1px solid var(--line); border-top: 0; border-radius: 0 0 var(--r) var(--r); background: var(--surface); }
+.awake-p { display: grid; grid-template-columns: auto auto minmax(0, 1fr); gap: 2px 8px; align-items: baseline; margin: 0; font-size: 13px; line-height: 1.55; color: var(--text-2); }
+.awake-p b { color: var(--text); white-space: nowrap; }
+.awake-p small { font: 400 11px/1.4 var(--font-pixel); color: var(--muted); white-space: nowrap; }
+.awake-p--master { padding-top: 6px; border-top: 1px dashed var(--line); }
+.table--awake, .table--visions09, .table--herorecs, .table--bestgear { min-width: 900px; }
+.table--awake thead th:first-child, .table--visions09 thead th:first-child, .table--herorecs thead th:first-child, .table--bestgear thead th:first-child { position: sticky; left: 0; z-index: 1; }
+.table--awake tbody td:first-child, .table--visions09 tbody td:first-child, .table--herorecs tbody td:first-child, .table--bestgear tbody td:first-child { position: sticky; left: 0; background: var(--surface); }
+.table--awake tbody tr:hover td:first-child, .table--visions09 tbody tr:hover td:first-child, .table--herorecs tbody tr:hover td:first-child, .table--bestgear tbody tr:hover td:first-child { background: var(--surface-2); }
+.table--awake td { font-size: 13px; }
+.table--awake td:first-child { white-space: nowrap; }
+.mr-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); gap: 20px; align-items: start; margin-top: 16px; }
+.mr-grid .col-card__title { margin-bottom: 6px; }
+.chips-inline { display: flex; flex-wrap: wrap; gap: 2px 4px; }
+.chips-inline a, .rec-list a { color: var(--cyan); }
+.mr-group + .mr-group { margin-top: 10px; padding-top: 10px; border-top: 1px dashed var(--line); }
+.mr-group__h { margin: 0 0 4px; font: 700 13px/1.4 var(--font-body); color: var(--gold); letter-spacing: .03em; }
+.mr-group .col-list li { font-size: 13px; }
+.rec-list { display: inline-flex; flex-wrap: wrap; gap: 4px 6px; }
+.rec-item { display: inline-flex; align-items: center; gap: 4px; padding: 2px 6px 2px 4px; border: 1px solid var(--line); border-radius: var(--r); background: var(--surface-2); text-decoration: none; white-space: nowrap; }
+.rec-item b { color: var(--text); font-weight: 700; }
+.rec-item .attr-chip { height: 20px; padding: 0 5px 0 3px; font-size: 11px; }
+.rec-item small { color: var(--muted); font-size: 12px; }
+.rec-item:hover { border-color: var(--cyan); }
+.route-tips { display: grid; gap: 8px; margin: 0; padding-left: 1.4em; font-size: 14px; line-height: 1.7; color: var(--text-2); max-width: 80ch; }
+.route-tips li::marker { color: var(--gold); font-weight: 700; }
+#awake-advice { margin-top: 8px; }
+
+/* 角色页新行 */
+.char-card__limit-h { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 6px; }
+.char-card__limit-h .lv { font: 700 11px/1 var(--font-pixel); color: var(--gold); font-style: normal; }
+.char-card__limit-h .attr-chip { height: 20px; padding: 0 5px 0 3px; font-size: 11px; }
+.char-card__limit .desc { color: var(--text-2); font-size: 13px; line-height: 1.55; }
+.char-card__limit-h .tag { height: 20px; }
+.char-card__recs { display: flex; flex-wrap: wrap; gap: 4px 6px; }
+.char-card__weapon small, .char-card__rows dd small { display: block; font-size: 12px; line-height: 1.45; color: var(--muted); }
+
+/* 装备页 */
+.armor-lines { display: grid; gap: 2px; }
+.armor-line b { color: var(--text); }
+.num-strong { color: var(--text); }
+.limit-cell { display: grid; gap: 3px; }
+.limit-cell__h { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 6px; margin: 0; font-size: 14px; }
+.limit-cell__h b { color: var(--text); }
+.limit-cell__h .attr-chip { height: 22px; }
+.limit-cell__d { margin: 0; font-size: 13px; line-height: 1.55; color: var(--text-2); }
+.table--limits td { vertical-align: top; }
+.table--acc, .table--twelve, .table--erin, .table--bestgear, .table--roles { min-width: 760px; }
+.table--bestgear { min-width: 1040px; }
+.table--bestgear td { vertical-align: top; }
+.table--bestgear td:first-child { white-space: nowrap; }
+#twelve-intro p { margin: 0 0 8px; max-width: 78ch; font-size: 14px; line-height: 1.65; color: var(--text-2); }
+#twelve-intro p:last-child { margin-bottom: 0; }
+.sub-h .sub-h__n { font-weight: 500; }
+.tpanel > .sub-h { margin: 28px 0 10px; }
+.tpanel > .sub-h:first-of-type { margin-top: 8px; }
+#other-items { margin-top: 24px; }
+
+/* 支线任务页 / 通关与奖杯页 */
+.summary__ext a { display: flex; justify-content: space-between; align-items: center; gap: 12px; min-height: 40px; padding: 6px 12px; border: 1px dashed var(--line-strong); border-radius: var(--r); background: transparent; color: var(--text); font-size: 14px; line-height: 1.3; text-decoration: none; font-variant-numeric: tabular-nums; }
+.summary__ext a:hover { border-color: var(--cyan); color: var(--cyan); }
+.summary__ext a span:last-child { color: var(--text-2); }
+.summary__note + .summary__note { margin-top: 8px; }
+.quest-group { margin-top: 18px; }
+.quest { list-style: none; }
+.quest .ck__body { gap: 4px; }
+.quest .ck__name { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 6px; }
+.quest .ck__meta { row-gap: 3px; }
+.ck__meta .tag { max-width: 100%; white-space: normal; height: auto; min-height: 20px; padding: 2px 6px; line-height: 1.35; text-align: left; }
+.ach-wrap > .fold { margin-top: 0; margin-bottom: 4px; }
+.ach-wrap .fold .ck-list { margin-top: 4px; }
+.ach-wrap .ck-group { margin-top: 18px; }
+.is-hidden { display: none !important; }
+.table--trophies { min-width: 640px; }
+.table--trophies td:first-child { white-space: normal; }
+#trophy-hosts .sub-h:first-child { margin-top: 0; }
+.table--roles + .table-hint, .table-wrap + .table-hint { margin-top: 8px; }
+
+@media (max-width: 999.98px) {
+  .attr-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .mr-grid { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 639.98px) {
+  .attr-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  .attr-card { padding: 10px 10px; }
+  .attr-card__names { font-size: 12px; }
+  .role-card__rec { font-size: 13px; }
+  .limit-cell { gap: 2px; }
+}

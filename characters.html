@@ -5,7 +5,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>角色 · 共鸣攻略手记</title>
-<meta name="description" content="《最终幻想：共鸣》8 名可操作角色：职能、武器与属性、加入章节、极限技与推荐幻兵；魔人菲娜默认折叠。">
+<meta name="description" content="《最终幻想：共鸣》8 名可操作角色：职能、武器与攻击类型、自身属性、极限技 Lv1 / Lv2、推荐幻兵与最强武器；魔人菲娜默认折叠。">
 <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2014%2013%22%3E%3Cpath%20fill%3D%22%2327437A%22%20d%3D%22M6%200h2v1h-2zM5%201h1v1h-1zM8%201h1v1h-1zM4%202h1v1h-1zM9%202h1v1h-1zM3%203h1v1h-1zM10%203h1v1h-1zM2%204h1v1h-1zM11%204h1v1h-1zM1%205h1v1h-1zM12%205h1v1h-1zM0%206h1v1h-1zM13%206h1v1h-1zM1%207h1v1h-1zM12%207h1v1h-1zM2%208h1v1h-1zM11%208h1v1h-1zM3%209h1v1h-1zM10%209h1v1h-1zM4%2010h1v1h-1zM9%2010h1v1h-1zM5%2011h1v1h-1zM8%2011h1v1h-1zM6%2012h2v1h-2z%22%2F%3E%3Cpath%20fill%3D%22%23D9FFFB%22%20d%3D%22M6%201h1v1h-1zM5%202h1v1h-1zM4%203h1v1h-1zM3%204h1v1h-1zM2%205h1v1h-1z%22%2F%3E%3Cpath%20fill%3D%22%2362E8E0%22%20d%3D%22M6%202h2v1h-2zM5%203h4v1h-4zM4%204h6v1h-6zM3%205h8v1h-8zM1%206h11v1h-11zM2%207h9v1h-9zM3%208h7v1h-7zM4%209h5v1h-5zM5%2010h3v1h-3zM6%2011h1v1h-1z%22%2F%3E%3Cpath%20fill%3D%22%232CB5B5%22%20d%3D%22M7%201h1v1h-1zM8%202h1v1h-1zM9%203h1v1h-1zM10%204h1v1h-1zM11%205h1v1h-1zM12%206h1v1h-1zM11%207h1v1h-1zM10%208h1v1h-1zM9%209h1v1h-1zM8%2010h1v1h-1zM7%2011h1v1h-1z%22%2F%3E%3Cpath%20fill%3D%22%23F3C969%22%20d%3D%22M12%200h1v1h-1zM11%201h3v1h-3zM12%202h1v1h-1z%22%2F%3E%3C%2Fsvg%3E">
 <script>try{var t=localStorage.getItem("ffrs-theme-v1");if(t==="light"||t==="dark"){document.documentElement.setAttribute("data-theme",t)}}catch(e){}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -17,11 +17,18 @@
 <script src="assets/data/gen/boss-groups.js" defer></script>
 <script src="assets/data/gen/bosses.js" defer></script>
 <script src="assets/data/gen/espers.js" defer></script>
+<script src="assets/data/gen/gear10.js" defer></script>
+<script src="assets/data/gen/heroes09.js" defer></script>
 <script src="assets/data/gen/images.js" defer></script>
+<script src="assets/data/gen/limits.js" defer></script>
 <script src="assets/data/gen/magicite.js" defer></script>
+<script src="assets/data/gen/quests11.js" defer></script>
+<script src="assets/data/gen/roles09.js" defer></script>
 <script src="assets/data/gen/slate.js" defer></script>
 <script src="assets/data/gen/steps.js" defer></script>
+<script src="assets/data/gen/trophies12.js" defer></script>
 <script src="assets/data/gen/urns.js" defer></script>
+<script src="assets/data/gen/visions09.js" defer></script>
 <script src="assets/data/items.js" defer></script>
 <script src="assets/data/meta.js" defer></script>
 <script src="assets/data/site.js" defer></script>
@@ -80,6 +87,8 @@
       <li><a class="nav__link" href="visions.html">幻兵图鉴</a></li>
       <li><a class="nav__link" href="bosses.html">BOSS 与怪物</a></li>
       <li><a class="nav__link" href="equipment.html">装备与能力</a></li>
+      <li><a class="nav__link" href="quests.html">支线任务</a></li>
+      <li><a class="nav__link" href="endgame.html">通关与奖杯</a></li>
       <li><a class="nav__link" href="library.html">资料库</a></li>
     </ul></div>
   </div>
@@ -121,10 +130,11 @@
   <p class="eyebrow">CHARACTERS · 8</p>
   <h1 class="page-head__title">角色</h1>
   <p class="page-head__alias">8 名可操作角色</p>
-  <p class="page-head__lead">职能、武器与属性、加入章节、极限技与推荐幻兵。换幻兵就是换职能，所以「推荐幻兵」比角色本身的职能更值得先看。</p>
+  <p class="page-head__lead">职能、武器与攻击类型、自身属性、极限技 Lv1 / Lv2、推荐幻兵（补职能 + 补属性，按共鸣破防值）与最强武器。换幻兵就是换职能，所以「推荐幻兵」比角色本身的职能更值得先看。</p>
   <ul class="page-head__meta">
     <li class="chip"><span class="dot" aria-hidden="true"></span>8 名</li>
-    <li class="chip"><span class="dot" aria-hidden="true"></span>全部同伴解锁有成就</li>
+    <li class="chip"><span class="dot" aria-hidden="true"></span>极限技 Lv1 / Lv2 全表</li>
+    <li class="chip"><span class="dot" aria-hidden="true"></span>支援者仅尼科尔</li>
     <li class="chip chip--planned"><span class="dot" aria-hidden="true"></span>魔人菲娜默认折叠</li>
   </ul>
 </header>
@@ -134,7 +144,7 @@
 <section class="section" id="characters" aria-labelledby="chars-title">
   <div class="section__head">
     <h2 id="chars-title"><svg class="dia" viewBox="0 0 7 7" aria-hidden="true" focusable="false"><use href="#px-diamond"/></svg>全部角色</h2>
-    <p class="section__sub">按加入顺序排列。立绘位留给官网的角色立绘；日文名资料里只有魔人菲娜一个，其余待补。</p>
+    <p class="section__sub">按加入顺序排列。武器、攻击类型、自身属性、推荐幻兵与极限技来自 research/09、10；日文名资料里只有魔人菲娜一个，其余待补。</p>
   </div>
   <div class="char-grid" id="char-grid"></div>
   <details class="spoil spoil--char" id="char-spoiler">
@@ -149,25 +159,17 @@
 <section class="section" id="compare" aria-labelledby="compare-title">
   <div class="section__head">
     <h2 id="compare-title"><svg class="dia" viewBox="0 0 7 7" aria-hidden="true" focusable="false"><use href="#px-diamond"/></svg>对比表</h2>
-    <p class="section__sub">配队时快速比较职能、武器与推荐幻兵。表头可排序。</p>
+    <p class="section__sub">配队时比较职能、武器与攻击类型、极限技与推荐幻兵（推荐幻兵旁的标签是它能补的属性，小字是共鸣破防值）。表头可排序。</p>
   </div>
-  <div class="table-wrap">
-    <table class="table table--chars" id="char-table">
-      <caption class="sr-only">角色对比表，可排序</caption>
-      <thead>
-        <tr>
-          <th scope="col" data-key="name" aria-sort="none"><button type="button" class="th-sort">角色<svg class="ico ico--sm th-sort__u" aria-hidden="true"><use href="#i-sort-up"/></svg><svg class="ico ico--sm th-sort__d" aria-hidden="true"><use href="#i-sort-down"/></svg></button></th>
-          <th scope="col" data-key="role" aria-sort="none"><button type="button" class="th-sort">职能<svg class="ico ico--sm th-sort__u" aria-hidden="true"><use href="#i-sort-up"/></svg><svg class="ico ico--sm th-sort__d" aria-hidden="true"><use href="#i-sort-down"/></svg></button></th>
-          <th scope="col">武器 / 属性</th>
-          <th scope="col" data-key="join" aria-sort="none"><button type="button" class="th-sort">加入<svg class="ico ico--sm th-sort__u" aria-hidden="true"><use href="#i-sort-up"/></svg><svg class="ico ico--sm th-sort__d" aria-hidden="true"><use href="#i-sort-down"/></svg></button></th>
-          <th scope="col">极限技</th>
-          <th scope="col">推荐幻兵</th>
-        </tr>
-      </thead>
-      <tbody></tbody>
-    </table>
+  <div id="char-table-host"></div>
+</section>
+
+<section class="section" id="limit-rules" aria-labelledby="limit-rules-title">
+  <div class="section__head">
+    <h2 id="limit-rules-title"><svg class="dia" viewBox="0 0 7 7" aria-hidden="true" focusable="false"><use href="#px-diamond"/></svg>极限技槽规则</h2>
+    <p class="section__sub">8 位英雄各两招（Lv1 / Lv2），带属性、习得等级与破防值（research/10 §一）。</p>
   </div>
-  <p class="table-hint">左右滑动查看完整表格</p>
+  <ul class="col-list" id="limit-notes"></ul>
 </section>
 
 <section class="section" id="notes" aria-labelledby="char-notes-title">
@@ -186,8 +188,9 @@
         <ul class="src-list">
           <li><a href="https://www.jp.square-enix.com/FFRS/" target="_blank" rel="noopener noreferrer">SE 日本官网（系统、角色、截图最全）<svg class="ico ico--sm" aria-hidden="true"><use href="#i-external"/></svg><span class="sr-only">（新窗口打开）</span></a></li>
           <li><a href="https://www.playstation.com/zh-hans-hk/games/final-fantasy-resonance/" target="_blank" rel="noopener noreferrer">PlayStation 香港（简中商品说明，术语参考）<svg class="ico ico--sm" aria-hidden="true"><use href="#i-external"/></svg><span class="sr-only">（新窗口打开）</span></a></li>
-          <li><a href="https://indietome.com/zh-cn/games/final-fantasy-resonance/section-03/" target="_blank" rel="noopener noreferrer">IndieTome 角色成长表<svg class="ico ico--sm" aria-hidden="true"><use href="#i-external"/></svg><span class="sr-only">（新窗口打开）</span></a></li>
+          <li><a href="https://ffresonance.wiki/zh-hans/guides/" target="_blank" rel="noopener noreferrer">ffresonance.wiki 攻略索引<svg class="ico ico--sm" aria-hidden="true"><use href="#i-external"/></svg><span class="sr-only">（新窗口打开）</span></a></li>
           <li><a href="https://questnotes.app/ff-resonance/characters/" target="_blank" rel="noopener noreferrer">questnotes 角色页（版本更新勤）<svg class="ico ico--sm" aria-hidden="true"><use href="#i-external"/></svg><span class="sr-only">（新窗口打开）</span></a></li>
+          <li><a href="https://indietome.com/zh-cn/games/final-fantasy-resonance/section-03/" target="_blank" rel="noopener noreferrer">IndieTome 角色成长表<svg class="ico ico--sm" aria-hidden="true"><use href="#i-external"/></svg><span class="sr-only">（新窗口打开）</span></a></li>
           <li><a href="https://finalfantasyresonance.wiki/zh-CN/characters" target="_blank" rel="noopener noreferrer">finalfantasyresonance.wiki 角色<svg class="ico ico--sm" aria-hidden="true"><use href="#i-external"/></svg><span class="sr-only">（新窗口打开）</span></a></li>
         </ul>
       </section>

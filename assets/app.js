@@ -334,7 +334,7 @@
   /* ---------------------------------------------------------------------
      3. 搜索弹层（Ctrl / ⌘ + K）。索引由 pages.js 的 addIndexBuilder 补充。
      --------------------------------------------------------------------- */
-  var TYPE_PRIO = { '页面': 0, '目标': 1, '首领': 2, '幻兵': 3, '幻兽': 4, '角色': 5, '术语': 6 };
+  var TYPE_PRIO = { '页面': 0, '目标': 1, '首领': 2, '幻兵': 3, '幻兽': 4, '角色': 5, '术语': 6, '支线': 7, '奖杯': 8 };
   var SEARCH = { dialog: null, input: null, list: null, hint: null, index: null, results: [], active: 0, opener: null };
 
   function buildIndex() {
@@ -569,10 +569,14 @@
     });
     var vision = (D.visions || []).map(function (v) { return { key: 'vision-' + v.slug, n: v.name, vision: v }; });
     var esper = (D.espers || []).map(function (e) { return { key: 'esper-' + (e.id || e.slug), n: e.name, esper: e }; });
-    CK.groups = { slate: slate, vision: vision, esper: esper };
-    CK.total = slate.length + vision.length + esper.length;
+    /* 成就（research/12：40 个奖杯）计入收集总进度；支线（research/11：33 个）用同一个存储但单独算进度 */
+    var ach = (((D.trophies12 || {}).trophies) || []).map(function (t) { return { key: 'ach-' + t.id, n: t.name, ach: t }; });
+    var quest = (((D.quests11 || {}).quests) || []).map(function (q) { return { key: 'quest-' + q.n, n: q.name, quest: q }; });
+    CK.groups = { slate: slate, vision: vision, esper: esper, ach: ach, quest: quest };
+    CK.total = slate.length + vision.length + esper.length + ach.length;
+    CK.questTotal = quest.length;
     CK.keyGroup = {};
-    ['slate', 'vision', 'esper'].forEach(function (g) {
+    ['slate', 'vision', 'esper', 'ach', 'quest'].forEach(function (g) {
       CK.groups[g].forEach(function (it) { CK.keyGroup[it.key] = g; });
     });
   }
