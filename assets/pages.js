@@ -57,6 +57,7 @@
   var BOSS_CAT = {};
   (D.bossCats || []).forEach(function (c) { BOSS_CAT[c.id] = c; });
 
+  function stepCount(n) { return ((((D.goalLists || []).filter(function (g) { return g.n === Number(n); })[0] || {}).steps) || []).length; }
   function bossOfChapter(n) { return BOSSES.filter(function (b) { return b.cat === 'story' && b.chapter === Number(n); }); }
   function bossHref(b) {
     if (b.cat === 'story') return CHAPTER[b.chapter].page + '#b-' + b.id;
@@ -230,7 +231,7 @@
     var cid = 'b-' + b.id;
     var card = el('article', { class: 'boss-card corner', id: cid, 'aria-labelledby': cid + '-title' });
     card.appendChild(el('figure', { class: 'boss-card__fig' }, [
-      A.phEl({ type: '首领头图位', size: '16:9 · 800×450', label: b.name + '头图占位图，比例 16:9，尺寸 800×450' })
+      A.phEl({ key: 'boss-' + b.id, type: '首领头图位', size: '16:9 · 800×450', label: b.name + '（首领头图位，比例 16:9，尺寸 800×450）', alt: b.name })
     ]));
     var body = el('div', { class: 'boss-card__body' });
     var h3 = el('h3', { class: 'boss-card__name', id: cid + '-title' });
@@ -351,7 +352,7 @@
     var meta = [
       chip('推荐等级 ' + c.lv, null, true),
       chip(list.length + ' 场首领 / 关键战'),
-      chip(c.status === 'full' ? '目标时间线已整理' : '目标时间线 详情待补', c.status === 'full' ? 'chip--gold' : 'chip--planned')
+      chip('目标 ' + stepCount(c.n) + ' 步（游戏原文）', 'chip--gold')
     ].concat((c.regions || []).map(function (r) { return chip(r); }));
     var actions = [];
     var btn = el('button', { type: 'button', class: 'btn btn-ghost', 'data-set-current': String(c.n) }, [ico('i-flag', 'ico ico--sm'), el('span', { class: 'btn-label' }, ['设为当前章节'])]);
@@ -397,14 +398,14 @@
     if (!list) return;
     list.textContent = '';
     CHAPTERS.forEach(function (c) {
-      var item = el('li', { class: 'chapters__item' + (c.status === 'full' ? '' : ' is-planned') });
+      var item = el('li', { class: 'chapters__item' });
       var main = el('div', { class: 'chapters__main' });
       var title = el('p', { class: 'chapters__title' });
       var linkAttrs = { href: c.page, class: 'chapters__link' + (c.n === currentN ? ' is-here' : '') };
       if (c.n === currentN) linkAttrs['aria-current'] = 'page';
       title.appendChild(el('a', linkAttrs, ['第 ' + c.n + ' 章 · ' + c.title]));
       title.appendChild(el('span', { class: 'tag tag-gold', 'data-cur-tag': String(c.n), hidden: true }, ['当前']));
-      title.appendChild(el('span', { class: 'tag ' + (c.status === 'full' ? 'tag-cyan' : 'tag-planned') }, [c.status === 'full' ? '目标已整理' : '详情待补']));
+      title.appendChild(el('span', { class: 'tag tag-cyan' }, [stepCount(c.n) + ' 步']));
       main.appendChild(title);
       main.appendChild(el('p', { class: 'chapters__alias' }, [[c.en, c.ja].filter(Boolean).join(' / ') || c.ja]));
       main.appendChild(el('p', { class: 'chapters__route' }, [c.route]));
@@ -422,66 +423,109 @@
     syncCurrentButtons();
   }
 
+  /* 目标原文：括号里的进度提示（如「（2/5）」「（共2名）」）单独显示，不进补充表的键 */
+  function bareGoal(goal) { var i = goal.indexOf('（'); return i < 0 ? goal : goal.slice(0, i); }
+  function goalNote(goal) { var i = goal.indexOf('（'); return i < 0 ? null : goal.slice(i); }
+  /* 目标原文里出现本章首领的名字或别名时自动关联首领卡 */
+  function autoBosses(n, goal) {
+    return bossOfChapter(n).filter(function (b) {
+      if (b.noData) return false;
+      return goal.indexOf(b.base) >= 0 || (b.aka || []).some(function (a) { return goal.indexOf(a) >= 0; });
+    }).map(function (b) { return b.id; });
+  }
+  /* 按地点名从石板 / 魔石数据里带出收集提示 */
+  function collectHints(n, text) {
+    var hints = [];
+    (((D.slate || {}).places || [])).forEach(function (p) {
+      if (p.chapter === n && text.indexOf(p.place) >= 0) hints.push({ label: '石板 ×' + p.count, title: p.region + ' · ' + p.place + '：' + p.count + ' 个', href: 'checklist.html#tab-slate' });
+    });
+    var mag = (D.magicite || []).filter(function (g) { return g.chapter === n; })[0];
+    if (mag) mag.items.forEach(function (it) {
+      var place = null;
+      it.text.split('、').forEach(function (seg) {
+        var m = /^(.+?)\s+(碎片|魔石|结晶)(.*)$/.exec(seg.trim());
+        var kind, tail;
+        if (m) { place = m[1]; kind = m[2]; tail = m[3]; }
+        else { m = /^(碎片|魔石|结晶)(.*)$/.exec(seg.trim()); if (!m || !place) return; kind = m[1]; tail = m[2]; }
+        if (text.indexOf(place) >= 0) hints.push({ label: (kind === '魔石' ? '魔石' : '魔石' + kind) + tail.replace(/\s+/g, ' '), title: place + '：' + kind + tail + '（' + it.label + '）', href: 'checklist.html#tab-magicite' });
+      });
+    });
+    var seen = {};
+    return hints.filter(function (h) { if (seen[h.label]) return false; seen[h.label] = true; return true; });
+  }
+  /* 目标文字里的剧透名（魔人菲娜）默认模糊 */
+  function goalNode(goal) {
+    var span = el('span', { class: 'step__goal' });
+    var parts = goal.split('魔人菲娜');
+    parts.forEach(function (p, i) {
+      if (i) span.appendChild(spoilName(el('span', { class: 'spoil-inline' }, ['魔人菲娜'])));
+      if (p) span.appendChild(document.createTextNode(p));
+    });
+    return span;
+  }
+
+  var CHIP_CLASS = { '首领': 'tag-gold', '关键战': 'tag-gold', '剧情战': 'tag-spoil', '幻兵': 'tag-cyan', '幻兽': 'tag-cyan', '角色': 'tag-cyan', '对话选项': 'tag-cyan', '事件': '', '图位': 'tag-planned' };
+
   function renderTimeline(host, c) {
     host.textContent = '';
-    if (c.status !== 'full' || !D.steps || !D.steps.length) {
-      host.appendChild(pendingBlock('本章目标时间线待补',
-        '本章的游戏原文目标、地点与备注还没有整理进来。下面先放出资料里的一句话路线，方便对照进度——它不是游戏内目标的原文，节点里括号中的首领可以点进卡片。',
-        c.note ? [c.note] : []));
-      var ol = el('ol', { class: 'route-list', 'aria-label': '路线摘要' });
-      var byBase = {};
-      bossOfChapter(c.n).forEach(function (b) { byBase[b.base] = b; });
-      c.routeNodes.forEach(function (node, i) {
-        var li = el('li', { class: 'route-node' });
-        li.appendChild(el('b', { class: 'num route-node__no', 'aria-hidden': 'true' }, [pad2(i + 1)]));
-        var m = /^(.+?)（(.+?)）$/.exec(node);
-        var span = el('span', { class: 'route-node__t' });
-        if (m && byBase[m[2]]) {
-          span.appendChild(document.createTextNode(m[1]));
-          span.appendChild(el('a', { href: '#b-' + byBase[m[2]].id }, ['（' + m[2] + '）']));
-        } else if (m) {
-          span.appendChild(document.createTextNode(m[1]));
-          span.appendChild(document.createTextNode('（' + m[2] + '）'));
-        } else span.appendChild(document.createTextNode(node));
-        li.appendChild(span);
-        ol.appendChild(li);
-      });
-      host.appendChild(el('h3', { class: 'sub-h' }, ['路线摘要']));
-      host.appendChild(ol);
-      return;
-    }
-    var CHIP_CLASS = { '首领': 'tag-gold', '关键战': 'tag-gold', '幻兵': 'tag-cyan', '对话选项': 'tag-cyan', '图位': 'tag-planned' };
+    var list = ((D.goalLists || []).filter(function (g) { return g.n === c.n; })[0] || {}).steps || [];
+    var meta = (D.stepsMeta || {});
+    var summary = ((D.goalLists || []).filter(function (g) { return g.n === c.n; })[0] || {}).summary;
+    if (summary) host.appendChild(el('p', { class: 'tl-summary' }, [el('b', null, ['章节摘要']), summary]));
     var ol = el('ol', { class: 'timeline', id: 'timeline-list' });
-    D.steps.forEach(function (s) {
-      var num = pad2(s.n);
+    list.forEach(function (s, idx) {
+      var num = pad2(idx + 1);
+      var bare = bareGoal(s.goal);
+      var info = meta[c.n + '|' + bare] || {};
       var det = el('details', { class: 'step__body' });
-      if (s.open) det.open = true;
-      var goal = el('span', { class: 'step__goal' }, [s.goal]);
+      if (info.open) det.open = true;
+      var goal = goalNode(bare);
       if (s.part) goal.appendChild(el('em', { class: 'step__part' }, [s.part]));
-      det.appendChild(el('summary', { class: 'step__row' }, [
+      if (goalNote(s.goal)) goal.appendChild(el('em', { class: 'step__goal-note' }, [goalNote(s.goal)]));
+      var chips = ['主线目标'].concat(info.chips || []);
+      var hints = collectHints(c.n, bare + ' ' + (info.place || ''));
+      hints.forEach(function (h) { chips.push(h); });
+      var row = el('summary', { class: 'step__row' }, [
         el('span', { class: 'step__num', 'aria-hidden': 'true' }, [num]),
         el('span', { class: 'step__main' }, [
           goal,
-          el('span', { class: 'step__meta' }, [ico('i-pin', 'ico ico--sm step__pin'), el('span', null, [s.place])])
+          info.place ? el('span', { class: 'step__meta' }, [ico('i-pin', 'ico ico--sm step__pin'), el('span', null, [info.place])]) : null
         ]),
-        el('span', { class: 'step__chips' }, (s.chips || []).map(function (c2) { return el('span', { class: 'tag ' + (CHIP_CLASS[c2] || '') }, [c2]); })),
+        el('span', { class: 'step__chips' }, chips.map(function (k) {
+          if (typeof k === 'string') return el('span', { class: 'tag ' + (CHIP_CLASS[k] || '') }, [k]);
+          return el('a', { class: 'tag tag--hint', href: k.href, title: k.title }, [k.label]);
+        })),
         ico('i-chevron', 'ico step__chev')
-      ]));
+      ]);
+      det.appendChild(row);
+
       var detail = el('div', { class: 'step__detail' });
-      if (s.note) detail.appendChild(el('p', { class: 'step__note' }, [s.note]));
-      if (s.extra) detail.appendChild(el('p', { class: 'step__note' }, [s.extra]));
+      if (info.note) detail.appendChild(el('p', { class: 'step__note' }, [info.note]));
+      if (info.extra) detail.appendChild(el('p', { class: 'step__note' }, [info.extra]));
+      var bossIds = (info.bosses || []).concat(autoBosses(c.n, bare));
       var links = [];
-      (s.bosses || []).forEach(function (id) { if (BOSS[id]) links.push(el('a', { class: 'tag tag-gold', href: '#b-' + id }, [BOSS[id].name])); });
-      (s.visions || []).forEach(function (slug) { if (VISION[slug]) links.push(el('a', { class: 'tag tag-cyan', href: 'visions.html#v-' + slug }, [VISION[slug].name])); });
+      bossIds.filter(function (id, i, arr) { return BOSS[id] && arr.indexOf(id) === i; }).forEach(function (id) {
+        links.push(el('a', { class: 'tag tag-gold', href: '#b-' + id }, [BOSS[id].name]));
+      });
+      (info.espers || []).forEach(function (slug) { if (ESPER[slug]) links.push(el('a', { class: 'tag tag-cyan', href: 'espers.html#e-' + slug }, ['幻兽 ' + ESPER[slug].name])); });
+      (info.visions || []).forEach(function (slug) { if (VISION[slug]) links.push(el('a', { class: 'tag tag-cyan', href: 'visions.html#v-' + slug }, [VISION[slug].name])); });
+      (info.characters || []).forEach(function (slug) {
+        if (!CHAR[slug]) return;
+        var a = el('a', { class: 'tag tag-cyan', href: 'characters.html#c-' + slug }, [CHAR[slug].name]);
+        if (CHAR[slug].spoiler) spoilName(a);
+        links.push(a);
+      });
+      hints.forEach(function (h) { links.push(el('a', { class: 'tag tag--hint', href: h.href, title: h.title }, ['去勾选 ' + h.label.replace(/ ×.*$/, '')])); });
       if (links.length) {
-        var row = el('p', { class: 'step__links' }, [el('span', { class: 'step__lbl' }, ['相关卡片'])]);
-        links.forEach(function (a) { row.appendChild(a); });
-        detail.appendChild(row);
+        var rowL = el('p', { class: 'step__links' }, [el('span', { class: 'step__lbl' }, ['相关卡片'])]);
+        links.forEach(function (a) { rowL.appendChild(a); });
+        detail.appendChild(rowL);
       }
+      if (!info.note && !info.extra && !links.length) detail.appendChild(el('p', { class: 'step__note is-muted' }, [info.place ? '这一步暂时只有目标原文，补充记录待补。' : '地点与补充记录待补。']));
       detail.appendChild(A.shotEl({
-        type: s.shot || '步骤截图位', size: '16:9 · 960×540',
-        label: '第 ' + s.n + ' 步截图占位图，比例 16:9，尺寸 960×540',
-        cap: '第 ' + num + ' 步 · ' + s.goal + (s.part ? '（' + s.part + '）' : '')
+        key: 'step-' + c.n + '-' + num, type: info.shot || '步骤截图位', size: '16:9 · 960×540',
+        label: '第 ' + (idx + 1) + ' 步「' + bare + '」（步骤截图位，比例 16:9，尺寸 960×540）', alt: '第 ' + c.n + ' 章第 ' + (idx + 1) + ' 步「' + bare + '」的游戏画面截图',
+        cap: '第 ' + num + ' 步 · ' + bare + (s.part ? '（' + s.part + '）' : '')
       }));
       det.appendChild(detail);
       ol.appendChild(el('li', { class: 'step', id: 'step-' + num }, [det]));
@@ -569,7 +613,7 @@
       nav.appendChild(sub);
     }
     nav.appendChild(el('a', { href: '#collectibles' }, ['收集与支线']));
-    if (c.status === 'full') nav.appendChild(el('a', { href: '#spoiler' }, ['剧情梗概', el('span', { class: 'tag tag-spoil' }, ['剧透'])]));
+    if (byId('spoiler')) nav.appendChild(el('a', { href: '#spoiler' }, ['剧情梗概', el('span', { class: 'tag tag-spoil' }, ['剧透'])]));
     panel.appendChild(nav);
     var mag = (D.magicite || []).filter(function (g) { return g.chapter === c.n; })[0];
     panel.appendChild(el('dl', { class: 'quick-ref__facts' }, [
@@ -579,7 +623,7 @@
     ]));
     panel.appendChild(el('p', { class: 'quick-ref__tip' }, [ico('i-info', 'ico ico--sm'), el('span', null, ['卡 BOSS 可以先把难度调低：轻松 / 普通 / 专家随时切换，内容相同。等级不够时破防槽很难削动。'])]));
     var fig = el('figure', { class: 'shot quick-ref__map' });
-    fig.appendChild(A.phEl({ type: '路线示意图位', size: '16:9 · 1200×675', icon: 'i-map', label: '第 ' + c.n + ' 章路线示意图占位图，比例 16:9，尺寸 1200×675' }));
+    fig.appendChild(A.phEl({ key: 'chapter-' + c.n + '-route', type: '路线示意图位', size: '16:9 · 1200×675', icon: 'i-map', label: '第 ' + c.n + ' 章路线示意图位，比例 16:9，尺寸 1200×675', alt: '第 ' + c.n + ' 章路线示意图' }));
     fig.appendChild(el('figcaption', null, [el('span', { class: 'shot__cap' }, ['第 ' + c.n + ' 章路线示意图位']), el('span', { class: 'shot__src' }, ['来源：自制示意图（待绘制）'])]));
     panel.appendChild(fig);
     host.appendChild(panel);
@@ -641,14 +685,14 @@
         var bosses = bossOfChapter(c.n).length;
         var a = el('a', { class: 'ch-card' + (cur ? ' is-current' : ''), href: c.page });
         a.appendChild(el('div', { class: 'ch-card__fig' }, [
-          A.phEl({ type: '章节缩略图位', size: '16:9 · 640×360', label: chapterTitle(c) + '缩略图占位图，比例 16:9，尺寸 640×360' })
+          A.phEl({ key: 'chapter-' + c.n, type: '章节缩略图位', size: '16:9 · 640×360', label: chapterTitle(c) + '（章节缩略图位，比例 16:9，尺寸 640×360）', alt: chapterTitle(c) + ' 章节缩略图', eager: true })
         ]));
         var body = el('div', { class: 'ch-card__body' });
         body.appendChild(el('div', { class: 'ch-card__top' }, [
           el('b', { class: 'num ch-card__no', 'aria-hidden': 'true' }, [pad2(c.n)]),
           el('span', { class: 'ch-card__tags' }, [
             cur ? el('span', { class: 'tag tag-gold' }, ['当前']) : null,
-            el('span', { class: 'tag ' + (c.status === 'full' ? 'tag-cyan' : 'tag-planned') }, [c.status === 'full' ? '目标已整理' : '目标待补'])
+            el('span', { class: 'tag tag-cyan' }, ['目标 ' + stepCount(c.n) + ' 步'])
           ])
         ]));
         body.appendChild(el('div', { class: 'ch-card__title' }, [c.title]));
@@ -678,27 +722,17 @@
       if (meta) {
         meta.textContent = '';
         meta.appendChild(el('li', null, ['推荐 ' + c.lv]));
-        meta.appendChild(el('li', null, [c.status === 'full' ? D.steps.length + ' 个主线目标' : '路线节点 ' + c.routeNodes.length + ' 个']));
+        meta.appendChild(el('li', null, [stepCount(n) + ' 个主线目标']));
         meta.appendChild(el('li', null, [bossOfChapter(n).length + ' 场首领 / 关键战']));
       }
       var steps = $('[data-cur-steps]');
       if (steps) {
         steps.textContent = '';
-        steps.setAttribute('aria-label', c.status === 'full' ? '前三个目标' : '本章首领');
-        if (c.status === 'full') {
-          D.steps.slice(0, 3).forEach(function (s) {
-            steps.appendChild(el('li', null, [el('a', { href: c.page + '#step-' + pad2(s.n) }, [el('b', { class: 'num', 'aria-hidden': 'true' }, [pad2(s.n)]), el('span', null, [s.goal])])]));
-          });
-        } else {
-          bossOfChapter(n).slice(0, 4).forEach(function (b) {
-            var a = el('a', { href: c.page + '#b-' + b.id }, [el('b', { class: 'num', 'aria-hidden': 'true' }, ['Lv' + (b.lvNum || '?')])]);
-            var nm = el('span', { class: 'ch-step__name' }, [b.name + '：']);
-            if (isSpoiler(b)) spoilName(nm);
-            a.appendChild(nm);
-            a.appendChild(weakCell(b));
-            steps.appendChild(el('li', null, [a]));
-          });
-        }
+        steps.setAttribute('aria-label', '前三个目标');
+        var gl = (D.goalLists || []).filter(function (g) { return g.n === n; })[0];
+        (gl ? gl.steps.slice(0, 3) : []).forEach(function (st, i) {
+          steps.appendChild(el('li', null, [el('a', { href: c.page + '#step-' + pad2(i + 1) }, [el('b', { class: 'num', 'aria-hidden': 'true' }, [pad2(i + 1)]), el('span', null, [st.goal])])]));
+        });
       }
       var foot = $('[data-cur-foot]');
       if (foot) {
@@ -869,7 +903,7 @@
       var alias = visionAlias(v);
       var card = el('article', { class: 'vision-card', id: 'v-' + v.slug, role: 'listitem', 'aria-labelledby': 'v-' + v.slug + '-title' });
       card.appendChild(el('div', { class: 'vision-card__ava' }, [
-        A.avatarEl({ glyph: v.glyph, size: '1:1 · 240×240', label: v.name + '头像占位图，比例 1:1，尺寸 240×240' })
+        A.avatarEl({ key: 'vision-' + v.slug, glyph: v.glyph, size: '1:1 · 240×240', label: v.name + '（幻兵头像位，比例 1:1，尺寸 240×240）', alt: '幻兵 ' + v.name })
       ]));
       var reso = v.resonance
         ? el('p', { class: 'vision-card__reso' }, [el('span', { class: 'vision-card__lbl' }, ['共鸣技']),
@@ -995,7 +1029,7 @@
     }
     var items = ESPERS.map(function (e) {
       var card = el('article', { class: 'esper-card', id: 'e-' + e.slug, 'aria-labelledby': 'e-' + e.slug + '-title' });
-      card.appendChild(el('div', { class: 'esper-card__ava' }, [A.avatarEl({ glyph: e.name.charAt(0), size: '1:1 · 240×240', label: e.name + '头像占位图，比例 1:1，尺寸 240×240' })]));
+      card.appendChild(el('div', { class: 'esper-card__ava' }, [A.avatarEl({ key: 'esper-' + e.slug, glyph: e.name.charAt(0), size: '1:1 · 240×240', label: e.name + '（幻兽头像位，比例 1:1，尺寸 240×240）', alt: '幻兽 ' + e.name })]));
       var bodyEl = el('div', { class: 'esper-card__body' });
       bodyEl.appendChild(el('h3', { class: 'esper-card__name', id: 'e-' + e.slug + '-title' }, [e.name]));
       bodyEl.appendChild(el('p', { class: 'esper-card__alias' }, [[e.en, e.ja].filter(Boolean).join(' / ') || '英文名待补']));
@@ -1102,7 +1136,7 @@
     }
     function card(c) {
       var art = el('article', { class: 'char-card', id: 'c-' + c.slug, 'aria-labelledby': 'c-' + c.slug + '-title' });
-      art.appendChild(el('div', { class: 'char-card__fig' }, [A.avatarEl({ glyph: c.name.charAt(0), tall: true, size: '3:4 · 480×640', label: c.name + '立绘占位图，比例 3:4，尺寸 480×640' })]));
+      art.appendChild(el('div', { class: 'char-card__fig' }, [A.avatarEl({ key: 'char-' + c.slug, glyph: c.name.charAt(0), tall: true, eager: !!c.spoiler, size: '3:4 · 480×640', label: c.name + '（角色立绘位，比例 3:4，尺寸 480×640）', alt: c.name + (c.spoiler ? '（剧透角色）' : '') })]));
       var body = el('div', { class: 'char-card__body' });
       body.appendChild(el('h3', { class: 'char-card__name', id: 'c-' + c.slug + '-title' }, [c.name]));
       body.appendChild(el('p', { class: 'char-card__alias' }, [[c.en, c.ja].filter(Boolean).join(' / ') || '别名待补']));
@@ -1158,7 +1192,7 @@
       A.sortableTable(table, rows);
     }
     var notes = byId('char-notes');
-    if (notes) (D.characterNotes || []).forEach(function (n) { notes.appendChild(el('li', null, [n])); });
+    if (notes) (D.characterNotes || []).forEach(function (n) { notes.appendChild(el('li', null, [ico('i-info', 'ico ico--sm tips__mark'), el('span', null, [n])])); });
   });
   function attrName(k) { return ({ fire: '火', ice: '冰', thunder: '雷', water: '水', wind: '风', earth: '土', light: '光', dark: '暗' })[k] || k; }
 
@@ -1222,6 +1256,13 @@
           sec.appendChild(w.hint);
           if (ch.notes.length) sec.appendChild(el('ul', { class: 'table-notes' }, ch.notes.map(function (n) { return el('li', null, [n]); })));
           t.rows.forEach(function (r) { allRows.push(r); });
+          if (cg.id === 'endgame') {
+            sec.appendChild(el('div', { class: 'boss-shot' }, [A.shotEl({
+              key: 'boss-gilgamesh', type: '首领截图位', size: '16:9 · 800×450',
+              label: '吉尔伽美什登场过场截图位，比例 16:9，尺寸 800×450', alt: '过场：大厅里的吉尔伽美什「驾到！」，队伍与幻兵列阵',
+              cap: '吉尔伽美什「驾到！」：初战（Lv11）打不赢，会偷走源氏护手离开'
+            })]));
+          }
         });
       }
       host.appendChild(sec);
@@ -1702,6 +1743,38 @@
       var label = { done: '已入库', part: '部分', todo: '待采集' }[p.s] || p.s;
       pl.appendChild(el('li', { class: 'pending-row is-' + p.s }, [el('span', { class: 'tag ' + (p.s === 'done' ? 'tag-cyan' : p.s === 'part' ? 'tag-gold' : 'tag-planned') }, [label]), el('b', null, [p.t]), el('span', null, [p.d])]));
     });
+    /* 图片来源：按来源页分组列出清单里的图 */
+    var libImg = byId('lib-images');
+    if (libImg) {
+      var groups = {};
+      Object.keys(D.images || {}).forEach(function (k) {
+        var im = D.images[k];
+        var g = im.credit ? (im.source || '官方公开素材') : '自己截的图';
+        (groups[g] = groups[g] || []).push({ key: k, im: im });
+      });
+      var order = Object.keys(D.imageSources || {}).concat(Object.keys(groups).filter(function (g) { return !(D.imageSources || {})[g]; }));
+      order.forEach(function (g) {
+        var list = groups[g] || [];
+        var url = (D.imageSources || {})[g];
+        var sec = el('section', { class: 'src-group' });
+        var h = el('h3', { class: 'src-group__h' }, [g, el('span', { class: 'src-group__n' }, [list.length ? list.length + ' 张' : '暂无'])]);
+        if (url) h.appendChild(el('a', { class: 'src-group__link', href: url, target: '_blank', rel: 'noopener noreferrer' }, ['来源页', ico('i-external', 'ico ico--sm'), el('span', { class: 'sr-only' }, ['（新窗口打开）'])]));
+        sec.appendChild(h);
+        sec.appendChild(el('p', { class: 'src-group__d' }, [g === '自己截的图' ? '主人自己截的图放在 images/own/，文件名用图位 key（见 docs/image-slots.md）。' : 'Square Enix 官方公开宣传素材，仅用于个人本地攻略站；页面上每张都标注 ' + (list[0] ? list[0].im.credit : '© SQUARE ENIX') + '。']));
+        /* 同一张原图用在几个图位时合并成一行 */
+        if (list.length) {
+          var byOrig = {};
+          list.forEach(function (it) { (byOrig[it.im.orig] = byOrig[it.im.orig] || []).push(it.key); });
+          sec.appendChild(el('ul', { class: 'src-list src-list--lib' }, Object.keys(byOrig).map(function (orig) {
+            var first = list.filter(function (it) { return it.im.orig === orig; })[0].im;
+            var li = el('li', null, [el('span', { class: 'src-file' }, [orig.replace(/^images\/official\//, '')]), el('span', { class: 'src-key' }, ['图位 ' + byOrig[orig].join('、')])]);
+            if (first.alt) li.appendChild(el('p', { class: 'src-note' }, [first.alt]));
+            return li;
+          })));
+        }
+        libImg.appendChild(sec);
+      });
+    }
     initSpy($('[data-spy]'));
   });
 
@@ -1709,8 +1782,13 @@
      13. 全局搜索索引
      ===================================================================== */
   A.addIndexBuilder(function (add) {
-    (D.steps || []).forEach(function (s) {
-      add('目标', s.goal, ['第 1 章', '目标 ' + pad2(s.n), 'STEP ' + pad2(s.n)], 'chapter-1.html#step-' + pad2(s.n), s.place + (s.part ? ' · ' + s.part : ''));
+    (D.goalLists || []).forEach(function (g) {
+      var ch = CHAPTER[g.n];
+      g.steps.forEach(function (s, i) {
+        var info = (D.stepsMeta || {})[g.n + '|' + bareGoal(s.goal)] || {};
+        add('目标', bareGoal(s.goal), ['第 ' + g.n + ' 章', '目标 ' + pad2(i + 1), ch.title, g.n === 1 ? '第 1 章 · 目标 ' + pad2(i + 1) : null], ch.page + '#step-' + pad2(i + 1),
+          '第 ' + g.n + ' 章' + (info.place ? ' · ' + info.place : '') + (s.part ? ' · ' + s.part : ''));
+      });
     });
     BOSSES.forEach(function (b) {
       var cat = b.cat === 'story' ? '第 ' + b.chapter + ' 章' : ((BOSS_CAT[b.cat] || {}).label || '');

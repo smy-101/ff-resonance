@@ -25,11 +25,12 @@
    ===================================================================== */
 'use strict';
 
-const { spawn, execFileSync } = require('child_process');
+'use strict';
+
 const fs = require('fs');
-const os = require('os');
 const path = require('path');
-const net = require('net');
+const LIB = require('../lib/chrome');
+const { CDP, sleep } = LIB;
 
 const ROOT = path.resolve(__dirname, '..', '..');
 const OUT = path.join(__dirname, 'out');
@@ -37,50 +38,19 @@ const OPT = { shots: false, slots: false, only: null, widths: null, slices: null
 process.argv.slice(2).forEach(a => {
   if (a === '--shots') OPT.shots = true;
   else if (a === '--slots') OPT.slots = true;
+  else if (a.startsWith('--only=')) OPT.only = a.slice(7).split(',').map(s => s.trim()).filter(Boolean);
+  else if (a.startsWith('--width=')) OPT.widths = a.slice(8).split(',').map(Number);
   else if (a.startsWith('--slices=')) OPT.slices = a.slice(9).split(',').map(x => x.trim()).filter(Boolean);
   else if (a === '--light') OPT.light = true;
   else if (a === '--no-interact') OPT.interact = false;
-  else if (a.startsWith('--only=')) OPT.only = a.slice(7).split(',').map(s => s.trim()).filter(Boolean);
-  else if (a.startsWith('--width=')) OPT.widths = a.slice(8).split(',').map(Number);
   else if (a === '-h' || a === '--help') { console.log('用法见文件头注释'); process.exit(0); }
   else { console.error('未知参数：' + a); process.exit(2); }
 });
 /* [宽, 高, 是否手机] */
 const VIEWPORTS = (OPT.widths || [1280, 390]).map(w => (w <= 600 ? [w, 844, true] : [w, 900, false]));
 
-/* ---------- 找 Chrome ---------- */
-function findChrome() {
-  if (process.env.FFRS_CHROME) return process.env.FFRS_CHROME;
-  const cands = [
-    '/usr/bin/google-chrome', '/usr/bin/google-chrome-stable', '/usr/bin/chromium', '/usr/bin/chromium-browser',
-    '/mnt/c/Program Files/Google/Chrome/Application/chrome.exe',
-    '/mnt/c/Program Files (x86)/Google/Chrome/Application/chrome.exe'
-  ];
-  const hit = cands.find(p => { try { return fs.statSync(p).isFile(); } catch (e) { return false; } });
-  if (!hit) throw new Error('找不到 Chrome，请用 FFRS_CHROME=/路径/to/chrome 指定');
-  return hit;
-}
-const CHROME = findChrome();
-const WIN = CHROME.toLowerCase().endsWith('.exe');
-function winTemp() {
-  return execFileSync('cmd.exe', ['/c', 'echo %TEMP%'], { encoding: 'utf8', cwd: '/mnt/c/Windows', stdio: ['ignore', 'pipe', 'ignore'] }).replace(/\r?\n/g, '').trim();
-}
-const TAG = 'ffrs-check-' + process.pid;
+const fileUrl = rel => LIB.fileUrl(path.join(ROOT, rel));
 
-/* 只结束「命令行里带本次 TAG」的 chrome 进程，按 PID，一个一个 Stop-Process。
-   绝不按进程名结束：主人的 Chrome 也叫 chrome.exe。返回结束掉的进程数。 */
-function sweepWin(tag) {
-  if (!WIN) return 0;
-  const ps = '$p = Get-CimInstance Win32_Process -Filter "Name=\'chrome.exe\'" | Where-Object { $_.CommandLine -like \'*' + tag + '*\' }; ' +
-    '$n = ($p | Measure-Object).Count; $p | ForEach-Object { Stop-Process -Id $_.ProcessId -Force -ErrorAction SilentlyContinue }; Write-Output $n';
-  try { return Number(execFileSync('powershell.exe', ['-NoProfile', '-Command', ps], { encoding: 'utf8', cwd: '/mnt/c/Windows', stdio: ['ignore', 'pipe', 'ignore'] }).trim()) || 0; }
-  catch (e) { return 0; }
-}
-
-/* ---------- 端口 / CDP ---------- */
-/* 随机取一个高位端口。不在本机先 bind 探测：WSL 镜像网络下，刚释放的端口 Windows 侧可能仍视为占用 */
-function freePort() { return 20000 + Math.floor(Math.random() * 40000); }
-const sleep = ms => new Promise(r => setTimeout(r, ms));
 /* 报错文本里的长路径缩掉，启动器的几帧调用栈去掉，只留页面脚本里的位置 */
 function clean(s) {
   return String(s)
@@ -88,65 +58,6 @@ function clean(s) {
     .replace(/file:\/\/[^/]+(\/[^/]+)*/g, m => m.length > 40 ? 'file://…/' + m.split('/').pop() : m)
     .replace(/\n\s+at (?:boot|Object\.run|Array\.forEach) \([^)]*\)\n?/g, '\n')
     .replace(/\n\s+at /g, '\n      at ');
-}
-async function waitHttp(url, ms) {
-  const t0 = Date.now();
-  while (Date.now() - t0 < ms) {
-    try { const r = await fetch(url); if (r.ok) return true; } catch (e) { /* 还没起来 */ }
-    await sleep(250);
-  }
-  return false;
-}
-/* 等的是 Chrome 自己的调试端点：返回的 JSON 里要有 Browser 字段，避免连到别的程序 */
-async function waitDevtools(port, ms) {
-  const t0 = Date.now();
-  while (Date.now() - t0 < ms) {
-    try {
-      const r = await fetch('http://127.0.0.1:' + port + '/json/version');
-      if (r.ok) { const j = await r.json(); if (j && j.Browser && /Chrome/.test(j.Browser)) return true; }
-      return false;
-    } catch (e) { /* 还没起来 */ }
-    await sleep(300);
-  }
-  return false;
-}
-class CDP {
-  static connect(wsUrl) {
-    return new Promise((resolve, reject) => {
-      const ws = new WebSocket(wsUrl);
-      const c = new CDP(ws);
-      ws.onopen = () => resolve(c);
-      ws.onerror = e => reject(new Error('CDP 连接失败：' + wsUrl));
-      ws.onmessage = ev => {
-        let m; try { m = JSON.parse(ev.data); } catch (e) { return; }
-        if (m.id && c.pending.has(m.id)) {
-          const p = c.pending.get(m.id); c.pending.delete(m.id);
-          if (m.error) p.reject(new Error(m.error.message)); else p.resolve(m.result);
-        } else if (m.method) c.listeners.forEach(l => l(m));
-      };
-      return c;
-    });
-  }
-  constructor(ws) { this.ws = ws; this.id = 0; this.pending = new Map(); this.listeners = []; }
-  send(method, params) {
-    const id = ++this.id;
-    this.ws.send(JSON.stringify({ id, method, params: params || {} }));
-    return new Promise((resolve, reject) => {
-      const timer = setTimeout(() => { this.pending.delete(id); reject(new Error('CDP 超时：' + method)); }, 30000);
-      this.pending.set(id, { resolve: v => { clearTimeout(timer); resolve(v); }, reject: e => { clearTimeout(timer); reject(e); } });
-    });
-  }
-  on(fn) { this.listeners.push(fn); }
-  close() { try { this.ws.close(); } catch (e) { /* ignore */ } }
-}
-
-/* ---------- file:// 地址 ---------- */
-function fileUrl(rel) {
-  const abs = path.join(ROOT, rel);
-  if (!WIN) return 'file://' + abs;
-  const distro = process.env.WSL_DISTRO_NAME;
-  if (!distro) throw new Error('在 WSL 下用 Windows Chrome 需要 WSL_DISTRO_NAME');
-  return 'file://wsl.localhost/' + distro + abs;
 }
 
 /* ---------- 页面里的探针 ---------- */
@@ -172,62 +83,76 @@ const PROBE = `(() => {
     offenders.push(n.tagName.toLowerCase() + (cls ? '.' + cls : '') + ' right=' + Math.round(r.right) + ' w=' + Math.round(r.width));
   });
   const q = s => document.querySelectorAll(s).length;
+  const specs = ((window.FFRS_DATA && window.FFRS_DATA.slotSpecs) || []).map(x => ({ re: new RegExp(x.re), size: x.w + 'x' + x.h }));
+  const specOf = k => { const s = specs.filter(x => x.re.test(k))[0]; return s ? s.size : ''; };
+  const imagesOfficial = k => !!(window.FFRS_DATA && window.FFRS_DATA.images && window.FFRS_DATA.images[k] && window.FFRS_DATA.images[k].credit);
   return {
     title: document.title, scrollW: de.scrollWidth, clientW: vw, innerW: window.innerWidth, bodyScrollW: document.body.scrollWidth,
     offenderCount: offenders.length, offenders: offenders.slice(0, 6),
-    counts: { chCards: q('.ch-card'), bossCards: q('.boss-card'), bossRows: q('tr[data-boss]'), espers: q('.esper-card'), chars: q('.char-card'),
-      slateCells: q('.cell'), ck: q('.ck'), steps: q('.step'), ph: q('.ph[role="img"]'), tbd: q('.is-tbd, .tbd') }
+      counts: { chCards: q('.ch-card'), bossCards: q('.boss-card'), bossRows: q('tr[data-boss]'), espers: q('.esper-card'), chars: q('.char-card'),
+      slateCells: q('.cell'), ck: q('.ck'), steps: q('.step'), ph: q('[data-slot]'), img: q('.ph--img img'), tbd: q('.is-tbd, .tbd') },
+      broken: Array.from(document.querySelectorAll('.ph--img img')).filter(i => !i.complete || !i.naturalWidth).map(i => i.getAttribute('src')),
+      noCredit: Array.from(document.querySelectorAll('.ph--img[data-credit]')).filter(n => !n.querySelector('.ph__credit')).length,
+      unmarked: Array.from(document.querySelectorAll('.ph--img:not([data-credit])')).map(n => n.getAttribute('data-slot')).filter(k => imagesOfficial(k)),
+      sizeMismatch: Array.from(document.querySelectorAll('[data-slot][data-size]')).filter(n => { const k = n.getAttribute('data-slot'), sp = specOf(k); return sp && sp !== n.getAttribute('data-size'); }).map(n => n.getAttribute('data-slot') + ':' + n.getAttribute('data-size') + '≠' + specOf(n.getAttribute('data-slot')))
   };
 })()`;
+/* 等页面里的图片全部有结果（最多 15 秒）；折叠区里的图先展开再等；返回加载失败的 src 与图片总数 */
+const SETTLE_IMAGES = `(async () => {
+  const closed = Array.from(document.querySelectorAll('details:not([open])'));
+  closed.forEach(d => { d.open = true; });
+  const imgs = Array.from(document.querySelectorAll('.ph--img img'));
+  const wait = imgs.map(i => (i.complete && i.naturalWidth) ? null : new Promise(res => {
+    const done = () => res();
+    i.addEventListener('load', done, { once: true }); i.addEventListener('error', done, { once: true });
+    i.loading = 'eager';
+    if (i.complete && i.naturalWidth) res();
+  }));
+  await Promise.race([Promise.all(wait), new Promise(r => setTimeout(r, 15000))]);
+  const broken = imgs.filter(i => !i.complete || !i.naturalWidth).map(i => i.getAttribute('src'));
+  closed.forEach(d => { d.open = false; });
+  return { broken, count: imgs.length };
+})()`;
+
 const SLOTS = `((FILE) => {
   const txt = n => n ? n.textContent.replace(/\\s+/g, ' ').trim() : '';
   function where(n) {
+    if (n.closest('#char-spoiler')) return '剧透折叠区 · 立绘' + (n.classList.contains('ph--portrait') ? '（角色卡的半身像）' : '（整张）');
     const step = n.closest('.step');
     if (step) return '目标时间线 · 第 ' + txt(step.querySelector('.step__num')) + ' 步 ' + txt(step.querySelector('.step__goal'));
     const art = n.closest('article, .ch-card, .role-card');
     if (art) {
       const bn = art.querySelector('.boss-name');
       const name = bn ? txt(bn.childNodes[0]) + (bn.querySelector('.boss-form') ? ' ' + txt(bn.querySelector('.boss-form')) : '') : txt(art.querySelector('.vision-card__name, .esper-card__name, .char-card__name, .ch-card__title'));
-      const sec = n.closest('section');
-      const h = sec ? txt(sec.querySelector(':scope > .section__head h2, :scope > h2')) : '';
+      const sec = n.closest('section:not(.hero)');
+      const h = sec ? txt(sec.querySelector(':scope > .section__head h2, :scope > h2, :scope > .sub-h, :scope > h3')) : '';
       return (h ? h + ' · ' : '') + name;
     }
     const sec = n.closest('section:not(.hero)');
     if (sec) {
-      const h = txt(sec.querySelector(':scope > .section__head h2, :scope > h2'));
+      const h = txt(sec.querySelector(':scope > .section__head h2, :scope > h2, :scope > .sub-h'));
       const fig = n.closest('figure');
       const cap = txt(fig && fig.querySelector('.shot__cap'));
       return cap && cap !== h ? h + ' · ' + cap : h;
     }
     if (n.closest('.quick-ref__map')) return '本章速查';
-    if (n.closest('.hero')) return '主视觉';
+    if (n.closest('.hero')) return n.closest('.hero__logo') ? '首页页头 · 游戏标志' : '首页 · 主视觉';
+    if (n.closest('.page-head, .char-head')) return '页头 · 立绘';
+    if (n.closest('#char-spoiler')) return '剧透折叠区 · 立绘';
     return '页面';
   }
-  /* 建议的图片文件路径：按「页面 / 卡片 id」起名，放图时照这个路径放即可 */
-  function pathOf(n, file) {
-    const page = file.replace(/\\.html?$/, '');
-    const art = n.closest('article, .ch-card');
-    if (art) {
-      if (art.classList.contains('ch-card')) return 'assets/img/chapter/ch-' + (art.getAttribute('href') || '').match(/(\\d+)/)[1] + '.jpg';
-      const id = art.id || '';
-      if (id.indexOf('b-') === 0) return 'assets/img/boss/' + id.slice(2) + '.jpg';
-      if (id.indexOf('v-') === 0) return 'assets/img/vision/' + id.slice(2) + '.png';
-      if (id.indexOf('e-') === 0) return 'assets/img/esper/' + id.slice(2) + '.png';
-      if (id.indexOf('c-') === 0) return 'assets/img/char/' + id.slice(2) + '.png';
-    }
-    const step = n.closest('.step');
-    if (step) return 'assets/img/step/' + page + '-' + txt(step.querySelector('.step__num')) + '.jpg';
-    if (n.closest('.quick-ref__map')) return 'assets/img/chapter/' + page + '-route.png';
-    if (n.closest('.hero')) return 'assets/img/home/hero.jpg';
-    const cap = txt(n.closest('figure') && n.closest('figure').querySelector('.shot__cap'));
-    const key = cap ? cap.replace(/[·\\s]+/g, '-').replace(/[（）()：:,]/g, '').slice(0, 40) : 'shot-' + (Array.from(document.querySelectorAll('.ph[role="img"]')).indexOf(n) + 1);
-    return 'assets/img/' + page + '/' + key + '.jpg';
-  }
-  return Array.from(document.querySelectorAll('.ph[role="img"]')).map((n, i) => {
+  const images = (window.FFRS_DATA && window.FFRS_DATA.images) || {};
+  return Array.from(document.querySelectorAll('[data-slot]')).map((n, i) => {
     const fig = n.closest('figure');
-    const src = fig ? txt(fig.querySelector('.shot__src')) : '';
-    const type = txt(n.querySelector('.ph__type')) || (n.classList.contains('ph--portrait') ? '立绘位' : '头像位');
-    return { n: i + 1, type: type, size: txt(n.querySelector('.ph__size')), cap: fig ? txt(fig.querySelector('.shot__cap')) : '', src: src.replace(/^来源：/, ''), where: where(n), path: pathOf(n, FILE) };
+    const im = images[n.getAttribute('data-slot')];
+    const isImg = n.classList.contains('ph--img');
+    return {
+      n: i + 1, key: n.getAttribute('data-slot'), size: (n.getAttribute('data-size') || '').replace('x', '×'), where: where(n),
+      type: isImg ? '图片' : (txt(n.querySelector('.ph__type')) || (n.classList.contains('ph--portrait') ? '立绘位' : n.classList.contains('ph--avatar') ? '头像位' : '占位框')),
+      cap: fig ? txt(fig.querySelector('.shot__cap')) : '', src: (fig ? txt(fig.querySelector('.shot__src')) : '') || (isImg && im ? [im.credit, im.source].filter(Boolean).join(' · ') : ''),
+      img: isImg ? (im ? im.orig : '?') : '', credit: isImg ? (n.getAttribute('data-credit') || '') : '',
+      loaded: !isImg || (n.querySelector('img') && n.querySelector('img').complete && n.querySelector('img').naturalWidth > 0)
+    };
   });
 })(FILE)`;
 
@@ -238,38 +163,12 @@ async function main() {
   if (OPT.only) pages = pages.filter(f => OPT.only.includes(f.replace(/\.html?$/, '')));
   if (OPT.slots) fs.mkdirSync(OUT, { recursive: true });
 
-  const profile = WIN ? path.win32.join(winTemp(), TAG) : fs.mkdtempSync(path.join(os.tmpdir(), TAG + '-'));
-  const baseArgs = ['--headless=new', '--disable-gpu', '--no-first-run', '--no-default-browser-check', '--disable-extensions', '--disable-background-networking',
-    '--user-data-dir=' + profile, 'about:blank'];
-  let child = null, childPid = 0, port = 0, ver = null;
-  /* 端口被占时换一个重来，最多 3 次 */
-  for (let attempt = 1; attempt <= 6; attempt++) {
-    port = await freePort();
-    child = spawn(CHROME, baseArgs.concat(['--remote-debugging-port=' + port]), { stdio: ['ignore', 'ignore', 'pipe'] });
-    childPid = child.pid;
-    if (process.env.FFRS_CHECK_DEBUG) {
-      console.log('[debug] spawn pid=' + childPid + ' port=' + port + ' attempt=' + attempt);
-      child.on('error', e => console.log('[debug] spawn error: ' + e.message));
-      child.on('exit', (code, sig) => console.log('[debug] child exit code=' + code + ' sig=' + sig));
-      child.stderr.on('data', d => console.log('[debug] stderr: ' + String(d).slice(0, 300)));
-    } else {
-      child.stderr.on('data', d => { const t = String(d); if (/bind\(\)|Cannot start/.test(t)) console.log('  调试端口 ' + port + ' 无法绑定，换一个重试'); });
-    }
-    if (await waitDevtools(port, 12000)) break;
-    /* 端口没起来时 Chrome 可能还在后台跑着（调试端口绑定失败不会让它退出）：先按 PID 清掉，再换端口 */
-    try { child.kill('SIGKILL'); } catch (e) { /* ignore */ }
-    const killed = sweepWin(TAG);
-    if (killed) console.log('  调试端口没起来，已结束本次启动的 ' + killed + ' 个 Chrome 进程');
-    child = null;
-    if (attempt === 6) throw new Error('Chrome 六次都没能打开调试端口（可能是端口被占用或被系统保留）');
-    await sleep(800);
-  }
-  let browser = null;
+  const browser = await LIB.launch('ffrs-check-');
+  const port = browser.port;
   const problems = [];
   const slotData = {};
+  console.log('Chrome：' + browser.version + (LIB.WIN ? '（Windows）' : '') + '，调试端口 ' + port + '，独立配置目录 ' + browser.profile);
   try {
-    ver = await (await fetch('http://127.0.0.1:' + port + '/json/version')).json();
-    console.log('Chrome：' + ver.Browser + (WIN ? '（Windows）' : '') + '，调试端口 ' + port + '，独立配置目录 ' + profile);
 
     for (const [w, h, mobile] of VIEWPORTS) {
       console.log('\n== 视口 ' + w + '×' + h + (mobile ? '（手机）' : '（桌面）') + ' ==');
@@ -311,6 +210,9 @@ async function main() {
         while (!loaded && Date.now() - t0 < 15000) await sleep(100);
         await sleep(350);
         if (OPT.light) await cdp.send('Runtime.evaluate', { expression: "document.documentElement.setAttribute('data-theme','light')" });
+        /* 懒加载的图要等：展开所有折叠、把懒加载改成立即加载，等每张图有结果，再合回去 */
+        const imgResult = await cdp.send('Runtime.evaluate', { expression: SETTLE_IMAGES, returnByValue: true, awaitPromise: true });
+        const imgState = imgResult.result.value || { broken: [], count: 0 };
         const r = await cdp.send('Runtime.evaluate', { expression: PROBE, returnByValue: true });
         const p = r.result.value;
         const fontFail = failed.filter(f => /fonts\.g/.test(f.url) && !f.canceled);
@@ -319,10 +221,14 @@ async function main() {
         const overflow = p.scrollW > p.clientW + 1 || p.bodyScrollW > p.clientW + 1;
         const bad = overflow || errors.length || fileFail.length;
         const mark = bad ? '✗' : '✓';
-        const counts = Object.keys(p.counts).filter(k => p.counts[k]).map(k => k + '=' + p.counts[k]).join(' ');
+        const counts = Object.keys(p.counts).filter(k => p.counts[k]).map(k => k + '=' + p.counts[k]).join(' ') + (imgState.count ? ' imgs=' + imgState.count : '');
         console.log('  ' + mark + ' ' + file.padEnd(16) + ' scrollW ' + p.scrollW + ' / clientW ' + p.clientW + (overflow ? '  ← 横向滚动' : '') + '   ' + counts);
         if (overflow) { problems.push(file + ' @' + w + '：横向滚动（scrollW ' + p.scrollW + ' > ' + p.clientW + '）'); p.offenders.forEach(o => console.log('      溢出元素：' + o)); if (p.offenderCount > p.offenders.length) console.log('      …共 ' + p.offenderCount + ' 个'); }
         errors.forEach(e => { console.log('      ' + e); problems.push(file + ' @' + w + '：' + e); });
+        if (imgState.broken && imgState.broken.length) { console.log('      图片没有加载出来：' + imgState.broken.join('、')); problems.push(file + ' @' + w + '：图片没有加载出来 ' + imgState.broken.join('、')); }
+        if (p.noCredit) { console.log('      有 ' + p.noCredit + ' 张图缺 © 标注'); problems.push(file + ' @' + w + '：' + p.noCredit + ' 张图缺 © 标注'); }
+        if (p.unmarked && p.unmarked.length) { console.log('      官方图没有标注版权：' + p.unmarked.join('、')); problems.push(file + ' @' + w + '：官方图没有标注版权 ' + p.unmarked.join('、')); }
+        if (p.sizeMismatch && p.sizeMismatch.length) { console.log('      图位声明的尺寸与 slotSpecs 不一致：' + p.sizeMismatch.join('、')); problems.push(file + ' @' + w + '：图位尺寸与 slotSpecs 不一致 ' + p.sizeMismatch.join('、')); }
         fileFail.forEach(f => { console.log('      文件加载失败：' + f.url + ' ' + f.err); problems.push(file + ' @' + w + '：文件加载失败 ' + f.url); });
         otherFail.forEach(f => console.log('      其他请求失败：' + f.url + ' ' + f.err));
         warns.forEach(e => console.log('      （警告）' + e));
@@ -358,33 +264,17 @@ async function main() {
     }
 
     if (OPT.slots) {
-      const md = renderSlots(slotData, site);
+      const site2 = await loadSite();
+      const { md, json } = renderSlots(slotData, site2);
       fs.writeFileSync(path.join(ROOT, 'docs', 'image-slots.md'), md);
+      fs.writeFileSync(path.join(ROOT, 'docs', 'image-slots.json'), json);
       const total = Object.values(slotData).reduce((s, d) => s + d.slots.length, 0);
-      console.log('\n图位清单：docs/image-slots.md，共 ' + total + ' 处图位');
+      const withImg = Object.values(slotData).reduce((s, d) => s + d.slots.filter(x => x.img).length, 0);
+      console.log('\n图位清单：docs/image-slots.md 与 docs/image-slots.json，共 ' + total + ' 处图位，其中 ' + withImg + ' 处已有图片');
     }
   } finally {
-    /* 只关自己启动的实例：先 Browser.close，再确认端口关闭，最后才按 PID 结束子进程 */
-    try {
-      browser = await CDP.connect(ver.webSocketDebuggerUrl);
-      await browser.send('Browser.close');
-    } catch (e) { /* 可能已经关了 */ }
-    await sleep(1200);
-    const alive = await waitHttp('http://127.0.0.1:' + port + '/json/version', 1500);
-    /* 兜底：无论 Browser.close 有没有生效，都按 PID 清一遍带本次 TAG 的进程（Windows 侧的 chrome.exe 不一定随 WSL 侧的启动器一起退出） */
-    await sleep(600);
-    const left = sweepWin(TAG);
-    if (left) console.log('  Browser.close 后仍有 ' + left + ' 个本次启动的 Chrome 进程，已按 PID 结束');
-    if (child && child.exitCode === null) { try { child.kill('SIGKILL'); } catch (e) { /* ignore */ } }
-    if (alive && !(await waitHttp('http://127.0.0.1:' + port + '/json/version', 800))) console.log('  调试端口已关闭');
-    /* 清掉自己的临时配置目录（Windows 侧用 rmdir） */
-    try {
-      if (WIN) execFileSync('cmd.exe', ['/c', 'rmdir', '/s', '/q', profile], { stdio: 'ignore', cwd: '/mnt/c/Windows' });
-      else fs.rmSync(profile, { recursive: true, force: true });
-    } catch (e) { /* ignore */ }
-    if (browser) browser.close();
+    await browser.close();
   }
-  if (child && child.exitCode === null) { try { child.kill('SIGKILL'); } catch (e) { /* ignore */ } }
   console.log('\n' + (problems.length ? '✗ 发现 ' + problems.length + ' 个问题：' : '✓ 全部页面在 ' + VIEWPORTS.map(v => v[0]).join(' / ') + ' 宽度下无横向滚动、无控制台报错。'));
   problems.forEach(p => console.log('  - ' + p));
   process.exitCode = problems.length ? 1 : 0;
@@ -609,6 +499,28 @@ async function interactions(port, site) {
     } finally { await p.close(); }
   });
 
+  /* 图片：魔人菲娜的立绘只在折叠区；首屏主视觉带 srcset；官方图都有版权标注 */
+  await test('图片：剧透立绘只在角色页折叠区内，主视觉带 srcset，官方图都标注 © SQUARE ENIX', async () => {
+    const p = await open('characters.html', 1280, 900, false);
+    try {
+      const inFold = await p.ev("['characters-dark', 'char-dark-fina'].every(function (k) { var n = document.querySelector('[data-slot=\"' + k + '\"]'); return !!n && !!n.closest('#char-spoiler'); })");
+      if (!inFold) throw new Error('剧透立绘出现在折叠区之外');
+      const closed = await p.ev("!document.getElementById('char-spoiler').open");
+      if (!closed) throw new Error('角色页的剧透折叠区默认没有收起');
+      const outside = await p.ev("Array.from(document.querySelectorAll('img')).filter(function (i) { return /characters-dark|char-dark-fina/.test(i.getAttribute('src') || '') && !i.closest('#char-spoiler'); }).length");
+      if (outside) throw new Error('折叠区外有 ' + outside + ' 张剧透立绘');
+      if (p.errors.length) throw new Error(p.errors.join('; '));
+    } finally { await p.close(); }
+    const h = await open('index.html', 1280, 900, false);
+    try {
+      const hero = await h.ev("(function () { var i = document.querySelector('[data-slot=\"home-hero\"] img'); return i ? { srcset: !!i.getAttribute('srcset'), eager: i.getAttribute('loading') !== 'lazy', credit: !!document.querySelector('[data-slot=\"home-hero\"] .ph__credit') } : null; })()");
+      if (!hero || !hero.srcset || !hero.eager || !hero.credit) throw new Error('首页主视觉：' + JSON.stringify(hero));
+      const n = await h.ev("document.querySelectorAll('.ph--img[data-credit] .ph__credit').length + '/' + document.querySelectorAll('.ph--img[data-credit]').length");
+      if (h.errors.length) throw new Error(h.errors.join('; '));
+      return '首页版权标注 ' + n;
+    } finally { await h.close(); }
+  });
+
   return fails;
 }
 
@@ -620,38 +532,50 @@ function loadSite() {
   return sb.window.FFRS_DATA;
 }
 
+/* 图位清单：docs/image-slots.md（给人看）与 docs/image-slots.json（给 tools/build-images.js 核对 key 用） */
 function renderSlots(data, site) {
-  const bySize = {};
+  const bySize = {}, keys = {};
   const lines = [];
   Object.keys(data).forEach(file => {
     const d = data[file];
-    lines.push('## ' + d.title + '（`' + file + '`，' + d.slots.length + ' 处）\n');
-    lines.push('| # | 图位 | 尺寸 | 位置 / 所属 | 图注 | 来源 | 建议路径 |');
+    lines.push('## ' + d.title + '（`' + file + '`，' + d.slots.length + ' 处' + (d.slots.some(x => x.img) ? '，' + d.slots.filter(x => x.img).length + ' 处已有图' : '') + '）\n');
+    lines.push('| # | 图位 | 尺寸 | 位置 / 所属 | 图注 | 现在用的图 | 放图用的文件名 |');
     lines.push('| --- | --- | --- | --- | --- | --- | --- |');
-    d.slots.forEach(s => {
-      bySize[s.size] = (bySize[s.size] || 0) + 1;
-      lines.push('| ' + s.n + ' | ' + s.type + ' | ' + s.size + ' | ' + s.where + ' | ' + (s.cap || '—') + ' | ' + (s.src || '—') + ' | `' + s.path + '` |');
+    d.slots.forEach(x => {
+      bySize[x.size] = (bySize[x.size] || 0) + 1;
+      const k = keys[x.key] = keys[x.key] || { key: x.key, size: x.size, pages: [], img: x.img || '', credit: x.credit || '', where: x.where };
+      if (!k.pages.includes(file)) k.pages.push(file);
+      const used = x.img ? (x.img.indexOf('images/own/') === 0 ? '自己截的图' : '官方图（' + x.credit + (x.src && x.src.indexOf('·') > 0 ? ' · ' + x.src.split('·').slice(1).join('·').trim() : '') + '）') : '**待补**';
+      const name = x.key + (x.img ? '' : '.jpg（.png / .webp 也行）');
+      lines.push('| ' + x.n + ' | ' + x.type + ' | ' + x.size + ' | ' + x.where + ' | ' + (x.cap || '—') + ' | ' + used + (x.img ? ' `' + x.img + '`' : '') + ' | `' + name + '` |');
     });
     lines.push('');
   });
   const sizes = Object.keys(bySize).sort((a, b) => bySize[b] - bySize[a]);
   const total = Object.values(bySize).reduce((a, b) => a + b, 0);
+  const withImg = Object.values(keys).filter(k => k.img).length;
   const head = [
     '# 图位清单',
     '',
-    '> 由 `node tools/check/run.js --slots` 从渲染后的页面导出，不要手改；页面改动后重跑即可。',
-    '> 全部图位目前都是占位框（夜航星图框），正式图只用 SE 官网 / Steam 商店的官方公开截图或自制示意图，并逐张标注来源。',
+    '> 由 `node tools/check/run.js --slots` 从渲染后的页面导出，不要手改；页面或图片改动后重跑即可。同名的 `image-slots.json` 给 `tools/build-images.js` 核对图位 key 用。',
     '',
-    '共 **' + total + '** 处。占位框的 aria-label 里写着比例与像素尺寸，替换成真图时按这个尺寸准备；「建议路径」是放图时用的文件名（图片放进去之后，由 worker 在对应的渲染处接上）。按尺寸汇总：',
+    '## 怎么放图',
+    '',
+    '1. 在下表找到图位的「放图用的文件名」（就是图位 key，加扩展名），把图片放进 `images/own/`。JPG、PNG、WebP 都行，子文件夹也可以，只认文件名。',
+    '2. 运行 `node tools/build-images.js`：它会按图位尺寸生成压缩版到 `images/dist/`，并更新页面用的清单。原图不动。',
+    '3. 刷新页面。没有放图的图位继续显示占位框；自己截的图优先于官方图。',
+    '',
+    '官方公开素材在 `images/official/`（清单见其中的 SOURCES.md），对应关系写在 `tools/images.config.js`；页面使用时标注 © SQUARE ENIX，来源页见资料库的「图片来源」。',
+    '',
+    '共 **' + total + '** 处图位（' + Object.keys(keys).length + ' 个不同的 key），其中 **' + withImg + '** 个 key 已有图片。占位框上写的比例与像素尺寸就是压缩版的尺寸。按尺寸汇总：',
     '',
     '| 尺寸 | 数量 |',
     '| --- | --- |'
   ];
-  sizes.forEach(s => head.push('| ' + s + ' | ' + bySize[s] + ' |'));
+  sizes.forEach(sz => head.push('| ' + sz + ' | ' + bySize[sz] + ' |'));
   head.push('');
-  head.push('图片来源约定（research/00 §四）：主视觉 / 英雄图用 SE 官网、Steam 商店页截图；系统示意图自制；地图自绘示意或仅文字描述，不搬带水印图；幻兵 / 角色头像用官网角色页、PS Store 页面。');
-  head.push('');
-  return head.join('\n') + '\n' + lines.join('\n');
+  const json = JSON.stringify({ note: '由 tools/check/run.js --slots 导出：页面上全部图位 key、尺寸与当前使用的图', exported: new Date().toISOString().slice(0, 10), slots: Object.values(keys).sort((a, b) => a.key.localeCompare(b.key, 'en', { numeric: true })) }, null, 2) + '\n';
+  return { md: head.join('\n') + '\n' + lines.join('\n'), json };
 }
 
 main().catch(e => { console.error('✗ ' + e.message); process.exit(1); });

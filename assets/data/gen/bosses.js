@@ -355,7 +355,7 @@ window.FFRS_DATA.bosses = [
     "dangerText": "—"
   },
   {
-    "id": "ch2-5",
+    "id": "veritas-wind",
     "cat": "story",
     "chapter": 2,
     "name": "天风之维利亚斯",
@@ -424,7 +424,7 @@ window.FFRS_DATA.bosses = [
     "dangerText": "波动炮"
   },
   {
-    "id": "ch3-1",
+    "id": "wave-ropros",
     "cat": "story",
     "chapter": 3,
     "name": "海浪罗普罗斯",
@@ -493,7 +493,7 @@ window.FFRS_DATA.bosses = [
     "dangerText": "大海啸、失控大海啸"
   },
   {
-    "id": "ch3-4",
+    "id": "veritas-water",
     "cat": "story",
     "chapter": 3,
     "name": "水华之维利亚斯",
@@ -562,7 +562,7 @@ window.FFRS_DATA.bosses = [
     "dangerText": "—"
   },
   {
-    "id": "ch4-3",
+    "id": "lazharov",
     "cat": "story",
     "chapter": 4,
     "name": "拉扎罗夫",
@@ -585,7 +585,7 @@ window.FFRS_DATA.bosses = [
     "dangerText": "复仇冲击"
   },
   {
-    "id": "ch4-4",
+    "id": "zoldaad-emperor",
     "cat": "story",
     "chapter": 4,
     "name": "佐尔达多皇帝",
@@ -838,7 +838,7 @@ window.FFRS_DATA.bosses = [
     "dangerText": "敌托邦"
   },
   {
-    "id": "ch5-8",
+    "id": "veritas-earth",
     "cat": "story",
     "chapter": 5,
     "name": "王土之维利亚斯",
@@ -976,7 +976,7 @@ window.FFRS_DATA.bosses = [
     "dangerText": "大爆炸"
   },
   {
-    "id": "ch6-6",
+    "id": "veritas-ch6",
     "cat": "story",
     "chapter": 6,
     "name": "光辉之维利亚斯",
@@ -1045,7 +1045,7 @@ window.FFRS_DATA.bosses = [
     "dangerText": "火焰吐息、大漩涡"
   },
   {
-    "id": "ch6-9",
+    "id": "veritas-frost",
     "cat": "story",
     "chapter": 6,
     "name": "冰刃之维利亚斯",
@@ -1068,7 +1068,7 @@ window.FFRS_DATA.bosses = [
     "dangerText": "冻狱天锤击、列冰激闪斩"
   },
   {
-    "id": "ch6-10",
+    "id": "lasswell-story",
     "cat": "story",
     "chapter": 6,
     "name": "拉斯韦尔（剧情战）",
@@ -1114,7 +1114,7 @@ window.FFRS_DATA.bosses = [
     "dangerText": "斩铁剑"
   },
   {
-    "id": "ch7-1",
+    "id": "veritas-wind-2",
     "cat": "story",
     "chapter": 7,
     "name": "天风之维利亚斯",
@@ -1137,7 +1137,7 @@ window.FFRS_DATA.bosses = [
     "dangerText": "天来之风"
   },
   {
-    "id": "ch7-2",
+    "id": "veritas-flame-2",
     "cat": "story",
     "chapter": 7,
     "name": "劫火之维利亚斯",
@@ -1160,7 +1160,7 @@ window.FFRS_DATA.bosses = [
     "dangerText": "狂猛狱炎"
   },
   {
-    "id": "ch7-3",
+    "id": "veritas-water-2",
     "cat": "story",
     "chapter": 7,
     "name": "水华之维利亚斯",
@@ -1183,7 +1183,7 @@ window.FFRS_DATA.bosses = [
     "dangerText": "已吸收水晶核！"
   },
   {
-    "id": "ch7-4",
+    "id": "veritas-earth-2",
     "cat": "story",
     "chapter": 7,
     "name": "王土之维利亚斯",
@@ -1206,7 +1206,7 @@ window.FFRS_DATA.bosses = [
     "dangerText": "破碎吐息"
   },
   {
-    "id": "ch7-5",
+    "id": "veritas-dark-2",
     "cat": "story",
     "chapter": 7,
     "name": "常暗之维利亚斯",
@@ -1229,7 +1229,7 @@ window.FFRS_DATA.bosses = [
     "dangerText": "断罪刻印"
   },
   {
-    "id": "ch8-1",
+    "id": "dante",
     "cat": "story",
     "chapter": 8,
     "name": "但丁",
@@ -1298,7 +1298,7 @@ window.FFRS_DATA.bosses = [
     "dangerText": "陨石"
   },
   {
-    "id": "ch8-4",
+    "id": "sol",
     "cat": "story",
     "chapter": 8,
     "name": "苏尔",

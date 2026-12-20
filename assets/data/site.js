@@ -122,7 +122,7 @@
     { file: 'equipment.html', title: '装备与能力', nav: 'equipment', crumb: ['图鉴与资料', '装备与能力'],
       desc: '《最终幻想：共鸣》装备、道具、素材与能力示例表：武器防具类型、魔石与坚钢石、极限技与共鸣。',
       sources: ['juyev', 'ffwiki-zh-db', 'game8-jp', 'kamigame'],
-      search: ['武器', '防具', '道具', '素材', '魔石', '坚钢石', '能力', '极限技', '卷轴'] },
+      search: ['武器', '防具', '道具', '素材', '魔石', '坚钢石', '能力', '极限技', '卷轴', '装备 & 能力', 'Equipment & Ability'] },
     { file: 'checklist.html', title: '收集清单', nav: 'checklist', crumb: ['个人进度', '收集清单'],
       desc: '《最终幻想：共鸣》收集清单：石板碎片 99（按地点分组）、幻兵 26、幻兽 9，进度保存在本机；附魔石来源。',
       sources: ['ffwiki-zh-db', 'indietome', 'juyev', 'vgtip', 'vaagame', 'kamigame'],
@@ -147,6 +147,32 @@
   ];
 
   /* ---------------------------------------------------------------------
+     图位规格：图位 key → 尺寸与适配方式。
+     页面上每个图位（占位框或图片）都带 data-slot="<key>"，key 的约定：
+       home-hero / home-overview / home-logo              首页主视觉 / 概览截图 / 标志
+       chapter-<n> / chapter-<n>-route                    章节缩略图 / 路线示意图
+       step-<章>-<步>        如 step-5-38                  目标时间线里某一步的截图
+       boss-<首领 id>        如 boss-belmodar              首领头图
+       vision-<slug> / esper-<slug> / char-<slug>         幻兵头像 / 幻兽头像 / 角色立绘
+       其余                  如 battle-fullbreak          各页的说明图
+     把图片放进 images/own/（文件名 = key，jpg / png / webp 都行），运行
+     node tools/build-images.js，页面就会用它替换占位框；详见 images/own/README.md。
+     --------------------------------------------------------------------- */
+  F.slotSpecs = [
+    { re: '^home-hero$', w: 1600, h: 900, variants: [960, 640], desc: '首页主视觉' },
+    { re: '^home-overview$', w: 960, h: 540, variants: [640], desc: '首页概览截图' },
+    { re: '^home-logo$', w: 640, h: 373, fit: 'contain', desc: '首页游戏标志（透明底）' },
+    { re: '^chapter-\\d+-route$', w: 1200, h: 675, variants: [960], desc: '章节路线示意图' },
+    { re: '^chapter-\\d+$', w: 640, h: 360, desc: '章节缩略图' },
+    { re: '^step-\\d+-\\d+$', w: 960, h: 540, variants: [640], desc: '目标步骤截图' },
+    { re: '^boss-', w: 800, h: 450, desc: '首领头图 / 首领截图' },
+    { re: '^(vision|esper)-', w: 240, h: 240, desc: '幻兵 / 幻兽头像' },
+    { re: '^char-', w: 480, h: 640, desc: '角色立绘（半身）' },
+    { re: '^characters-', w: 720, h: 1163, fit: 'contain', desc: '角色页整张立绘（透明底）' },
+    { re: '.', w: 960, h: 540, variants: [640], desc: '页面说明图' }
+  ];
+
+  /* ---------------------------------------------------------------------
      只用于全局搜索的词条：关键术语与别名。href 必须指向真实存在的页与 id
      --------------------------------------------------------------------- */
   F.searchTerms = [
@@ -162,6 +188,7 @@
     { t: '危险行动', alias: ['大招'], href: 'bosses.html#howto', sum: '首领的强力招式：出招前要么破防打断，要么防御。' },
     { t: '幻兵', alias: ['Vision', 'ビジョン', '幻影', '幻象', '幻灵'], href: 'visions.html', sum: '历代英雄意志的结晶，每人装备 1 具。' },
     { t: '幻兵水晶', alias: ['Vision Crystal'], href: 'battle.html#m-visions', sum: '装备在角色身上的幻兵载体。' },
+    { t: '某某的招式', alias: ['招式', '提达的招式', '幻兵技能', '指令菜单'], href: 'battle.html#m-visions', sum: '幻兵技能在指令菜单里的显示格式（官方简中截图确认）。' },
     { t: '光之祠堂', alias: ['Sanctum', '光の祠', '圣祠', '圣所', '圣域'], href: 'visions.html#notes', sum: '取得幻兵的地点，每座 3 问，怎么答都给。' },
     { t: '幻兽', alias: ['Esper', '幻獣', '召唤兽'], href: 'espers.html', sum: '9 只。城镇传闻 → 地图显示住处 → 挑战 → 缔结。' },
     { t: '幻兽试炼', alias: ['试炼'], href: 'espers.html#trials', sum: '拉姆、泰坦、伊弗利特、希瓦、巴哈姆特与奥丁的幻影的战斗数据。' },
@@ -282,16 +309,18 @@
      tw 繁中——官方繁中译名尚未采集，全部待核；en / ja 只列已核实的。
      --------------------------------------------------------------------- */
   F.glossary = [
-    { cat: '战斗', zh: '破防', alias: '击溃、击破、失衡', tw: null, en: 'Break', ja: 'ブレイク', note: '清空敌人破防槽后的状态' },
+    { cat: '战斗', zh: '破防', alias: '击溃、击破、失衡', tw: null, en: 'Break', ja: 'ブレイク', note: '清空敌人破防槽后的状态；破防槽下方的标签显示 BREAK（官方简中截图确认）' },
     { cat: '战斗', zh: '破防槽', alias: '击破槽、失衡槽', tw: null, en: 'stagger gauge', ja: null, note: '敌人 HP 条下方' },
     { cat: '战斗', zh: '追加阶段', alias: '奖励阶段', tw: null, en: 'Bonus Phase（待核）', ja: null, note: '破防后获得的额外行动' },
-    { cat: '战斗', zh: '全面破防', alias: '全破防', tw: null, en: 'Full Break', ja: null, note: '同一回合内所有敌人破防' },
+    { cat: '战斗', zh: '全面破防', alias: '全破防', tw: null, en: 'Full Break', ja: null, note: '同一回合内所有敌人破防；战斗横幅显示「全面破防」（官方简中截图确认）' },
     { cat: '战斗', zh: '共鸣', alias: '—', tw: null, en: 'Resonance', ja: '共鳴', note: '幻兵的终结技，追加阶段末尾发动' },
     { cat: '战斗', zh: '极限技', alias: '—', tw: null, en: 'Limit Burst', ja: 'リミットバースト', note: '角色专属必杀' },
-    { cat: '战斗', zh: '职能', alias: '职业、角色定位', tw: null, en: 'Role', ja: 'ロール', note: '六种，译名两套并存，以游戏内为准' },
+    { cat: '战斗', zh: '职能', alias: '职业、角色定位', tw: null, en: 'Role', ja: 'ロール', note: '六种，状态栏写作 ROLE；「治疗者」已由官方简中截图确认，其余译名待核' },
     { cat: '战斗', zh: '攻击者 / 破坏者 / 防御者 / 治疗者', alias: '突击者 / 破防者 / 守护者 / 医疗者', tw: null, en: 'Commando / Breaker / Sentinel / Medic', ja: null, note: '媒体译法依次对应' },
     { cat: '战斗', zh: '强化者 / 阻碍者', alias: '强化者 / 弱化者', tw: null, en: '待核', ja: null, note: '另两职英文名待核' },
     { cat: '战斗', zh: '危险行动', alias: '—', tw: null, en: null, ja: null, note: '首领的强力招式；出招前要么破防打断，要么防御（名称来自首领弱点表）' },
+    { cat: '战斗', zh: '某某的招式', alias: '幻兵技能', tw: null, en: null, ja: null, note: '幻兵的技能在指令菜单里的显示格式，如「提达的招式」（官方简中截图确认）' },
+    { cat: '收集', zh: '装备 & 能力', alias: '装备与能力（本站页名）', tw: null, en: 'Equipment & Ability', ja: null, note: '游戏内的菜单名（官方简中截图确认）' },
     { cat: '幻兵', zh: '幻兵', alias: '幻影、幻象、幻灵', tw: null, en: 'Vision', ja: 'ビジョン', note: '历代英雄意志的结晶，每人装备 1 具' },
     { cat: '幻兵', zh: '幻兵水晶', alias: '—', tw: null, en: 'Vision Crystal', ja: null, note: '装备在角色身上' },
     { cat: '幻兵', zh: '光之祠堂', alias: '圣祠、圣所、圣域', tw: null, en: 'Sanctum', ja: '光の祠', note: '取得幻兵的地点' },
@@ -360,11 +389,16 @@
 
   /* 更新记录 */
   F.changelog = [
+    { date: '2026-12-20', title: '第二轮：目标时间线、官方图', items: [
+      '8 章的目标时间线按游戏原文填满（research/08，共 161 步，第 1 章核对过顺序），同一条目标连续多步的按 k/N 展开；首领卡按目标原文自动关联，石板碎片与魔石按地点自动带出提示。',
+      '官方公开素材入库：首页主视觉与标志、八章缩略图、战斗系统页、幻兵页、BOSS 页、角色页立绘；图片改为按图位清单的文件名自动匹配，见 images/own/README.md。',
+      '首领译名统一为首领弱点表的简中名；魔石表里巴哈姆特的归属加了说明；按官方简中截图确认了「全面破防」「治疗者」「装备 & 能力」与「某某的招式」的用法。'
+    ] },
     { date: '2026-12-20', title: '第一轮：建站', items: [
       '17 个页面上线：首页、8 章流程、战斗系统、幻兵图鉴、幻兽、角色、收集清单、BOSS 与怪物、装备与能力、资料库。',
       '首领弱点表入库：主线 8 章 + 幻兽试炼 / 竞技场 / 终盘 BOSS / 十二武具守护者 / 洞窟之主 / 原野稀有 / 支线 / 瓮，各章页顶部都有本章弱点表。',
       '9 只幻兽、石板碎片 48 处地点、逐章魔石来源入库；收集清单的石板部分改为按「地区 · 地点（个数）」分组勾选。',
-      '第 2–8 章只有路线摘要、首领与本章收集，目标时间线待补。'
+      '第 2–8 章当时只有路线摘要、首领与本章收集。'
     ] }
   ];
 
@@ -374,7 +408,8 @@
     { t: '9 只幻兽', s: 'done', d: 'research/07 已入库。' },
     { t: '99 个石板碎片的具体位置', s: 'part', d: '已有按地点计数的清单（48 处）；每个碎片的位置描述待补。' },
     { t: 'BOSS 的 HP 与掉落', s: 'todo', d: '目前只有幻兽与少数首领的 HP；掉落、偷窃全部待采。' },
-    { t: '第 2–8 章目标时间线', s: 'todo', d: '游戏原文目标、地点、备注与截图位；第 1 章已整理完。' },
+    { t: '8 章目标时间线', s: 'done', d: 'research/08 已入库：161 步游戏原文目标。' },
+    { t: '目标时间线的地点与备注', s: 'part', d: '多数步骤只有目标原文；地点、备注与截图位逐步补。' },
     { t: '各首领的出现地点', s: 'part', d: '多数首领只有名字与数值。' },
     { t: '全部对话选项与属性加成表', s: 'todo', d: '目前只有第 1 章两处。' },
     { t: '幻兵强度榜 / 觉醒优先级 / 最强配装', s: 'todo', d: '游民、LUM.GG、game8 有。' },
@@ -387,6 +422,6 @@
     { t: '支线幻兵的英 / 日名、特伦与莉亚的日文名', s: 'todo', d: '7 具支线幻兵的别名待补。' },
     { t: '职能英文名（强化者、阻碍者）与两套译名的取舍', s: 'todo', d: '以游戏内实拍为准。' },
     { t: '官方繁中术语', s: 'todo', d: '术语表繁中列全部待核；可对照 SE 亚洲繁中页。' },
-    { t: '图片', s: 'todo', d: '全部图位是占位；图位清单见 docs/image-slots.md。' }
+    { t: '图片', s: 'part', d: '官方公开素材已放进 24 个图位（首页、章节缩略图、战斗、幻兵、BOSS、角色）；步骤截图、首领头图等 270 多处等主人游玩时截图，放图方法见 images/own/README.md。' }
   ];
 })();

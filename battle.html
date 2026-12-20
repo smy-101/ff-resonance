@@ -17,12 +17,15 @@
 <script src="assets/data/gen/boss-groups.js" defer></script>
 <script src="assets/data/gen/bosses.js" defer></script>
 <script src="assets/data/gen/espers.js" defer></script>
+<script src="assets/data/gen/images.js" defer></script>
 <script src="assets/data/gen/magicite.js" defer></script>
 <script src="assets/data/gen/slate.js" defer></script>
+<script src="assets/data/gen/steps.js" defer></script>
 <script src="assets/data/gen/urns.js" defer></script>
 <script src="assets/data/items.js" defer></script>
 <script src="assets/data/meta.js" defer></script>
 <script src="assets/data/site.js" defer></script>
+<script src="assets/data/steps-meta.js" defer></script>
 <script src="assets/data/visions.js" defer></script>
 <script src="assets/app.js" defer></script>
 <script src="assets/pages.js" defer></script>
@@ -277,14 +280,17 @@
       <div class="mult" id="mult-table"></div>
       <a class="btn btn-text" href="bosses.html">全部首领的弱点、耐性与危险行动<svg class="ico ico--sm" aria-hidden="true"><use href="#i-chevron-r"/></svg></a>
     </article>
-    <figure class="shot">
-      <div class="ph" role="img" aria-label="游戏界面截图占位图，比例 16:9，尺寸 960×540">
-        <span class="ph__in" aria-hidden="true"><svg class="ph__ico" aria-hidden="true"><use href="#i-picture"/></svg><span class="ph__type">战斗界面截图位</span><span class="ph__size">16:9 · 960×540</span></span>
-      </div>
-      <figcaption><span class="shot__cap">游戏内战斗界面：行动顺序条与破防槽</span><span class="shot__src">来源：官方截图（待置入）</span></figcaption>
-    </figure>
+    <figure class="shot" data-slot="battle-ui" data-slot-static data-type="战斗界面截图位" data-size="16:9 · 960×540" data-cap="游戏内战斗界面：行动顺序条与破防槽" data-alt="游戏内战斗界面：行动顺序条与破防槽"></figure>
   </div>
   <p class="fine">自制示意图，非游戏截图；示意图中的数值仅用于说明读法。</p>
+
+  <h3 class="sub-h" id="loop-shots-title">游戏里的样子</h3>
+  <p class="section__sub">官方公开截图（简中界面）。左：全面破防的横幅，顶上是行动顺序条，敌人血条下是 BREAK 破防槽；中：指令菜单，「提达的招式」就是装备的幻兵的技能；右：菜单「装备 &amp; 能力」，角色状态栏的职能写作 ROLE，这里是治疗者。</p>
+  <div class="shot-row">
+    <figure class="shot" data-slot="battle-fullbreak" data-slot-static data-type="游戏截图位" data-size="16:9 · 960×540" data-cap="全面破防：横幅、行动顺序条与 BREAK 破防槽" data-alt="战斗画面：中央弹出「全面破防」横幅，上方是行动顺序条，敌人血条下方标着 BREAK"></figure>
+    <figure class="shot" data-slot="battle-command" data-slot-static data-type="游戏截图位" data-size="16:9 · 960×540" data-cap="指令菜单：战斗 / 招式 / 提达的招式 / 防御 / 道具 / 逃走" data-alt="海边洞窟的战斗画面，右侧是指令菜单：战斗、招式、提达的招式、防御、道具、逃走"></figure>
+    <figure class="shot" data-slot="battle-equip" data-slot-static data-type="游戏截图位" data-size="16:9 · 960×540" data-cap="菜单「装备 &amp; 能力」：ROLE 治疗者，AP 110/180" data-alt="菜单「装备 &amp; 能力」：菲娜 Lv.40，ROLE 治疗者，状态、装备、幻兵、能力列表与可装备列表"></figure>
+  </div>
 </section>
 
 <section class="section" id="roles" aria-labelledby="roles-title">
@@ -295,7 +301,7 @@
   <div class="roles" id="roles-grid"></div>
   <div class="notice" role="note">
     <svg class="ico ico--sm" aria-hidden="true"><use href="#i-info"/></svg>
-    <p>职能译名两套并存，以游戏内为准（待核）。同职能搭配（雷因 + 光之战士）稳，混搭（会攻击的治疗者）也行。</p>
+    <p>职能译名两套并存，以游戏内为准：「治疗者」已由官方简中界面截图确认（角色状态栏的 ROLE），其余五种仍待核。同职能搭配（雷因 + 光之战士）稳，混搭（会攻击的治疗者）也行。</p>
   </div>
 </section>
 
@@ -329,19 +335,14 @@
         <h3 class="mech-card__title">幻兵与成长</h3>
         <p class="mech-card__alias">精通点数 MRP · 精通等级 · 觉醒</p>
         <ul class="col-list">
-          <li><b>每人装备 1 具</b><span>幻兵不占回合，技能在战斗菜单的幻兵页签。</span></li>
+          <li><b>每人装备 1 具</b><span>幻兵不占回合，技能直接列在指令菜单里，写作「某某的招式」——例如「提达的招式」（官方简中截图确认）。</span></li>
           <li><b>精通等级</b><span>装备幻兵赢战斗获得精通点数（MRP），精通等级提升后解锁精通奖励（被动，换装后仍可用），AP 上限也随之提高——AP 决定能装多少能力。</span></li>
           <li><b>已习得能力</b><span>已装备幻兵习得的能力，即使没配在「能力装备」里也生效。</span></li>
           <li><b>觉醒</b><span>用魔石碎片 / 魔石 / 魔石结晶，数量稀少；第 1 章后回格兰珀特找光之莫古力。别把使用次数平摊给 26 具，先练满主力几具。</span></li>
         </ul>
         <a class="btn btn-text" href="visions.html#notes">幻兵系统要点<svg class="ico ico--sm" aria-hidden="true"><use href="#i-chevron-r"/></svg></a>
       </div>
-      <figure class="shot mech-card__fig">
-        <div class="ph" role="img" aria-label="SELECT RESONANCE 轮盘截图占位图，比例 16:9，尺寸 960×540">
-          <span class="ph__in" aria-hidden="true"><svg class="ph__ico" aria-hidden="true"><use href="#i-picture"/></svg><span class="ph__type">轮盘截图位</span><span class="ph__size">16:9 · 960×540</span></span>
-        </div>
-        <figcaption><span class="shot__cap">SELECT RESONANCE 轮盘</span><span class="shot__src">来源：官方截图（待置入）</span></figcaption>
-      </figure>
+    <figure class="shot mech-card__fig" data-slot="battle-resonance" data-slot-static data-type="轮盘截图位" data-size="16:9 · 960×540" data-cap="SELECT RESONANCE 轮盘" data-alt="SELECT RESONANCE 轮盘"></figure>
     </article>
     <article class="panel mech-card mech-card--span" id="m-other">
       <h3 class="mech-card__title">战斗细节与难度</h3>

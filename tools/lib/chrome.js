@@ -1,0 +1,213 @@
+/* =====================================================================
+   tools/lib/chrome.js —— 启动并连接一个「自己的」无头 Chrome（零依赖）
+   ---------------------------------------------------------------------
+   给 tools/check/run.js（自检）与 tools/build-images.js（缩放图片）共用。
+   需要 Node ≥ 22（自带 WebSocket）与本机 Chrome / Chromium；在 WSL 下会直接
+   调用 Windows 的 chrome.exe，并通过 file://wsl.localhost/<发行版>/... 打开文件。
+
+   进程安全（务必读完）：
+   - 每次启动都用一个独立的 --user-data-dir，绝不复用主人正在用的 Chrome 配置，
+     所以不会往主人的浏览器里开标签页。
+   - 结束时先 Browser.close；之后无论关没关掉，都按 PID 清一遍「命令行里带本次
+     TAG」的 chrome 进程（Windows 侧的 chrome.exe 不一定随 WSL 侧的启动器退出）。
+   - 绝不按进程名结束 chrome：只按 PID，而且只结束命令行里带本次 TAG 的那些。
+   ===================================================================== */
+'use strict';
+
+const { spawn, execFileSync } = require('child_process');
+const fs = require('fs');
+const os = require('os');
+const path = require('path');
+const net = require('net');
+
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+
+/* ---------- 找 Chrome ---------- */
+function findChrome() {
+  if (process.env.FFRS_CHROME) return process.env.FFRS_CHROME;
+  const cands = [
+    '/usr/bin/google-chrome', '/usr/bin/google-chrome-stable', '/usr/bin/chromium', '/usr/bin/chromium-browser',
+    '/mnt/c/Program Files/Google/Chrome/Application/chrome.exe',
+    '/mnt/c/Program Files (x86)/Google/Chrome/Application/chrome.exe'
+  ];
+  const hit = cands.find(p => { try { return fs.statSync(p).isFile(); } catch (e) { return false; } });
+  if (!hit) throw new Error('找不到 Chrome，请用 FFRS_CHROME=/路径/to/chrome 指定');
+  return hit;
+}
+function winTemp() {
+  return execFileSync('cmd.exe', ['/c', 'echo %TEMP%'], { encoding: 'utf8', cwd: '/mnt/c/Windows', stdio: ['ignore', 'pipe', 'ignore'] }).replace(/\r?\n/g, '').trim();
+}
+/* 随机高位端口。不在本机先 bind 探测：WSL 镜像网络下，刚释放的端口 Windows 侧可能仍视为占用 */
+function freePort() { return 20000 + Math.floor(Math.random() * 40000); }
+
+/* ---------- 最小 CDP 客户端 ---------- */
+class CDP {
+  static connect(wsUrl) {
+    return new Promise((resolve, reject) => {
+      const ws = new WebSocket(wsUrl);
+      const c = new CDP(ws);
+      ws.onopen = () => resolve(c);
+      ws.onerror = () => reject(new Error('CDP 连接失败：' + wsUrl));
+      ws.onmessage = ev => {
+        let m; try { m = JSON.parse(ev.data); } catch (e) { return; }
+        if (m.id && c.pending.has(m.id)) {
+          const p = c.pending.get(m.id); c.pending.delete(m.id);
+          if (m.error) p.reject(new Error(m.error.message)); else p.resolve(m.result);
+        } else if (m.method) c.listeners.forEach(l => l(m));
+      };
+      return c;
+    });
+  }
+  constructor(ws) { this.ws = ws; this.id = 0; this.pending = new Map(); this.listeners = []; }
+  send(method, params) {
+    const id = ++this.id;
+    this.ws.send(JSON.stringify({ id, method, params: params || {} }));
+    return new Promise((resolve, reject) => {
+      const timer = setTimeout(() => { this.pending.delete(id); reject(new Error('CDP 超时：' + method)); }, 60000);
+      this.pending.set(id, { resolve: v => { clearTimeout(timer); resolve(v); }, reject: e => { clearTimeout(timer); reject(e); } });
+    });
+  }
+  on(fn) { this.listeners.push(fn); }
+  close() { try { this.ws.close(); } catch (e) { /* ignore */ } }
+  /* 在页面里执行一段（可异步的）表达式，取回按值序列化的结果；出错时抛出页面里的错误 */
+  async eval(expression) {
+    const r = await this.send('Runtime.evaluate', { expression, returnByValue: true, awaitPromise: true });
+    if (r.exceptionDetails) {
+      const d = r.exceptionDetails;
+      throw new Error('页面内执行出错：' + ((d.exception && (d.exception.description || d.exception.value)) || d.text));
+    }
+    return r.result.value;
+  }
+}
+
+async function waitHttp(url, ms) {
+  const t0 = Date.now();
+  while (Date.now() - t0 < ms) {
+    try { const r = await fetch(url); if (r.ok) return true; } catch (e) { /* 还没起来 */ }
+    await sleep(250);
+  }
+  return false;
+}
+/* 探一次调试端点：0 = 还没起来，1 = 是 Chrome，-1 = 端口上是别的程序 */
+async function waitDevtoolsOnce(port) {
+  try {
+    const r = await fetch('http://127.0.0.1:' + port + '/json/version');
+    if (r.ok) { const j = await r.json(); return j && j.Browser && /Chrome/.test(j.Browser) ? 1 : -1; }
+    return -1;
+  } catch (e) { return 0; }
+}
+/* 只结束「命令行里带 tag」的 chrome 进程，按 PID，一个一个 Stop-Process。返回结束掉的进程数。 */
+function sweepWin(tag) {
+  if (!WIN) return 0;
+  const ps = '$p = Get-CimInstance Win32_Process -Filter "Name=\'chrome.exe\'" | Where-Object { $_.CommandLine -like \'*' + tag + '*\' }; ' +
+    '$n = ($p | Measure-Object).Count; $p | ForEach-Object { Stop-Process -Id $_.ProcessId -Force -ErrorAction SilentlyContinue }; Write-Output $n';
+  try { return Number(execFileSync('powershell.exe', ['-NoProfile', '-Command', ps], { encoding: 'utf8', cwd: '/mnt/c/Windows', stdio: ['ignore', 'pipe', 'ignore'] }).trim()) || 0; }
+  catch (e) { return 0; }
+}
+
+const CHROME = findChrome();
+const WIN = CHROME.toLowerCase().endsWith('.exe');
+
+/* ---------- 启动 ---------- */
+async function launch(tagPrefix) {
+  const TAG = (tagPrefix || 'ffrs-tool-') + process.pid;
+  const profile = WIN ? path.win32.join(winTemp(), TAG) : fs.mkdtempSync(path.join(os.tmpdir(), TAG + '-'));
+  const baseArgs = ['--headless=new', '--disable-gpu', '--no-first-run', '--no-default-browser-check', '--disable-extensions', '--disable-background-networking',
+    '--user-data-dir=' + profile, 'about:blank'];
+  let child = null, port = 0, ver = null;
+  /* 端口被占时换一个重来，最多 6 次。镜像网络下 Windows 侧有不少端口绑不上，
+     所以一看到 Chrome 报 bind() 失败就立刻换端口，不干等。 */
+  for (let attempt = 1; attempt <= 6; attempt++) {
+    port = freePort();
+    child = spawn(CHROME, baseArgs.concat(['--remote-debugging-port=' + port]), { stdio: ['ignore', 'ignore', 'pipe'] });
+    let bindFailed = false;
+    child.stderr.on('data', d => {
+      const t = String(d);
+      if (/bind\(\)|Cannot start/.test(t)) {
+        bindFailed = true;
+        console.log('  调试端口 ' + port + ' 无法绑定，换一个重试');
+      }
+      if (process.env.FFRS_CHECK_DEBUG) console.log('[debug] stderr: ' + t.slice(0, 300));
+    });
+    if (process.env.FFRS_CHECK_DEBUG) {
+      console.log('[debug] spawn pid=' + child.pid + ' port=' + port + ' attempt=' + attempt);
+      child.on('error', e => console.log('[debug] spawn error: ' + e.message));
+      child.on('exit', (code, sig) => console.log('[debug] child exit code=' + code + ' sig=' + sig));
+    }
+    const t0 = Date.now();
+    let up = false;
+    while (Date.now() - t0 < 12000) {
+      if (bindFailed) break;
+      if (await waitDevtoolsOnce(port)) { up = true; break; }
+      await sleep(250);
+    }
+    if (up) break;
+    /* 端口没起来时 Chrome 可能还在后台跑着（调试端口绑定失败不会让它退出）：先按 PID 清掉，再换端口 */
+    try { child.kill('SIGKILL'); } catch (e) { /* ignore */ }
+    const killed = sweepWin(TAG);
+    if (killed) console.log('  调试端口没起来，已结束本次启动的 ' + killed + ' 个 Chrome 进程');
+    child = null;
+    if (attempt === 6) throw new Error('Chrome 六次都没能打开调试端口（可能是端口被占用或被系统保留）');
+    await sleep(800);
+  }
+  ver = await (await fetch('http://127.0.0.1:' + port + '/json/version')).json();
+
+  const api = {
+    port, version: ver.Browser, tag: TAG, profile,
+    /* 新开一个标签页并连上；返回 { cdp, close } */
+    async newPage() {
+      const target = await (await fetch('http://127.0.0.1:' + port + '/json/new?about:blank', { method: 'PUT' })).json();
+      const cdp = await CDP.connect(target.webSocketDebuggerUrl);
+      await cdp.send('Page.enable');
+      await cdp.send('Runtime.enable');
+      return {
+        cdp,
+        /* 打开本地文件（相对仓库根目录），等 load 事件（最多 15 秒） */
+        async goto(file, root) {
+          const abs = path.resolve(root || process.cwd(), file);
+          const url = fileUrl(abs);
+          let loaded = false;
+          const onLoad = m => { if (m.method === 'Page.loadEventFired') loaded = true; };
+          cdp.on(onLoad);
+          await cdp.send('Page.navigate', { url });
+          const t0 = Date.now();
+          while (!loaded && Date.now() - t0 < 15000) await sleep(100);
+          await sleep(200);
+          return url;
+        },
+        async close() {
+          cdp.close();
+          await fetch('http://127.0.0.1:' + port + '/json/close/' + target.id).catch(() => {});
+        }
+      };
+    },
+    /* 关闭：Browser.close → 等 → 按 PID 清理带本次 TAG 的进程 → 删临时配置目录 */
+    async close() {
+      let browser = null;
+      try {
+        browser = await CDP.connect(ver.webSocketDebuggerUrl);
+        await browser.send('Browser.close');
+      } catch (e) { /* 可能已经关了 */ }
+      if (browser) browser.close();
+      await sleep(600);
+      const left = sweepWin(TAG);
+      if (left) console.log('  Browser.close 后仍有 ' + left + ' 个本次启动的 Chrome 进程，已按 PID 结束');
+      if (child && child.exitCode === null) { try { child.kill('SIGKILL'); } catch (e) { /* ignore */ } }
+      try {
+        if (WIN) execFileSync('cmd.exe', ['/c', 'rmdir', '/s', '/q', profile], { stdio: 'ignore', cwd: '/mnt/c/Windows' });
+        else fs.rmSync(profile, { recursive: true, force: true });
+      } catch (e) { /* ignore */ }
+    }
+  };
+  return api;
+}
+
+/* file:// 地址：Linux Chrome 直接用绝对路径；Windows Chrome 走 \\wsl.localhost\<发行版> */
+function fileUrl(abs) {
+  if (!WIN) return 'file://' + abs;
+  const distro = process.env.WSL_DISTRO_NAME;
+  if (!distro) throw new Error('在 WSL 下用 Windows Chrome 需要 WSL_DISTRO_NAME');
+  return 'file://wsl.localhost/' + distro + abs;
+}
+
+module.exports = { launch, CDP, sleep, fileUrl, findChrome, WIN };

@@ -15,7 +15,9 @@
      research/07-幻兽与收集.md      → assets/data/gen/espers.js
                                       assets/data/gen/slate.js
                                       assets/data/gen/magicite.js
+     research/08-各章目标清单.md     → assets/data/gen/steps.js（8 章的游戏原文目标）
      assets/data/meta.js            手写补充（固定锚点 slug 等），生成时读取
+     assets/data/steps-meta.js     目标时间线的手写补充，生成时核对键是否都对得上目标
 
    用法：
      node tools/build-data.js            生成并自检（条数、小计、累计）
@@ -29,6 +31,7 @@ const vm = require('vm');
 const ROOT = path.resolve(__dirname, '..');
 const R06 = path.join(ROOT, 'research', '06-首领弱点表.md');
 const R07 = path.join(ROOT, 'research', '07-幻兽与收集.md');
+const R08 = path.join(ROOT, 'research', '08-各章目标清单.md');
 const META = path.join(ROOT, 'assets', 'data', 'meta.js');
 const OUT = path.join(ROOT, 'assets', 'data', 'gen');
 
@@ -307,6 +310,19 @@ function buildSlate() {
   return { total, placeCount: places.length, places, byChapter };
 }
 
+/* 按句号 / 分号切分，但括号里的分隔符不算（research/07 的备注写在括号里） */
+function splitClauses(s) {
+  const out = [];
+  let depth = 0, cur = '';
+  for (const ch of s) {
+    if (ch === '（') depth++;
+    else if (ch === '）') depth = Math.max(0, depth - 1);
+    if (!depth && (ch === '。' || ch === '；')) { if (cur.trim()) out.push(cur.trim()); cur = ''; }
+    else cur += ch;
+  }
+  if (cur.trim()) out.push(cur.trim());
+  return out;
+}
 function buildMagicite() {
   const md = read(R07);
   const t = parseTables(md).find(x => x.header[0] === '章' && x.header[1] === '来源');
@@ -315,7 +331,7 @@ function buildMagicite() {
     const chapter = /^\d+$/.test(row[0]) ? Number(row[0]) : null;
     const items = [];
     let label = null;
-    row[1].split(/[。；]/).map(s => s.trim()).filter(Boolean).forEach(clause => {
+    splitClauses(row[1]).forEach(clause => {
       let m = clause.match(/^(宝箱|事件|支线|采集点|竞技场首胜)：(.+)$/);
       if (m) { label = m[1]; items.push({ label, text: m[2] }); return; }
       m = clause.match(/^(BOSS|击倒报酬)\s+(.+)$/);
@@ -325,6 +341,56 @@ function buildMagicite() {
     });
     return { chapter, chapterText: row[0], items };
   });
+}
+
+/* =====================================================================
+   08 各章目标清单（游戏原文）
+   ===================================================================== */
+/* 「前往水晶塔的顶端（连续 6 步）」= 同一条目标连续显示 6 步，展开成 6 步并标 k/N */
+function parseGoal(text) {
+  const m = /^(.*?)（连续 (\d+) 步）$/.exec(text);
+  return m ? { goal: m[1], repeat: Number(m[2]) } : { goal: text, repeat: 1 };
+}
+function buildSteps(core, stepsMeta) {
+  const md = read(R08);
+  const date = dated(md);
+  const chapters = [];
+  let total = 0;
+  parseSections(md).forEach(sec => {
+    const h = /^第 (\d) 章[\u3000\s]+(.+?)（(\d+) 步）$/.exec(sec.heading);
+    if (!h) return;
+    const n = Number(h[1]), title = h[2], expect = Number(h[3]);
+    const lines = sec.body.map(l => l.trim()).filter(Boolean);
+    const summary = lines.find(l => !/^\d+\.\s/.test(l)) || '';
+    const steps = [];
+    lines.forEach(l => {
+      const m = /^\d+\.\s+(.+)$/.exec(l);
+      if (!m) return;
+      const g = parseGoal(m[1]);
+      for (let k = 1; k <= g.repeat; k++) steps.push({ goal: g.goal, part: g.repeat > 1 ? k + '/' + g.repeat : null });
+    });
+    console.log('  第 ' + n + ' 章 ' + title.padEnd(12, ' ') + steps.length + ' 步（清单标 ' + expect + ' 步）');
+    if (steps.length !== expect) { fail('第 ' + n + ' 章展开后 ' + steps.length + ' 步，与标题的 ' + expect + ' 步不符'); }
+    total += steps.length;
+    chapters.push({ n, title, summary, steps });
+  });
+  if (chapters.length !== 8) fail('research/08 应有 8 章，实际 ' + chapters.length);
+  if (total !== 161) fail('research/08 共应为 161 步，实际 ' + total);
+  /* 手写补充（steps-meta.js）的键「章|目标」必须对得上 08 里的某一步，防止目标改字后补充失效 */
+  const meta = stepsMeta || {};
+  const bare = g => g.replace(/（.*$/, '');
+  const keys = Object.keys(meta);
+  let orphan = 0, withPlace = 0;
+  keys.forEach(k => {
+    const i = k.indexOf('|');
+    const ch = chapters.filter(c => c.n === Number(k.slice(0, i)))[0];
+    if (!ch || !ch.steps.some(st => bare(st.goal) === k.slice(i + 1))) { fail('steps-meta.js 的键「' + k + '」在 research/08 里找不到对应的目标'); orphan++; }
+    else if (meta[k].place) withPlace++;
+  });
+  const placed = {};
+  chapters.forEach(c => { placed[c.n] = c.steps.filter(st => (meta[c.n + '|' + bare(st.goal)] || {}).place).length; });
+  console.log('  steps-meta.js：' + keys.length + ' 条补充，' + (keys.length - orphan) + ' 条对上了目标；各章写了地点的步数 ' + chapters.map(c => c.n + ':' + placed[c.n] + '/' + c.steps.length).join(' '));
+  return { date, chapters, total };
 }
 
 /* ---------- 输出 ---------- */
@@ -358,8 +424,10 @@ function emit(file, name, value, lines) {
 
 const main = () => {
   const meta = loadSiteScript(META);
-  const d06 = dated(fs.existsSync(R06) ? read(R06) : ''), d07 = dated(fs.existsSync(R07) ? read(R07) : '');
-  console.log('读取 research/06（' + d06 + '）、research/07（' + d07 + '）、assets/data/meta.js');
+  const core = loadSiteScript(path.join(ROOT, 'assets', 'data', 'core.js'));
+  const stepsMeta = (loadSiteScript(path.join(ROOT, 'assets', 'data', 'steps-meta.js')) || {}).stepsMeta;
+  const d06 = dated(fs.existsSync(R06) ? read(R06) : ''), d07 = dated(fs.existsSync(R07) ? read(R07) : ''), d08 = dated(fs.existsSync(R08) ? read(R08) : '');
+  console.log('读取 research/06（' + d06 + '）、research/07（' + d07 + '）、research/08（' + d08 + '）、assets/data/meta.js');
   if (!fs.existsSync(OUT)) fs.mkdirSync(OUT, { recursive: true });
 
   console.log('首领：');
@@ -373,6 +441,8 @@ const main = () => {
   const slate = buildSlate();
   const magicite = buildMagicite();
   const urns = meta.urns || [];
+  console.log('各章目标：');
+  const ST = buildSteps(core, stepsMeta);
 
   emit('bosses.js', 'bosses', B.bosses, [
     '自动生成，请勿手改 —— node tools/build-data.js',
@@ -398,8 +468,13 @@ const main = () => {
     '按章列出魔石来源：items[].label 为 宝箱 / 事件 / 支线 / BOSS / 击倒报酬 / 采集点 / 竞技场首胜'
   ]);
   emit('urns.js', 'urns', urns, ['瓮没有表格，数据由 meta.js 提供，这里原样转存以便页面统一读取']);
+  emit('steps.js', 'goalLists', ST.chapters, [
+    '自动生成，请勿手改 —— node tools/build-data.js',
+    '来源：research/08-各章目标清单.md（整理日期 ' + ST.date + '；目标文字为游戏画面左上角显示的原文，按出现顺序）',
+    '「连续 N 步」的同一条目标已展开为 N 步，part 为 k/N；手写的地点 / 备注 / 相关卡片在 assets/data/steps-meta.js'
+  ]);
 
   if (process.exitCode) console.error('\n✗ 自检未通过（见上）。文件已生成，但请先核对 research/ 与本脚本。');
-  else console.log('\n✓ 自检通过：首领 ' + B.bosses.length + ' 条，幻兽 ' + espers.length + ' 只，石板 ' + slate.placeCount + ' 处地点 / ' + slate.total + ' 个，魔石 ' + magicite.length + ' 组，瓮 ' + urns.length + ' 个');
+  else console.log('\n✓ 自检通过：首领 ' + B.bosses.length + ' 条，幻兽 ' + espers.length + ' 只，石板 ' + slate.placeCount + ' 处地点 / ' + slate.total + ' 个，魔石 ' + magicite.length + ' 组，瓮 ' + urns.length + ' 个，目标 ' + ST.total + ' 步');
 };
 main();

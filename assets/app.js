@@ -88,10 +88,43 @@
     catch (e) { return null; }
   }
 
-  /* 图位占位 */
+  /* ---------------------------------------------------------------------
+     图位：有图用图，没图显示占位框
+     ---------------------------------------------------------------------
+     图 = assets/data/gen/images.js 里的清单（tools/build-images.js 生成），
+     按图位 key 查。o.key 是图位 key；o.size 是给人看的尺寸（"16:9 · 800×450"）；
+     o.type / o.label 是占位框里的文字；o.alt 是图片的替代文字；o.eager = 首屏图不懒加载。
+     每个图位（无论有没有图）都带 data-slot 与 data-size，自检脚本据此核对尺寸并导出图位清单。
+     --------------------------------------------------------------------- */
+  function imageFor(key) { var im = key && D.images && D.images[key]; return im && im.src ? im : null; }
+  function sizeOf(size) { var m = /(\d+)×(\d+)/.exec(String(size || '')); return m ? m[1] + 'x' + m[2] : ''; }
+  function ratioOf(size) {
+    var s = String(size || '');
+    var r = /(\d+)\s*[:/]\s*(\d+)/.exec(s);
+    if (r) return r[1] + ' / ' + r[2];
+    var m = /(\d+)×(\d+)/.exec(s);
+    return m ? m[1] + ' / ' + m[2] : '';
+  }
   function phEl(o) {
-    var box = el('div', { class: 'ph', role: 'img', 'aria-label': o.label });
-    if (o.ratio) box.style.setProperty('--ph-ratio', o.ratio);
+    var im = imageFor(o.key);
+    var box = el('div', { class: 'ph' + (o.cls ? ' ' + o.cls : ''), role: 'img', 'aria-label': o.label, 'data-slot': o.key || null, 'data-size': sizeOf(o.size) || null });
+    /* 图位比例：o.ratio 优先；否则从 size 里读（"16:9 · 960×540" 取 16:9，"720×1163" 取宽高之比） */
+    var ratio = o.ratio || ratioOf(o.size);
+    if (ratio) box.style.setProperty('--ph-ratio', ratio);
+    if (im) {
+      box.classList.add('ph--img');
+      if (im.credit) box.setAttribute('data-credit', im.credit);
+      var img = el('img', { src: im.src, width: String(im.w), height: String(im.h), alt: o.alt || o.label, decoding: 'async' });
+      if (!o.eager) img.setAttribute('loading', 'lazy');
+      if (im.srcset && im.srcset.length) {
+        img.setAttribute('srcset', im.srcset.map(function (v) { return v[0] + ' ' + v[1] + 'w'; }).join(', '));
+        img.setAttribute('sizes', o.sizes || '100vw');
+      }
+      if (im.fit === 'contain') { img.classList.add('img--contain'); box.classList.add('ph--alpha'); }
+      box.appendChild(img);
+      if (im.credit) box.appendChild(el('span', { class: 'ph__credit', 'aria-hidden': 'true' }, [im.credit]));
+      return box;
+    }
     box.appendChild(el('span', { class: 'ph__in', 'aria-hidden': 'true' }, [
       svg('ph__ico', o.icon || 'i-picture'),
       el('span', { class: 'ph__type' }, [o.type]),
@@ -101,20 +134,46 @@
   }
   /* 头像位 / 立绘位：衬线字记号 + 水晶底纹 + 右下角尺寸角标 */
   function avatarEl(o) {
-    var box = el('div', { class: 'ph ' + (o.tall ? 'ph--portrait' : 'ph--avatar'), role: 'img', 'aria-label': o.label });
+    var im = imageFor(o.key);
+    var cls = 'ph ' + (o.tall ? 'ph--portrait' : 'ph--avatar');
+    if (im) { var o2 = { type: o.glyph, cls: o.tall ? 'ph--portrait' : 'ph--avatar' }; Object.keys(o).forEach(function (k) { o2[k] = o[k]; }); return phEl(o2); }
+    var box = el('div', { class: cls, role: 'img', 'aria-label': o.label, 'data-slot': o.key || null, 'data-size': sizeOf(o.size) || null });
     box.appendChild(svg('ph__wm', 'i-crystal', '0 0 14 13'));
     box.appendChild(el('span', { class: 'ph__glyph', 'aria-hidden': 'true' }, [o.glyph]));
     box.appendChild(el('span', { class: 'ph__size', 'aria-hidden': 'true' }, [o.size]));
     return box;
   }
   function shotEl(o) {
+    var im = imageFor(o.key);
+    var src = im ? [im.credit, im.source].filter(Boolean).join(' · ') : (o.src || '来源：官方截图（待置入）');
     return el('figure', { class: 'shot' }, [
       phEl(o),
       el('figcaption', null, [
         el('span', { class: 'shot__cap' }, [o.cap]),
-        el('span', { class: 'shot__src' }, [o.src || '来源：官方截图（待置入）'])
+        src ? el('span', { class: 'shot__src' }, [src]) : null
       ])
     ]);
+  }
+  /* 手写页面里的图位：<figure class="shot" data-slot="key" data-slot-static data-cap="…" data-alt="…" data-size="16:9 · 960×540" data-type="…"></figure>
+     有 data-slot-static 的空容器由这里填入占位框或图片 */
+  function fillStaticSlots(root) {
+    $$('[data-slot-static]', root || document).forEach(function (host) {
+      if (host.getAttribute('data-slot-done')) return;
+      host.setAttribute('data-slot-done', '1');
+      var d = {};
+      ['slot', 'type', 'size', 'cap', 'alt', 'src', 'sizes'].forEach(function (k) { d[k] = host.getAttribute('data-' + k); });
+      d.eager = host.hasAttribute('data-eager');
+      var o = {
+        key: d.slot, type: d.type || '截图位', size: d.size || '', label: d.alt || d.cap || d.slot,
+        alt: d.alt || '', cap: d.cap || '', src: d.src || '', eager: 'eager' in d, sizes: d.sizes || null
+      };
+      var isFigure = host.tagName === 'FIGURE';
+      host.appendChild(isFigure ? shotEl(o) : phEl(o));
+      if (isFigure) host.classList.add('shot--host');
+      /* 容器自己的 data-slot / data-size 让给里面的图位元素，避免图位被数两遍 */
+      host.removeAttribute('data-slot');
+      host.removeAttribute('data-size');
+    });
   }
 
   function chapterLabel(v) { return v.chapterLabel || ('第 ' + v.chapter + ' 章'); }
@@ -761,6 +820,8 @@
       try { fn(); }
       catch (e) { if (window.console && console.error) console.error('[ffrs] init failed:', fn.name || '(anonymous)', e && e.stack ? e.stack : e); }
     });
+    try { fillStaticSlots(); }
+    catch (e) { if (window.console && console.error) console.error('[ffrs] init failed: fillStaticSlots', e); }
   }
   function run() {
     if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot, { once: true });
@@ -771,7 +832,7 @@
     D: D, KEYS: { theme: THEME_KEY, nav: NAV_KEY, ck: CK_KEY, current: CUR_KEY },
     $: $, $$: $$, el: el, svg: svg, ico: ico, byId: byId, pad2: pad2, fmt: fmt, collator: collator,
     setText: setText, show: show, store: store, readJson: readJson,
-    phEl: phEl, avatarEl: avatarEl, shotEl: shotEl,
+    phEl: phEl, avatarEl: avatarEl, shotEl: shotEl, imageFor: imageFor, fillStaticSlots: fillStaticSlots,
     chapterLabel: chapterLabel, chapterById: chapterById, chapterTitle: chapterTitle,
     addBoot: addBoot, addIndexBuilder: addIndexBuilder, openSearch: openSearch,
     CK: CK, buildCkModel: buildCkModel, readCollection: readCollection, writeCollection: writeCollection, countGroup: countGroup,

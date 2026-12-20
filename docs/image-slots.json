@@ -1,0 +1,2956 @@
+{
+  "note": "由 tools/check/run.js --slots 导出：页面上全部图位 key、尺寸与当前使用的图",
+  "exported": "2026-12-20",
+  "slots": [
+    {
+      "key": "battle-command",
+      "size": "960×540",
+      "pages": [
+        "battle.html"
+      ],
+      "img": "images/official/steam/steam-03.jpg",
+      "credit": "© SQUARE ENIX",
+      "where": "战斗循环 · 指令菜单：战斗 / 招式 / 提达的招式 / 防御 / 道具 / 逃走"
+    },
+    {
+      "key": "battle-equip",
+      "size": "960×540",
+      "pages": [
+        "battle.html"
+      ],
+      "img": "images/official/steam/steam-06.jpg",
+      "credit": "© SQUARE ENIX",
+      "where": "战斗循环 · 菜单「装备 & 能力」：ROLE 治疗者，AP 110/180"
+    },
+    {
+      "key": "battle-fullbreak",
+      "size": "960×540",
+      "pages": [
+        "battle.html"
+      ],
+      "img": "images/official/steam/steam-02.jpg",
+      "credit": "© SQUARE ENIX",
+      "where": "战斗循环 · 全面破防：横幅、行动顺序条与 BREAK 破防槽"
+    },
+    {
+      "key": "battle-resonance",
+      "size": "960×540",
+      "pages": [
+        "battle.html"
+      ],
+      "img": "",
+      "credit": "",
+      "where": "机制笔记 · "
+    },
+    {
+      "key": "battle-ui",
+      "size": "960×540",
+      "pages": [
+        "battle.html"
+      ],
+      "img": "",
+      "credit": "",
+      "where": "战斗循环 · 游戏内战斗界面：行动顺序条与破防槽"
+    },
+    {
+      "key": "boss-antlion",
+      "size": "800×450",
+      "pages": [
+        "chapter-1.html"
+      ],
+      "img": "",
+      "credit": "",
+      "where": "本章首领与关键战 · 蚁狮"
+    },
+    {
+      "key": "boss-belmodar",
+      "size": "800×450",
+      "pages": [
+        "chapter-1.html"
+      ],
+      "img": "",
+      "credit": "",
+      "where": "本章首领与关键战 · 贝尔摩达"
+    },
+    {
+      "key": "boss-ch2-1",
+      "size": "800×450",
+      "pages": [
+        "chapter-2.html"
+      ],
+      "img": "",
+      "credit": "",
+      "where": "本章首领与关键战 · 液态雷电"
+    },
+    {
+      "key": "boss-ch2-2",
+      "size": "800×450",
+      "pages": [
+        "chapter-2.html"
+      ],
+      "img": "",
+      "credit": "",
+      "where": "本章首领与关键战 · 炸弹之母"
+    },
+    {
+      "key": "boss-ch2-3",
+      "size": "800×450",
+      "pages": [
+        "chapter-2.html"
+      ],
+      "img": "",
+      "credit": "",
+      "where": "本章首领与关键战 · 阿德剌斯特亚"
+    },
+    {
+      "key": "boss-ch2-4",
+      "size": "800×450",
+      "pages": [
+        "chapter-2.html"
+      ],
+      "img": "",
+      "credit": "",
+      "where": "本章首领与关键战 · 厄庇墨透斯"
+    },
+    {
+      "key": "boss-ch2-7",
+      "size": "800×450",
+      "pages": [
+        "chapter-2.html"
+      ],
+      "img": "",
+      "credit": "",
+      "where": "本章首领与关键战 · 守护者"
+    },
+    {
+      "key": "boss-ch3-2",
+      "size": "800×450",
+      "pages": [
+        "chapter-3.html"
+      ],
+      "img": "",
+      "credit": "",
+      "where": "本章首领与关键战 · 水龙"
+    },
+    {
+      "key": "boss-ch4-2",
+      "size": "800×450",
+      "pages": [
+        "chapter-4.html"
+      ],
+      "img": "",
+      "credit": "",
+      "where": "本章首领与关键战 · 埃文"
+    },
+    {
+      "key": "boss-ch4-5",
+      "size": "800×450",
+      "pages": [
+        "chapter-4.html"
+      ],
+      "img": "",
+      "credit": "",
+      "where": "本章首领与关键战 · 饿鬼 Ver5 再战"
+    },
+    {
+      "key": "boss-ch4-6",
+      "size": "800×450",
+      "pages": [
+        "chapter-4.html"
+      ],
+      "img": "",
+      "credit": "",
+      "where": "本章首领与关键战 · 实验体 9 号"
+    },
+    {
+      "key": "boss-ch4-7",
+      "size": "800×450",
+      "pages": [
+        "chapter-4.html"
+      ],
+      "img": "",
+      "credit": "",
+      "where": "本章首领与关键战 · 999 号"
+    },
+    {
+      "key": "boss-ch5-1",
+      "size": "800×450",
+      "pages": [
+        "chapter-5.html"
+      ],
+      "img": "",
+      "credit": "",
+      "where": "本章首领与关键战 · 魔列车的本体"
+    },
+    {
+      "key": "boss-ch5-2",
+      "size": "800×450",
+      "pages": [
+        "chapter-5.html"
+      ],
+      "img": "",
+      "credit": "",
+      "where": "本章首领与关键战 · 矿地爬虫"
+    },
+    {
+      "key": "boss-ch5-3",
+      "size": "800×450",
+      "pages": [
+        "chapter-5.html"
+      ],
+      "img": "",
+      "credit": "",
+      "where": "本章首领与关键战 · 铁巨人"
+    },
+    {
+      "key": "boss-ch5-4",
+      "size": "800×450",
+      "pages": [
+        "chapter-5.html"
+      ],
+      "img": "",
+      "credit": "",
+      "where": "本章首领与关键战 · 液态火焰"
+    },
+    {
+      "key": "boss-ch5-5",
+      "size": "800×450",
+      "pages": [
+        "chapter-5.html"
+      ],
+      "img": "",
+      "credit": "",
+      "where": "本章首领与关键战 · 提丰"
+    },
+    {
+      "key": "boss-ch5-6",
+      "size": "800×450",
+      "pages": [
+        "chapter-5.html"
+      ],
+      "img": "",
+      "credit": "",
+      "where": "本章首领与关键战 · 比布罗斯"
+    },
+    {
+      "key": "boss-ch6-1",
+      "size": "800×450",
+      "pages": [
+        "chapter-6.html"
+      ],
+      "img": "",
+      "credit": "",
+      "where": "本章首领与关键战 · 方舟石像鬼"
+    },
+    {
+      "key": "boss-ch6-2",
+      "size": "800×450",
+      "pages": [
+        "chapter-6.html"
+      ],
+      "img": "",
+      "credit": "",
+      "where": "本章首领与关键战 · 锐牙魔石兽"
+    },
+    {
+      "key": "boss-ch6-3",
+      "size": "800×450",
+      "pages": [
+        "chapter-6.html"
+      ],
+      "img": "",
+      "credit": "",
+      "where": "本章首领与关键战 · 上古壳龙"
+    },
+    {
+      "key": "boss-ch6-4",
+      "size": "800×450",
+      "pages": [
+        "chapter-6.html"
+      ],
+      "img": "",
+      "credit": "",
+      "where": "本章首领与关键战 · 试炼骑士"
+    },
+    {
+      "key": "boss-ch6-5",
+      "size": "800×450",
+      "pages": [
+        "chapter-6.html"
+      ],
+      "img": "",
+      "credit": "",
+      "where": "本章首领与关键战 · 炸弹之父"
+    },
+    {
+      "key": "boss-ch6-7",
+      "size": "800×450",
+      "pages": [
+        "chapter-6.html"
+      ],
+      "img": "",
+      "credit": "",
+      "where": "本章首领与关键战 · 艾达利特"
+    },
+    {
+      "key": "boss-ch6-8",
+      "size": "800×450",
+      "pages": [
+        "chapter-6.html"
+      ],
+      "img": "",
+      "credit": "",
+      "where": "本章首领与关键战 · 巨龙"
+    },
+    {
+      "key": "boss-ch8-2",
+      "size": "800×450",
+      "pages": [
+        "chapter-8.html"
+      ],
+      "img": "",
+      "credit": "",
+      "where": "本章首领与关键战 · 暗黑巴哈姆特"
+    },
+    {
+      "key": "boss-ch8-3",
+      "size": "800×450",
+      "pages": [
+        "chapter-8.html"
+      ],
+      "img": "",
+      "credit": "",
+      "where": "本章首领与关键战 · 贝希摩斯"
+    },
+    {
+      "key": "boss-ch8-5",
+      "size": "800×450",
+      "pages": [
+        "chapter-8.html"
+      ],
+      "img": "",
+      "credit": "",
+      "where": "本章首领与关键战 · 愤怒的咆哮"
+    },
+    {
+      "key": "boss-ch8-6",
+      "size": "800×450",
+      "pages": [
+        "chapter-8.html"
+      ],
+      "img": "",
+      "credit": "",
+      "where": "本章首领与关键战 · 混沌之暗"
+    },
+    {
+      "key": "boss-ch8-7",
+      "size": "800×450",
+      "pages": [
+        "chapter-8.html"
+      ],
+      "img": "",
+      "credit": "",
+      "where": "本章首领与关键战 · 右手"
+    },
+    {
+      "key": "boss-ch8-8",
+      "size": "800×450",
+      "pages": [
+        "chapter-8.html"
+      ],
+      "img": "",
+      "credit": "",
+      "where": "本章首领与关键战 · 左手"
+    },
+    {
+      "key": "boss-dante",
+      "size": "800×450",
+      "pages": [
+        "chapter-8.html"
+      ],
+      "img": "",
+      "credit": "",
+      "where": "本章首领与关键战 · 但丁"
+    },
+    {
+      "key": "boss-dark-fina",
+      "size": "800×450",
+      "pages": [
+        "chapter-5.html"
+      ],
+      "img": "",
+      "credit": "",
+      "where": "本章首领与关键战 · 魔人菲娜"
+    },
+    {
+      "key": "boss-fake-soldier",
+      "size": "800×450",
+      "pages": [
+        "chapter-1.html"
+      ],
+      "img": "",
+      "credit": "",
+      "where": "本章首领与关键战 · 假士兵"
+    },
+    {
+      "key": "boss-gilgamesh",
+      "size": "800×450",
+      "pages": [
+        "bosses.html"
+      ],
+      "img": "images/official/steam/steam-09.jpg",
+      "credit": "© SQUARE ENIX",
+      "where": "终盘 BOSS · 吉尔伽美什「驾到！」：初战（Lv11）打不赢，会偷走源氏护手离开"
+    },
+    {
+      "key": "boss-hell-knight",
+      "size": "800×450",
+      "pages": [
+        "chapter-1.html"
+      ],
+      "img": "",
+      "credit": "",
+      "where": "本章首领与关键战 · 地狱骑士"
+    },
+    {
+      "key": "boss-hungerer",
+      "size": "800×450",
+      "pages": [
+        "chapter-1.html"
+      ],
+      "img": "",
+      "credit": "",
+      "where": "本章首领与关键战 · 饿鬼"
+    },
+    {
+      "key": "boss-hungerer-v2",
+      "size": "800×450",
+      "pages": [
+        "chapter-1.html"
+      ],
+      "img": "",
+      "credit": "",
+      "where": "本章首领与关键战 · 饿鬼 Ver2 再战"
+    },
+    {
+      "key": "boss-iron-giant-prologue",
+      "size": "800×450",
+      "pages": [
+        "chapter-1.html"
+      ],
+      "img": "",
+      "credit": "",
+      "where": "本章首领与关键战 · 铁巨人 序章"
+    },
+    {
+      "key": "boss-lasswell-story",
+      "size": "800×450",
+      "pages": [
+        "chapter-6.html"
+      ],
+      "img": "",
+      "credit": "",
+      "where": "本章首领与关键战 · 拉斯韦尔 剧情战"
+    },
+    {
+      "key": "boss-lazharov",
+      "size": "800×450",
+      "pages": [
+        "chapter-4.html"
+      ],
+      "img": "",
+      "credit": "",
+      "where": "本章首领与关键战 · 拉扎罗夫"
+    },
+    {
+      "key": "boss-leviathan",
+      "size": "800×450",
+      "pages": [
+        "chapter-3.html"
+      ],
+      "img": "",
+      "credit": "",
+      "where": "本章首领与关键战 · 利维亚桑"
+    },
+    {
+      "key": "boss-odin-phantom",
+      "size": "800×450",
+      "pages": [
+        "chapter-6.html"
+      ],
+      "img": "",
+      "credit": "",
+      "where": "本章首领与关键战 · 奥丁的幻影"
+    },
+    {
+      "key": "boss-poison-flower",
+      "size": "800×450",
+      "pages": [
+        "chapter-1.html"
+      ],
+      "img": "",
+      "credit": "",
+      "where": "本章首领与关键战 · 毒花妖"
+    },
+    {
+      "key": "boss-raider",
+      "size": "800×450",
+      "pages": [
+        "chapter-1.html"
+      ],
+      "img": "",
+      "credit": "",
+      "where": "本章首领与关键战 · 劫掠者"
+    },
+    {
+      "key": "boss-ramuh",
+      "size": "800×450",
+      "pages": [
+        "chapter-2.html"
+      ],
+      "img": "",
+      "credit": "",
+      "where": "本章首领与关键战 · 拉姆 幻兽试炼"
+    },
+    {
+      "key": "boss-shark",
+      "size": "800×450",
+      "pages": [
+        "chapter-1.html"
+      ],
+      "img": "",
+      "credit": "",
+      "where": "本章首领与关键战 · 鲨鱼"
+    },
+    {
+      "key": "boss-siren",
+      "size": "800×450",
+      "pages": [
+        "chapter-1.html"
+      ],
+      "img": "",
+      "credit": "",
+      "where": "本章首领与关键战 · 塞壬"
+    },
+    {
+      "key": "boss-sol",
+      "size": "800×450",
+      "pages": [
+        "chapter-8.html"
+      ],
+      "img": "",
+      "credit": "",
+      "where": "本章首领与关键战 · 苏尔"
+    },
+    {
+      "key": "boss-veritas-ch6",
+      "size": "800×450",
+      "pages": [
+        "chapter-6.html"
+      ],
+      "img": "",
+      "credit": "",
+      "where": "本章首领与关键战 · 光辉之维利亚斯"
+    },
+    {
+      "key": "boss-veritas-dark",
+      "size": "800×450",
+      "pages": [
+        "chapter-1.html"
+      ],
+      "img": "",
+      "credit": "",
+      "where": "本章首领与关键战 · 常暗之维利亚斯"
+    },
+    {
+      "key": "boss-veritas-dark-2",
+      "size": "800×450",
+      "pages": [
+        "chapter-7.html"
+      ],
+      "img": "",
+      "credit": "",
+      "where": "本章首领与关键战 · 常暗之维利亚斯"
+    },
+    {
+      "key": "boss-veritas-earth",
+      "size": "800×450",
+      "pages": [
+        "chapter-5.html"
+      ],
+      "img": "",
+      "credit": "",
+      "where": "本章首领与关键战 · 王土之维利亚斯"
+    },
+    {
+      "key": "boss-veritas-earth-2",
+      "size": "800×450",
+      "pages": [
+        "chapter-7.html"
+      ],
+      "img": "",
+      "credit": "",
+      "where": "本章首领与关键战 · 王土之维利亚斯"
+    },
+    {
+      "key": "boss-veritas-flame",
+      "size": "800×450",
+      "pages": [
+        "chapter-4.html"
+      ],
+      "img": "",
+      "credit": "",
+      "where": "本章首领与关键战 · 劫火之维利亚斯"
+    },
+    {
+      "key": "boss-veritas-flame-2",
+      "size": "800×450",
+      "pages": [
+        "chapter-7.html"
+      ],
+      "img": "",
+      "credit": "",
+      "where": "本章首领与关键战 · 劫火之维利亚斯"
+    },
+    {
+      "key": "boss-veritas-frost",
+      "size": "800×450",
+      "pages": [
+        "chapter-6.html"
+      ],
+      "img": "",
+      "credit": "",
+      "where": "本章首领与关键战 · 冰刃之维利亚斯"
+    },
+    {
+      "key": "boss-veritas-water",
+      "size": "800×450",
+      "pages": [
+        "chapter-3.html"
+      ],
+      "img": "",
+      "credit": "",
+      "where": "本章首领与关键战 · 水华之维利亚斯"
+    },
+    {
+      "key": "boss-veritas-water-2",
+      "size": "800×450",
+      "pages": [
+        "chapter-7.html"
+      ],
+      "img": "",
+      "credit": "",
+      "where": "本章首领与关键战 · 水华之维利亚斯"
+    },
+    {
+      "key": "boss-veritas-wind",
+      "size": "800×450",
+      "pages": [
+        "chapter-2.html"
+      ],
+      "img": "",
+      "credit": "",
+      "where": "本章首领与关键战 · 天风之维利亚斯"
+    },
+    {
+      "key": "boss-veritas-wind-2",
+      "size": "800×450",
+      "pages": [
+        "chapter-7.html"
+      ],
+      "img": "",
+      "credit": "",
+      "where": "本章首领与关键战 · 天风之维利亚斯"
+    },
+    {
+      "key": "boss-wave-ropros",
+      "size": "800×450",
+      "pages": [
+        "chapter-3.html"
+      ],
+      "img": "",
+      "credit": "",
+      "where": "本章首领与关键战 · 海浪罗普罗斯"
+    },
+    {
+      "key": "boss-zoldaad-emperor",
+      "size": "800×450",
+      "pages": [
+        "chapter-4.html"
+      ],
+      "img": "",
+      "credit": "",
+      "where": "本章首领与关键战 · 佐尔达多皇帝"
+    },
+    {
+      "key": "chapter-1",
+      "size": "640×360",
+      "pages": [
+        "index.html"
+      ],
+      "img": "images/official/steam/steam-05.jpg",
+      "credit": "© SQUARE ENIX",
+      "where": "八章主线 · 探究的开端"
+    },
+    {
+      "key": "chapter-1-route",
+      "size": "1200×675",
+      "pages": [
+        "chapter-1.html"
+      ],
+      "img": "",
+      "credit": "",
+      "where": "本章速查"
+    },
+    {
+      "key": "chapter-2",
+      "size": "640×360",
+      "pages": [
+        "index.html"
+      ],
+      "img": "images/official/steam/steam-11.jpg",
+      "credit": "© SQUARE ENIX",
+      "where": "八章主线 · 天空永远是如此湛蓝"
+    },
+    {
+      "key": "chapter-2-route",
+      "size": "1200×675",
+      "pages": [
+        "chapter-2.html"
+      ],
+      "img": "",
+      "credit": "",
+      "where": "本章速查"
+    },
+    {
+      "key": "chapter-3",
+      "size": "640×360",
+      "pages": [
+        "index.html"
+      ],
+      "img": "images/official/steam/steam-03.jpg",
+      "credit": "© SQUARE ENIX",
+      "where": "八章主线 · 水都的守护者们"
+    },
+    {
+      "key": "chapter-3-route",
+      "size": "1200×675",
+      "pages": [
+        "chapter-3.html"
+      ],
+      "img": "",
+      "credit": "",
+      "where": "本章速查"
+    },
+    {
+      "key": "chapter-4",
+      "size": "640×360",
+      "pages": [
+        "index.html"
+      ],
+      "img": "images/official/steam/steam-04.jpg",
+      "credit": "© SQUARE ENIX",
+      "where": "八章主线 · 向这面旗帜起誓"
+    },
+    {
+      "key": "chapter-4-route",
+      "size": "1200×675",
+      "pages": [
+        "chapter-4.html"
+      ],
+      "img": "",
+      "credit": "",
+      "where": "本章速查"
+    },
+    {
+      "key": "chapter-5",
+      "size": "640×360",
+      "pages": [
+        "index.html"
+      ],
+      "img": "images/official/steam/steam-10.jpg",
+      "credit": "© SQUARE ENIX",
+      "where": "八章主线 · 时间留下的伤痕"
+    },
+    {
+      "key": "chapter-5-route",
+      "size": "1200×675",
+      "pages": [
+        "chapter-5.html"
+      ],
+      "img": "",
+      "credit": "",
+      "where": "本章速查"
+    },
+    {
+      "key": "chapter-6",
+      "size": "640×360",
+      "pages": [
+        "index.html"
+      ],
+      "img": "images/official/steam/steam-07.jpg",
+      "credit": "© SQUARE ENIX",
+      "where": "八章主线 · 明镜"
+    },
+    {
+      "key": "chapter-6-route",
+      "size": "1200×675",
+      "pages": [
+        "chapter-6.html"
+      ],
+      "img": "",
+      "credit": "",
+      "where": "本章速查"
+    },
+    {
+      "key": "chapter-7",
+      "size": "640×360",
+      "pages": [
+        "index.html"
+      ],
+      "img": "images/official/steam/steam-09.jpg",
+      "credit": "© SQUARE ENIX",
+      "where": "八章主线 · 夙愿的尽头"
+    },
+    {
+      "key": "chapter-7-route",
+      "size": "1200×675",
+      "pages": [
+        "chapter-7.html"
+      ],
+      "img": "",
+      "credit": "",
+      "where": "本章速查"
+    },
+    {
+      "key": "chapter-8",
+      "size": "640×360",
+      "pages": [
+        "index.html"
+      ],
+      "img": "images/official/steam/steam-02.jpg",
+      "credit": "© SQUARE ENIX",
+      "where": "八章主线 · 生命之梦的终结"
+    },
+    {
+      "key": "chapter-8-route",
+      "size": "1200×675",
+      "pages": [
+        "chapter-8.html"
+      ],
+      "img": "",
+      "credit": "",
+      "where": "本章速查"
+    },
+    {
+      "key": "char-dark-fina",
+      "size": "480×640",
+      "pages": [
+        "characters.html"
+      ],
+      "img": "images/official/se/top_character_chara.webp",
+      "credit": "© SQUARE ENIX",
+      "where": "剧透折叠区 · 立绘（角色卡的半身像）"
+    },
+    {
+      "key": "char-fina",
+      "size": "480×640",
+      "pages": [
+        "characters.html"
+      ],
+      "img": "images/official/se/top_character_chara2.webp",
+      "credit": "© SQUARE ENIX",
+      "where": "全部角色 · 菲娜"
+    },
+    {
+      "key": "char-jake",
+      "size": "480×640",
+      "pages": [
+        "characters.html"
+      ],
+      "img": "",
+      "credit": "",
+      "where": "全部角色 · 杰科"
+    },
+    {
+      "key": "char-lasswell",
+      "size": "480×640",
+      "pages": [
+        "characters.html"
+      ],
+      "img": "images/official/se/top_character_chara2.webp",
+      "credit": "© SQUARE ENIX",
+      "where": "全部角色 · 拉斯韦尔"
+    },
+    {
+      "key": "char-lid",
+      "size": "480×640",
+      "pages": [
+        "characters.html"
+      ],
+      "img": "",
+      "credit": "",
+      "where": "全部角色 · 莉德"
+    },
+    {
+      "key": "char-nichol",
+      "size": "480×640",
+      "pages": [
+        "characters.html"
+      ],
+      "img": "",
+      "credit": "",
+      "where": "全部角色 · 尼科尔"
+    },
+    {
+      "key": "char-rain",
+      "size": "480×640",
+      "pages": [
+        "characters.html"
+      ],
+      "img": "images/official/se/top_character_chara2.webp",
+      "credit": "© SQUARE ENIX",
+      "where": "全部角色 · 雷因"
+    },
+    {
+      "key": "char-sakura",
+      "size": "480×640",
+      "pages": [
+        "characters.html"
+      ],
+      "img": "",
+      "credit": "",
+      "where": "全部角色 · 樱"
+    },
+    {
+      "key": "characters-dark",
+      "size": "720×1163",
+      "pages": [
+        "characters.html"
+      ],
+      "img": "images/official/se/top_character_chara.webp",
+      "credit": "© SQUARE ENIX",
+      "where": "剧透折叠区 · 立绘（整张）"
+    },
+    {
+      "key": "characters-trio",
+      "size": "720×1163",
+      "pages": [
+        "characters.html"
+      ],
+      "img": "images/official/se/top_character_chara2.webp",
+      "credit": "© SQUARE ENIX",
+      "where": "页头 · 立绘"
+    },
+    {
+      "key": "equipment-menu",
+      "size": "960×540",
+      "pages": [
+        "equipment.html"
+      ],
+      "img": "images/official/steam/steam-06.jpg",
+      "credit": "© SQUARE ENIX",
+      "where": " · 菜单「装备 & 能力」：装备、幻兵、能力列表与可装备列表"
+    },
+    {
+      "key": "esper-bahamut",
+      "size": "240×240",
+      "pages": [
+        "espers.html"
+      ],
+      "img": "",
+      "credit": "",
+      "where": "全部幻兽 · 巴哈姆特"
+    },
+    {
+      "key": "esper-carbuncle",
+      "size": "240×240",
+      "pages": [
+        "espers.html"
+      ],
+      "img": "",
+      "credit": "",
+      "where": "全部幻兽 · 卡邦库尔"
+    },
+    {
+      "key": "esper-ifrit",
+      "size": "240×240",
+      "pages": [
+        "espers.html"
+      ],
+      "img": "",
+      "credit": "",
+      "where": "全部幻兽 · 伊弗利特"
+    },
+    {
+      "key": "esper-leviathan",
+      "size": "240×240",
+      "pages": [
+        "espers.html"
+      ],
+      "img": "",
+      "credit": "",
+      "where": "全部幻兽 · 利维亚桑"
+    },
+    {
+      "key": "esper-odin",
+      "size": "240×240",
+      "pages": [
+        "espers.html"
+      ],
+      "img": "",
+      "credit": "",
+      "where": "全部幻兽 · 奥丁"
+    },
+    {
+      "key": "esper-ramuh",
+      "size": "240×240",
+      "pages": [
+        "espers.html"
+      ],
+      "img": "",
+      "credit": "",
+      "where": "全部幻兽 · 拉姆"
+    },
+    {
+      "key": "esper-shiva",
+      "size": "240×240",
+      "pages": [
+        "espers.html"
+      ],
+      "img": "",
+      "credit": "",
+      "where": "全部幻兽 · 希瓦"
+    },
+    {
+      "key": "esper-siren",
+      "size": "240×240",
+      "pages": [
+        "espers.html"
+      ],
+      "img": "",
+      "credit": "",
+      "where": "全部幻兽 · 塞壬"
+    },
+    {
+      "key": "esper-titan",
+      "size": "240×240",
+      "pages": [
+        "espers.html"
+      ],
+      "img": "",
+      "credit": "",
+      "where": "全部幻兽 · 泰坦"
+    },
+    {
+      "key": "home-hero",
+      "size": "1600×900",
+      "pages": [
+        "index.html"
+      ],
+      "img": "images/official/steam/steam-01.jpg",
+      "credit": "© SQUARE ENIX",
+      "where": "首页 · 主视觉"
+    },
+    {
+      "key": "home-logo",
+      "size": "640×373",
+      "pages": [
+        "index.html"
+      ],
+      "img": "images/official/se/top_kv_logo.webp",
+      "credit": "© SQUARE ENIX",
+      "where": "首页页头 · 游戏标志"
+    },
+    {
+      "key": "home-overview",
+      "size": "960×540",
+      "pages": [
+        "index.html"
+      ],
+      "img": "images/official/steam/steam-11.jpg",
+      "credit": "© SQUARE ENIX",
+      "where": "游戏概览 · 游戏画面截图位 · 16:9 · 960×540"
+    },
+    {
+      "key": "step-1-01",
+      "size": "960×540",
+      "pages": [
+        "chapter-1.html"
+      ],
+      "img": "",
+      "credit": "",
+      "where": "目标时间线 · 第 01 步 走出格兰谢尔特城"
+    },
+    {
+      "key": "step-1-02",
+      "size": "960×540",
+      "pages": [
+        "chapter-1.html"
+      ],
+      "img": "",
+      "credit": "",
+      "where": "目标时间线 · 第 02 步 调查土之神殿"
+    },
+    {
+      "key": "step-1-03",
+      "size": "960×540",
+      "pages": [
+        "chapter-1.html"
+      ],
+      "img": "",
+      "credit": "",
+      "where": "目标时间线 · 第 03 步 前往米特拉镇"
+    },
+    {
+      "key": "step-1-04",
+      "size": "960×540",
+      "pages": [
+        "chapter-1.html"
+      ],
+      "img": "",
+      "credit": "",
+      "where": "目标时间线 · 第 04 步 前往雷因的家"
+    },
+    {
+      "key": "step-1-05",
+      "size": "960×540",
+      "pages": [
+        "chapter-1.html"
+      ],
+      "img": "",
+      "credit": "",
+      "where": "目标时间线 · 第 05 步 调查雷因的家"
+    },
+    {
+      "key": "step-1-06",
+      "size": "960×540",
+      "pages": [
+        "chapter-1.html"
+      ],
+      "img": "",
+      "credit": "",
+      "where": "目标时间线 · 第 06 步 装备幻兵"
+    },
+    {
+      "key": "step-1-07",
+      "size": "960×540",
+      "pages": [
+        "chapter-1.html"
+      ],
+      "img": "",
+      "credit": "",
+      "where": "目标时间线 · 第 07 步 前往格兰谢尔特城"
+    },
+    {
+      "key": "step-1-08",
+      "size": "960×540",
+      "pages": [
+        "chapter-1.html"
+      ],
+      "img": "",
+      "credit": "",
+      "where": "目标时间线 · 第 08 步 拯救格兰谢尔特王"
+    },
+    {
+      "key": "step-1-09",
+      "size": "960×540",
+      "pages": [
+        "chapter-1.html"
+      ],
+      "img": "",
+      "credit": "",
+      "where": "目标时间线 · 第 09 步 前往纳夏特镇"
+    },
+    {
+      "key": "step-1-10",
+      "size": "960×540",
+      "pages": [
+        "chapter-1.html"
+      ],
+      "img": "",
+      "credit": "",
+      "where": "目标时间线 · 第 10 步 前往柯尔村"
+    },
+    {
+      "key": "step-1-11",
+      "size": "960×540",
+      "pages": [
+        "chapter-1.html"
+      ],
+      "img": "",
+      "credit": "",
+      "where": "目标时间线 · 第 11 步 在柯尔村的旅店留宿"
+    },
+    {
+      "key": "step-1-12",
+      "size": "960×540",
+      "pages": [
+        "chapter-1.html"
+      ],
+      "img": "",
+      "credit": "",
+      "where": "目标时间线 · 第 12 步 借一只陆行鸟"
+    },
+    {
+      "key": "step-1-13",
+      "size": "960×540",
+      "pages": [
+        "chapter-1.html"
+      ],
+      "img": "",
+      "credit": "",
+      "where": "目标时间线 · 第 13 步 前往纳夏特镇"
+    },
+    {
+      "key": "step-1-14",
+      "size": "960×540",
+      "pages": [
+        "chapter-1.html"
+      ],
+      "img": "",
+      "credit": "",
+      "where": "目标时间线 · 第 14 步 前往克罗伯斯遗迹"
+    },
+    {
+      "key": "step-1-15",
+      "size": "960×540",
+      "pages": [
+        "chapter-1.html"
+      ],
+      "img": "",
+      "credit": "",
+      "where": "目标时间线 · 第 15 步 寻找埃玛的妈妈"
+    },
+    {
+      "key": "step-1-16",
+      "size": "960×540",
+      "pages": [
+        "chapter-1.html"
+      ],
+      "img": "",
+      "credit": "",
+      "where": "目标时间线 · 第 16 步 在格兰珀特找一艘船"
+    },
+    {
+      "key": "step-1-17",
+      "size": "960×540",
+      "pages": [
+        "chapter-1.html"
+      ],
+      "img": "",
+      "credit": "",
+      "where": "目标时间线 · 第 17 步 前往塞壬之塔"
+    },
+    {
+      "key": "step-1-18",
+      "size": "960×540",
+      "pages": [
+        "chapter-1.html"
+      ],
+      "img": "",
+      "credit": "",
+      "where": "目标时间线 · 第 18 步 从格兰珀特乘船前往迪尔纳特大陆1/2"
+    },
+    {
+      "key": "step-1-19",
+      "size": "960×540",
+      "pages": [
+        "chapter-1.html"
+      ],
+      "img": "",
+      "credit": "",
+      "where": "目标时间线 · 第 19 步 从格兰珀特乘船前往迪尔纳特大陆2/2"
+    },
+    {
+      "key": "step-2-01",
+      "size": "960×540",
+      "pages": [
+        "chapter-2.html"
+      ],
+      "img": "",
+      "credit": "",
+      "where": "目标时间线 · 第 01 步 前往工业都市迪尔马基亚"
+    },
+    {
+      "key": "step-2-02",
+      "size": "960×540",
+      "pages": [
+        "chapter-2.html"
+      ],
+      "img": "",
+      "credit": "",
+      "where": "目标时间线 · 第 02 步 在迪尔马基亚收集情报1/3"
+    },
+    {
+      "key": "step-2-03",
+      "size": "960×540",
+      "pages": [
+        "chapter-2.html"
+      ],
+      "img": "",
+      "credit": "",
+      "where": "目标时间线 · 第 03 步 在迪尔马基亚收集情报2/3"
+    },
+    {
+      "key": "step-2-04",
+      "size": "960×540",
+      "pages": [
+        "chapter-2.html"
+      ],
+      "img": "",
+      "credit": "",
+      "where": "目标时间线 · 第 04 步 在迪尔马基亚收集情报3/3"
+    },
+    {
+      "key": "step-2-05",
+      "size": "960×540",
+      "pages": [
+        "chapter-2.html"
+      ],
+      "img": "",
+      "credit": "",
+      "where": "目标时间线 · 第 05 步 在迪尔马基亚的造船厂与莉德碰面"
+    },
+    {
+      "key": "step-2-06",
+      "size": "960×540",
+      "pages": [
+        "chapter-2.html"
+      ],
+      "img": "",
+      "credit": "",
+      "where": "目标时间线 · 第 06 步 翻越雷鸣山"
+    },
+    {
+      "key": "step-2-07",
+      "size": "960×540",
+      "pages": [
+        "chapter-2.html"
+      ],
+      "img": "",
+      "credit": "",
+      "where": "目标时间线 · 第 07 步 拜访身在矮人的工坊的波林"
+    },
+    {
+      "key": "step-2-08",
+      "size": "960×540",
+      "pages": [
+        "chapter-2.html"
+      ],
+      "img": "",
+      "credit": "",
+      "where": "目标时间线 · 第 08 步 打倒盘踞工坊的魔物"
+    },
+    {
+      "key": "step-2-09",
+      "size": "960×540",
+      "pages": [
+        "chapter-2.html"
+      ],
+      "img": "",
+      "credit": "",
+      "where": "目标时间线 · 第 09 步 向波林报告"
+    },
+    {
+      "key": "step-2-10",
+      "size": "960×540",
+      "pages": [
+        "chapter-2.html"
+      ],
+      "img": "",
+      "credit": "",
+      "where": "目标时间线 · 第 10 步 在莫布里兹飞空艇工厂救出波林"
+    },
+    {
+      "key": "step-2-11",
+      "size": "960×540",
+      "pages": [
+        "chapter-2.html"
+      ],
+      "img": "",
+      "credit": "",
+      "where": "目标时间线 · 第 11 步 在限定时间内逃出工厂"
+    },
+    {
+      "key": "step-2-12",
+      "size": "960×540",
+      "pages": [
+        "chapter-2.html"
+      ],
+      "img": "",
+      "credit": "",
+      "where": "目标时间线 · 第 12 步 前往风之神殿"
+    },
+    {
+      "key": "step-2-13",
+      "size": "960×540",
+      "pages": [
+        "chapter-2.html"
+      ],
+      "img": "",
+      "credit": "",
+      "where": "目标时间线 · 第 13 步 前往风之神殿最深处"
+    },
+    {
+      "key": "step-2-14",
+      "size": "960×540",
+      "pages": [
+        "chapter-2.html"
+      ],
+      "img": "",
+      "credit": "",
+      "where": "目标时间线 · 第 14 步 前往工业都市迪尔马基亚"
+    },
+    {
+      "key": "step-2-15",
+      "size": "960×540",
+      "pages": [
+        "chapter-2.html"
+      ],
+      "img": "",
+      "credit": "",
+      "where": "目标时间线 · 第 15 步 与莉德对话"
+    },
+    {
+      "key": "step-2-16",
+      "size": "960×540",
+      "pages": [
+        "chapter-2.html"
+      ],
+      "img": "",
+      "credit": "",
+      "where": "目标时间线 · 第 16 步 搭乘莉德的飞空艇前往奥尔德里昂大陆"
+    },
+    {
+      "key": "step-3-01",
+      "size": "960×540",
+      "pages": [
+        "chapter-3.html"
+      ],
+      "img": "",
+      "credit": "",
+      "where": "目标时间线 · 第 01 步 前往水都奥尔德里昂"
+    },
+    {
+      "key": "step-3-02",
+      "size": "960×540",
+      "pages": [
+        "chapter-3.html"
+      ],
+      "img": "",
+      "credit": "",
+      "where": "目标时间线 · 第 02 步 在水都奥尔德里昂收集情报1/2"
+    },
+    {
+      "key": "step-3-03",
+      "size": "960×540",
+      "pages": [
+        "chapter-3.html"
+      ],
+      "img": "",
+      "credit": "",
+      "where": "目标时间线 · 第 03 步 在水都奥尔德里昂收集情报2/2"
+    },
+    {
+      "key": "step-3-04",
+      "size": "960×540",
+      "pages": [
+        "chapter-3.html"
+      ],
+      "img": "",
+      "credit": "",
+      "where": "目标时间线 · 第 04 步 与水之守护者对话"
+    },
+    {
+      "key": "step-3-05",
+      "size": "960×540",
+      "pages": [
+        "chapter-3.html"
+      ],
+      "img": "",
+      "credit": "",
+      "where": "目标时间线 · 第 05 步 前往水之洞窟"
+    },
+    {
+      "key": "step-3-06",
+      "size": "960×540",
+      "pages": [
+        "chapter-3.html"
+      ],
+      "img": "",
+      "credit": "",
+      "where": "目标时间线 · 第 06 步 在水之洞窟救出水之巫女"
+    },
+    {
+      "key": "step-3-07",
+      "size": "960×540",
+      "pages": [
+        "chapter-3.html"
+      ],
+      "img": "",
+      "credit": "",
+      "where": "目标时间线 · 第 07 步 前往水都奥尔德里昂"
+    },
+    {
+      "key": "step-3-08",
+      "size": "960×540",
+      "pages": [
+        "chapter-3.html"
+      ],
+      "img": "",
+      "credit": "",
+      "where": "目标时间线 · 第 08 步 与露露卡一同净化被污染的水1/3"
+    },
+    {
+      "key": "step-3-09",
+      "size": "960×540",
+      "pages": [
+        "chapter-3.html"
+      ],
+      "img": "",
+      "credit": "",
+      "where": "目标时间线 · 第 09 步 与露露卡一同净化被污染的水2/3"
+    },
+    {
+      "key": "step-3-10",
+      "size": "960×540",
+      "pages": [
+        "chapter-3.html"
+      ],
+      "img": "",
+      "credit": "",
+      "where": "目标时间线 · 第 10 步 与露露卡一同净化被污染的水3/3"
+    },
+    {
+      "key": "step-3-11",
+      "size": "960×540",
+      "pages": [
+        "chapter-3.html"
+      ],
+      "img": "",
+      "credit": "",
+      "where": "目标时间线 · 第 11 步 前往奥尔德里昂旧市区"
+    },
+    {
+      "key": "step-3-12",
+      "size": "960×540",
+      "pages": [
+        "chapter-3.html"
+      ],
+      "img": "",
+      "credit": "",
+      "where": "目标时间线 · 第 12 步 打倒袭击旧市区的魔物"
+    },
+    {
+      "key": "step-3-13",
+      "size": "960×540",
+      "pages": [
+        "chapter-3.html"
+      ],
+      "img": "",
+      "credit": "",
+      "where": "目标时间线 · 第 13 步 与露露卡一同净化被污染的水"
+    },
+    {
+      "key": "step-3-14",
+      "size": "960×540",
+      "pages": [
+        "chapter-3.html"
+      ],
+      "img": "",
+      "credit": "",
+      "where": "目标时间线 · 第 14 步 穿过水之洞窟前往多尔湖1/2"
+    },
+    {
+      "key": "step-3-15",
+      "size": "960×540",
+      "pages": [
+        "chapter-3.html"
+      ],
+      "img": "",
+      "credit": "",
+      "where": "目标时间线 · 第 15 步 穿过水之洞窟前往多尔湖2/2"
+    },
+    {
+      "key": "step-3-16",
+      "size": "960×540",
+      "pages": [
+        "chapter-3.html"
+      ],
+      "img": "",
+      "credit": "",
+      "where": "目标时间线 · 第 16 步 前往水都奥尔德里昂"
+    },
+    {
+      "key": "step-3-17",
+      "size": "960×540",
+      "pages": [
+        "chapter-3.html"
+      ],
+      "img": "",
+      "credit": "",
+      "where": "目标时间线 · 第 17 步 在水都奥尔德里昂的旅店留宿"
+    },
+    {
+      "key": "step-3-18",
+      "size": "960×540",
+      "pages": [
+        "chapter-3.html"
+      ],
+      "img": "",
+      "credit": "",
+      "where": "目标时间线 · 第 18 步 前往瀑布回廊"
+    },
+    {
+      "key": "step-3-19",
+      "size": "960×540",
+      "pages": [
+        "chapter-3.html"
+      ],
+      "img": "",
+      "credit": "",
+      "where": "目标时间线 · 第 19 步 前往瀑布回廊的祭坛"
+    },
+    {
+      "key": "step-3-20",
+      "size": "960×540",
+      "pages": [
+        "chapter-3.html"
+      ],
+      "img": "",
+      "credit": "",
+      "where": "目标时间线 · 第 20 步 前往守护者海角"
+    },
+    {
+      "key": "step-3-21",
+      "size": "960×540",
+      "pages": [
+        "chapter-3.html"
+      ],
+      "img": "",
+      "credit": "",
+      "where": "目标时间线 · 第 21 步 前往水之神殿"
+    },
+    {
+      "key": "step-3-22",
+      "size": "960×540",
+      "pages": [
+        "chapter-3.html"
+      ],
+      "img": "",
+      "credit": "",
+      "where": "目标时间线 · 第 22 步 前往水之神殿最深处"
+    },
+    {
+      "key": "step-3-23",
+      "size": "960×540",
+      "pages": [
+        "chapter-3.html"
+      ],
+      "img": "",
+      "credit": "",
+      "where": "目标时间线 · 第 23 步 前往水都奥尔德里昂"
+    },
+    {
+      "key": "step-3-24",
+      "size": "960×540",
+      "pages": [
+        "chapter-3.html"
+      ],
+      "img": "",
+      "credit": "",
+      "where": "目标时间线 · 第 24 步 追上阿尔莎"
+    },
+    {
+      "key": "step-3-25",
+      "size": "960×540",
+      "pages": [
+        "chapter-3.html"
+      ],
+      "img": "",
+      "credit": "",
+      "where": "目标时间线 · 第 25 步 从奥尔德里昂东南方港口前往佐尔达多大陆"
+    },
+    {
+      "key": "step-4-01",
+      "size": "960×540",
+      "pages": [
+        "chapter-4.html"
+      ],
+      "img": "",
+      "credit": "",
+      "where": "目标时间线 · 第 01 步 前往摩组尔站"
+    },
+    {
+      "key": "step-4-02",
+      "size": "960×540",
+      "pages": [
+        "chapter-4.html"
+      ],
+      "img": "",
+      "credit": "",
+      "where": "目标时间线 · 第 02 步 搭火车前往帝都"
+    },
+    {
+      "key": "step-4-03",
+      "size": "960×540",
+      "pages": [
+        "chapter-4.html"
+      ],
+      "img": "",
+      "credit": "",
+      "where": "目标时间线 · 第 03 步 与伙伴们对话1/4"
+    },
+    {
+      "key": "step-4-04",
+      "size": "960×540",
+      "pages": [
+        "chapter-4.html"
+      ],
+      "img": "",
+      "credit": "",
+      "where": "目标时间线 · 第 04 步 与伙伴们对话2/4"
+    },
+    {
+      "key": "step-4-05",
+      "size": "960×540",
+      "pages": [
+        "chapter-4.html"
+      ],
+      "img": "",
+      "credit": "",
+      "where": "目标时间线 · 第 05 步 与伙伴们对话3/4"
+    },
+    {
+      "key": "step-4-06",
+      "size": "960×540",
+      "pages": [
+        "chapter-4.html"
+      ],
+      "img": "",
+      "credit": "",
+      "where": "目标时间线 · 第 06 步 与伙伴们对话4/4"
+    },
+    {
+      "key": "step-4-07",
+      "size": "960×540",
+      "pages": [
+        "chapter-4.html"
+      ],
+      "img": "",
+      "credit": "",
+      "where": "目标时间线 · 第 07 步 逃离帝国兵"
+    },
+    {
+      "key": "step-4-08",
+      "size": "960×540",
+      "pages": [
+        "chapter-4.html"
+      ],
+      "img": "",
+      "credit": "",
+      "where": "目标时间线 · 第 08 步 前往帝都佐尔达多"
+    },
+    {
+      "key": "step-4-09",
+      "size": "960×540",
+      "pages": [
+        "chapter-4.html"
+      ],
+      "img": "",
+      "credit": "",
+      "where": "目标时间线 · 第 09 步 在帝都佐尔达多收集情报"
+    },
+    {
+      "key": "step-4-10",
+      "size": "960×540",
+      "pages": [
+        "chapter-4.html"
+      ],
+      "img": "",
+      "credit": "",
+      "where": "目标时间线 · 第 10 步 在帝都佐尔达多的巷子里集合"
+    },
+    {
+      "key": "step-4-11",
+      "size": "960×540",
+      "pages": [
+        "chapter-4.html"
+      ],
+      "img": "",
+      "credit": "",
+      "where": "目标时间线 · 第 11 步 前进地下隧道"
+    },
+    {
+      "key": "step-4-12",
+      "size": "960×540",
+      "pages": [
+        "chapter-4.html"
+      ],
+      "img": "",
+      "credit": "",
+      "where": "目标时间线 · 第 12 步 向反叛军士兵们打听杰科的事1/4"
+    },
+    {
+      "key": "step-4-13",
+      "size": "960×540",
+      "pages": [
+        "chapter-4.html"
+      ],
+      "img": "",
+      "credit": "",
+      "where": "目标时间线 · 第 13 步 向反叛军士兵们打听杰科的事2/4"
+    },
+    {
+      "key": "step-4-14",
+      "size": "960×540",
+      "pages": [
+        "chapter-4.html"
+      ],
+      "img": "",
+      "credit": "",
+      "where": "目标时间线 · 第 14 步 向反叛军士兵们打听杰科的事3/4"
+    },
+    {
+      "key": "step-4-15",
+      "size": "960×540",
+      "pages": [
+        "chapter-4.html"
+      ],
+      "img": "",
+      "credit": "",
+      "where": "目标时间线 · 第 15 步 向反叛军士兵们打听杰科的事4/4"
+    },
+    {
+      "key": "step-4-16",
+      "size": "960×540",
+      "pages": [
+        "chapter-4.html"
+      ],
+      "img": "",
+      "credit": "",
+      "where": "目标时间线 · 第 16 步 将想法告诉杰科"
+    },
+    {
+      "key": "step-4-17",
+      "size": "960×540",
+      "pages": [
+        "chapter-4.html"
+      ],
+      "img": "",
+      "credit": "",
+      "where": "目标时间线 · 第 17 步 在反叛军基地的旅店留宿"
+    },
+    {
+      "key": "step-4-18",
+      "size": "960×540",
+      "pages": [
+        "chapter-4.html"
+      ],
+      "img": "",
+      "credit": "",
+      "where": "目标时间线 · 第 18 步 前往兵器工厂"
+    },
+    {
+      "key": "step-4-19",
+      "size": "960×540",
+      "pages": [
+        "chapter-4.html"
+      ],
+      "img": "",
+      "credit": "",
+      "where": "目标时间线 · 第 19 步 前往兵器工厂最深处"
+    },
+    {
+      "key": "step-4-20",
+      "size": "960×540",
+      "pages": [
+        "chapter-4.html"
+      ],
+      "img": "",
+      "credit": "",
+      "where": "目标时间线 · 第 20 步 前往反叛军基地"
+    },
+    {
+      "key": "step-4-21",
+      "size": "960×540",
+      "pages": [
+        "chapter-4.html"
+      ],
+      "img": "",
+      "credit": "",
+      "where": "目标时间线 · 第 21 步 准备就绪后，前往杰科的房间"
+    },
+    {
+      "key": "step-4-22",
+      "size": "960×540",
+      "pages": [
+        "chapter-4.html"
+      ],
+      "img": "",
+      "credit": "",
+      "where": "目标时间线 · 第 22 步 从地下隧道入侵佐尔达多城"
+    },
+    {
+      "key": "step-4-23",
+      "size": "960×540",
+      "pages": [
+        "chapter-4.html"
+      ],
+      "img": "",
+      "credit": "",
+      "where": "目标时间线 · 第 23 步 在地牢里救出榭拉皇太子"
+    },
+    {
+      "key": "step-4-24",
+      "size": "960×540",
+      "pages": [
+        "chapter-4.html"
+      ],
+      "img": "",
+      "credit": "",
+      "where": "目标时间线 · 第 24 步 前往王座与索泽皇帝对峙"
+    },
+    {
+      "key": "step-4-25",
+      "size": "960×540",
+      "pages": [
+        "chapter-4.html"
+      ],
+      "img": "",
+      "credit": "",
+      "where": "目标时间线 · 第 25 步 登上佐尔达多城的顶楼升起旗子"
+    },
+    {
+      "key": "step-4-26",
+      "size": "960×540",
+      "pages": [
+        "chapter-4.html"
+      ],
+      "img": "",
+      "credit": "",
+      "where": "目标时间线 · 第 26 步 搭乘企业号击败拉扎罗夫"
+    },
+    {
+      "key": "step-5-01",
+      "size": "960×540",
+      "pages": [
+        "chapter-5.html"
+      ],
+      "img": "",
+      "credit": "",
+      "where": "目标时间线 · 第 01 步 去搭乘停在帝都附近原野上的飞空艇"
+    },
+    {
+      "key": "step-5-02",
+      "size": "960×540",
+      "pages": [
+        "chapter-5.html"
+      ],
+      "img": "",
+      "credit": "",
+      "where": "目标时间线 · 第 02 步 在搭乘飞空艇的状态下移动到飞空艇内部"
+    },
+    {
+      "key": "step-5-03",
+      "size": "960×540",
+      "pages": [
+        "chapter-5.html"
+      ],
+      "img": "",
+      "credit": "",
+      "where": "目标时间线 · 第 03 步 用飞空艇的雷达寻找魔道都市密西迪亚"
+    },
+    {
+      "key": "step-5-04",
+      "size": "960×540",
+      "pages": [
+        "chapter-5.html"
+      ],
+      "img": "",
+      "credit": "",
+      "where": "目标时间线 · 第 04 步 前往樱的家"
+    },
+    {
+      "key": "step-5-05",
+      "size": "960×540",
+      "pages": [
+        "chapter-5.html"
+      ],
+      "img": "",
+      "credit": "",
+      "where": "目标时间线 · 第 05 步 前往恢复药工厂"
+    },
+    {
+      "key": "step-5-06",
+      "size": "960×540",
+      "pages": [
+        "chapter-5.html"
+      ],
+      "img": "",
+      "credit": "",
+      "where": "目标时间线 · 第 06 步 前往苏尼乌村"
+    },
+    {
+      "key": "step-5-07",
+      "size": "960×540",
+      "pages": [
+        "chapter-5.html"
+      ],
+      "img": "",
+      "credit": "",
+      "where": "目标时间线 · 第 07 步 前往无名古城"
+    },
+    {
+      "key": "step-5-08",
+      "size": "960×540",
+      "pages": [
+        "chapter-5.html"
+      ],
+      "img": "",
+      "credit": "",
+      "where": "目标时间线 · 第 08 步 前往无名古城最深处"
+    },
+    {
+      "key": "step-5-09",
+      "size": "960×540",
+      "pages": [
+        "chapter-5.html"
+      ],
+      "img": "",
+      "credit": "",
+      "where": "目标时间线 · 第 09 步 在无名古城打倒第1名仆人（共2名）"
+    },
+    {
+      "key": "step-5-10",
+      "size": "960×540",
+      "pages": [
+        "chapter-5.html"
+      ],
+      "img": "",
+      "credit": "",
+      "where": "目标时间线 · 第 10 步 在无名古城打倒第2名仆人（共2名）"
+    },
+    {
+      "key": "step-5-11",
+      "size": "960×540",
+      "pages": [
+        "chapter-5.html"
+      ],
+      "img": "",
+      "credit": "",
+      "where": "目标时间线 · 第 11 步 前往无名古城最深处"
+    },
+    {
+      "key": "step-5-12",
+      "size": "960×540",
+      "pages": [
+        "chapter-5.html"
+      ],
+      "img": "",
+      "credit": "",
+      "where": "目标时间线 · 第 12 步 前往位于密西迪亚西北方向的魔道图书馆"
+    },
+    {
+      "key": "step-5-13",
+      "size": "960×540",
+      "pages": [
+        "chapter-5.html"
+      ],
+      "img": "",
+      "credit": "",
+      "where": "目标时间线 · 第 13 步 在魔道图书馆打倒书籍魔物（阶段1，共5只）"
+    },
+    {
+      "key": "step-5-14",
+      "size": "960×540",
+      "pages": [
+        "chapter-5.html"
+      ],
+      "img": "",
+      "credit": "",
+      "where": "目标时间线 · 第 14 步 在魔道图书馆打倒书籍魔物（阶段2，共5只）"
+    },
+    {
+      "key": "step-5-15",
+      "size": "960×540",
+      "pages": [
+        "chapter-5.html"
+      ],
+      "img": "",
+      "credit": "",
+      "where": "目标时间线 · 第 15 步 在魔道图书馆打倒书籍魔物（2/5）"
+    },
+    {
+      "key": "step-5-16",
+      "size": "960×540",
+      "pages": [
+        "chapter-5.html"
+      ],
+      "img": "",
+      "credit": "",
+      "where": "目标时间线 · 第 16 步 在魔道图书馆打倒书籍魔物（3/5）"
+    },
+    {
+      "key": "step-5-17",
+      "size": "960×540",
+      "pages": [
+        "chapter-5.html"
+      ],
+      "img": "",
+      "credit": "",
+      "where": "目标时间线 · 第 17 步 在魔道图书馆打倒书籍魔物（4/5）"
+    },
+    {
+      "key": "step-5-18",
+      "size": "960×540",
+      "pages": [
+        "chapter-5.html"
+      ],
+      "img": "",
+      "credit": "",
+      "where": "目标时间线 · 第 18 步 前往禁书库取得魔道书"
+    },
+    {
+      "key": "step-5-19",
+      "size": "960×540",
+      "pages": [
+        "chapter-5.html"
+      ],
+      "img": "",
+      "credit": "",
+      "where": "目标时间线 · 第 19 步 前往魔人菲娜的精神世界"
+    },
+    {
+      "key": "step-5-20",
+      "size": "960×540",
+      "pages": [
+        "chapter-5.html"
+      ],
+      "img": "",
+      "credit": "",
+      "where": "目标时间线 · 第 20 步 在精神世界中寻找菲娜"
+    },
+    {
+      "key": "step-5-21",
+      "size": "960×540",
+      "pages": [
+        "chapter-5.html"
+      ],
+      "img": "",
+      "credit": "",
+      "where": "目标时间线 · 第 21 步 追上魔人菲娜"
+    },
+    {
+      "key": "step-5-22",
+      "size": "960×540",
+      "pages": [
+        "chapter-5.html"
+      ],
+      "img": "",
+      "credit": "",
+      "where": "目标时间线 · 第 22 步 调查精神世界的门"
+    },
+    {
+      "key": "step-5-23",
+      "size": "960×540",
+      "pages": [
+        "chapter-5.html"
+      ],
+      "img": "",
+      "credit": "",
+      "where": "目标时间线 · 第 23 步 调查四周"
+    },
+    {
+      "key": "step-5-24",
+      "size": "960×540",
+      "pages": [
+        "chapter-5.html"
+      ],
+      "img": "",
+      "credit": "",
+      "where": "目标时间线 · 第 24 步 回到原本的世界"
+    },
+    {
+      "key": "step-5-25",
+      "size": "960×540",
+      "pages": [
+        "chapter-5.html"
+      ],
+      "img": "",
+      "credit": "",
+      "where": "目标时间线 · 第 25 步 前往密西迪亚塔"
+    },
+    {
+      "key": "step-5-26",
+      "size": "960×540",
+      "pages": [
+        "chapter-5.html"
+      ],
+      "img": "",
+      "credit": "",
+      "where": "目标时间线 · 第 26 步 前往密西迪亚塔顶层"
+    },
+    {
+      "key": "step-5-27",
+      "size": "960×540",
+      "pages": [
+        "chapter-5.html"
+      ],
+      "img": "",
+      "credit": "",
+      "where": "目标时间线 · 第 27 步 前往魔人菲娜的精神世界"
+    },
+    {
+      "key": "step-5-28",
+      "size": "960×540",
+      "pages": [
+        "chapter-5.html"
+      ],
+      "img": "",
+      "credit": "",
+      "where": "目标时间线 · 第 28 步 探索精神世界的其他区域"
+    },
+    {
+      "key": "step-5-29",
+      "size": "960×540",
+      "pages": [
+        "chapter-5.html"
+      ],
+      "img": "",
+      "credit": "",
+      "where": "目标时间线 · 第 29 步 沿着新的记忆之路前进"
+    },
+    {
+      "key": "step-5-30",
+      "size": "960×540",
+      "pages": [
+        "chapter-5.html"
+      ],
+      "img": "",
+      "credit": "",
+      "where": "目标时间线 · 第 30 步 前往赫斯的基地"
+    },
+    {
+      "key": "step-5-31",
+      "size": "960×540",
+      "pages": [
+        "chapter-5.html"
+      ],
+      "img": "",
+      "credit": "",
+      "where": "目标时间线 · 第 31 步 前往常暗之维利亚斯的据点"
+    },
+    {
+      "key": "step-5-32",
+      "size": "960×540",
+      "pages": [
+        "chapter-5.html"
+      ],
+      "img": "",
+      "credit": "",
+      "where": "目标时间线 · 第 32 步 与维利亚斯等人对话1/7"
+    },
+    {
+      "key": "step-5-33",
+      "size": "960×540",
+      "pages": [
+        "chapter-5.html"
+      ],
+      "img": "",
+      "credit": "",
+      "where": "目标时间线 · 第 33 步 与维利亚斯等人对话2/7"
+    },
+    {
+      "key": "step-5-34",
+      "size": "960×540",
+      "pages": [
+        "chapter-5.html"
+      ],
+      "img": "",
+      "credit": "",
+      "where": "目标时间线 · 第 34 步 与维利亚斯等人对话3/7"
+    },
+    {
+      "key": "step-5-35",
+      "size": "960×540",
+      "pages": [
+        "chapter-5.html"
+      ],
+      "img": "",
+      "credit": "",
+      "where": "目标时间线 · 第 35 步 与维利亚斯等人对话4/7"
+    },
+    {
+      "key": "step-5-36",
+      "size": "960×540",
+      "pages": [
+        "chapter-5.html"
+      ],
+      "img": "",
+      "credit": "",
+      "where": "目标时间线 · 第 36 步 与维利亚斯等人对话5/7"
+    },
+    {
+      "key": "step-5-37",
+      "size": "960×540",
+      "pages": [
+        "chapter-5.html"
+      ],
+      "img": "",
+      "credit": "",
+      "where": "目标时间线 · 第 37 步 与维利亚斯等人对话6/7"
+    },
+    {
+      "key": "step-5-38",
+      "size": "960×540",
+      "pages": [
+        "chapter-5.html"
+      ],
+      "img": "",
+      "credit": "",
+      "where": "目标时间线 · 第 38 步 与维利亚斯等人对话7/7"
+    },
+    {
+      "key": "step-5-39",
+      "size": "960×540",
+      "pages": [
+        "chapter-5.html"
+      ],
+      "img": "",
+      "credit": "",
+      "where": "目标时间线 · 第 39 步 与常暗之维利亚斯对话"
+    },
+    {
+      "key": "step-5-40",
+      "size": "960×540",
+      "pages": [
+        "chapter-5.html"
+      ],
+      "img": "",
+      "credit": "",
+      "where": "目标时间线 · 第 40 步 调查精神世界的门"
+    },
+    {
+      "key": "step-5-41",
+      "size": "960×540",
+      "pages": [
+        "chapter-5.html"
+      ],
+      "img": "",
+      "credit": "",
+      "where": "目标时间线 · 第 41 步 前往最终决战之地"
+    },
+    {
+      "key": "step-5-42",
+      "size": "960×540",
+      "pages": [
+        "chapter-5.html"
+      ],
+      "img": "",
+      "credit": "",
+      "where": "目标时间线 · 第 42 步 与王土之维利亚斯战斗"
+    },
+    {
+      "key": "step-5-43",
+      "size": "960×540",
+      "pages": [
+        "chapter-5.html"
+      ],
+      "img": "",
+      "credit": "",
+      "where": "目标时间线 · 第 43 步 前往樱的家"
+    },
+    {
+      "key": "step-5-44",
+      "size": "960×540",
+      "pages": [
+        "chapter-5.html"
+      ],
+      "img": "",
+      "credit": "",
+      "where": "目标时间线 · 第 44 步 搭乘飞空艇前往格罗诺亚大陆"
+    },
+    {
+      "key": "step-6-01",
+      "size": "960×540",
+      "pages": [
+        "chapter-6.html"
+      ],
+      "img": "",
+      "credit": "",
+      "where": "目标时间线 · 第 01 步 调查格罗诺亚大陆"
+    },
+    {
+      "key": "step-6-02",
+      "size": "960×540",
+      "pages": [
+        "chapter-6.html"
+      ],
+      "img": "",
+      "credit": "",
+      "where": "目标时间线 · 第 02 步 收集笼罩格罗诺亚大陆的瘴气的情报"
+    },
+    {
+      "key": "step-6-03",
+      "size": "960×540",
+      "pages": [
+        "chapter-6.html"
+      ],
+      "img": "",
+      "credit": "",
+      "where": "目标时间线 · 第 03 步 取得研究所废墟的白辉石1/2"
+    },
+    {
+      "key": "step-6-04",
+      "size": "960×540",
+      "pages": [
+        "chapter-6.html"
+      ],
+      "img": "",
+      "credit": "",
+      "where": "目标时间线 · 第 04 步 取得研究所废墟的白辉石2/2"
+    },
+    {
+      "key": "step-6-05",
+      "size": "960×540",
+      "pages": [
+        "chapter-6.html"
+      ],
+      "img": "",
+      "credit": "",
+      "where": "目标时间线 · 第 05 步 将白辉石交给婆婆"
+    },
+    {
+      "key": "step-6-06",
+      "size": "960×540",
+      "pages": [
+        "chapter-6.html"
+      ],
+      "img": "",
+      "credit": "",
+      "where": "目标时间线 · 第 06 步 去接菲娜"
+    },
+    {
+      "key": "step-6-07",
+      "size": "960×540",
+      "pages": [
+        "chapter-6.html"
+      ],
+      "img": "",
+      "credit": "",
+      "where": "目标时间线 · 第 07 步 以神圣之力越过瘴气沼泽"
+    },
+    {
+      "key": "step-6-08",
+      "size": "960×540",
+      "pages": [
+        "chapter-6.html"
+      ],
+      "img": "",
+      "credit": "",
+      "where": "目标时间线 · 第 08 步 前往格罗诺亚神殿1/3"
+    },
+    {
+      "key": "step-6-09",
+      "size": "960×540",
+      "pages": [
+        "chapter-6.html"
+      ],
+      "img": "",
+      "credit": "",
+      "where": "目标时间线 · 第 09 步 前往格罗诺亚神殿2/3"
+    },
+    {
+      "key": "step-6-10",
+      "size": "960×540",
+      "pages": [
+        "chapter-6.html"
+      ],
+      "img": "",
+      "credit": "",
+      "where": "目标时间线 · 第 10 步 前往格罗诺亚神殿3/3"
+    },
+    {
+      "key": "step-6-11",
+      "size": "960×540",
+      "pages": [
+        "chapter-6.html"
+      ],
+      "img": "",
+      "credit": "",
+      "where": "目标时间线 · 第 11 步 前往格罗诺亚神殿最深处"
+    },
+    {
+      "key": "step-6-12",
+      "size": "960×540",
+      "pages": [
+        "chapter-6.html"
+      ],
+      "img": "",
+      "credit": "",
+      "where": "目标时间线 · 第 12 步 前往至圣殿"
+    },
+    {
+      "key": "step-6-13",
+      "size": "960×540",
+      "pages": [
+        "chapter-6.html"
+      ],
+      "img": "",
+      "credit": "",
+      "where": "目标时间线 · 第 13 步 前往至圣殿最深处"
+    },
+    {
+      "key": "step-6-14",
+      "size": "960×540",
+      "pages": [
+        "chapter-6.html"
+      ],
+      "img": "",
+      "credit": "",
+      "where": "目标时间线 · 第 14 步 与拉斯韦尔战斗"
+    },
+    {
+      "key": "step-6-15",
+      "size": "960×540",
+      "pages": [
+        "chapter-6.html"
+      ],
+      "img": "",
+      "credit": "",
+      "where": "目标时间线 · 第 15 步 前往冰刃之维利亚斯所在之处"
+    },
+    {
+      "key": "step-6-16",
+      "size": "960×540",
+      "pages": [
+        "chapter-6.html"
+      ],
+      "img": "",
+      "credit": "",
+      "where": "目标时间线 · 第 16 步 搭乘飞空艇寻找与暗之水晶相关的异变线索"
+    },
+    {
+      "key": "step-7-01",
+      "size": "960×540",
+      "pages": [
+        "chapter-7.html"
+      ],
+      "img": "",
+      "credit": "",
+      "where": "目标时间线 · 第 01 步 前往紫安镇"
+    },
+    {
+      "key": "step-7-02",
+      "size": "960×540",
+      "pages": [
+        "chapter-7.html"
+      ],
+      "img": "",
+      "credit": "",
+      "where": "目标时间线 · 第 02 步 在紫安镇收集情报"
+    },
+    {
+      "key": "step-7-03",
+      "size": "960×540",
+      "pages": [
+        "chapter-7.html"
+      ],
+      "img": "",
+      "credit": "",
+      "where": "目标时间线 · 第 03 步 前往灵峰山"
+    },
+    {
+      "key": "step-7-04",
+      "size": "960×540",
+      "pages": [
+        "chapter-7.html"
+      ],
+      "img": "",
+      "credit": "",
+      "where": "目标时间线 · 第 04 步 登上灵峰山"
+    },
+    {
+      "key": "step-7-05",
+      "size": "960×540",
+      "pages": [
+        "chapter-7.html"
+      ],
+      "img": "",
+      "credit": "",
+      "where": "目标时间线 · 第 05 步 追上水华之维利亚斯"
+    },
+    {
+      "key": "step-7-06",
+      "size": "960×540",
+      "pages": [
+        "chapter-7.html"
+      ],
+      "img": "",
+      "credit": "",
+      "where": "目标时间线 · 第 06 步 前往漂浮大陆"
+    },
+    {
+      "key": "step-7-07",
+      "size": "960×540",
+      "pages": [
+        "chapter-7.html"
+      ],
+      "img": "",
+      "credit": "",
+      "where": "目标时间线 · 第 07 步 深入漂浮大陆1/2"
+    },
+    {
+      "key": "step-7-08",
+      "size": "960×540",
+      "pages": [
+        "chapter-7.html"
+      ],
+      "img": "",
+      "credit": "",
+      "where": "目标时间线 · 第 08 步 深入漂浮大陆2/2"
+    },
+    {
+      "key": "step-7-09",
+      "size": "960×540",
+      "pages": [
+        "chapter-7.html"
+      ],
+      "img": "",
+      "credit": "",
+      "where": "目标时间线 · 第 09 步 搭乘飞空艇直闯水晶塔"
+    },
+    {
+      "key": "step-8-01",
+      "size": "960×540",
+      "pages": [
+        "chapter-8.html"
+      ],
+      "img": "",
+      "credit": "",
+      "where": "目标时间线 · 第 01 步 前往水晶塔的顶端1/6"
+    },
+    {
+      "key": "step-8-02",
+      "size": "960×540",
+      "pages": [
+        "chapter-8.html"
+      ],
+      "img": "",
+      "credit": "",
+      "where": "目标时间线 · 第 02 步 前往水晶塔的顶端2/6"
+    },
+    {
+      "key": "step-8-03",
+      "size": "960×540",
+      "pages": [
+        "chapter-8.html"
+      ],
+      "img": "",
+      "credit": "",
+      "where": "目标时间线 · 第 03 步 前往水晶塔的顶端3/6"
+    },
+    {
+      "key": "step-8-04",
+      "size": "960×540",
+      "pages": [
+        "chapter-8.html"
+      ],
+      "img": "",
+      "credit": "",
+      "where": "目标时间线 · 第 04 步 前往水晶塔的顶端4/6"
+    },
+    {
+      "key": "step-8-05",
+      "size": "960×540",
+      "pages": [
+        "chapter-8.html"
+      ],
+      "img": "",
+      "credit": "",
+      "where": "目标时间线 · 第 05 步 前往水晶塔的顶端5/6"
+    },
+    {
+      "key": "step-8-06",
+      "size": "960×540",
+      "pages": [
+        "chapter-8.html"
+      ],
+      "img": "",
+      "credit": "",
+      "where": "目标时间线 · 第 06 步 前往水晶塔的顶端6/6"
+    },
+    {
+      "key": "vision-ailun",
+      "size": "240×240",
+      "pages": [
+        "visions.html"
+      ],
+      "img": "",
+      "credit": "",
+      "where": "全部幻兵 · 艾琳"
+    },
+    {
+      "key": "vision-ameiliya",
+      "size": "240×240",
+      "pages": [
+        "visions.html"
+      ],
+      "img": "",
+      "credit": "",
+      "where": "全部幻兵 · 艾美利亚"
+    },
+    {
+      "key": "vision-bartz",
+      "size": "240×240",
+      "pages": [
+        "visions.html"
+      ],
+      "img": "",
+      "credit": "",
+      "where": "全部幻兵 · 巴兹"
+    },
+    {
+      "key": "vision-caihua",
+      "size": "240×240",
+      "pages": [
+        "visions.html"
+      ],
+      "img": "",
+      "credit": "",
+      "where": "全部幻兵 · 彩花"
+    },
+    {
+      "key": "vision-cecil",
+      "size": "240×240",
+      "pages": [
+        "visions.html"
+      ],
+      "img": "",
+      "credit": "",
+      "where": "全部幻兵 · 塞西尔"
+    },
+    {
+      "key": "vision-clive",
+      "size": "240×240",
+      "pages": [
+        "visions.html"
+      ],
+      "img": "",
+      "credit": "",
+      "where": "全部幻兵 · 克莱夫"
+    },
+    {
+      "key": "vision-cloud",
+      "size": "240×240",
+      "pages": [
+        "visions.html"
+      ],
+      "img": "images/official/steam/steam-08.jpg",
+      "credit": "© SQUARE ENIX",
+      "where": "全部幻兵 · 克劳德"
+    },
+    {
+      "key": "vision-firion",
+      "size": "240×240",
+      "pages": [
+        "visions.html"
+      ],
+      "img": "",
+      "credit": "",
+      "where": "全部幻兵 · 弗利奥尼尔"
+    },
+    {
+      "key": "vision-kamier",
+      "size": "240×240",
+      "pages": [
+        "visions.html"
+      ],
+      "img": "",
+      "credit": "",
+      "where": "全部幻兵 · 卡米尔"
+    },
+    {
+      "key": "vision-leah",
+      "size": "240×240",
+      "pages": [
+        "visions.html"
+      ],
+      "img": "",
+      "credit": "",
+      "where": "全部幻兵 · 莉亚"
+    },
+    {
+      "key": "vision-lightning",
+      "size": "240×240",
+      "pages": [
+        "visions.html"
+      ],
+      "img": "",
+      "credit": "",
+      "where": "全部幻兵 · 雷光"
+    },
+    {
+      "key": "vision-noctis",
+      "size": "240×240",
+      "pages": [
+        "visions.html"
+      ],
+      "img": "",
+      "credit": "",
+      "where": "全部幻兵 · 诺克提斯"
+    },
+    {
+      "key": "vision-onion-knight",
+      "size": "240×240",
+      "pages": [
+        "visions.html"
+      ],
+      "img": "",
+      "credit": "",
+      "where": "全部幻兵 · 洋葱剑士"
+    },
+    {
+      "key": "vision-sephiroth",
+      "size": "240×240",
+      "pages": [
+        "visions.html"
+      ],
+      "img": "",
+      "credit": "",
+      "where": "全部幻兵 · 萨菲罗斯"
+    },
+    {
+      "key": "vision-shantotto",
+      "size": "240×240",
+      "pages": [
+        "visions.html"
+      ],
+      "img": "",
+      "credit": "",
+      "where": "全部幻兵 · 香托托"
+    },
+    {
+      "key": "vision-squall",
+      "size": "240×240",
+      "pages": [
+        "visions.html"
+      ],
+      "img": "",
+      "credit": "",
+      "where": "全部幻兵 · 斯考尔"
+    },
+    {
+      "key": "vision-terra",
+      "size": "240×240",
+      "pages": [
+        "visions.html"
+      ],
+      "img": "",
+      "credit": "",
+      "where": "全部幻兵 · 蒂娜"
+    },
+    {
+      "key": "vision-tidus",
+      "size": "240×240",
+      "pages": [
+        "visions.html"
+      ],
+      "img": "",
+      "credit": "",
+      "where": "全部幻兵 · 提达"
+    },
+    {
+      "key": "vision-tronn",
+      "size": "240×240",
+      "pages": [
+        "visions.html"
+      ],
+      "img": "",
+      "credit": "",
+      "where": "全部幻兵 · 特伦"
+    },
+    {
+      "key": "vision-vaan",
+      "size": "240×240",
+      "pages": [
+        "visions.html"
+      ],
+      "img": "",
+      "credit": "",
+      "where": "全部幻兵 · 梵"
+    },
+    {
+      "key": "vision-warrior-of-light",
+      "size": "240×240",
+      "pages": [
+        "visions.html"
+      ],
+      "img": "",
+      "credit": "",
+      "where": "全部幻兵 · 光之战士"
+    },
+    {
+      "key": "vision-weiduoliya",
+      "size": "240×240",
+      "pages": [
+        "visions.html"
+      ],
+      "img": "",
+      "credit": "",
+      "where": "全部幻兵 · 维多利亚"
+    },
+    {
+      "key": "vision-weiluhelumu",
+      "size": "240×240",
+      "pages": [
+        "visions.html"
+      ],
+      "img": "",
+      "credit": "",
+      "where": "全部幻兵 · 维鲁赫鲁姆"
+    },
+    {
+      "key": "vision-xialuote",
+      "size": "240×240",
+      "pages": [
+        "visions.html"
+      ],
+      "img": "",
+      "credit": "",
+      "where": "全部幻兵 · 夏洛特"
+    },
+    {
+      "key": "vision-yshtola",
+      "size": "240×240",
+      "pages": [
+        "visions.html"
+      ],
+      "img": "",
+      "credit": "",
+      "where": "全部幻兵 · 雅·修特拉"
+    },
+    {
+      "key": "vision-zidane",
+      "size": "240×240",
+      "pages": [
+        "visions.html"
+      ],
+      "img": "",
+      "credit": "",
+      "where": "全部幻兵 · 吉坦"
+    },
+    {
+      "key": "visions-cloud-scene",
+      "size": "960×540",
+      "pages": [
+        "visions.html"
+      ],
+      "img": "images/official/steam/steam-08.jpg",
+      "credit": "© SQUARE ENIX",
+      "where": "幻兵系统要点 · 历代主角以幻兵登场：克劳德"
+    }
+  ]
+}

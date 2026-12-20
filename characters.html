@@ -17,12 +17,15 @@
 <script src="assets/data/gen/boss-groups.js" defer></script>
 <script src="assets/data/gen/bosses.js" defer></script>
 <script src="assets/data/gen/espers.js" defer></script>
+<script src="assets/data/gen/images.js" defer></script>
 <script src="assets/data/gen/magicite.js" defer></script>
 <script src="assets/data/gen/slate.js" defer></script>
+<script src="assets/data/gen/steps.js" defer></script>
 <script src="assets/data/gen/urns.js" defer></script>
 <script src="assets/data/items.js" defer></script>
 <script src="assets/data/meta.js" defer></script>
 <script src="assets/data/site.js" defer></script>
+<script src="assets/data/steps-meta.js" defer></script>
 <script src="assets/data/visions.js" defer></script>
 <script src="assets/app.js" defer></script>
 <script src="assets/pages.js" defer></script>
@@ -106,6 +109,7 @@
   <noscript><p class="notice" role="note">这本手记的导航搜索、时间线、首领卡、图鉴与清单由 JavaScript 渲染，请启用 JavaScript 后再打开。</p></noscript>
 <!--/ffrs:shell-->
 <div class="wrap">
+<div class="char-head">
 <header class="page-head">
   <nav class="crumbs" aria-label="面包屑">
     <ol>
@@ -124,6 +128,8 @@
     <li class="chip chip--planned"><span class="dot" aria-hidden="true"></span>魔人菲娜默认折叠</li>
   </ul>
 </header>
+  <div class="char-keyvisual" data-slot="characters-trio" data-slot-static data-type="立绘位" data-size="720×1163" data-alt="拉斯韦尔、雷因、菲娜 三人立绘" data-eager></div>
+</div>
 
 <section class="section" id="characters" aria-labelledby="chars-title">
   <div class="section__head">
@@ -133,7 +139,10 @@
   <div class="char-grid" id="char-grid"></div>
   <details class="spoil spoil--char" id="char-spoiler">
     <summary class="spoil__sum"><span class="tag tag-spoil">剧透</span><span class="spoil__t">剧透角色 · 1 名</span><svg class="ico spoil__chev" aria-hidden="true"><use href="#i-chevron"/></svg></summary>
-    <div class="spoil__body" id="char-spoiler-body"></div>
+    <div class="spoil__body char-spoil-body">
+      <div class="char-keyvisual char-keyvisual--dark" data-slot="characters-dark" data-slot-static data-type="立绘位" data-size="720×1163" data-alt="魔人菲娜与常暗之维利亚斯的立绘"></div>
+      <div id="char-spoiler-body"></div>
+    </div>
   </details>
 </section>
 

@@ -2192,28 +2192,14 @@ input[type="search"]::-webkit-search-cancel-button { -webkit-appearance: none; a
 .chapters__item.is-planned { opacity: 1; }
 .chapters__meta dd small { display: block; font-size: 12px; line-height: 1.45; color: var(--muted); }
 
-/* 路线摘要（第 2–8 章的时间线占位） */
+/* 目标时间线（8 章）：章节摘要、目标原文里的进度提示、收集提示标签 */
+.tl-summary { margin: 0 0 16px; padding: 12px 14px; border: 1px solid var(--line); border-left: 2px solid var(--cyan); border-radius: var(--r); background: var(--surface); font-size: 15px; line-height: 1.7; color: var(--text-2); max-width: 72ch; }
+.tl-summary b { display: block; margin-bottom: 2px; font: 700 13px/1.4 var(--font-body); color: var(--muted); letter-spacing: .04em; }
+.step__goal-note { margin-left: 8px; font: 500 12px/1.3 var(--font-body); font-style: normal; color: var(--muted); white-space: nowrap; }
+.step__note.is-muted { color: var(--muted); }
+a.tag--hint { border-style: dashed; color: var(--text-2); text-decoration: none; }
+a.tag--hint:hover { border-color: var(--cyan); color: var(--cyan); }
 .pending + .sub-h { margin-top: 20px; }
-.route-list { position: relative; list-style: none; display: grid; gap: 6px; margin: 0; padding: 0; }
-.route-node {
-  position: relative;
-  display: grid;
-  grid-template-columns: 40px minmax(0, 1fr);
-  align-items: center;
-  gap: 12px;
-  min-height: 46px;
-  padding: 6px 14px 6px 6px;
-  border: 1px solid var(--line);
-  border-radius: var(--r);
-  background: var(--surface);
-  box-shadow: var(--shadow);
-}
-.route-node + .route-node::before { content: ""; position: absolute; left: 29px; top: -7px; width: 2px; height: 7px; background: var(--line-strong); }
-.route-node__no { display: grid; place-items: center; width: 40px; height: 40px; border: 2px solid var(--line-strong); border-radius: var(--r); background: var(--surface-3); color: var(--gold); }
-.route-node__t { font-size: 15px; line-height: 1.5; color: var(--text); font-weight: 500; }
-.route-node__t a { color: var(--gold); font-weight: 700; }
-.route-node__t a:hover { color: var(--cyan); }
-.route-node__t .is-tbd { font-weight: 400; }
 
 /* 首领卡：别名 / 形态 / 报酬 */
 .boss-name { display: inline-flex; flex-wrap: wrap; align-items: baseline; gap: 6px; }
@@ -2547,3 +2533,76 @@ input[type="search"]::-webkit-search-cancel-button { -webkit-appearance: none; a
   .attr-chip { height: 26px; }
   .attr-chip .k { min-width: 15px; height: 15px; }
 }
+
+/* ---------------------------------------------------------------------
+   17. 图片：图位里有图时（assets/data/gen/images.js 的清单按 key 命中）
+   --------------------------------------------------------------------- */
+.ph--img { display: block; padding: 0; background: var(--surface-2); }
+.ph--img::before { display: none; }
+.ph--img img { position: absolute; inset: 0; display: block; width: 100%; height: 100%; object-fit: cover; }
+.ph--img img.img--contain { object-fit: contain; }
+.ph__credit {
+  position: absolute;
+  right: 6px; bottom: 6px;
+  z-index: 2;
+  padding: 2px 6px;
+  border-radius: 1px;
+  background: rgba(3, 6, 16, .66);
+  color: #EEF2FF;
+  font: 500 10px/1.4 var(--font-body);
+  letter-spacing: .03em;
+  pointer-events: none;
+}
+.ph--avatar.ph--img .ph__credit, .ph--portrait.ph--img .ph__credit { right: 4px; bottom: 4px; padding: 1px 4px; font-size: 9px; }
+.shot--host > .ph { border-color: var(--line-strong); }
+
+/* 首页：官方标志 + 主视觉 */
+.hero__logo { width: min(300px, 72%); margin: 0 0 6px; }
+.hero__logo .ph { --pc: transparent; border: 0; box-shadow: none; }
+.hero__fig .ph__credit { right: 10px; bottom: 10px; }
+
+/* 三张并排的说明图（战斗页） */
+.shot-row { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin-top: 14px; }
+.shot-row .shot__cap { display: block; }
+.boss-shot { max-width: 480px; margin-top: 16px; }
+.shot--half { max-width: 560px; margin: 0 0 14px; }
+
+/* 幻兵页：系统要点 + 克劳德过场 */
+.notes-duo { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 28px; align-items: center; }
+.notes-duo .note-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+
+/* 角色页：页头立绘（透明底，不要框） */
+.char-head { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 24px; align-items: end; }
+.char-keyvisual { width: 300px; }
+.char-keyvisual .ph { --pc: transparent; border: 0; box-shadow: none; }
+.char-spoil-body { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 24px; align-items: start; }
+.char-keyvisual--dark { width: 250px; }
+.char-spoil-body .char-card { max-width: 420px; }
+
+@media (max-width: 1199.98px) {
+  .shot-row { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .notes-duo { grid-template-columns: minmax(0, 1fr); gap: 16px; }
+  .notes-duo .shot { max-width: 640px; }
+}
+@media (max-width: 999.98px) {
+  .char-head { grid-template-columns: minmax(0, 1fr); align-items: start; }
+  .char-keyvisual { justify-self: end; width: 240px; margin-top: -72px; }
+}
+@media (max-width: 639.98px) {
+  .shot-row { grid-template-columns: minmax(0, 1fr); }
+  .hero__logo { width: 220px; }
+  .notes-duo .note-grid { grid-template-columns: minmax(0, 1fr); }
+  .char-keyvisual { width: 190px; margin-top: -48px; }
+  .char-spoil-body { grid-template-columns: minmax(0, 1fr); }
+  .char-keyvisual--dark { order: 2; width: 220px; justify-self: center; }
+  .ph__credit { font-size: 9px; }
+}
+
+/* 资料库 · 图片来源 */
+.src-group__link { display: inline-flex; align-items: center; gap: 4px; margin-left: auto; font: 500 13px/1.3 var(--font-body); color: var(--cyan); text-decoration: none; }
+.src-group__link:hover { text-decoration: underline; }
+.src-list--lib .src-file { font-variant-numeric: tabular-nums; color: var(--text); }
+.src-list--lib .src-key { margin-left: 10px; font: 400 12px/1.5 var(--font-pixel); color: var(--muted); }
+
+/* 透明底的图（立绘、标志）：不要底色，直接衬在页面上 */
+.ph--img.ph--alpha { background: none; }
