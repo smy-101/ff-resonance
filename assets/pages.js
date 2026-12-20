@@ -3178,26 +3178,36 @@
     var q = byId('st-q'), kind = byId('st-kind'), clear = byId('st-clear'), empty = byId('st-empty');
     A.setText('[data-st-total]', String(gear.length));
     var KINDS = ['饰品', '武器', '防具'];
+    var GC = ST.gearCount || {};
+    /* 一处来源 = {enemy, place}；没有「·」的来源只有 enemy（对象或地点混写，照原样显示）。
+       多处来源时把配对写明（「恐鹤（林间道路）/ 迷失搜寻者（龙之颚）」），地点列只列地点 */
+    function cellsOf(g) {
+      var srcs = g.sources || [];
+      var enemies = srcs.map(function (x) { return (x.place && srcs.length > 1) ? x.enemy + '（' + x.place + '）' : x.enemy; });
+      var places = [];
+      srcs.forEach(function (x) { if (x.place && places.indexOf(x.place) < 0) places.push(x.place); });
+      return { enemy: enemies.join(' / ') || '—', place: places.join(' / ') || '—' };
+    }
     var groups = [], rows = [];
     KINDS.forEach(function (k) {
       var list = gear.filter(function (g) { return g.kind === k; });
       if (!list.length) return;
+      var srcRows = (GC.rowsByKind || {})[k];
       var sec = el('section', { class: 'ck-group steal-group', 'data-kind': k });
-      sec.appendChild(el('h3', { class: 'ck-group__h' }, [el('span', null, [k]), el('span', { 'data-sg': k }, [list.length + ' 件'])]));
+      sec.appendChild(el('h3', { class: 'ck-group__h' }, [el('span', null, [k]), el('span', { 'data-sg': k }, [list.length + ' 件' + (srcRows && srcRows !== list.length ? ' · ' + srcRows + ' 行来源' : '')])]));
       var t = el('table', { class: 'table table--steal' });
       var hr = el('tr');
       ['装备', '偷窃对象', '地点'].forEach(function (h) { hr.appendChild(el('th', { scope: 'col' }, [h])); });
       t.appendChild(el('thead', null, [hr]));
       var tb = el('tbody');
       list.forEach(function (g) {
-        var src = g.source || '';
-        var parts = src.split(' · ');
+        var cells = cellsOf(g);
         var tr = el('tr');
         tr.appendChild(el('td', null, [el('b', null, [g.name])]));
-        tr.appendChild(el('td', null, [parts[0] || '—']));
-        tr.appendChild(el('td', null, [parts.slice(1).join(' · ') || '—']));
+        tr.appendChild(el('td', null, [cells.enemy]));
+        tr.appendChild(el('td', null, [cells.place]));
         tb.appendChild(tr);
-        rows.push({ g: g, tr: tr, sec: sec, hay: [g.name, src, g.kind, g.sourceAll || ''].join(' ').toLowerCase() });
+        rows.push({ g: g, tr: tr, sec: sec, hay: [g.name, g.raw || '', g.kind, cells.enemy, cells.place].join(' ').toLowerCase() });
       });
       t.appendChild(tb);
       var _w4 = A.tableWrap(t, true); sec.appendChild(_w4.wrap); sec.appendChild(_w4.hint); 
@@ -3259,7 +3269,7 @@
     if (sub && ST.gearCount) {
       var kinds = {};
       gear.forEach(function (g) { kinds[g.kind] = (kinds[g.kind] || 0) + 1; });
-      sub.textContent = '商店、宝箱、任务、掉落都没有——只能偷。按饰品 / 武器 / 防具分组，可搜索。research/14 标题写 41 件，表里实际列出 ' + gear.length + ' 件（' + KINDS.filter(function (k) { return kinds[k]; }).map(function (k) { return k + ' ' + kinds[k]; }).join(' · ') + '），站内按实际列出的显示。';
+      sub.textContent = '商店、宝箱、任务、掉落都没有——只能偷。按饰品 / 武器 / 防具分组，可搜索。' + (GC.rows ? 'research/14 列了 ' + GC.rows + ' 行来源（饰品 ' + (GC.itemsByKind || {})['饰品'] + ' + 武器 ' + (GC.rowsByKind || {})['武器'] + ' 行 + 防具 ' + (GC.itemsByKind || {})['防具'] + '），符文射手有恐鹤、迷失搜寻者两处来源，去重后 ' + GC.items + ' 件（' : '共 ' + gear.length + ' 件（') + KINDS.filter(function (k) { return kinds[k]; }).map(function (k) { return k + ' ' + kinds[k]; }).join(' · ') + '）。';
     }
   });
 

@@ -975,26 +975,46 @@ function buildArena14() {
   const gearCounter = stripBold(sec(/一、竞技场/).body.find(l => /^装备柜台/.test(l)) || '').replace(/^装备柜台：/, '');
   const magiciteDeal = stripBold(sec(/一、竞技场/).body.find(l => /^魔石账/.test(l)) || '').replace(/^魔石账：/, '');
   const magiciteSteal = tMagicite.rows.map(r => ({ item: r[0], target: r[1], place: r[2] }));
-  /* 只能偷到的装备：三种列表行 */
+  /* 只能偷到的装备：三种列表行。标题形如「武器 21 行（去重 20 件）：」——行 = 来源行数，件 = 去重后的装备数 */
   const gearLines = sub(/^只能偷到的装备/).body.map(l => stripBold(l.replace(/^- /, ''))).filter(Boolean);
   const stealGear = [];
+  const gearRowsByKind = {}, gearItemsByKind = {};
+  /* 括号里的来源：「对象 · 地点」是一处来源；「A / B」多段都是「对象 · 地点」才是多处来源（符文射手）；
+     「飞龙 · 佐尔达多世界地图 / 竞技场」只有第一段带对象 → 一处来源、两个地点；没有「·」的段落照原样当来源（对象或地点混写） */
+  const parseSources = raw => {
+    if (!raw) return [];
+    const body = raw.replace(/，[^）]*$/, '').trim();
+    const parts = splitTop(body, '/').map(s => s.trim()).filter(Boolean);
+    const pair = p => { const sm = /^(.+?)\s*·\s*(.+)$/.exec(p); return sm ? { enemy: sm[1].trim(), place: sm[2].trim() } : null; };
+    if (parts.length > 1 && parts.every(p => pair(p))) return parts.map(pair);
+    const one = pair(body);
+    if (one) return [one];
+    return parts.map(p => ({ enemy: p, place: null }));
+  };
   gearLines.forEach(line => {
-    const m = /^(饰品|武器|防具)\s*(\d+)：(.+)$/.exec(line);
+    const m = /^(饰品|武器|防具)\s*(\d+)(?:\s*行)?(?:（[^）]*去重\s*(\d+)\s*件[^）]*）)?\s*：(.+)$/.exec(line);
     if (!m) { fail('只能偷到的装备行无法解析：' + line.slice(0, 30)); return; }
-    const kind = m[1], declared = Number(m[2]);
-    const items = splitTop(m[3], '、').map(piece => {
-      /* 「护盾长杖 / 疾风鞭（奥伯龙 / 研究所废墟）」「战斗长杖 / 转盘枪 / 神锤 / …（水晶塔各敌）」：多对多 */
-      const pm = /^(.+?)（(.+?)）$/.exec(piece);
+    const kind = m[1], declaredRows = Number(m[2]), declaredItems = m[3] ? Number(m[3]) : declaredRows;
+    gearRowsByKind[kind] = declaredRows;
+    let count = 0;
+    splitTop(m[4], '、').forEach(piece => {
+      const pm = /^(.+?)（(.+)）$/.exec(piece.trim());
       const names = pm ? splitTop(pm[1], '/').map(s => s.trim()).filter(Boolean) : [piece.trim()];
-      const src = pm ? pm[2] : null;
-      const srcs = src ? src.split('/').map(s => s.trim()).filter(Boolean) : [];
-      return names.map((nm, i) => ({ name: nm, source: srcs.length === names.length ? srcs[i] : (srcs.length === 1 ? srcs[0] : src), sourceAll: src }));
+      const raw = pm ? pm[2] : null;
+      const sources = parseSources(raw);
+      names.forEach((nm, i) => {
+        /* 「护盾长杖 / 疾风鞭（奥伯龙 / 研究所废墟）」：件数与来源数相同 → 逐一对应；否则每件都拥有全部来源 */
+        const own = (names.length > 1 && sources.length === names.length) ? [sources[i]] : sources;
+        stealGear.push({ kind, name: nm, sources: own, raw });
+        count++;
+      });
     });
-    let flat = [].concat.apply([], items);
-    if (flat.length !== declared) console.log('  （提示）只能偷到的' + kind + '：research 标题写 ' + declared + ' 件，表里实际列出 ' + flat.length + ' 件（' + kind + '行 ' + items.length + ' 组），站内按实际列出的显示');
-    flat.forEach(g => stealGear.push(Object.assign({ kind }, g)));
+    gearItemsByKind[kind] = count;
+    if (count !== declaredItems) fail('只能偷到的' + kind + '：research 标题写去重后 ' + declaredItems + ' 件，解析到 ' + count + ' 件');
   });
-  if (stealGear.length < 39) fail('只能偷到的装备合计应为 39–41 件，实际 ' + stealGear.length);
+  const gearRows = Object.keys(gearRowsByKind).reduce((s, k) => s + gearRowsByKind[k], 0);
+  if (stealGear.length !== 40 || gearRows !== 41) fail('只能偷到的装备合计应为 41 行 / 40 件，实际 ' + gearRows + ' 行 / ' + stealGear.length + ' 件');
+  const gearCount = { rows: gearRows, items: stealGear.length, rowsByKind: gearRowsByKind, itemsByKind: gearItemsByKind };
   const consumables = sub(/^值得偷的消耗品/).body.map(l => stripBold(l.replace(/^- /, ''))).filter(Boolean);
   const stealIntro = bulletLines(sec(/二、偷窃/).body).map(stripBold).filter(l => /^来源：|^配件：|^游戏不显示/.test(l));
   const stealBoss = tStealBoss.rows.map(r => ({ boss: r[0], normal: r[1] === '—' ? [] : r[1].split('、').map(s => s.trim()), rare: r[2] === '—' ? [] : r[2].split('、').map(s => s.trim()) }));
@@ -1022,7 +1042,7 @@ function buildArena14() {
   }).filter(Boolean);
   if (growth.length !== 8) fail('能力值 Lv1→Lv99 预期 8 位英雄，实际 ' + growth.length);
   const typeLine = sec(/四、能力值/).body.map(stripBold).find(l => /^物理型：/.test(l)) || '';
-  return { date, ranks, arenaIntro, arenaTips, battles, shopItems, gearCounter, magiciteDeal, magiciteSteal, stealGear, consumables, stealIntro, stealBoss, goldLine,
+  return { date, ranks, arenaIntro, arenaTips, battles, shopItems, gearCounter, magiciteDeal, magiciteSteal, stealGear, consumables, stealIntro, stealBoss, goldLine, gearCount,
     rules: ruleLines, mrTable: mrPairs, spots, farmNotes, stats, growth, typeLine };
 }
 
@@ -1071,11 +1091,10 @@ function buildEndgame15(knownBosses) {
     const m = /^(麻痹|中毒|失明|混乱|沉默|睡眠|即死|石化|魅惑|狂暴)\s*(\d+)(?:\s*种敌)?（(.+)）$/.exec(part);
     if (!m) { fail('「谁会施加」有一段无法解析：' + part.slice(0, 30)); return null; }
     /* 括号里按顿号切成几个来源：「首领 招式 几率%」「首领 几率%」或只有「首领」；
-       「修格斯 / 拉扎罗夫睡眠瓦斯 30%」「实验体 9 号 / 莎乐美诱惑 100%」这种是多位首领共用同一招 */
-    /* research/15 写「萨达鲁士德」，首领弱点表（research/06）是「萨达鲁丝德」：按别名对应，页面上显示弱点表的名字 */
-  const ALIAS = { '魔列车': '魔列车的本体', '萨达鲁士德': '萨达鲁丝德' };
-  const names = (knownBosses || []).concat(Object.keys(ALIAS)).slice().sort((a, b) => b.length - a.length);
-    const rm = /^(.*?)(?:\s+(\d+))?%$/.exec('');
+       「修格斯 / 拉扎罗夫睡眠瓦斯 30%」「实验体 9 号 / 莎乐美诱惑 100%」这种是多位首领共用同一招。
+       首领名必须与首领弱点表（research/06）一致，对不上时直接报错（2026-12-21 已把 research/15 的「萨达鲁士德」「魔列车」改成「萨达鲁丝德」「魔列车的本体」） */
+    const known = (knownBosses || []).slice();
+    const names = known.slice().sort((a, b) => b.length - a.length);
     const sources = m[3].split('、').map(x => x.trim()).filter(Boolean).map(x => {
       const rateM = /\s(\d+)%$/.exec(x);
       const rate = rateM ? Number(rateM[1]) : null;
@@ -1095,7 +1114,8 @@ function buildEndgame15(knownBosses) {
         rest = rest.slice(hit.length).replace(/^\s*\/\s*/, '');
       }
       if (!bosses.length) { bosses.push(body); rest = ''; }
-      return { bosses: bosses.map(b => ALIAS[b] || b), move: (rest || '').trim() || null, rate };
+      bosses.forEach(b => { if (known.indexOf(b) < 0) fail('research/15「谁会施加」里的「' + b + '」不在首领弱点表里（' + m[1] + '：「' + x + '」）——请核对 research/15 与 research/06 的首领译名'); });
+      return { bosses, move: (rest || '').trim() || null, rate };
     });
     return { status: m[1], kinds: Number(m[2]), detail: m[3], sources };
   }).filter(Boolean);
@@ -1182,7 +1202,7 @@ const main = () => {
   P13.steles.forEach(st => { if (!B.bosses.some(b => b.name === st.boss.replace(/^\d+\s*只\s*/, ''))) fail('至圣殿石碑的战斗「' + st.boss + '」不在首领弱点表里'); });
   console.log('竞技场 / 偷窃 / 刷资源 / 能力值（14）：');
   const A14 = buildArena14();
-  console.log('  位阶 ' + A14.ranks.length + '，战斗 ' + A14.battles.length + ' 场，道具交换处 ' + A14.shopItems.length + ' 件，只能偷到的装备 ' + A14.stealGear.length + ' 件，BOSS 偷窃 ' + A14.stealBoss.length + ' 条，MR ' + A14.mrTable.length + ' 阶，各章地点 ' + A14.spots.length + ' 行，能力值 Lv1→Lv99 ' + A14.growth.length + ' 人');
+  console.log('  位阶 ' + A14.ranks.length + '，战斗 ' + A14.battles.length + ' 场，道具交换处 ' + A14.shopItems.length + ' 件，只能偷到的装备 ' + A14.gearCount.rows + ' 行 / ' + A14.gearCount.items + ' 件（饰品 ' + A14.gearCount.itemsByKind['饰品'] + ' / 武器 ' + A14.gearCount.itemsByKind['武器'] + ' / 防具 ' + A14.gearCount.itemsByKind['防具'] + '），BOSS 偷窃 ' + A14.stealBoss.length + ' 条，MR ' + A14.mrTable.length + ' 阶，各章地点 ' + A14.spots.length + ' 行，能力值 Lv1→Lv99 ' + A14.growth.length + ' 人');
   console.log('通关后与状态异常（15）：');
   const E15 = buildEndgame15(B.bosses.filter(b => !b.noData).map(b => b.name).concat(B.bosses.map(b => b.base)));
   console.log('  终盘 BOSS ' + E15.bosses.length + ' 场，古老武具 ' + E15.oldGear.length + ' 处，商船 ' + E15.ships.length + ' 件，状态异常 ' + E15.status.length + ' 种 / 施加者 ' + E15.casters.length + ' 条');
@@ -1283,11 +1303,11 @@ const main = () => {
     'ranks 位阶表（含奖杯）；battles 20 场（rank / no / lv / reward / enemies）；shop 道具交换处（cert = 所需通关证书，null 无需）'
   ]);
   emit('steal14.js', 'steal14', {
-    intro: A14.stealIntro, magicite: A14.magiciteSteal, gear: A14.stealGear, consumables: A14.consumables, bosses: A14.stealBoss, gold: A14.goldLine, gearCount: { gear: A14.stealGear.length, declared: 41 }
+    intro: A14.stealIntro, magicite: A14.magiciteSteal, gear: A14.stealGear, consumables: A14.consumables, bosses: A14.stealBoss, gold: A14.goldLine, gearCount: A14.gearCount
   }, [
     '自动生成，请勿手改 —— node tools/build-data.js',
     '来源：research/14-竞技场偷窃与刷资源.md §二（整理日期 ' + A14.date + '）',
-    'gear 只能偷到的 41 件装备（kind 饰品 / 武器 / 防具，name / source 对象与地点）；bosses BOSS 偷窃（normal / rare）'
+    'gear 只能偷到的装备 40 件（kind 饰品 / 武器 / 防具，name，sources[] 每处来源 {enemy, place}，raw 括号原文）；gearCount 行数 / 件数（41 行 / 40 件，符文射手两处来源）；bosses BOSS 偷窃（normal / rare）'
   ]);
   emit('farming14.js', 'farming14', {
     rules: A14.rules, mrTable: A14.mrTable, spots: A14.spots, notes: A14.farmNotes
@@ -1321,6 +1341,6 @@ const main = () => {
   ]);
 
   if (process.exitCode) console.error('\n✗ 自检未通过（见上）。文件已生成，但请先核对 research/ 与本脚本。');
-  else console.log('\n✓ 自检通过：首领 ' + B.bosses.length + ' 条，幻兽 ' + espers.length + ' 只，石板 ' + slate.placeCount + ' 处地点 / ' + slate.total + ' 个，魔石 ' + magicite.length + ' 组，瓮 ' + urns.length + ' 个，目标 ' + ST.total + ' 步，幻兵 ' + V9.visions.length + ' 具，极限技 ' + L10.limits.length * 2 + ' 个，饰品 ' + G10.accCount + ' 件，支线 ' + Q11.quests.length + ' 个，奖杯 ' + T12.trophies.length + ' 个，谜题 ' + P13.puzzles.length + ' 个，竞技场 ' + A14.battles.length + ' 场，只能偷到的装备 ' + A14.stealGear.length + ' 件，终盘 BOSS ' + E15.bosses.length + ' 场，状态异常 ' + E15.status.length + ' 种');
+  else console.log('\n✓ 自检通过：首领 ' + B.bosses.length + ' 条，幻兽 ' + espers.length + ' 只，石板 ' + slate.placeCount + ' 处地点 / ' + slate.total + ' 个，魔石 ' + magicite.length + ' 组，瓮 ' + urns.length + ' 个，目标 ' + ST.total + ' 步，幻兵 ' + V9.visions.length + ' 具，极限技 ' + L10.limits.length * 2 + ' 个，饰品 ' + G10.accCount + ' 件，支线 ' + Q11.quests.length + ' 个，奖杯 ' + T12.trophies.length + ' 个，谜题 ' + P13.puzzles.length + ' 个，竞技场 ' + A14.battles.length + ' 场，只能偷到的装备 ' + A14.gearCount.rows + ' 行 / ' + A14.gearCount.items + ' 件，终盘 BOSS ' + E15.bosses.length + ' 场，状态异常 ' + E15.status.length + ' 种');
 };
 main();

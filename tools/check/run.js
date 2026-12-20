@@ -733,25 +733,35 @@ async function interactions(port, site) {
     } finally { await p.close(); }
   });
 
-  await test('第四轮 · 偷窃：只能偷到 39 件（饰品 9 / 武器 20 / 防具 10）、搜「缎带」无、搜「护臂」无、搜「金刚珠」1 行、种类「防具」10 行、BOSS 偷窃 14 行', async () => {
+  await test('第四轮 · 偷窃：只能偷到 40 件 / 41 行（饰品 9 / 武器 20 / 防具 11）、符文射手两处来源、符文鳞甲在、搜「金刚珠」1 行、搜「林间道路」1 行、种类「防具」11 行、BOSS 偷窃 14 行', async () => {
     const p = await open('steal.html', 1280, 900, false);
     try {
       const total = await p.ev("document.querySelector('[data-st-total]').textContent");
       const rows = await p.ev("document.querySelectorAll('#st-gear tbody tr').length");
       const kinds = await p.ev("Array.from(document.querySelectorAll('#st-gear .ck-group')).map(function (g) { return g.getAttribute('data-kind') + ':' + g.querySelectorAll('tbody tr').length; }).join(',')");
-      if (total !== '39' || rows !== 39 || kinds !== '饰品:9,武器:20,防具:10') throw new Error('只能偷到的装备数量不对：' + total + ' / ' + rows + ' / ' + kinds);
+      if (total !== '40' || rows !== 40 || kinds !== '饰品:9,武器:20,防具:11') throw new Error('只能偷到的装备数量不对：' + total + ' / ' + rows + ' / ' + kinds);
+      const rune = await p.ev("(function(){ var trs = Array.from(document.querySelectorAll('#st-gear tbody tr')).filter(function (tr) { return tr.firstChild.textContent === '符文射手'; }); return trs.length === 1 ? trs[0].children[1].textContent + ' | ' + trs[0].children[2].textContent : 'rows=' + trs.length; })()");
+      if (rune !== '恐鹤（林间道路） / 迷失搜寻者（龙之颚） | 林间道路 / 龙之颚') throw new Error('符文射手应一行两处来源：' + rune);
+      const scale = await p.ev("(function(){ var trs = Array.from(document.querySelectorAll('#st-gear tbody tr')).filter(function (tr) { return tr.firstChild.textContent === '符文鳞甲'; }); return trs.length === 1 ? trs[0].children[1].textContent + ' | ' + trs[0].children[2].textContent : 'rows=' + trs.length; })()");
+      if (scale !== '飞龙 | 佐尔达多世界地图 / 竞技场') throw new Error('符文鳞甲应是 飞龙 · 佐尔达多世界地图 / 竞技场：' + scale);
+      const wh = await p.ev("document.querySelector('[data-sg=\"武器\"]').textContent");
+      if (wh !== '20 件 · 21 行来源') throw new Error('武器组标题应为「20 件 · 21 行来源」，实际「' + wh + '」');
       await p.ev("(function(){ var i = document.getElementById('st-q'); i.value = '金刚珠'; i.dispatchEvent(new Event('input', { bubbles: true })); })()");
       const c1 = await p.ev("document.querySelectorAll('#st-gear tbody tr:not([hidden])').length");
       if (c1 !== 1) throw new Error('搜「金刚珠」应 1 行，实际 ' + c1);
       await p.ev("document.getElementById('st-clear').click()");
       await p.ev("(function(){ var s = document.getElementById('st-kind'); s.value = '防具'; s.dispatchEvent(new Event('change', { bubbles: true })); })()");
       const c2 = await p.ev("document.querySelectorAll('#st-gear tbody tr:not([hidden])').length");
-      if (c2 !== 10) throw new Error('种类「防具」应 10 行，实际 ' + c2);
+      if (c2 !== 11) throw new Error('种类「防具」应 11 行，实际 ' + c2);
+      await p.ev("document.getElementById('st-clear').click()");
+      await p.ev("(function(){ var i = document.getElementById('st-q'); i.value = '林间道路'; i.dispatchEvent(new Event('input', { bubbles: true })); })()");
+      const c3 = await p.ev("document.querySelectorAll('#st-gear tbody tr:not([hidden])').length");
+      if (c3 !== 1) throw new Error('搜「林间道路」应 1 行（符文射手），实际 ' + c3);
       await p.ev("document.getElementById('st-clear').click()");
       const bossRows = await p.ev("document.querySelectorAll('#st-bosses tbody tr').length");
       if (bossRows !== 14) throw new Error('BOSS 偷窃应 14 行，实际 ' + bossRows);
       if (p.errors.length) throw new Error(p.errors.join('; '));
-      return '39 件、BOSS 14 行';
+      return '40 件 / 41 行、BOSS 14 行';
     } finally { await p.close(); }
   });
 
