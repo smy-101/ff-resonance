@@ -14,17 +14,23 @@
 <link rel="stylesheet" href="assets/styles.css">
 <script src="assets/data/characters.js" defer></script>
 <script src="assets/data/core.js" defer></script>
+<script src="assets/data/gen/arena14.js" defer></script>
 <script src="assets/data/gen/boss-groups.js" defer></script>
 <script src="assets/data/gen/bosses.js" defer></script>
+<script src="assets/data/gen/endgame15.js" defer></script>
 <script src="assets/data/gen/espers.js" defer></script>
+<script src="assets/data/gen/farming14.js" defer></script>
 <script src="assets/data/gen/gear10.js" defer></script>
 <script src="assets/data/gen/heroes09.js" defer></script>
 <script src="assets/data/gen/images.js" defer></script>
 <script src="assets/data/gen/limits.js" defer></script>
 <script src="assets/data/gen/magicite.js" defer></script>
+<script src="assets/data/gen/puzzles13.js" defer></script>
 <script src="assets/data/gen/quests11.js" defer></script>
 <script src="assets/data/gen/roles09.js" defer></script>
 <script src="assets/data/gen/slate.js" defer></script>
+<script src="assets/data/gen/stats14.js" defer></script>
+<script src="assets/data/gen/steal14.js" defer></script>
 <script src="assets/data/gen/steps.js" defer></script>
 <script src="assets/data/gen/trophies12.js" defer></script>
 <script src="assets/data/gen/urns.js" defer></script>
@@ -78,7 +84,10 @@
       <li><a class="nav__link" href="battle.html">战斗系统</a></li>
       <li><a class="nav__link" href="characters.html">角色</a></li>
       <li><a class="nav__link" href="espers.html">幻兽</a></li>
-      <li><a class="nav__link" href="bosses.html#cat-arena">试炼 · 竞技场 · 强敌</a></li>
+      <li><a class="nav__link" href="puzzles.html">迷宫谜题与祠堂</a></li>
+      <li><a class="nav__link" href="arena.html">竞技场</a></li>
+      <li><a class="nav__link" href="steal.html">偷窃</a></li>
+      <li><a class="nav__link" href="farming.html">刷资源</a></li>
     </ul></div>
   </div>
   <div class="nav__group" data-nav="database">
@@ -211,6 +220,55 @@
     <svg class="ico ico--sm" aria-hidden="true"><use href="#i-info"/></svg>
     <p>通关后开放的支线、终盘 BOSS 与竞技场见各页：<a href="quests.html">支线任务</a>（选「通关后开放」）、<a href="bosses.html#cat-endgame">BOSS 与怪物 · 终盘 BOSS</a>、<a href="bosses.html#cat-arena">竞技场</a>。</p>
   </div>
+</section>
+<section class="section" id="cleardata" aria-labelledby="cd-title">
+  <div class="section__head">
+    <h2 id="cd-title"><svg class="dia" viewBox="0 0 7 7" aria-hidden="true" focusable="false"><use href="#px-diamond"/></svg>通关数据 · 没有 New Game+</h2>
+  </div>
+  <ul class="col-list" id="cd-list"></ul>
+</section>
+
+<section class="section" id="bosses" aria-labelledby="eb-title">
+  <div class="section__head">
+    <h2 id="eb-title"><svg class="dia" viewBox="0 0 7 7" aria-hidden="true" focusable="false"><use href="#px-diamond"/></svg>终盘 BOSS 8 场</h2>
+    <p class="section__sub">剧情不强制。等级 / HP / 地点来自终盘攻略；弱点与危险行动点名字跳到首领卡。吉尔伽美什是三场追逐（Lv11 初战打不赢）。</p>
+  </div>
+  <div id="eb-table"></div>
+  <p class="table-notes" id="eb-others"></p>
+</section>
+
+<section class="section" id="oldgear" aria-labelledby="og-title">
+  <div class="section__head">
+    <h2 id="og-title"><svg class="dia" viewBox="0 0 7 7" aria-hidden="true" focusable="false"><use href="#px-diamond"/></svg>十二武具 · 古老武具在哪</h2>
+    <p class="section__sub">12 件古老武具的取得位置；供在迪尔纳特的十二武具之间打守护者后觉醒为「改」。武具详情见 <a href="equipment.html#twelve">装备与能力 · 十二武具</a>。</p>
+  </div>
+  <div id="og-table"></div>
+  <ul class="table-notes" id="og-notes"></ul>
+</section>
+
+<section class="section" id="caves" aria-labelledby="cv-title">
+  <div class="section__head">
+    <h2 id="cv-title"><svg class="dia" viewBox="0 0 7 7" aria-hidden="true" focusable="false"><use href="#px-diamond"/></svg>洞窟之主 15 个</h2>
+  </div>
+  <p id="cv-text"></p>
+  <p class="table-notes"><a class="tag tag-gold" href="bosses.html#cat-cave">首领弱点表 · 洞窟之主</a></p>
+</section>
+
+<section class="section" id="chests" aria-labelledby="ch-title">
+  <div class="section__head">
+    <h2 id="ch-title"><svg class="dia" viewBox="0 0 7 7" aria-hidden="true" focusable="false"><use href="#px-diamond"/></svg>最后三个石板碎片宝箱</h2>
+  </div>
+  <div id="ch-table"></div>
+  <p class="table-notes" id="ch-note"></p>
+</section>
+
+<section class="section" id="ships" aria-labelledby="sh-title">
+  <div class="section__head">
+    <h2 id="sh-title"><svg class="dia" viewBox="0 0 7 7" aria-hidden="true" focusable="false"><use href="#px-diamond"/></svg>5 艘商船</h2>
+    <p class="section__sub">开阔海上，驾飞空艇前往。各卖 1 件、只卖 1 次；钱不够会等你。</p>
+  </div>
+  <div id="sh-table"></div>
+  <p class="table-notes" id="sh-note"></p>
 </section>
 </div>
 <!--ffrs:close-->

@@ -18,6 +18,7 @@
      14 响应式汇总
      15 动效偏好
      16 正式站 v1.0 新增（弱点心 / 章节卡 / 幻兽 / 角色 / BOSS 总表 / 资料库 / 石板分组 …）
+     17 图片 / 18 第三轮新增组件（幻兵属性、饰品、支线、奖杯）/ 19 第四轮：谜题 · 竞技场 · 偷窃 · 刷资源 · 能力值 · 状态异常标签
    约定：颜色只用 token；圆角统一 2px；不用大面积阴影与霓虹光晕。
    ===================================================================== */
 
@@ -2746,3 +2747,152 @@ a.tag--hint:hover { border-color: var(--cyan); color: var(--cyan); }
 .vision-card__reso .attr-chip { height: 20px; margin: 0 4px; vertical-align: middle; }
 #attr-rule { display: grid; gap: 2px; }
 #attr-rule span + span { color: var(--muted); }
+
+/* =====================================================================
+   19. 第四轮：谜题 / 竞技场 / 偷窃 / 刷资源 / 能力值 / 状态异常标签
+   ===================================================================== */
+/* ---- 谜题一览（details 列表） ---- */
+.pz { margin-top: 10px; border: 1px solid var(--line); border-radius: var(--r); background: var(--surface); box-shadow: var(--shadow); }
+.pz[open] { border-color: var(--line-strong); }
+.pz__sum { display: grid; grid-template-columns: 36px minmax(0, 1.2fr) minmax(0, 2fr) auto; gap: 8px 14px; align-items: start; padding: 14px 16px; cursor: pointer; list-style: none; }
+.pz__sum::-webkit-details-marker { display: none; }
+.pz__sum::before { content: ""; position: absolute; }
+.pz__no { font: 700 13px/1.4 var(--font-pixel); color: var(--gold); padding-top: 2px; }
+.pz__title { display: grid; gap: 2px; }
+.pz__title b { font: 700 16px/1.35 var(--font-body); color: var(--text); }
+.pz__place { font-size: 13px; line-height: 1.5; color: var(--muted); }
+.pz__sol { font-size: 14px; line-height: 1.6; color: var(--text-2); }
+.pz__sum .tag { align-self: center; white-space: nowrap; }
+.pz__sum > .tag:last-child { margin-left: auto; }
+.pz[open] .pz__sum { border-bottom: 1px solid var(--line); }
+.pz__body { display: grid; gap: 8px; padding: 14px 16px 16px 52px; font-size: 14px; line-height: 1.65; color: var(--text-2); }
+.pz__body p { margin: 0; }
+.pz__lbl { display: inline-block; min-width: 3em; margin-right: 6px; color: var(--muted); font-weight: 500; }
+.pz__only { display: flex; align-items: center; gap: 6px; color: var(--gold); }
+.pz__steps { margin: 4px 0 0; padding-left: 1.3em; display: grid; gap: 4px; }
+.pz__steps li::marker { color: var(--gold); }
+.pz__links { display: flex; flex-wrap: wrap; gap: 6px; }
+.pz__links .tag { text-decoration: none; }
+.pz-detail { display: grid; gap: 10px; margin-top: 12px; padding: 18px 20px; }
+.pz-detail p { margin: 0; font-size: 14px; line-height: 1.65; color: var(--text-2); }
+
+/* ---- 水晶塔隐形道路 ---- */
+.hidden-grid { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: 16px; margin-top: 16px; }
+.hidden-main, .hidden-side { padding: 18px 20px; }
+.route-steps { list-style: none; display: grid; gap: 8px; margin: 12px 0 0; padding: 0; }
+.route-step { display: grid; grid-template-columns: 24px minmax(0, 1fr); gap: 14px; align-items: start; padding: 10px 12px; border: 1px solid var(--line); border-radius: var(--r); background: var(--surface); cursor: pointer; transition: border-color .12s ease-out; }
+.route-step:hover { border-color: var(--cyan); }
+.route-step__body { display: grid; gap: 2px; }
+.route-step__n { font: 700 13px/1.4 var(--font-body); color: var(--gold); }
+.route-step__txt { font-size: 14px; line-height: 1.6; color: var(--text-2); }
+.route-step.is-checked .ck__box { border-color: var(--cyan); background: var(--cyan); }
+.route-step.is-checked .ck__box .ico { opacity: 1; }
+.route-step.is-checked .route-step__txt { color: var(--muted); text-decoration: line-through; }
+.route-step:has(.vh:focus-visible) { border-color: var(--cyan); }
+.route-step:has(.vh:focus-visible) .ck__box { outline: 2px solid var(--focus); outline-offset: 2px; }
+.route-progress { margin: 12px 0 10px; font-size: 13px; color: var(--muted); }
+.route-progress b { color: var(--text); }
+.route-progress[data-saved]::after { content: " · 已保存到本机"; color: var(--ok); }
+.hidden-main .btn-text--danger { justify-self: start; }
+.deadends { list-style: none; display: grid; gap: 8px; margin: 12px 0 0; padding: 0; }
+.deadend { display: grid; grid-template-columns: 26px minmax(0, 1fr); gap: 10px; align-items: start; padding: 10px 12px; border: 1px solid var(--line); border-radius: var(--r); background: var(--surface); }
+.deadend__no { display: grid; place-items: center; width: 26px; height: 26px; border: 1px solid var(--line-strong); border-radius: 50%; font: 700 12px/1 var(--font-pixel); color: var(--gold); }
+.deadend__body { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; font-size: 14px; line-height: 1.5; color: var(--text-2); }
+.deadend__body b { color: var(--text); }
+.deadend__route { font-variant-numeric: tabular-nums; }
+.hidden-side .tips { margin-top: 12px; font-size: 13px; }
+#pz-steles, #ar-battles, #st-magicite, #st-bosses, #fa-spots, #fa-mr, #eb-table, #og-table { margin-top: 16px; display: grid; gap: 18px; }
+#ar-battles .sub-h { margin-top: 4px; }
+#pz-route + * { margin-top: 0; }
+
+/* ---- 章节页谜题提醒卡 ---- */
+.collect-grid + .col-card--puzzle { margin-top: 16px; }
+.col-card--puzzle .col-list li b a { color: var(--cyan); text-decoration: none; }
+.col-card--puzzle .col-list li b a:hover { text-decoration: underline; }
+
+/* ---- 竞技场 ---- */
+.rank-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin-top: 16px; }
+.rank-card { padding: 16px 18px; }
+.rank-card__name { margin: 0; font: 700 20px/1.2 var(--font-display); color: var(--text); }
+.rank-card__lv { margin: 4px 0 10px; font-size: 13px; color: var(--muted); }
+.rank-card__lv b { color: var(--gold); font-size: 15px; }
+.rank-card__facts { display: grid; gap: 6px; margin: 0; font-size: 13px; line-height: 1.5; }
+.rank-card__facts div { display: grid; grid-template-columns: 5.5em minmax(0, 1fr); gap: 6px; }
+.rank-card__facts dt { color: var(--muted); }
+.rank-card__facts dd { margin: 0; color: var(--text-2); }
+.rank-card__battles { margin: 10px 0 0; font-size: 12px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.shop-layout { display: grid; grid-template-columns: minmax(0, 1fr) 280px; gap: 16px; align-items: start; margin-top: 16px; }
+.shop-side { position: sticky; top: calc(var(--topbar-h) + 16px); }
+.shop-group .ck__name { display: flex; justify-content: space-between; gap: 10px; }
+.shop-group .price { color: var(--gold); font-variant-numeric: tabular-nums; font-weight: 700; }
+.shop-group .ck.is-checked .price { color: var(--muted); }
+#ar-shop { margin-top: 12px; }
+#ar-shop .controls { margin-top: 0; }
+#ar-magdeal { margin-top: 10px; }
+
+/* ---- 偷窃 ---- */
+.steal-group { margin-top: 14px; }
+.steal-group .table-wrap { margin-top: 0; }
+.steal-note { font-size: 12px; color: var(--muted); }
+#st-gear .controls { margin-top: 16px; }
+#st-gear .ck-group { margin-top: 16px; }
+#st-cons { margin-top: 16px; }
+#st-gold { font-size: 14px; line-height: 1.7; color: var(--text-2); }
+
+/* ---- 刷资源 ---- */
+#fa-rules, #fa-notes { margin-top: 16px; }
+
+/* ---- 能力值 ---- */
+.stats-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr); gap: 16px; align-items: start; margin-top: 16px; }
+.stats-grid .table-wrap { margin-top: 0; }
+.grow-from { color: var(--muted); font-variant-numeric: tabular-nums; }
+.grow-arrow { margin: 0 4px; color: var(--muted); }
+.grow-to { color: var(--text); font-variant-numeric: tabular-nums; }
+
+/* ---- 状态异常速查 ---- */
+#sq-table { margin-top: 16px; }
+.sq-who { font-size: 13px; line-height: 1.5; }
+.sq-who small { display: block; margin-top: 2px; font-size: 12px; color: var(--muted); }
+.sq-kinds { display: inline-block; margin-right: 6px; padding: 1px 6px; border: 1px solid var(--line-strong); border-radius: 999px; font-size: 12px; color: var(--text-2); }
+#sq-notes { margin-top: 16px; }
+
+/* ---- 首领卡的「会施加的异常」标签 ---- */
+.tag-status { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 4px; border-color: color-mix(in srgb, var(--danger) 35%, transparent); }
+.tag-status__lbl { color: var(--muted); }
+.tag-status > [class^="tag-status--"] { padding: 0 5px; border-radius: 999px; background: var(--danger-soft); color: var(--text-2); font-size: 12px; }
+.tag-status--name { color: var(--text); background: var(--danger-soft); }
+.twelve-where { font-size: 13px; line-height: 1.5; }
+.twelve-where small, .twelve-where .lnk--sm { margin-left: 6px; }
+
+@media (max-width: 1100px) {
+  .rank-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .shop-layout, .stats-grid { grid-template-columns: minmax(0, 1fr); }
+  .shop-side { position: static; }
+}
+@media (max-width: 760px) {
+  .pz__sum { grid-template-columns: 32px minmax(0, 1fr); padding: 12px 12px; }
+  .pz__sol { grid-column: 2; }
+  .pz__sum > .tag { grid-column: 2; justify-self: start; }
+  .pz__sum > .tag:last-child { margin-left: 0; }
+  .pz__body { padding: 12px 12px 14px 12px; }
+  .hidden-grid { grid-template-columns: minmax(0, 1fr); }
+  .rank-grid { grid-template-columns: minmax(0, 1fr); }
+}
+.boss-status { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; margin-top: 4px; font-size: 12px; line-height: 1.4; }
+.boss-status__lbl { color: var(--muted); }
+.boss-status > [class^="tag-status--"] { padding: 0 5px; border-radius: 999px; background: var(--danger-soft); color: var(--text-2); }
+.shop-side { display: grid; gap: 12px; padding: 20px 20px 18px; align-content: start; }
+.shop-side .summary__pct { font-size: 44px; }
+.shop-side .btn-text--danger { justify-self: start; }
+.tips__b { color: var(--text); font-weight: 700; }
+#pz-dead-extra.tips li { grid-template-columns: 18px minmax(0, 1fr); gap: 8px; font-size: 13px; line-height: 1.55; }
+#pz-dead-extra.tips .ico { width: 16px; height: 16px; }
+.sq-src .lnk { color: var(--text-2); text-decoration: none; border-bottom: 1px dotted var(--line-strong); }
+.sq-src .lnk:hover { color: var(--cyan); border-bottom-color: var(--cyan); }
+/* 三列收集卡里标题与计数并排放不下时允许换行，不让标题被挤成竖排 */
+.collect-grid .col-card__title { flex-wrap: wrap; gap: 4px 10px; }
+.collect-grid .col-card__title > * { flex: none; }
+.collect-grid .col-card__n { white-space: nowrap; }
+.table--endboss td:first-child { min-width: 9.5em; white-space: nowrap; }
+.table--endboss td:first-child small { display: block; white-space: nowrap; }
+.table--endboss td:last-child { min-width: 14em; }

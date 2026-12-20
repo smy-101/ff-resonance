@@ -18,6 +18,9 @@
      research/10-角色配装与饰品.md   → gen/limits.js、gear10.js
      research/11-支线任务一览.md     → gen/quests11.js
      research/12-奖杯与通关.md       → gen/trophies12.js
+     research/13-谜题与祠堂问答.md   → gen/puzzles13.js
+     research/14-竞技场偷窃与刷资源.md → gen/arena14.js、steal14.js、farming14.js、stats14.js
+     research/15-通关后终盘与状态异常.md → gen/endgame15.js
      assets/data/meta.js / steps-meta.js  手写补充（生成时读取并核对键）
 
    用法：
@@ -36,7 +39,10 @@ const R08 = path.join(ROOT, 'research', '08-各章目标清单.md');
 const R09 = path.join(ROOT, 'research', '09-幻兵图鉴与推荐.md');
 const R10 = path.join(ROOT, 'research', '10-角色配装与饰品.md');
 const R11 = path.join(ROOT, 'research', '11-支线任务一览.md');
-const R12 = path.join(ROOT, 'research', '12-奖杯与通关.md');
+const R12 = path.join('research', '12-奖杯与通关.md');
+const R13 = path.join(ROOT, 'research', '13-谜题与祠堂问答.md');
+const R14 = path.join(ROOT, 'research', '14-竞技场偷窃与刷资源.md');
+const R15 = path.join(ROOT, 'research', '15-通关后终盘与状态异常.md');
 const META = path.join(ROOT, 'assets', 'data', 'meta.js');
 const OUT = path.join(ROOT, 'assets', 'data', 'gen');
 
@@ -872,6 +878,231 @@ function buildTrophies12() {
   return { date, trophies, platRoute, missableNote, missable, oneWayNote, oneWay, returnMethods, dropRemedies, remedyNotes, postgame };
 }
 
+/* =====================================================================
+   13 迷宫谜题与光之祠堂问答
+   ===================================================================== */
+function buildPuzzles13() {
+  const md = read(R13);
+  const date = dated(md);
+  const tables = parseTables(md);
+  const tPz = tables.find(t => t.header[0] === '谜题' && t.header[1] === '地点 / 章节');
+  const tStele = tables.find(t => t.header[0] === '#' && t.header[1] === '谜语');
+  if (!tPz || !tStele) throw new Error('research/13 里找不到谜题表或石碑表');
+  const secs = parseSections(md);
+  const subs = allSubsections(md);
+  const chapterOf = cell => { const m = /第 (\d) 章(?:起)?/.exec(cell); return m ? Number(m[1]) : null; };
+  const puzzles = tPz.rows.map((row, i) => {
+    const [name, placeCell, solution, reward] = row;
+    const pm = /^(.+?)（(.+?)）$/.exec(placeCell);
+    const where = pm ? pm[1] : placeCell;
+    const when = pm ? pm[2] : null;
+    const bold = (solution.match(/\*\*(.+?)\*\*/g) || []).map(s => s.replace(/\*\*/g, ''));
+    return { id: 'pz-' + (i + 1), n: i + 1, name, place: where, when, chapter: chapterOf(placeCell), solution: stripBold(solution), key: bold, reward: stripBold(reward),
+      rewardItem: (stripBold(reward).match(/\*\*(.+?)\*\*/) || [])[1] || null, rewardOnly: /只能在此获得/.test(reward) };
+  });
+  if (puzzles.length !== 9) fail('research/13 谜题预期 9 个，实际 ' + puzzles.length);
+  const steles = tStele.rows.map(row => {
+    const m = /^(.+?)\s+Lv(\d+)$/.exec(row[2]);
+    return { n: Number(row[0]), riddle: row[1], boss: m ? m[1] : row[2], lv: m ? Number(m[2]) : null, tip: row[3] };
+  });
+  if (steles.length !== 6) fail('至圣殿石碑预期 6 块，实际 ' + steles.length);
+  /* 石碑的战斗名必须能在首领表里找到（由调用方核对） */
+  const sub = re => subs.find(s => re.test(s.heading)) || { body: [] };
+  const hid = sub(/^水晶塔隐形道路/);
+  const hidLines = hid.body.map(l => l.trim()).filter(Boolean);
+  const steps = numberedLines(hid.body).map(stripBold);
+  const extra = [];
+  const deadEnds = (() => {
+    const i = hidLines.findIndex(l => /^死路/.test(l));
+    if (i < 0) return [];
+    const line = hidLines[i];
+    const head = /^(死路[^：]*：)(.*)$/.exec(line);
+    if (!head) return [];
+    /* 4 条死路用「；」分隔，每条形如「位置「走法」报酬」 */
+    const roads = head[2].split('；').map(x => x.trim()).filter(Boolean).map(x => {
+      const m = /^(.+?)「(.+?)」(.+)$/.exec(x);
+      return m ? { where: m[1], route: m[2], loot: m[3].replace(/。.*$/, '') } : { where: x, route: null, loot: null };
+    });
+    const tail = line.slice(line.indexOf('宝箱龙须') + 4);
+    tail.split('。').map(x => x.trim()).filter(Boolean).forEach(x => extra.push(x));
+    return roads;
+  })();
+  const hiddenExtra = extra;
+  const carbuncle = { intro: (sub(/^卡邦库尔/).body.filter(l => l.trim() && !/^#/.test(l) && !/^\d+\.\s/.test(l.trim())).map(l => stripBold(l.trim()))), steps: numberedLines(sub(/^卡邦库尔/).body).map(stripBold) };
+  const titan = sub(/^泰坦/).body.map(l => stripBold(l.trim())).filter(Boolean);
+  const factory = sub(/^莫布里兹/).body.map(l => stripBold(l.trim())).filter(Boolean);
+  const shrine = (secs.find(s => /光之祠堂问答/.test(s.heading)) || { body: [] }).body.map(l => stripBold(l.replace(/^- /, ''))).filter(l => l && !/^#/.test(l));
+  const shrineIntro = (secs.find(s => /光之祠堂问答/.test(s.heading)) || { body: [] }).body.map(l => stripBold(l.trim())).find(l => /^没有错误答案|^祠堂原话/.test(l)) || '';
+  const shrineRules = shrine.map(l => l.replace(/^\*\*/, '').replace(/\*\*$/, ''));
+  if (deadEnds.length !== 4) fail('水晶塔隐形道路的死路预期 4 条，实际 ' + deadEnds.length);
+  if (steps.length !== 8) fail('水晶塔隐形道路的走法预期 8 步，实际 ' + steps.length);
+  return { date, puzzles, steles, hidden: { steps, deadEnds, extra: hiddenExtra }, carbuncle, titan, factory, shrineRules, shrineIntro };
+}
+
+/* =====================================================================
+   14 竞技场、偷窃与刷资源、能力值
+   ===================================================================== */
+function buildArena14() {
+  const md = read(R14);
+  const date = dated(md);
+  const tables = parseTables(md);
+  const tRank = tables.find(t => t.header[0] === '位阶' && t.header[1] === '推荐等级');
+  const tBattle = tables.find(t => t.header[0] === '战斗' && /初次通关报酬/.test(t.header[2]));
+  const tShop = tables.find(t => t.header[0] === '道具' && t.header[1] === '价格');
+  const tMagicite = tables.find(t => t.header[0] === '道具' && t.header[1] === '对象（稀有）');
+  const tStealBoss = tables.find(t => t.header[0] === 'BOSS' && t.header[1] === '普通');
+  const tSpot = tables.find(t => t.header[0] === '章' && t.header[1] === '经验值');
+  const tStat = tables.find(t => t.header[0] === '能力值' && /作用/.test(t.header[1]));
+  for (const [n, t] of [['位阶表', tRank], ['20 场战斗表', tBattle], ['道具交换处表', tShop], ['偷魔石表', tMagicite], ['BOSS 偷窃表', tStealBoss], ['各章最佳地点表', tSpot], ['能力值表', tStat]]) {
+    if (!t) throw new Error('research/14 里找不到' + n);
+  }
+  const sub = re => allSubsections(md).find(s => re.test(s.heading)) || { body: [] };
+  const sec = re => parseSections(md).find(s => re.test(s.heading)) || { body: [] };
+  const ranks = tRank.rows.map(r => ({ rank: r[0], lv: r[1], perWin: r[2], trophy: r[3] === '无' ? null : r[3] }));
+  if (ranks.length !== 4) fail('竞技场位阶预期 4 个，实际 ' + ranks.length);
+  const battles = tBattle.rows.map(r => {
+    const m = /^(初级|中级|上级|超上级)\s*(\d+)$/.exec(r[0]);
+    if (!m) { fail('竞技场战斗名无法解析：' + r[0]); return null; }
+    return { rank: m[1], no: Number(m[2]), name: r[0], lv: Number(r[1]), reward: r[2], enemies: r[3] };
+  }).filter(Boolean);
+  if (battles.length !== 20) fail('竞技场战斗预期 20 场，实际 ' + battles.length);
+  ['初级', '中级', '上级', '超上级'].forEach(k => { if (battles.filter(b => b.rank === k).length !== 5) fail('竞技场「' + k + '」应有 5 场'); });
+  const arenaIntro = sec(/一、竞技场/).body.map(stripBold).find(l => /^4 个位阶/.test(l)) || '';
+  const arenaTips = bulletLines(sub(/^20 场战斗/).body).map(stripBold);
+  const shopRows = tShop.rows.map(r => ({ items: r[0].split(/[、/]/).map(s => s.trim()).filter(Boolean).map(s => { const m = /^(.+?)\s*([\d,]+)$/.exec(s); return m ? { name: m[1].trim(), price: Number(m[2].replace(/,/g, '')) } : { name: s, price: null }; }), cert: r[2] === '无需证书' ? null : r[2] }));
+  const shopItems = [];
+  shopRows.forEach(g => g.items.forEach(it => shopItems.push({ name: it.name, price: it.price, cert: g.cert })));
+  const gearCounter = stripBold(sec(/一、竞技场/).body.find(l => /^装备柜台/.test(l)) || '').replace(/^装备柜台：/, '');
+  const magiciteDeal = stripBold(sec(/一、竞技场/).body.find(l => /^魔石账/.test(l)) || '').replace(/^魔石账：/, '');
+  const magiciteSteal = tMagicite.rows.map(r => ({ item: r[0], target: r[1], place: r[2] }));
+  /* 只能偷到的装备：三种列表行 */
+  const gearLines = sub(/^只能偷到的装备/).body.map(l => stripBold(l.replace(/^- /, ''))).filter(Boolean);
+  const stealGear = [];
+  gearLines.forEach(line => {
+    const m = /^(饰品|武器|防具)\s*(\d+)：(.+)$/.exec(line);
+    if (!m) { fail('只能偷到的装备行无法解析：' + line.slice(0, 30)); return; }
+    const kind = m[1], declared = Number(m[2]);
+    const items = splitTop(m[3], '、').map(piece => {
+      /* 「护盾长杖 / 疾风鞭（奥伯龙 / 研究所废墟）」「战斗长杖 / 转盘枪 / 神锤 / …（水晶塔各敌）」：多对多 */
+      const pm = /^(.+?)（(.+?)）$/.exec(piece);
+      const names = pm ? splitTop(pm[1], '/').map(s => s.trim()).filter(Boolean) : [piece.trim()];
+      const src = pm ? pm[2] : null;
+      const srcs = src ? src.split('/').map(s => s.trim()).filter(Boolean) : [];
+      return names.map((nm, i) => ({ name: nm, source: srcs.length === names.length ? srcs[i] : (srcs.length === 1 ? srcs[0] : src), sourceAll: src }));
+    });
+    let flat = [].concat.apply([], items);
+    if (flat.length !== declared) console.log('  （提示）只能偷到的' + kind + '：research 标题写 ' + declared + ' 件，表里实际列出 ' + flat.length + ' 件（' + kind + '行 ' + items.length + ' 组），站内按实际列出的显示');
+    flat.forEach(g => stealGear.push(Object.assign({ kind }, g)));
+  });
+  if (stealGear.length < 39) fail('只能偷到的装备合计应为 39–41 件，实际 ' + stealGear.length);
+  const consumables = sub(/^值得偷的消耗品/).body.map(l => stripBold(l.replace(/^- /, ''))).filter(Boolean);
+  const stealIntro = bulletLines(sec(/二、偷窃/).body).map(stripBold).filter(l => /^来源：|^配件：|^游戏不显示/.test(l));
+  const stealBoss = tStealBoss.rows.map(r => ({ boss: r[0], normal: r[1] === '—' ? [] : r[1].split('、').map(s => s.trim()), rare: r[2] === '—' ? [] : r[2].split('、').map(s => s.trim()) }));
+  const goldLine = sub(/偷金币/).body.map(l => stripBold(l.trim())).filter(Boolean).join(' ');
+  const farmRules = bulletLines(sec(/三、刷/).body).filter(l => /^规则：/.test(l)).length ? [] : [];
+  const ruleLines = sec(/三、刷/).body.filter(l => /^- /.test(l)).slice(0, 3).map(l => stripBold(l.replace(/^- /, '')));
+  const mrLine = ruleLines.find(l => /MR 表/.test(l)) || '';
+  const mrPairs = (mrLine.match(/MR(\d)\s*([\d,–\-]+)(?:（([^）]*)）)?/g) || []).map(s => { const m = /^MR(\d)\s*([\d,–\-]+)(?:（([^）]*)）)?$/.exec(s); return { mr: Number(m[1]), mrp: m[2], note: m[3] || null }; });
+  if (mrPairs.length !== 9) fail('MR 表预期 9 阶，实际 ' + mrPairs.length);
+  const spots = tSpot.rows.map(r => ({ chapter: r[0], exp: r[1], gold: r[2], mrp: r[3] }));
+  const farmNotes = sub(/各章最佳地点/).body.map(l => stripBold(l.replace(/^- /, ''))).filter(l => l && !/^\|/.test(l) && !/^#/.test(l));
+  const stats = tStat.rows.map(r => ({ name: r[0], effect: r[1], combat: r[2] === '' || r[2] === '—' ? null : r[2], source: r[3] || null }));
+  const growthLine = sec(/四、能力值/).body.map(stripBold).find(l => /^Lv1/.test(l)) || '';
+  if (!growthLine) fail('research/14 §四 里找不到 Lv1 → Lv99 的能力值行');
+  /* 一行 8 位英雄：「雷因 HP 200→7,030 / MP … / 速 7→300；拉斯韦尔 …」：先按「；」切，再按 7 项切 */
+  const KEYS = ['hp', 'mp', 'str', 'vit', 'mag', 'spr', 'spd'];
+  const growth = growthLine.replace(/^Lv1\s*→\s*Lv99：/, '').split('；').map(part => part.trim()).filter(Boolean).map(part => {
+    const m = /^([\u4e00-\u9fa5·]+)\s+(.+)$/.exec(part);
+    if (!m) { fail('能力值行无法解析：' + part.slice(0, 30)); return null; }
+    const pairs = splitTop(m[2], '/').map(x => x.trim().replace(/。$/, '')).map(x => { const mm = /^[^\d]*([\d,]+)→([\d,]+)$/.exec(x); return mm ? [Number(mm[1].replace(/,/g, '')), Number(mm[2].replace(/,/g, ''))] : null; });
+    if (pairs.length !== 7 || pairs.some(p => !p)) { fail('能力值「' + m[1] + '」应有 7 项，实际 ' + pairs.length); return null; }
+    const lv1 = {}, lv99 = {};
+    pairs.forEach((p, i) => { lv1[KEYS[i]] = p[0]; lv99[KEYS[i]] = p[1]; });
+    return { hero: m[1], lv1, lv99 };
+  }).filter(Boolean);
+  if (growth.length !== 8) fail('能力值 Lv1→Lv99 预期 8 位英雄，实际 ' + growth.length);
+  const typeLine = sec(/四、能力值/).body.map(stripBold).find(l => /^物理型：/.test(l)) || '';
+  return { date, ranks, arenaIntro, arenaTips, battles, shopItems, gearCounter, magiciteDeal, magiciteSteal, stealGear, consumables, stealIntro, stealBoss, goldLine,
+    rules: ruleLines, mrTable: mrPairs, spots, farmNotes, stats, growth, typeLine };
+}
+
+/* =====================================================================
+   15 通关后、终盘 BOSS、状态异常
+   ===================================================================== */
+function buildEndgame15(knownBosses) {
+  /* knownBosses：首领弱点表里的名字（含 base），用来把「蚁狮沙尘风暴 30%」切成 首领 / 招式 / 几率 */
+  const md = read(R15);
+  const date = dated(md);
+  const tables = parseTables(md);
+  const tBoss = tables.find(t => t.header[0] === 'BOSS' && /等级 \/ HP/.test(t.header[1]));
+  const tOld = tables.find(t => t.header[0] === '古老武具' && t.header[1] === '位置');
+  const tChest = tables.find(t => t.header[0] === '碎片' && t.header[1] === '宝箱');
+  const tShip = tables.find(t => t.header[0] === '商品' && t.header[1] === '价格');
+  const tStatus = tables.find(t => t.header[0] === '状态异常' && t.header[1] === '效果');
+  for (const [n, t] of [['终盘 BOSS 表', tBoss], ['古老武具位置表', tOld], ['石板宝箱表', tChest], ['商船表', tShip], ['状态异常表', tStatus]]) {
+    if (!t) throw new Error('research/15 里找不到' + n);
+  }
+  const sec = re => parseSections(md).find(s => re.test(s.heading)) || { body: [] };
+  const bosses = tBoss.rows.map(r => {
+    const m = /Lv(\d+)(?:\s*→\s*Lv(\d+))?；HP\s*([\d,]+)(?:\s*→\s*([\d,]+))?/.exec(r[1]);
+    if (!m) { fail('终盘 BOSS「' + r[0] + '」等级 / HP 无法解析：' + r[1]); return null; }
+    const n = x => x ? Number(x.replace(/,/g, '')) : null;
+    return { boss: r[0], lv: n(m[1]), lv2: n(m[2]), hp: n(m[3]), hp2: n(m[4]), place: r[2], note: r[3] };
+  }).filter(Boolean);
+  if (bosses.length !== 8) fail('终盘 BOSS 预期 8 场，实际 ' + bosses.length);
+  const ngPlus = bulletLines(sec(/通关数据/).body).map(stripBold).concat(sec(/通关数据/).body.map(stripBold).filter(l => /^没有 New Game\+/.test(l)));
+  const others = stripBold(sec(/终盘 BOSS/).body.find(l => /^可选 BOSS 另有/.test(l)) || '').replace(/^可选 BOSS 另有：/, '');
+  const oldGear = tOld.rows.map(r => ({ name: r[0], place: r[1] }));
+  if (oldGear.length !== 12) fail('古老武具位置预期 12 件，实际 ' + oldGear.length);
+  const twelveNotes = bulletLines(sec(/十二武具的古老武具位置/).body).map(stripBold);
+  const caveIntro = sec(/洞窟之主/).body.map(stripBold).filter(l => l && !/^#/.test(l) && !/^\|/.test(l));
+  const chests = tChest.rows.map(r => ({ count: Number(r[0]), item: stripBold(r[1]) }));
+  const chestNote = sec(/最后的石板碎片宝箱/).body.map(stripBold).find(l => /^最后 3 个碎片/.test(l)) || '';
+  const ships = tShip.rows.map(r => { const m = /^([\d,]+)/.exec(r[1]); return { item: r[0], price: m ? Number(m[0].replace(/,/g, '')) : null, note: r[1].replace(/^[\d,]+\s*/, '').replace(/^（|）$/g, '') || null }; });
+  if (ships.length !== 5) fail('商船商品预期 5 件，实际 ' + ships.length);
+  const shipNote = sec(/艘商船/).body.map(stripBold).find(l => /密西迪亚雷达共/.test(l)) || '';
+  const status = tStatus.rows.map(r => ({ name: r[0], effect: r[1], cure: r[2], prevent: r[3] }));
+  if (status.length !== 10) fail('状态异常预期 10 种，实际 ' + status.length);
+  const statusNotes = bulletLines(sec(/状态异常速查/).body).map(stripBold);
+  const who = sec(/状态异常速查/).body.map(l => stripBold(l.replace(/^\s*-\s*/, ''))).find(l => /^谁会施加/.test(l)) || '';
+  /* 谁会施加：按「异常 N 种敌（…）」切 */
+  const casters = who.replace(/^[\s\S]*?谁会施加（最早出现的 BOSS）：/, '').replace(/。\s*$/, '').split('；').map(part => part.trim()).filter(Boolean).map(part => {
+    /* 「麻痹 135 种敌（…）」「中毒 87（…）」 */
+    const m = /^(麻痹|中毒|失明|混乱|沉默|睡眠|即死|石化|魅惑|狂暴)\s*(\d+)(?:\s*种敌)?（(.+)）$/.exec(part);
+    if (!m) { fail('「谁会施加」有一段无法解析：' + part.slice(0, 30)); return null; }
+    /* 括号里按顿号切成几个来源：「首领 招式 几率%」「首领 几率%」或只有「首领」；
+       「修格斯 / 拉扎罗夫睡眠瓦斯 30%」「实验体 9 号 / 莎乐美诱惑 100%」这种是多位首领共用同一招 */
+    /* research/15 写「萨达鲁士德」，首领弱点表（research/06）是「萨达鲁丝德」：按别名对应，页面上显示弱点表的名字 */
+  const ALIAS = { '魔列车': '魔列车的本体', '萨达鲁士德': '萨达鲁丝德' };
+  const names = (knownBosses || []).concat(Object.keys(ALIAS)).slice().sort((a, b) => b.length - a.length);
+    const rm = /^(.*?)(?:\s+(\d+))?%$/.exec('');
+    const sources = m[3].split('、').map(x => x.trim()).filter(Boolean).map(x => {
+      const rateM = /\s(\d+)%$/.exec(x);
+      const rate = rateM ? Number(rateM[1]) : null;
+      let body = rateM ? x.slice(0, rateM.index) : x;
+      /* 开头的首领名（可能用「 / 」并列多位） */
+      const bosses = [];
+      let rest = body;
+      /* 研究原文里首领名和招式之间没有空格（「劫掠者冲撞 100%」= 劫掠者 + 冲撞）：
+         按最长优先找「开头是已知首领名」的那一个；其余当作招式。「A / B招式」是两位首领共用一招 */
+      for (;;) {
+        let hit = null;
+        for (const nm of names) {
+          if (rest === nm || rest.startsWith(nm)) { hit = nm; break; }
+        }
+        if (!hit) break;
+        bosses.push(hit);
+        rest = rest.slice(hit.length).replace(/^\s*\/\s*/, '');
+      }
+      if (!bosses.length) { bosses.push(body); rest = ''; }
+      return { bosses: bosses.map(b => ALIAS[b] || b), move: (rest || '').trim() || null, rate };
+    });
+    return { status: m[1], kinds: Number(m[2]), detail: m[3], sources };
+  }).filter(Boolean);
+  if (casters.length !== 10) fail('谁会施加预期 10 种异常，实际 ' + casters.length);
+  return { date, ngPlus, bosses, others, oldGear, twelveNotes, caveIntro, chests, chestNote, ships, shipNote, status, statusNotes, who, casters };
+}
+
 /* ---------- 输出 ---------- */
 function banner(...lines) {
   return ['/* ---------------------------------------------------------------------',
@@ -907,7 +1138,7 @@ const main = () => {
   const stepsMeta = (loadSiteScript(path.join(ROOT, 'assets', 'data', 'steps-meta.js')) || {}).stepsMeta;
   const visionsMeta = (loadSiteScript(path.join(ROOT, 'assets', 'data', 'visions.js')) || {}).visionsMeta;
   const ds = {};
-  [R06, R07, R08, R09, R10, R11, R12].forEach(f => { ds[path.basename(f)] = dated(fs.existsSync(f) ? read(f) : ''); });
+  [R06, R07, R08, R09, R10, R11, R12, R13, R14, R15].forEach(f => { ds[path.basename(f)] = dated(fs.existsSync(f) ? read(f) : ''); });
   console.log('读取 research/' + Object.keys(ds).map(k => k.slice(0, 2) + '（' + ds[k] + '）').join('、') + '、assets/data/meta.js');
   if (!fs.existsSync(OUT)) fs.mkdirSync(OUT, { recursive: true });
 
@@ -945,6 +1176,27 @@ const main = () => {
   const Q11 = buildQuests11();
   console.log('奖杯与通关（12）：');
   const T12 = buildTrophies12();
+  console.log('谜题与祠堂（13）：');
+  const P13 = buildPuzzles13();
+  console.log('  谜题 ' + P13.puzzles.length + ' 个；至圣殿石碑 ' + P13.steles.length + ' 块；隐形道路 ' + P13.hidden.steps.length + ' 步、死路 ' + P13.hidden.deadEnds.length + ' 条；祠堂问答说明 ' + P13.shrineRules.length + ' 条');
+  P13.steles.forEach(st => { if (!B.bosses.some(b => b.name === st.boss.replace(/^\d+\s*只\s*/, ''))) fail('至圣殿石碑的战斗「' + st.boss + '」不在首领弱点表里'); });
+  console.log('竞技场 / 偷窃 / 刷资源 / 能力值（14）：');
+  const A14 = buildArena14();
+  console.log('  位阶 ' + A14.ranks.length + '，战斗 ' + A14.battles.length + ' 场，道具交换处 ' + A14.shopItems.length + ' 件，只能偷到的装备 ' + A14.stealGear.length + ' 件，BOSS 偷窃 ' + A14.stealBoss.length + ' 条，MR ' + A14.mrTable.length + ' 阶，各章地点 ' + A14.spots.length + ' 行，能力值 Lv1→Lv99 ' + A14.growth.length + ' 人');
+  console.log('通关后与状态异常（15）：');
+  const E15 = buildEndgame15(B.bosses.filter(b => !b.noData).map(b => b.name).concat(B.bosses.map(b => b.base)));
+  console.log('  终盘 BOSS ' + E15.bosses.length + ' 场，古老武具 ' + E15.oldGear.length + ' 处，商船 ' + E15.ships.length + ' 件，状态异常 ' + E15.status.length + ' 种 / 施加者 ' + E15.casters.length + ' 条');
+  E15.bosses.forEach(x => { const hit = B.bosses.filter(b => b.name === x.boss || b.base === x.boss); if (!hit.length) fail('终盘 BOSS「' + x.boss + '」不在首领弱点表里'); });
+  /* 十二武具表：8 件英雄武器按「英雄 / 类型」对应古老武具的类型，4 件防具饰品按类型文字对应 */
+  E15.oldGear.forEach(g => {
+    const kind = g.name.replace('古老的', '');
+    const TYPE_OF = { '大剑': '大剑', '重装': '重装', '披风': '披风', '书籍': '书籍', '火枪': '火枪', '鞭': '鞭', '轻装': '轻装', '锤': '锤', '刀': '刀', '魔棒': '魔棒', '金饰': '饰品', '弓': '弓' };
+    const ok = (G10.twelve || []).some(w => w.type === TYPE_OF[kind] || w.type.indexOf(TYPE_OF[kind]) === 0)
+      || (kind === '披风' && (G10.twelve || []).some(w => w.guardian === '温德米亚特里克斯'));
+    if (!ok) fail('古老武具「' + g.name + '」对不上十二武具表里的任何一件');
+  });
+  A14.stealBoss.forEach(x => { const nm = x.boss.replace(/ Ver\d+$/, ''); if (!B.bosses.some(b => b.name === x.boss || b.base === nm || b.base === x.boss || x.boss.indexOf(b.base) === 0)) console.log('  （提示）BOSS 偷窃表里的「' + x.boss + '」不在首领弱点表里（可能是竞技场 / 洞窟之主以外的名字）'); });
+  A14.battles.forEach(b2 => { const names = b2.enemies; ['大口花', '小口花', '吞空巨虫', '希登', '堂大口花', '死亡机器', '巨无霸仙人掌巨怪', '魔界花皇后', '圣龙', '终焉魔兽', '欧米茄', '混沌龙', '熔龙', '野生冰原蚁狮', '黑牙'].forEach(nm => { if (names.indexOf(nm) >= 0 && !B.bosses.some(b => b.name === nm)) fail('竞技场战斗「' + b2.name + '」的敌人「' + nm + '」不在首领弱点表里'); }); });
   console.log('  白金路线 ' + T12.platRoute.length + ' 条；不可回头 ' + T12.oneWay.length + ' 处；回去方法 ' + T12.returnMethods.length + ' 处；掉落补救 ' + T12.dropRemedies.length + ' 条；通关后 ' + T12.postgame.length + ' 条');
 
   emit('bosses.js', 'bosses', B.bosses, [
@@ -1013,6 +1265,50 @@ const main = () => {
     '来源：research/11-支线任务一览.md（整理日期 ' + Q11.date + '；33 个）',
     '字段：n / name / client 委托人 / place 承接地点 / chapter（1–7 章、post 通关后、null 未标章节）/ unlock 前置 / note / spoiler / character 角色支线 / reward'
   ]);
+  emit('puzzles13.js', 'puzzles13', {
+    puzzles: P13.puzzles, steles: P13.steles, hidden: P13.hidden, carbuncle: P13.carbuncle, titan: P13.titan, factory: P13.factory,
+    shrineRules: P13.shrineRules, shrineIntro: P13.shrineIntro
+  }, [
+    '自动生成，请勿手改 —— node tools/build-data.js',
+    '来源：research/13-谜题与祠堂问答.md（整理日期 ' + P13.date + '）',
+    'puzzles[] = {id, n, name, place, when, chapter, solution, key, reward, rewardItem, rewardOnly}；steles[] 至圣殿 6 块石碑；',
+    'hidden = {steps 水晶塔隐形道路 8 步, deadEnds 4 条死路}；carbuncle / titan / factory 为说明与步骤；shrineRules 祠堂问答说明'
+  ]);
+  emit('arena14.js', 'arena14', {
+    ranks: A14.ranks, intro: A14.arenaIntro, tips: A14.arenaTips, battles: A14.battles, shop: A14.shopItems, gearCounter: A14.gearCounter,
+    magiciteDeal: A14.magiciteDeal, superRewards: (A14.arenaTips.find(t => /超上级报酬效果/.test(t)) || '')
+  }, [
+    '自动生成，请勿手改 —— node tools/build-data.js',
+    '来源：research/14-竞技场偷窃与刷资源.md §一（整理日期 ' + A14.date + '）',
+    'ranks 位阶表（含奖杯）；battles 20 场（rank / no / lv / reward / enemies）；shop 道具交换处（cert = 所需通关证书，null 无需）'
+  ]);
+  emit('steal14.js', 'steal14', {
+    intro: A14.stealIntro, magicite: A14.magiciteSteal, gear: A14.stealGear, consumables: A14.consumables, bosses: A14.stealBoss, gold: A14.goldLine, gearCount: { gear: A14.stealGear.length, declared: 41 }
+  }, [
+    '自动生成，请勿手改 —— node tools/build-data.js',
+    '来源：research/14-竞技场偷窃与刷资源.md §二（整理日期 ' + A14.date + '）',
+    'gear 只能偷到的 41 件装备（kind 饰品 / 武器 / 防具，name / source 对象与地点）；bosses BOSS 偷窃（normal / rare）'
+  ]);
+  emit('farming14.js', 'farming14', {
+    rules: A14.rules, mrTable: A14.mrTable, spots: A14.spots, notes: A14.farmNotes
+  }, [
+    '自动生成，请勿手改 —— node tools/build-data.js',
+    '来源：research/14-竞技场偷窃与刷资源.md §三（整理日期 ' + A14.date + '）',
+    'rules 三条规则 + MR 表原文；mrTable MR1–9 的 MRP 与 AP；spots 各章最佳地点；notes 金属系 / 金币龟系 / 仙人掌系 / 高出现率 / 加速 / 第 1 章购物清单'
+  ]);
+  emit('stats14.js', 'stats14', { stats: A14.stats, growth: A14.growth, typeLine: A14.typeLine }, [
+    '自动生成，请勿手改 —— node tools/build-data.js',
+    '来源：research/14-竞技场偷窃与刷资源.md §四 能力值（整理日期 ' + A14.date + '）',
+    'stats 7 项能力值与 5 项战斗数值；growth 8 位英雄 Lv1 → Lv99（hp / mp / str / vit / mag / spr / spd）'
+  ]);
+  emit('endgame15.js', 'endgame15', {
+    ngPlus: E15.ngPlus, bosses: E15.bosses, others: E15.others, oldGear: E15.oldGear, twelveNotes: E15.twelveNotes, caveIntro: E15.caveIntro,
+    chests: E15.chests, chestNote: E15.chestNote, ships: E15.ships, shipNote: E15.shipNote, status: E15.status, statusNotes: E15.statusNotes, casters: E15.casters
+  }, [
+    '自动生成，请勿手改 —— node tools/build-data.js',
+    '来源：research/15-通关后终盘与状态异常.md（整理日期 ' + E15.date + '）',
+    'bosses 终盘 8 场（等级 / HP / 地点）；oldGear 十二武具的古老武具 12 处；ships 商船 5 件；status 状态异常 10 种；casters 谁会施加（status / kinds / detail）'
+  ]);
   emit('trophies12.js', 'trophies12', {
     trophies: T12.trophies, platRoute: T12.platRoute, missableNote: T12.missableNote, missable: T12.missable,
     oneWayNote: T12.oneWayNote, oneWay: T12.oneWay, returnMethods: T12.returnMethods, dropRemedies: T12.dropRemedies,
@@ -1025,6 +1321,6 @@ const main = () => {
   ]);
 
   if (process.exitCode) console.error('\n✗ 自检未通过（见上）。文件已生成，但请先核对 research/ 与本脚本。');
-  else console.log('\n✓ 自检通过：首领 ' + B.bosses.length + ' 条，幻兽 ' + espers.length + ' 只，石板 ' + slate.placeCount + ' 处地点 / ' + slate.total + ' 个，魔石 ' + magicite.length + ' 组，瓮 ' + urns.length + ' 个，目标 ' + ST.total + ' 步，幻兵 ' + V9.visions.length + ' 具，极限技 ' + L10.limits.length * 2 + ' 个，饰品 ' + G10.accCount + ' 件，支线 ' + Q11.quests.length + ' 个，奖杯 ' + T12.trophies.length + ' 个');
+  else console.log('\n✓ 自检通过：首领 ' + B.bosses.length + ' 条，幻兽 ' + espers.length + ' 只，石板 ' + slate.placeCount + ' 处地点 / ' + slate.total + ' 个，魔石 ' + magicite.length + ' 组，瓮 ' + urns.length + ' 个，目标 ' + ST.total + ' 步，幻兵 ' + V9.visions.length + ' 具，极限技 ' + L10.limits.length * 2 + ' 个，饰品 ' + G10.accCount + ' 件，支线 ' + Q11.quests.length + ' 个，奖杯 ' + T12.trophies.length + ' 个，谜题 ' + P13.puzzles.length + ' 个，竞技场 ' + A14.battles.length + ' 场，只能偷到的装备 ' + A14.stealGear.length + ' 件，终盘 BOSS ' + E15.bosses.length + ' 场，状态异常 ' + E15.status.length + ' 种');
 };
 main();

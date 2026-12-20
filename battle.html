@@ -14,17 +14,23 @@
 <link rel="stylesheet" href="assets/styles.css">
 <script src="assets/data/characters.js" defer></script>
 <script src="assets/data/core.js" defer></script>
+<script src="assets/data/gen/arena14.js" defer></script>
 <script src="assets/data/gen/boss-groups.js" defer></script>
 <script src="assets/data/gen/bosses.js" defer></script>
+<script src="assets/data/gen/endgame15.js" defer></script>
 <script src="assets/data/gen/espers.js" defer></script>
+<script src="assets/data/gen/farming14.js" defer></script>
 <script src="assets/data/gen/gear10.js" defer></script>
 <script src="assets/data/gen/heroes09.js" defer></script>
 <script src="assets/data/gen/images.js" defer></script>
 <script src="assets/data/gen/limits.js" defer></script>
 <script src="assets/data/gen/magicite.js" defer></script>
+<script src="assets/data/gen/puzzles13.js" defer></script>
 <script src="assets/data/gen/quests11.js" defer></script>
 <script src="assets/data/gen/roles09.js" defer></script>
 <script src="assets/data/gen/slate.js" defer></script>
+<script src="assets/data/gen/stats14.js" defer></script>
+<script src="assets/data/gen/steal14.js" defer></script>
 <script src="assets/data/gen/steps.js" defer></script>
 <script src="assets/data/gen/trophies12.js" defer></script>
 <script src="assets/data/gen/urns.js" defer></script>
@@ -78,7 +84,10 @@
       <li><a class="nav__link" href="battle.html" aria-current="page">战斗系统</a></li>
       <li><a class="nav__link" href="characters.html">角色</a></li>
       <li><a class="nav__link" href="espers.html">幻兽</a></li>
-      <li><a class="nav__link" href="bosses.html#cat-arena">试炼 · 竞技场 · 强敌</a></li>
+      <li><a class="nav__link" href="puzzles.html">迷宫谜题与祠堂</a></li>
+      <li><a class="nav__link" href="arena.html">竞技场</a></li>
+      <li><a class="nav__link" href="steal.html">偷窃</a></li>
+      <li><a class="nav__link" href="farming.html">刷资源</a></li>
     </ul></div>
   </div>
   <div class="nav__group" data-nav="database">
@@ -432,6 +441,27 @@
       </ul>
     </article>
   </div>
+</section>
+
+<section class="section" id="status-quick" aria-labelledby="sq-title">
+  <div class="section__head">
+    <h2 id="sq-title"><svg class="dia" viewBox="0 0 7 7" aria-hidden="true" focusable="false"><use href="#px-diamond"/></svg>状态异常速查</h2>
+    <p class="section__sub">10 种异常：效果、治疗道具、预防装备 / 被动，以及最早施加它的首领。首领卡上的「会施加的异常」标签就来自这里，进洞窟前先换饰品。</p>
+  </div>
+  <div id="sq-table"></div>
+  <ul class="col-list" id="sq-notes"></ul>
+</section>
+
+<section class="section" id="stats" aria-labelledby="stats-title">
+  <div class="section__head">
+    <h2 id="stats-title"><svg class="dia" viewBox="0 0 7 7" aria-hidden="true" focusable="false"><use href="#px-diamond"/></svg>能力值</h2>
+    <p class="section__sub">7 项能力值与由它决定的 5 项战斗数值（游戏课程原文），以及 8 位英雄 Lv1 → Lv99 的成长。角色上限 Lv99。</p>
+  </div>
+  <div class="stats-grid">
+    <div id="stats-defs"></div>
+    <div id="stats-growth"></div>
+  </div>
+  <p class="table-notes" id="stats-types"></p>
 </section>
 
 <section class="section" id="tips" aria-labelledby="tips-title">

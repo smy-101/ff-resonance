@@ -1073,6 +1073,16 @@
       "where": "游戏概览 · 游戏画面截图位 · 16:9 · 960×540"
     },
     {
+      "key": "puzzles-overview",
+      "size": "960×540",
+      "pages": [
+        "puzzles.html"
+      ],
+      "img": "",
+      "credit": "",
+      "where": "页面"
+    },
+    {
       "key": "step-1-01",
       "size": "960×540",
       "pages": [

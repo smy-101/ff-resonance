@@ -670,6 +670,147 @@ async function interactions(port, site) {
     } finally { await p.close(); }
   });
 
+  await test('第四轮 · 迷宫谜题：9 个谜题、展开第 2 个有步骤、隐形道路勾 2 步写入本机（独立键）、4 条死路、6 块石碑、#pz-9 直达', async () => {
+    const p = await open('puzzles.html', 1280, 900, false);
+    try {
+      const n = await p.ev("document.querySelectorAll('#pz-list details.pz').length");
+      if (n !== 9) throw new Error('谜题应 9 个，实际 ' + n);
+      await p.ev("document.querySelector('#pz-2 summary').click()");
+      const opened = await p.ev("document.getElementById('pz-2').open && document.querySelectorAll('#pz-2 .pz__body p').length");
+      if (!opened) throw new Error('展开第 2 个谜题后没有步骤');
+      const routeN = await p.ev("document.querySelectorAll('#pz-route .route-step').length");
+      const deadN = await p.ev("document.querySelectorAll('#pz-dead .deadend').length");
+      if (routeN !== 8 || deadN !== 4) throw new Error('隐形道路应 8 步 / 4 条死路，实际 ' + routeN + ' / ' + deadN);
+      await p.ev("document.querySelectorAll('#pz-route .route-step input')[1].click()");
+      await sleep(80);
+      const st = await p.ev("(function(){ var v = {}; Object.keys(localStorage).forEach(function (k) { try { var x = JSON.parse(localStorage.getItem(k)); if (x && x['route-2'] === true) v.key = k; } catch (e) {} }); return { key: v.key || '', done: document.querySelector('[data-route-done]').textContent, checked: document.querySelectorAll('#pz-route .route-step.is-checked').length }; })()");
+      if (!st.key || st.done !== '1' || st.checked !== 1) throw new Error('勾选第 2 步后状态不对：' + JSON.stringify(st));
+      const steles = await p.ev("document.querySelectorAll('#pz-steles tbody tr').length");
+      if (steles !== 6) throw new Error('石碑应 6 块，实际 ' + steles);
+      await p.ev("localStorage.removeItem(" + JSON.stringify(st.key) + "); document.getElementById('pz-route-reset').click()");
+      if (p.errors.length) throw new Error(p.errors.join('; '));
+      return '9 个谜题、8 步 / 4 死路、6 块石碑';
+    } finally { await p.close(); }
+    const c = await open('chapter-2.html', 1280, 900, false);
+    try {
+      const has = await p0(c);
+      if (!has) throw new Error('第 2 章页没有谜题提醒卡');
+      const txt = await c.ev("document.querySelector('#puzzle-reminder .col-list li b a').textContent");
+      if (txt !== '电梯的操纵杆') throw new Error('第 2 章的谜题应是电梯的操纵杆，实际 ' + txt);
+    } finally { await c.close(); }
+    async function p0(pg) { return pg.ev("!!document.getElementById('puzzle-reminder')"); }
+  });
+
+  await test('第四轮 · 竞技场：4 位阶卡、20 场 4 张表、购物清单勾选写入本机（独立键）、只看未买、重置', async () => {
+    const p = await open('arena.html', 1280, 900, false);
+    try {
+      const ranks = await p.ev("document.querySelectorAll('#ar-ranks .rank-card').length");
+      const tables = await p.ev("document.querySelectorAll('#ar-battles table').length");
+      const rows = await p.ev("document.querySelectorAll('#ar-battles tbody tr').length");
+      if (ranks !== 4 || tables !== 4 || rows !== 20) throw new Error('应 4 位阶 / 4 张表 / 20 场，实际 ' + ranks + ' / ' + tables + ' / ' + rows);
+      const shopTotal = await p.ev("document.querySelectorAll('#ar-shop .ck').length");
+      if (shopTotal !== 14) throw new Error('道具交换处应 14 件，实际 ' + shopTotal);
+      const hammer = await p.ev("document.querySelector('#battle-初级-5 td:nth-child(3) b').textContent");
+      if (hammer !== '大地之锤') throw new Error('初级 5 首胜报酬应是大地之锤，实际 ' + hammer);
+      await p.ev("document.querySelector('#ar-shop .ck input').click()");
+      await sleep(80);
+      const st = await p.ev("(function(){ var v = {}; Object.keys(localStorage).forEach(function (k) { try { var x = JSON.parse(localStorage.getItem(k)); if (x && x['shop-不死鸟之尾'] === true) v.key = k; } catch (e) {} }); return { key: v.key || '', done: document.querySelector('[data-ar-done]').textContent, pct: document.querySelector('[data-ar-pct]').textContent }; })()");
+      if (!st.key || st.done !== '1' || st.pct !== '7') throw new Error('勾选后购物清单状态不对：' + JSON.stringify(st));
+      await p.ev("(function(){ var cb = document.getElementById('ar-only'); cb.checked = true; cb.dispatchEvent(new Event('change', { bubbles: true })); })()");
+      const hidden = await p.ev("getComputedStyle(document.querySelector('#ar-shop .ck.is-checked').closest('li')).display");
+      if (hidden !== 'none') throw new Error('只看未买没有隐藏已勾选商品（display=' + hidden + '）');
+      await p.ev("(function(){ var cb = document.getElementById('ar-only'); cb.checked = false; cb.dispatchEvent(new Event('change', { bubbles: true })); })()");
+      await p.ev("(function(){ var s = document.getElementById('ar-cert'); s.value = '中级证书'; s.dispatchEvent(new Event('change', { bubbles: true })); })()");
+      const mid = await p.ev("document.querySelectorAll('#ar-shop .ck-list li:not([hidden])').length");
+      if (mid !== 3) throw new Error('中级证书应 3 件，实际 ' + mid);
+      await p.ev("window.confirm = function () { return true; }; document.getElementById('ar-reset').click()");
+      await sleep(80);
+      const after = await p.ev("document.querySelector('[data-ar-done]').textContent");
+      if (after !== '0') throw new Error('重置后应为 0，实际 ' + after);
+      await p.ev("localStorage.removeItem(" + JSON.stringify(st.key) + ")");
+      if (p.errors.length) throw new Error(p.errors.join('; '));
+      return '4 位阶 / 20 场 / 14 件商品';
+    } finally { await p.close(); }
+  });
+
+  await test('第四轮 · 偷窃：只能偷到 39 件（饰品 9 / 武器 20 / 防具 10）、搜「缎带」无、搜「护臂」无、搜「金刚珠」1 行、种类「防具」10 行、BOSS 偷窃 14 行', async () => {
+    const p = await open('steal.html', 1280, 900, false);
+    try {
+      const total = await p.ev("document.querySelector('[data-st-total]').textContent");
+      const rows = await p.ev("document.querySelectorAll('#st-gear tbody tr').length");
+      const kinds = await p.ev("Array.from(document.querySelectorAll('#st-gear .ck-group')).map(function (g) { return g.getAttribute('data-kind') + ':' + g.querySelectorAll('tbody tr').length; }).join(',')");
+      if (total !== '39' || rows !== 39 || kinds !== '饰品:9,武器:20,防具:10') throw new Error('只能偷到的装备数量不对：' + total + ' / ' + rows + ' / ' + kinds);
+      await p.ev("(function(){ var i = document.getElementById('st-q'); i.value = '金刚珠'; i.dispatchEvent(new Event('input', { bubbles: true })); })()");
+      const c1 = await p.ev("document.querySelectorAll('#st-gear tbody tr:not([hidden])').length");
+      if (c1 !== 1) throw new Error('搜「金刚珠」应 1 行，实际 ' + c1);
+      await p.ev("document.getElementById('st-clear').click()");
+      await p.ev("(function(){ var s = document.getElementById('st-kind'); s.value = '防具'; s.dispatchEvent(new Event('change', { bubbles: true })); })()");
+      const c2 = await p.ev("document.querySelectorAll('#st-gear tbody tr:not([hidden])').length");
+      if (c2 !== 10) throw new Error('种类「防具」应 10 行，实际 ' + c2);
+      await p.ev("document.getElementById('st-clear').click()");
+      const bossRows = await p.ev("document.querySelectorAll('#st-bosses tbody tr').length");
+      if (bossRows !== 14) throw new Error('BOSS 偷窃应 14 行，实际 ' + bossRows);
+      if (p.errors.length) throw new Error(p.errors.join('; '));
+      return '39 件、BOSS 14 行';
+    } finally { await p.close(); }
+  });
+
+  await test('第四轮 · 刷资源与能力值：各章 6 行、MR 表 9 行、Lv1→Lv99 8 人、状态异常 10 行', async () => {
+    const p = await open('farming.html', 1280, 900, false);
+    try {
+      const spots = await p.ev("document.querySelectorAll('#fa-spots tbody tr').length");
+      const mr = await p.ev("document.querySelectorAll('#fa-mr tbody tr').length");
+      const mr9 = await p.ev("document.querySelector('#fa-mr tbody tr:last-child td:nth-child(2)').textContent");
+      if (spots !== 6 || mr !== 9 || mr9 !== '4,195–5,245') throw new Error('刷资源页表格不对：' + spots + ' / ' + mr + ' / ' + mr9);
+    } finally { await p.close(); }
+    const b = await open('battle.html', 1280, 900, false);
+    try {
+      const stats = await p0(b);
+      if (stats.defs !== 8 || stats.growth !== 8 || stats.status !== 10) throw new Error('战斗页表格不对（7 项能力值 + AP = 8 行）：' + JSON.stringify(stats));
+      const rain = await b.ev("document.querySelector('#stats-growth tbody tr:first-child td:nth-child(2)').textContent");
+      if (rain !== '200→7,030') throw new Error('雷因 Lv1→Lv99 HP 应为 200→7,030，实际 ' + rain);
+      const who = await b.ev("document.querySelector('#status-麻痹 .sq-who small').textContent");
+      if (who.indexOf('劫掠者') < 0) throw new Error('麻痹的施加者应包含劫掠者，实际 ' + who);
+      if (b.errors.length) throw new Error(b.errors.join('; '));
+      return '7 项能力值 + AP / 8 人成长 / 10 种异常';
+    } finally { await b.close(); }
+    async function p0(pg) { return pg.ev("({ defs: document.querySelectorAll('#stats-defs tbody tr').length, growth: document.querySelectorAll('#stats-growth tbody tr').length, status: document.querySelectorAll('#sq-table tbody tr').length })"); }
+  });
+
+  await test('第四轮 · 终盘与装备：终盘 BOSS 8 行（欧米茄 HP 9,999,999）、古老武具 12 行、商船 5 行、装备页十二武具表 5 列、首领卡「会施加的异常」标签', async () => {
+    const p = await open('endgame.html', 1280, 900, false);
+    try {
+      const eb = await p.ev("document.querySelectorAll('#eb-table tbody tr').length");
+      const og = await p.ev("document.querySelectorAll('#og-table tbody tr').length");
+      const sh = await p.ev("document.querySelectorAll('#sh-table tbody tr').length");
+      const om = await p.ev("document.querySelector('#eb-table tbody tr:last-child td:nth-child(3)').textContent");
+      if (eb !== 8 || og !== 12 || sh !== 5 || om !== '9,999,999') throw new Error('终盘页表格不对：' + eb + ' / ' + og + ' / ' + sh + ' / ' + om);
+    } finally { await p.close(); }
+    const e = await open('equipment.html', 1280, 900, false);
+    try {
+      const cols = await e.ev("document.querySelectorAll('#twelve-host thead th').length");
+      const cells = await e.ev("document.querySelectorAll('#twelve-host tbody td.twelve-where').length");
+      const where = await e.ev("document.querySelector('#twelve-host tbody td.twelve-where').textContent");
+      if (cols !== 5 || cells !== 12) throw new Error('十二武具表应 5 列 / 12 行位置，实际 ' + cols + ' / ' + cells);
+      if (where.indexOf('竞技场初级战斗 3') < 0) throw new Error('古老的大剑位置不对：' + where);
+    } finally { await e.close(); }
+    const c = await open('chapter-1.html', 1280, 900, false);
+    try {
+      const tag = await c.ev("(function(){ var card = document.getElementById('b-antlion'); var t = card && card.querySelector('.tag-status'); return t ? t.textContent : ''; })()");
+      if (tag.indexOf('失明') < 0) throw new Error('蚁狮首领卡应有「失明」标签，实际「' + tag + '」');
+      if (c.errors.length) throw new Error(c.errors.join('; '));
+    } finally { await c.close(); }
+    const bs = await open('bosses.html', 1280, 900, false);
+    try {
+      const st2 = await bs.ev("(function(){ var row = document.getElementById('b-antlion'); var t = row && row.querySelector('.boss-status'); return t ? t.textContent : ''; })()");
+      if (st2.indexOf('失明') < 0) throw new Error('弱点总表里蚁狮应有「会施加：失明」，实际「' + st2 + '」');
+      const g1 = await bs.ev("(function(){ var row = document.getElementById('b-ch4-6'); var t = row && row.querySelector('.boss-status'); return t ? t.textContent : ''; })()");
+      ['即死', '石化', '魅惑'].forEach(function (k) { if (g1.indexOf(k) < 0) throw new Error('实验体 9 号应会施加「' + k + '」，实际「' + g1 + '」'); });
+      if (bs.errors.length) throw new Error(bs.errors.join('; '));
+      return '终盘 8 / 古老武具 12 / 商船 5 / 标签 / HP';
+    } finally { await bs.close(); }
+  });
+
   return fails;
 }
 

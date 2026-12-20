@@ -197,8 +197,24 @@ async function launch(tagPrefix) {
         if (WIN) execFileSync('cmd.exe', ['/c', 'rmdir', '/s', '/q', profile], { stdio: 'ignore', cwd: '/mnt/c/Windows' });
         else fs.rmSync(profile, { recursive: true, force: true });
       } catch (e) { /* ignore */ }
+      if (onExitHook) { process.off('exit', onExitHook); onExitHook = null; }
     }
   };
+  /* 兜底：调用方忘了 close()（报错退出、被 timeout 杀掉）时，在进程退出前按本次 TAG 的 PID 清理，
+     避免留下无头实例。只碰命令行里带本次 TAG 的进程，绝不按进程名结束 chrome。 */
+  let closed = false;
+  const realClose = api.close;
+  api.close = async function () { closed = true; await realClose(); };
+  let onExitHook = () => {
+    if (closed) return;
+    try { if (child && child.exitCode === null) child.kill('SIGKILL'); } catch (e) { /* ignore */ }
+    try { sweepWin(TAG); } catch (e) { /* ignore */ }
+    try {
+      if (WIN) execFileSync('cmd.exe', ['/c', 'rmdir', '/s', '/q', profile], { stdio: 'ignore', cwd: '/mnt/c/Windows' });
+      else fs.rmSync(profile, { recursive: true, force: true });
+    } catch (e) { /* ignore */ }
+  };
+  process.on('exit', onExitHook);
   return api;
 }
 
