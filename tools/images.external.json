@@ -2,6 +2,20 @@
  "_note": "由 tools/fetch-images.js 生成（外部配图 → 图位映射）。from 相对 images/external/；url 为原图 URL；alt 为来源页 alt 原文。规则见 tools/image-match.json。不要手改本文件。",
  "generated": "2026-12-21",
  "entries": {
+  "battle-resonance": {
+   "from": "ps/ps-07.jpg",
+   "site": "ps",
+   "alt": "简中界面的全面破防演出：横幅「完全破击」，行动顺序条与 BREAK 破防槽，队伍 雷因 / 拉斯韦尔 / 尼科尔 / 杰科",
+   "title": "官方截图（简中）· 全面破防横幅「完全破击」，队伍 雷因 / 拉斯韦尔 / 尼科尔 / 杰科",
+   "url": "https://image.api.playstation.com/vulcan/ap/rnd/202604/2403/1af875fbb13076583dd21bd5082d27bb54ae09f02e37df06.jpg"
+  },
+  "battle-ui": {
+   "from": "ps/ps-06.jpg",
+   "site": "ps",
+   "alt": "简中界面的战斗指令菜单：战斗、招式、提达的招式、防御、道具、逃走，顶部行动顺序条与队伍状态",
+   "title": "官方截图（简中）· 战斗指令菜单：战斗 / 招式 / 提达的招式 / 防御 / 道具 / 逃走",
+   "url": "https://image.api.playstation.com/vulcan/ap/rnd/202606/1810/1bc4542b0a310e5707fdc5e6f14e48e474ab2c2379603f4f.jpg"
+  },
   "boss-antlion": {
    "from": "game8/boss-antlion.webp",
    "site": "game8",
@@ -47,6 +61,14 @@
    "title": "阿德剌斯特亚（アドラステア）· 首领页",
    "page": "https://game8.jp/ffrs/821514"
   },
+  "boss-ch2-4": {
+   "from": "gamersky/gk-p16-14-52.jpg",
+   "site": "gamersky",
+   "alt": "",
+   "title": "游民星空全流程攻略 · 第 16 页「第二章 莫布里兹飞空艇工厂」",
+   "url": "https://img1.gamersky.com/image2026/10/20261024_zyt_753_57/52.jpg",
+   "page": "https://www.gamersky.com/handbook/202610/2234220_16.shtml"
+  },
   "boss-ch3-2": {
    "from": "game8/boss-ch3-2.webp",
    "site": "game8",
@@ -55,6 +77,38 @@
    "url": "https://img.game8.jp/13121621/bb0de9439e47746e21276b2f1447d43d.webp/show",
    "title": "水龙（水竜）· 首领页",
    "page": "https://game8.jp/ffrs/821514"
+  },
+  "boss-ch4-2": {
+   "from": "gamersky/gk-p40-01-107.jpg",
+   "site": "gamersky",
+   "alt": "",
+   "title": "游民星空全流程攻略 · 第 40 页「第四章 BOSS—埃文」",
+   "url": "https://img1.gamersky.com/image2026/10/20261031_zyt_753_3/107.jpg",
+   "page": "https://www.gamersky.com/handbook/202610/2234220_40.shtml"
+  },
+  "boss-ch4-5": {
+   "from": "gamersky/gk-p41-02-116.jpg",
+   "site": "gamersky",
+   "alt": "",
+   "title": "游民星空全流程攻略 · 第 41 页「第四章 BOSS—拉扎罗夫博士」",
+   "url": "https://img1.gamersky.com/image2026/10/20261031_zyt_753_3/116.jpg",
+   "page": "https://www.gamersky.com/handbook/202610/2234220_41.shtml"
+  },
+  "boss-ch4-7": {
+   "from": "gamersky/gk-p41-04-118.jpg",
+   "site": "gamersky",
+   "alt": "",
+   "title": "游民星空全流程攻略 · 第 41 页「第四章 BOSS—拉扎罗夫博士」",
+   "url": "https://img1.gamersky.com/image2026/10/20261031_zyt_753_3/118.jpg",
+   "page": "https://www.gamersky.com/handbook/202610/2234220_41.shtml"
+  },
+  "boss-ch5-1": {
+   "from": "game8/boss-ch5-1.webp",
+   "site": "game8",
+   "alt": "魔列車の本体",
+   "url": "https://img.game8.jp/13123587/c2d75ed43aeeeb22c86470992bc5ee5c.webp/show",
+   "title": "魔列车的本体（魔列車の本体）· game8 支线「魔列車の呼び声」攻略页",
+   "page": "https://game8.jp/ffrs/834066"
   },
   "boss-ch5-2": {
    "from": "game8/boss-ch5-2.webp",
@@ -82,6 +136,14 @@
    "url": "https://img.game8.jp/13130789/4db21c3c6b43f903a707f543b14cd6e1.webp/show",
    "title": "液态火焰（リクイドフレイム）· 第 5 章攻略页",
    "page": "https://game8.jp/ffrs/834242"
+  },
+  "boss-ch5-5": {
+   "from": "game8/boss-ch5-5.webp",
+   "site": "game8",
+   "alt": "テュポーン",
+   "url": "https://img.game8.jp/13126527/3cbf3fb477a9da9462c130906df25ad2.webp/show",
+   "title": "提丰（テュポーン）· game8 支线「あの空の彼方へ」攻略页",
+   "page": "https://game8.jp/ffrs/834063"
   },
   "boss-ch5-6": {
    "from": "game8/boss-ch5-6.webp",
@@ -154,6 +216,13 @@
    "url": "https://img.game8.jp/13137647/1dc861b80540216e103600044a875fc3.webp/show",
    "title": "巨龙（ドラゴン）· 首领页",
    "page": "https://game8.jp/ffrs/821514"
+  },
+  "boss-ch8-2": {
+   "from": "ps/ps-01.jpg",
+   "site": "ps",
+   "alt": "官方截图 · 暗色翼兽演出",
+   "title": "官方截图（简中）· 暗色翼兽演出（第 8 章首领卡头图）",
+   "url": "https://image.api.playstation.com/vulcan/ap/rnd/202604/0603/7eb2357e5bac3d4353c686ffc089ca4955e1d1f936b5cc99.jpg"
   },
   "boss-ch8-3": {
    "from": "game8/boss-ch8-3.webp",
@@ -720,6 +789,22 @@
    "title": "第 1 章 步骤截图",
    "page": "https://game8.jp/ffrs/821548"
   },
+  "step-1-04": {
+   "from": "gamersky/gk-p07-01-33.jpg",
+   "site": "gamersky",
+   "alt": "",
+   "title": "游民星空全流程攻略 · 第 7 页「第一章 前往雷因的家」",
+   "url": "https://img1.gamersky.com/image2026/10/20261031_zyt_753_4/33.jpg",
+   "page": "https://www.gamersky.com/handbook/202610/2234220_7.shtml"
+  },
+  "step-1-05": {
+   "from": "gamersky/gk-p07-04-36.jpg",
+   "site": "gamersky",
+   "alt": "",
+   "title": "游民星空全流程攻略 · 第 7 页「第一章 前往雷因的家」",
+   "url": "https://img1.gamersky.com/image2026/10/20261031_zyt_753_4/36.jpg",
+   "page": "https://www.gamersky.com/handbook/202610/2234220_7.shtml"
+  },
   "step-1-06": {
    "from": "game8/ch1-24-09b6eb29.webp",
    "site": "game8",
@@ -735,6 +820,13 @@
    "url": "https://img.game8.jp/13049364/6596f287aecfec7558263ff257d05349.webp/show",
    "title": "第 1 章 步骤截图",
    "page": "https://game8.jp/ffrs/821548"
+  },
+  "step-1-08": {
+   "from": "ps/ps-05.jpg",
+   "site": "ps",
+   "alt": "过场：铠甲军团立于王座大厅阶梯",
+   "title": "官方截图（简中）· 过场：铠甲军团立于王座大厅阶梯",
+   "url": "https://image.api.playstation.com/vulcan/ap/rnd/202604/0603/c7e7a91040406e0b7fbc3ffa63a08bb3c0d38f9f10c38526.jpg"
   },
   "step-1-09": {
    "from": "game8/ch1-42-8a0cd13d.webp",
@@ -864,6 +956,22 @@
    "title": "第 2 章 步骤截图",
    "page": "https://game8.jp/ffrs/833750"
   },
+  "step-2-08": {
+   "from": "gamersky/gk-p15-01-33.jpg",
+   "site": "gamersky",
+   "alt": "",
+   "title": "游民星空全流程攻略 · 第 15 页「第二章 BOSS—炸弹之母」",
+   "url": "https://img1.gamersky.com/image2026/10/20261024_zyt_753_57/33.jpg",
+   "page": "https://www.gamersky.com/handbook/202610/2234220_15.shtml"
+  },
+  "step-2-09": {
+   "from": "gamersky/gk-p15-04-36.jpg",
+   "site": "gamersky",
+   "alt": "",
+   "title": "游民星空全流程攻略 · 第 15 页「第二章 BOSS—炸弹之母」",
+   "url": "https://img1.gamersky.com/image2026/10/20261024_zyt_753_57/36.jpg",
+   "page": "https://www.gamersky.com/handbook/202610/2234220_15.shtml"
+  },
   "step-2-10": {
    "from": "game8/ch2-16-8d0cfad6.webp",
    "site": "game8",
@@ -871,6 +979,14 @@
    "url": "https://img.game8.jp/13118048/8d0cfad631015cbb05b368b39710aa40.webp/show",
    "title": "第 2 章 步骤截图（区域地图）",
    "page": "https://game8.jp/ffrs/833750"
+  },
+  "step-2-11": {
+   "from": "gamersky/gk-p16-12-50.jpg",
+   "site": "gamersky",
+   "alt": "",
+   "title": "游民星空全流程攻略 · 第 16 页「第二章 莫布里兹飞空艇工厂」",
+   "url": "https://img1.gamersky.com/image2026/10/20261024_zyt_753_57/50.jpg",
+   "page": "https://www.gamersky.com/handbook/202610/2234220_16.shtml"
   },
   "step-2-12": {
    "from": "game8/ch2-32-0c041f36.webp",
@@ -896,6 +1012,50 @@
    "title": "第 2 章 步骤截图",
    "page": "https://game8.jp/ffrs/833750"
   },
+  "step-2-15": {
+   "from": "gamersky/gk-p21-02-86.jpg",
+   "site": "gamersky",
+   "alt": "",
+   "title": "游民星空全流程攻略 · 第 21 页「第二章 迪尔马基亚（2）」",
+   "url": "https://img1.gamersky.com/image2026/10/20261024_zyt_753_57/86.jpg",
+   "page": "https://www.gamersky.com/handbook/202610/2234220_21.shtml"
+  },
+  "step-2-16": {
+   "from": "ps/ps-03.jpg",
+   "site": "ps",
+   "alt": "世界地图：红色飞空艇飞越群岛",
+   "title": "官方截图（简中）· 世界地图：红色飞空艇飞越群岛",
+   "url": "https://image.api.playstation.com/vulcan/ap/rnd/202604/0603/3a568fad4ed4c1a59c4833a07d9645766e6099182efd764c.jpg"
+  },
+  "step-3-01": {
+   "from": "ps/ps-02.jpg",
+   "site": "ps",
+   "alt": "城镇探索画面：雾中广场、蓝色水晶、莫古利",
+   "title": "官方截图（简中）· 城镇探索：雾中广场、蓝色水晶、莫古利",
+   "url": "https://image.api.playstation.com/vulcan/ap/rnd/202604/0603/88652a11ae601f747f7e6f7251ac4afc42bfdeeb8dbf21ed.jpg"
+  },
+  "step-3-02": {
+   "from": "ps/ps-02.jpg",
+   "site": "ps",
+   "alt": "城镇探索画面：雾中广场、蓝色水晶、莫古利",
+   "title": "官方截图（简中）· 城镇探索：雾中广场、蓝色水晶、莫古利",
+   "url": "https://image.api.playstation.com/vulcan/ap/rnd/202604/0603/88652a11ae601f747f7e6f7251ac4afc42bfdeeb8dbf21ed.jpg"
+  },
+  "step-3-03": {
+   "from": "ps/ps-02.jpg",
+   "site": "ps",
+   "alt": "城镇探索画面：雾中广场、蓝色水晶、莫古利",
+   "title": "官方截图（简中）· 城镇探索：雾中广场、蓝色水晶、莫古利",
+   "url": "https://image.api.playstation.com/vulcan/ap/rnd/202604/0603/88652a11ae601f747f7e6f7251ac4afc42bfdeeb8dbf21ed.jpg"
+  },
+  "step-3-04": {
+   "from": "gamersky/gk-p22-16-16.jpg",
+   "site": "gamersky",
+   "alt": "",
+   "title": "游民星空全流程攻略 · 第 22 页「第三章 水都的守护者」",
+   "url": "https://img1.gamersky.com/image2026/10/20261031_zyt_753_2/16.jpg",
+   "page": "https://www.gamersky.com/handbook/202610/2234220_22.shtml"
+  },
   "step-3-05": {
    "from": "game8/ch3-19-952ecabc.webp",
    "site": "game8",
@@ -912,6 +1072,62 @@
    "title": "第 3 章 步骤截图",
    "page": "https://game8.jp/ffrs/833834"
   },
+  "step-3-07": {
+   "from": "gamersky/gk-p24-04-36.jpg",
+   "site": "gamersky",
+   "alt": "",
+   "title": "游民星空全流程攻略 · 第 24 页「第三章 BOSS—海浪罗普罗斯」",
+   "url": "https://img1.gamersky.com/image2026/10/20261031_zyt_753_2/36.jpg",
+   "page": "https://www.gamersky.com/handbook/202610/2234220_24.shtml"
+  },
+  "step-3-08": {
+   "from": "gamersky/gk-p25-02-38.jpg",
+   "site": "gamersky",
+   "alt": "",
+   "title": "游民星空全流程攻略 · 第 25 页「第三章 奥尔德里昂（1）」",
+   "url": "https://img1.gamersky.com/image2026/10/20261031_zyt_753_2/38.jpg",
+   "page": "https://www.gamersky.com/handbook/202610/2234220_25.shtml"
+  },
+  "step-3-09": {
+   "from": "gamersky/gk-p25-08-44.jpg",
+   "site": "gamersky",
+   "alt": "",
+   "title": "游民星空全流程攻略 · 第 25 页「第三章 奥尔德里昂（1）」",
+   "url": "https://img1.gamersky.com/image2026/10/20261031_zyt_753_2/44.jpg",
+   "page": "https://www.gamersky.com/handbook/202610/2234220_25.shtml"
+  },
+  "step-3-10": {
+   "from": "gamersky/gk-p25-09-45.jpg",
+   "site": "gamersky",
+   "alt": "",
+   "title": "游民星空全流程攻略 · 第 25 页「第三章 奥尔德里昂（1）」",
+   "url": "https://img1.gamersky.com/image2026/10/20261031_zyt_753_2/45.jpg",
+   "page": "https://www.gamersky.com/handbook/202610/2234220_25.shtml"
+  },
+  "step-3-11": {
+   "from": "gamersky/gk-p25-10-46.jpg",
+   "site": "gamersky",
+   "alt": "",
+   "title": "游民星空全流程攻略 · 第 25 页「第三章 奥尔德里昂（1）」",
+   "url": "https://img1.gamersky.com/image2026/10/20261031_zyt_753_2/46.jpg",
+   "page": "https://www.gamersky.com/handbook/202610/2234220_25.shtml"
+  },
+  "step-3-12": {
+   "from": "gamersky/gk-p25-16-52.jpg",
+   "site": "gamersky",
+   "alt": "",
+   "title": "游民星空全流程攻略 · 第 25 页「第三章 奥尔德里昂（1）」",
+   "url": "https://img1.gamersky.com/image2026/10/20261031_zyt_753_2/52.jpg",
+   "page": "https://www.gamersky.com/handbook/202610/2234220_25.shtml"
+  },
+  "step-3-13": {
+   "from": "gamersky/gk-p25-03-39.jpg",
+   "site": "gamersky",
+   "alt": "",
+   "title": "游民星空全流程攻略 · 第 25 页「第三章 奥尔德里昂（1）」",
+   "url": "https://img1.gamersky.com/image2026/10/20261031_zyt_753_2/39.jpg",
+   "page": "https://www.gamersky.com/handbook/202610/2234220_25.shtml"
+  },
   "step-3-14": {
    "from": "game8/ch3-20-127574f2.webp",
    "site": "game8",
@@ -927,6 +1143,14 @@
    "url": "https://img.game8.jp/13123208/127574f27463bd60bc823c31b856d678.webp/show",
    "title": "第 3 章 步骤截图",
    "page": "https://game8.jp/ffrs/833834"
+  },
+  "step-3-16": {
+   "from": "gamersky/gk-p28-07-68.jpg",
+   "site": "gamersky",
+   "alt": "",
+   "title": "游民星空全流程攻略 · 第 28 页「第三章 BOSS—利维亚桑」",
+   "url": "https://img1.gamersky.com/image2026/10/20261031_zyt_753_2/68.jpg",
+   "page": "https://www.gamersky.com/handbook/202610/2234220_28.shtml"
   },
   "step-3-18": {
    "from": "game8/ch3-25-2a21c3a3.webp",
@@ -968,6 +1192,30 @@
    "title": "第 3 章 步骤截图（区域地图）",
    "page": "https://game8.jp/ffrs/833834"
   },
+  "step-3-23": {
+   "from": "gamersky/gk-p33-01-133.jpg",
+   "site": "gamersky",
+   "alt": "",
+   "title": "游民星空全流程攻略 · 第 33 页「第三章 奥尔德里昂（2）」",
+   "url": "https://img1.gamersky.com/image2026/10/20261031_zyt_753_2/133.jpg",
+   "page": "https://www.gamersky.com/handbook/202610/2234220_33.shtml"
+  },
+  "step-3-24": {
+   "from": "gamersky/gk-p33-02-134.jpg",
+   "site": "gamersky",
+   "alt": "",
+   "title": "游民星空全流程攻略 · 第 33 页「第三章 奥尔德里昂（2）」",
+   "url": "https://img1.gamersky.com/image2026/10/20261031_zyt_753_2/134.jpg",
+   "page": "https://www.gamersky.com/handbook/202610/2234220_33.shtml"
+  },
+  "step-3-25": {
+   "from": "gamersky/gk-p33-06-138.jpg",
+   "site": "gamersky",
+   "alt": "",
+   "title": "游民星空全流程攻略 · 第 33 页「第三章 奥尔德里昂（2）」",
+   "url": "https://img1.gamersky.com/image2026/10/20261031_zyt_753_2/138.jpg",
+   "page": "https://www.gamersky.com/handbook/202610/2234220_33.shtml"
+  },
   "step-4-01": {
    "from": "game8/ch4-02-309d783e.webp",
    "site": "game8",
@@ -983,6 +1231,38 @@
    "url": "https://img.game8.jp/13119151/a33dbdb96d98aeceea074190e107d139.webp/show",
    "title": "第 4 章 步骤截图",
    "page": "https://game8.jp/ffrs/833928"
+  },
+  "step-4-03": {
+   "from": "gamersky/gk-p34-07-7.jpg",
+   "site": "gamersky",
+   "alt": "",
+   "title": "游民星空全流程攻略 · 第 34 页「第四章 向这面旗帜起誓」",
+   "url": "https://img1.gamersky.com/image2026/10/20261031_zyt_753_3/7.jpg",
+   "page": "https://www.gamersky.com/handbook/202610/2234220_34.shtml"
+  },
+  "step-4-04": {
+   "from": "gamersky/gk-p34-08-8.jpg",
+   "site": "gamersky",
+   "alt": "",
+   "title": "游民星空全流程攻略 · 第 34 页「第四章 向这面旗帜起誓」",
+   "url": "https://img1.gamersky.com/image2026/10/20261031_zyt_753_3/8.jpg",
+   "page": "https://www.gamersky.com/handbook/202610/2234220_34.shtml"
+  },
+  "step-4-05": {
+   "from": "gamersky/gk-p34-09-9.jpg",
+   "site": "gamersky",
+   "alt": "",
+   "title": "游民星空全流程攻略 · 第 34 页「第四章 向这面旗帜起誓」",
+   "url": "https://img1.gamersky.com/image2026/10/20261031_zyt_753_3/9.jpg",
+   "page": "https://www.gamersky.com/handbook/202610/2234220_34.shtml"
+  },
+  "step-4-06": {
+   "from": "gamersky/gk-p34-10-10.jpg",
+   "site": "gamersky",
+   "alt": "",
+   "title": "游民星空全流程攻略 · 第 34 页「第四章 向这面旗帜起誓」",
+   "url": "https://img1.gamersky.com/image2026/10/20261031_zyt_753_3/10.jpg",
+   "page": "https://www.gamersky.com/handbook/202610/2234220_34.shtml"
   },
   "step-4-07": {
    "from": "game8/ch4-06-40824aa6.webp",
@@ -1136,6 +1416,30 @@
    "title": "第 4 章 步骤截图",
    "page": "https://game8.jp/ffrs/833928"
   },
+  "step-4-26": {
+   "from": "gamersky/gk-p41-05-119.jpg",
+   "site": "gamersky",
+   "alt": "",
+   "title": "游民星空全流程攻略 · 第 41 页「第四章 BOSS—拉扎罗夫博士」",
+   "url": "https://img1.gamersky.com/image2026/10/20261031_zyt_753_3/119.jpg",
+   "page": "https://www.gamersky.com/handbook/202610/2234220_41.shtml"
+  },
+  "step-5-01": {
+   "from": "gamersky/gk-p42-08-8.jpg",
+   "site": "gamersky",
+   "alt": "",
+   "title": "游民星空全流程攻略 · 第 42 页「第五章 时间留下的伤痕」",
+   "url": "https://img1.gamersky.com/image2026/10/20261031_zyt_753_5/8.jpg",
+   "page": "https://www.gamersky.com/handbook/202610/2234220_42.shtml"
+  },
+  "step-5-02": {
+   "from": "gamersky/gk-p43-01-10.jpg",
+   "site": "gamersky",
+   "alt": "",
+   "title": "游民星空全流程攻略 · 第 43 页「第五章 进入飞空艇内部」",
+   "url": "https://img1.gamersky.com/image2026/10/20261031_zyt_753_5/10.jpg",
+   "page": "https://www.gamersky.com/handbook/202610/2234220_43.shtml"
+  },
   "step-5-03": {
    "from": "game8/ch5-11-c316f722.webp",
    "site": "game8",
@@ -1143,6 +1447,22 @@
    "url": "https://img.game8.jp/13129809/c316f722cfcffa4a45368e2529629aba.webp/show",
    "title": "第 5 章 步骤截图",
    "page": "https://game8.jp/ffrs/834242"
+  },
+  "step-5-04": {
+   "from": "gamersky/gk-p44-08-25.jpg",
+   "site": "gamersky",
+   "alt": "",
+   "title": "游民星空全流程攻略 · 第 44 页「第五章 密西迪亚」",
+   "url": "https://img1.gamersky.com/image2026/10/20261031_zyt_753_5/25.jpg",
+   "page": "https://www.gamersky.com/handbook/202610/2234220_44.shtml"
+  },
+  "step-5-05": {
+   "from": "gamersky/gk-p44-13-30.jpg",
+   "site": "gamersky",
+   "alt": "",
+   "title": "游民星空全流程攻略 · 第 44 页「第五章 密西迪亚」",
+   "url": "https://img1.gamersky.com/image2026/10/20261031_zyt_753_5/30.jpg",
+   "page": "https://www.gamersky.com/handbook/202610/2234220_44.shtml"
   },
   "step-5-06": {
    "from": "game8/ch5-31-95f745c8.webp",
@@ -1240,6 +1560,14 @@
    "title": "第 5 章 步骤截图",
    "page": "https://game8.jp/ffrs/834242"
   },
+  "step-5-18": {
+   "from": "gamersky/gk-p47-10-73.jpg",
+   "site": "gamersky",
+   "alt": "",
+   "title": "游民星空全流程攻略 · 第 47 页「第五章 魔道图书馆」",
+   "url": "https://img1.gamersky.com/image2026/10/20261031_zyt_753_5/73.jpg",
+   "page": "https://www.gamersky.com/handbook/202610/2234220_47.shtml"
+  },
   "step-5-19": {
    "from": "game8/ch5-59-286f1ebd.webp",
    "site": "game8",
@@ -1256,6 +1584,14 @@
    "title": "第 5 章 步骤截图",
    "page": "https://game8.jp/ffrs/834242"
   },
+  "step-5-21": {
+   "from": "gamersky/gk-p48-12-86.jpg",
+   "site": "gamersky",
+   "alt": "",
+   "title": "游民星空全流程攻略 · 第 48 页「第五章 BOSS战—拜布洛斯」",
+   "url": "https://img1.gamersky.com/image2026/10/20261031_zyt_753_5/86.jpg",
+   "page": "https://www.gamersky.com/handbook/202610/2234220_48.shtml"
+  },
   "step-5-22": {
    "from": "game8/ch5-77-286f1ebd.webp",
    "site": "game8",
@@ -1263,6 +1599,22 @@
    "url": "https://img.game8.jp/13127860/286f1ebd1b684a24d1ecfff39238e5d9.webp/show",
    "title": "第 5 章 步骤截图",
    "page": "https://game8.jp/ffrs/834242"
+  },
+  "step-5-23": {
+   "from": "gamersky/gk-p48-14-88.jpg",
+   "site": "gamersky",
+   "alt": "",
+   "title": "游民星空全流程攻略 · 第 48 页「第五章 BOSS战—拜布洛斯」",
+   "url": "https://img1.gamersky.com/image2026/10/20261031_zyt_753_5/88.jpg",
+   "page": "https://www.gamersky.com/handbook/202610/2234220_48.shtml"
+  },
+  "step-5-24": {
+   "from": "gamersky/gk-p48-15-89.jpg",
+   "site": "gamersky",
+   "alt": "",
+   "title": "游民星空全流程攻略 · 第 48 页「第五章 BOSS战—拜布洛斯」",
+   "url": "https://img1.gamersky.com/image2026/10/20261031_zyt_753_5/89.jpg",
+   "page": "https://www.gamersky.com/handbook/202610/2234220_48.shtml"
   },
   "step-5-25": {
    "from": "game8/ch5-67-8408d31f.webp",
@@ -1296,6 +1648,94 @@
    "title": "第 5 章 步骤截图",
    "page": "https://game8.jp/ffrs/834242"
   },
+  "step-5-29": {
+   "from": "gamersky/gk-p49-05-96.jpg",
+   "site": "gamersky",
+   "alt": "",
+   "title": "游民星空全流程攻略 · 第 49 页「第五章 密西迪亚塔」",
+   "url": "https://img1.gamersky.com/image2026/10/20261031_zyt_753_5/96.jpg",
+   "page": "https://www.gamersky.com/handbook/202610/2234220_49.shtml"
+  },
+  "step-5-30": {
+   "from": "gamersky/gk-p50-03-100.jpg",
+   "site": "gamersky",
+   "alt": "",
+   "title": "游民星空全流程攻略 · 第 50 页「第五章 BOSS战—魔界花」",
+   "url": "https://img1.gamersky.com/image2026/10/20261031_zyt_753_5/100.jpg",
+   "page": "https://www.gamersky.com/handbook/202610/2234220_50.shtml"
+  },
+  "step-5-31": {
+   "from": "gamersky/gk-p50-06-103.jpg",
+   "site": "gamersky",
+   "alt": "",
+   "title": "游民星空全流程攻略 · 第 50 页「第五章 BOSS战—魔界花」",
+   "url": "https://img1.gamersky.com/image2026/10/20261031_zyt_753_5/103.jpg",
+   "page": "https://www.gamersky.com/handbook/202610/2234220_50.shtml"
+  },
+  "step-5-32": {
+   "from": "gamersky/gk-p50-08-105.jpg",
+   "site": "gamersky",
+   "alt": "",
+   "title": "游民星空全流程攻略 · 第 50 页「第五章 BOSS战—魔界花」",
+   "url": "https://img1.gamersky.com/image2026/10/20261031_zyt_753_5/105.jpg",
+   "page": "https://www.gamersky.com/handbook/202610/2234220_50.shtml"
+  },
+  "step-5-33": {
+   "from": "gamersky/gk-p50-08-105.jpg",
+   "site": "gamersky",
+   "alt": "",
+   "title": "游民星空全流程攻略 · 第 50 页「第五章 BOSS战—魔界花」",
+   "url": "https://img1.gamersky.com/image2026/10/20261031_zyt_753_5/105.jpg",
+   "page": "https://www.gamersky.com/handbook/202610/2234220_50.shtml"
+  },
+  "step-5-34": {
+   "from": "gamersky/gk-p50-08-105.jpg",
+   "site": "gamersky",
+   "alt": "",
+   "title": "游民星空全流程攻略 · 第 50 页「第五章 BOSS战—魔界花」",
+   "url": "https://img1.gamersky.com/image2026/10/20261031_zyt_753_5/105.jpg",
+   "page": "https://www.gamersky.com/handbook/202610/2234220_50.shtml"
+  },
+  "step-5-35": {
+   "from": "gamersky/gk-p50-08-105.jpg",
+   "site": "gamersky",
+   "alt": "",
+   "title": "游民星空全流程攻略 · 第 50 页「第五章 BOSS战—魔界花」",
+   "url": "https://img1.gamersky.com/image2026/10/20261031_zyt_753_5/105.jpg",
+   "page": "https://www.gamersky.com/handbook/202610/2234220_50.shtml"
+  },
+  "step-5-36": {
+   "from": "gamersky/gk-p50-08-105.jpg",
+   "site": "gamersky",
+   "alt": "",
+   "title": "游民星空全流程攻略 · 第 50 页「第五章 BOSS战—魔界花」",
+   "url": "https://img1.gamersky.com/image2026/10/20261031_zyt_753_5/105.jpg",
+   "page": "https://www.gamersky.com/handbook/202610/2234220_50.shtml"
+  },
+  "step-5-37": {
+   "from": "gamersky/gk-p50-08-105.jpg",
+   "site": "gamersky",
+   "alt": "",
+   "title": "游民星空全流程攻略 · 第 50 页「第五章 BOSS战—魔界花」",
+   "url": "https://img1.gamersky.com/image2026/10/20261031_zyt_753_5/105.jpg",
+   "page": "https://www.gamersky.com/handbook/202610/2234220_50.shtml"
+  },
+  "step-5-38": {
+   "from": "gamersky/gk-p50-08-105.jpg",
+   "site": "gamersky",
+   "alt": "",
+   "title": "游民星空全流程攻略 · 第 50 页「第五章 BOSS战—魔界花」",
+   "url": "https://img1.gamersky.com/image2026/10/20261031_zyt_753_5/105.jpg",
+   "page": "https://www.gamersky.com/handbook/202610/2234220_50.shtml"
+  },
+  "step-5-39": {
+   "from": "gamersky/gk-p50-10-107.jpg",
+   "site": "gamersky",
+   "alt": "",
+   "title": "游民星空全流程攻略 · 第 50 页「第五章 BOSS战—魔界花」",
+   "url": "https://img1.gamersky.com/image2026/10/20261031_zyt_753_5/107.jpg",
+   "page": "https://www.gamersky.com/handbook/202610/2234220_50.shtml"
+  },
   "step-5-40": {
    "from": "game8/ch5-77-286f1ebd.webp",
    "site": "game8",
@@ -1303,6 +1743,37 @@
    "url": "https://img.game8.jp/13127860/286f1ebd1b684a24d1ecfff39238e5d9.webp/show",
    "title": "第 5 章 步骤截图",
    "page": "https://game8.jp/ffrs/834242"
+  },
+  "step-5-41": {
+   "from": "gamersky/gk-p50-15-112.jpg",
+   "site": "gamersky",
+   "alt": "",
+   "title": "游民星空全流程攻略 · 第 50 页「第五章 BOSS战—魔界花」",
+   "url": "https://img1.gamersky.com/image2026/10/20261031_zyt_753_5/112.jpg",
+   "page": "https://www.gamersky.com/handbook/202610/2234220_50.shtml"
+  },
+  "step-5-42": {
+   "from": "gamersky/gk-p52-01-122.jpg",
+   "site": "gamersky",
+   "alt": "",
+   "title": "游民星空全流程攻略 · 第 52 页「第五章 BOSS—王土之维利亚斯」",
+   "url": "https://img1.gamersky.com/image2026/10/20261031_zyt_753_5/122.jpg",
+   "page": "https://www.gamersky.com/handbook/202610/2234220_52.shtml"
+  },
+  "step-5-43": {
+   "from": "gamersky/gk-p52-06-127.jpg",
+   "site": "gamersky",
+   "alt": "",
+   "title": "游民星空全流程攻略 · 第 52 页「第五章 BOSS—王土之维利亚斯」",
+   "url": "https://img1.gamersky.com/image2026/10/20261031_zyt_753_5/127.jpg",
+   "page": "https://www.gamersky.com/handbook/202610/2234220_52.shtml"
+  },
+  "step-5-44": {
+   "from": "ps/ps-03.jpg",
+   "site": "ps",
+   "alt": "世界地图：红色飞空艇飞越群岛",
+   "title": "官方截图（简中）· 世界地图：红色飞空艇飞越群岛",
+   "url": "https://image.api.playstation.com/vulcan/ap/rnd/202604/0603/3a568fad4ed4c1a59c4833a07d9645766e6099182efd764c.jpg"
   },
   "step-6-01": {
    "from": "game8/ch6-01-b5d691fe.webp",
@@ -1334,6 +1805,14 @@
    "alt": "研究所廃墟",
    "url": "https://img.game8.jp/13128929/547032a0cb0dd3a62db2e7e708659261.webp/show",
    "title": "第 6 章 步骤截图",
+   "page": "https://game8.jp/ffrs/834422"
+  },
+  "step-6-05": {
+   "from": "game8/ch6-ov-6557c64d.webp",
+   "site": "game8",
+   "alt": "おばばに白輝石を渡す",
+   "url": "https://img.game8.jp/13125489/6557c64dfa8c91ecd194c0e11ff1877e.webp/show",
+   "title": "第 6 章 · game8 章节攻略页截图（おばばに白輝石を渡す）",
    "page": "https://game8.jp/ffrs/834422"
   },
   "step-6-08": {
@@ -1384,6 +1863,22 @@
    "title": "第 6 章 步骤截图",
    "page": "https://game8.jp/ffrs/834422"
   },
+  "step-6-14": {
+   "from": "game8/ch6-ov-ebff38c7.webp",
+   "site": "game8",
+   "alt": "ラスウェル",
+   "url": "https://img.game8.jp/13137820/ebff38c7c77c3889d4fed7c1af29eb37.webp/show",
+   "title": "第 6 章 · game8 章节攻略页截图（ラスウェル）",
+   "page": "https://game8.jp/ffrs/834422"
+  },
+  "step-6-15": {
+   "from": "game8/ch6-ov-d15c5a7a.webp",
+   "site": "game8",
+   "alt": "氷刃のヴェリアス",
+   "url": "https://img.game8.jp/13137959/d15c5a7a5bee53e6befa301be1f625c6.webp/show",
+   "title": "第 6 章 · game8 章节攻略页截图（氷刃のヴェリアス）",
+   "page": "https://game8.jp/ffrs/834422"
+  },
   "step-7-01": {
    "from": "game8/ch7-02-29b185b9.webp",
    "site": "game8",
@@ -1414,6 +1909,14 @@
    "alt": "レイホウ山",
    "url": "https://img.game8.jp/13132931/d98c046e2ef60f5cc874ecaea7f41539.webp/show",
    "title": "第 7 章 步骤截图",
+   "page": "https://game8.jp/ffrs/834861"
+  },
+  "step-7-05": {
+   "from": "game8/ch7-ov-6df2c886.webp",
+   "site": "game8",
+   "alt": "水華のヴェリアス（2戦目）画像",
+   "url": "https://img.game8.jp/13130416/6df2c88642ea287dd952ab4ba796d7b3.webp/show",
+   "title": "第 7 章 · game8 章节攻略页截图（水華のヴェリアス（2戦目）画像）",
    "page": "https://game8.jp/ffrs/834861"
   },
   "step-7-06": {

@@ -54,6 +54,46 @@
       "orig": "images/official/steam/steam-02.jpg",
       "origin": "official"
     },
+    "battle-resonance": {
+      "src": "images/dist/battle-resonance-960x540.jpg",
+      "w": 960,
+      "h": 540,
+      "srcset": [
+        ["images/dist/battle-resonance-640x360.jpg", 640]
+      ],
+      "fit": "cover",
+      "credit": "© SQUARE ENIX",
+      "source": "PS Store HK（官方截图）",
+      "sourceUrl": "https://www.playstation.com/zh-hans-hk/games/final-fantasy-resonance/",
+      "alt": "简中界面的全面破防演出：横幅「完全破击」，行动顺序条与 BREAK 破防槽，队伍 雷因 / 拉斯韦尔 / 尼科尔 / 杰科",
+      "orig": "images/external/ps/ps-07.jpg",
+      "origin": "external",
+      "site": "ps",
+      "page": "",
+      "imgUrl": "https://image.api.playstation.com/vulcan/ap/rnd/202604/2403/1af875fbb13076583dd21bd5082d27bb54ae09f02e37df06.jpg",
+      "title": "官方截图（简中）· 全面破防横幅「完全破击」，队伍 雷因 / 拉斯韦尔 / 尼科尔 / 杰科",
+      "license": "Square Enix 官方公开素材（PS Store 官方截图，3840×2160）；私人本地使用"
+    },
+    "battle-ui": {
+      "src": "images/dist/battle-ui-960x540.jpg",
+      "w": 960,
+      "h": 540,
+      "srcset": [
+        ["images/dist/battle-ui-640x360.jpg", 640]
+      ],
+      "fit": "cover",
+      "credit": "© SQUARE ENIX",
+      "source": "PS Store HK（官方截图）",
+      "sourceUrl": "https://www.playstation.com/zh-hans-hk/games/final-fantasy-resonance/",
+      "alt": "简中界面的战斗指令菜单：战斗、招式、提达的招式、防御、道具、逃走，顶部行动顺序条与队伍状态",
+      "orig": "images/external/ps/ps-06.jpg",
+      "origin": "external",
+      "site": "ps",
+      "page": "",
+      "imgUrl": "https://image.api.playstation.com/vulcan/ap/rnd/202606/1810/1bc4542b0a310e5707fdc5e6f14e48e474ab2c2379603f4f.jpg",
+      "title": "官方截图（简中）· 战斗指令菜单：战斗 / 招式 / 提达的招式 / 防御 / 道具 / 逃走",
+      "license": "Square Enix 官方公开素材（PS Store 官方截图，3840×2160）；私人本地使用"
+    },
     "boss-antlion": {
       "src": "images/dist/boss-antlion-800x450.jpg",
       "w": 800,
@@ -144,6 +184,24 @@
       "title": "阿德剌斯特亚（アドラステア）· 首领页",
       "license": "game8.jp 攻略站截图；仅私人本地站使用（不进公网、不分发）"
     },
+    "boss-ch2-4": {
+      "src": "images/dist/boss-ch2-4-800x450.jpg",
+      "w": 800,
+      "h": 450,
+      "srcset": [],
+      "fit": "cover",
+      "credit": "截图：游民星空（英文界面）",
+      "source": "游民星空（英文界面）",
+      "sourceUrl": "https://www.gamersky.com/handbook/202610/2234220.shtml",
+      "alt": "",
+      "orig": "images/external/gamersky/gk-p16-14-52.jpg",
+      "origin": "external",
+      "site": "gamersky",
+      "page": "https://www.gamersky.com/handbook/202610/2234220_16.shtml",
+      "imgUrl": "https://img1.gamersky.com/image2026/10/20261024_zyt_753_57/52.jpg",
+      "title": "游民星空全流程攻略 · 第 16 页「第二章 莫布里兹飞空艇工厂」",
+      "license": "游民星空攻略站截图（《最终幻想共鸣》全流程图文攻略，英文界面）；仅私人本地站使用（不进公网、不分发）"
+    },
     "boss-ch3-2": {
       "src": "images/dist/boss-ch3-2-800x450.jpg",
       "w": 800,
@@ -160,6 +218,78 @@
       "page": "https://game8.jp/ffrs/821514",
       "imgUrl": "https://img.game8.jp/13121621/bb0de9439e47746e21276b2f1447d43d.webp/show",
       "title": "水龙（水竜）· 首领页",
+      "license": "game8.jp 攻略站截图；仅私人本地站使用（不进公网、不分发）"
+    },
+    "boss-ch4-2": {
+      "src": "images/dist/boss-ch4-2-800x450.jpg",
+      "w": 800,
+      "h": 450,
+      "srcset": [],
+      "fit": "cover",
+      "credit": "截图：游民星空（英文界面）",
+      "source": "游民星空（英文界面）",
+      "sourceUrl": "https://www.gamersky.com/handbook/202610/2234220.shtml",
+      "alt": "",
+      "orig": "images/external/gamersky/gk-p40-01-107.jpg",
+      "origin": "external",
+      "site": "gamersky",
+      "page": "https://www.gamersky.com/handbook/202610/2234220_40.shtml",
+      "imgUrl": "https://img1.gamersky.com/image2026/10/20261031_zyt_753_3/107.jpg",
+      "title": "游民星空全流程攻略 · 第 40 页「第四章 BOSS—埃文」",
+      "license": "游民星空攻略站截图（《最终幻想共鸣》全流程图文攻略，英文界面）；仅私人本地站使用（不进公网、不分发）"
+    },
+    "boss-ch4-5": {
+      "src": "images/dist/boss-ch4-5-800x450.jpg",
+      "w": 800,
+      "h": 450,
+      "srcset": [],
+      "fit": "cover",
+      "credit": "截图：游民星空（英文界面）",
+      "source": "游民星空（英文界面）",
+      "sourceUrl": "https://www.gamersky.com/handbook/202610/2234220.shtml",
+      "alt": "",
+      "orig": "images/external/gamersky/gk-p41-02-116.jpg",
+      "origin": "external",
+      "site": "gamersky",
+      "page": "https://www.gamersky.com/handbook/202610/2234220_41.shtml",
+      "imgUrl": "https://img1.gamersky.com/image2026/10/20261031_zyt_753_3/116.jpg",
+      "title": "游民星空全流程攻略 · 第 41 页「第四章 BOSS—拉扎罗夫博士」",
+      "license": "游民星空攻略站截图（《最终幻想共鸣》全流程图文攻略，英文界面）；仅私人本地站使用（不进公网、不分发）"
+    },
+    "boss-ch4-7": {
+      "src": "images/dist/boss-ch4-7-800x450.jpg",
+      "w": 800,
+      "h": 450,
+      "srcset": [],
+      "fit": "cover",
+      "credit": "截图：游民星空（英文界面）",
+      "source": "游民星空（英文界面）",
+      "sourceUrl": "https://www.gamersky.com/handbook/202610/2234220.shtml",
+      "alt": "",
+      "orig": "images/external/gamersky/gk-p41-04-118.jpg",
+      "origin": "external",
+      "site": "gamersky",
+      "page": "https://www.gamersky.com/handbook/202610/2234220_41.shtml",
+      "imgUrl": "https://img1.gamersky.com/image2026/10/20261031_zyt_753_3/118.jpg",
+      "title": "游民星空全流程攻略 · 第 41 页「第四章 BOSS—拉扎罗夫博士」",
+      "license": "游民星空攻略站截图（《最终幻想共鸣》全流程图文攻略，英文界面）；仅私人本地站使用（不进公网、不分发）"
+    },
+    "boss-ch5-1": {
+      "src": "images/dist/boss-ch5-1-800x450.jpg",
+      "w": 800,
+      "h": 450,
+      "srcset": [],
+      "fit": "cover",
+      "credit": "截图：game8.jp（日文界面）",
+      "source": "game8.jp（日文界面）",
+      "sourceUrl": "https://game8.jp/ffrs",
+      "alt": "魔列車の本体",
+      "orig": "images/external/game8/boss-ch5-1.webp",
+      "origin": "external",
+      "site": "game8",
+      "page": "https://game8.jp/ffrs/834066",
+      "imgUrl": "https://img.game8.jp/13123587/c2d75ed43aeeeb22c86470992bc5ee5c.webp/show",
+      "title": "魔列车的本体（魔列車の本体）· game8 支线「魔列車の呼び声」攻略页",
       "license": "game8.jp 攻略站截图；仅私人本地站使用（不进公网、不分发）"
     },
     "boss-ch5-2": {
@@ -214,6 +344,24 @@
       "page": "https://game8.jp/ffrs/834242",
       "imgUrl": "https://img.game8.jp/13130789/4db21c3c6b43f903a707f543b14cd6e1.webp/show",
       "title": "液态火焰（リクイドフレイム）· 第 5 章攻略页",
+      "license": "game8.jp 攻略站截图；仅私人本地站使用（不进公网、不分发）"
+    },
+    "boss-ch5-5": {
+      "src": "images/dist/boss-ch5-5-800x450.jpg",
+      "w": 800,
+      "h": 450,
+      "srcset": [],
+      "fit": "cover",
+      "credit": "截图：game8.jp（日文界面）",
+      "source": "game8.jp（日文界面）",
+      "sourceUrl": "https://game8.jp/ffrs",
+      "alt": "テュポーン",
+      "orig": "images/external/game8/boss-ch5-5.webp",
+      "origin": "external",
+      "site": "game8",
+      "page": "https://game8.jp/ffrs/834063",
+      "imgUrl": "https://img.game8.jp/13126527/3cbf3fb477a9da9462c130906df25ad2.webp/show",
+      "title": "提丰（テュポーン）· game8 支线「あの空の彼方へ」攻略页",
       "license": "game8.jp 攻略站截图；仅私人本地站使用（不进公网、不分发）"
     },
     "boss-ch5-6": {
@@ -359,6 +507,24 @@
       "imgUrl": "https://img.game8.jp/13137647/1dc861b80540216e103600044a875fc3.webp/show",
       "title": "巨龙（ドラゴン）· 首领页",
       "license": "game8.jp 攻略站截图；仅私人本地站使用（不进公网、不分发）"
+    },
+    "boss-ch8-2": {
+      "src": "images/dist/boss-ch8-2-800x450.jpg",
+      "w": 800,
+      "h": 450,
+      "srcset": [],
+      "fit": "cover",
+      "credit": "© SQUARE ENIX",
+      "source": "PS Store HK（官方截图）",
+      "sourceUrl": "https://www.playstation.com/zh-hans-hk/games/final-fantasy-resonance/",
+      "alt": "官方截图 · 暗色翼兽演出",
+      "orig": "images/external/ps/ps-01.jpg",
+      "origin": "external",
+      "site": "ps",
+      "page": "",
+      "imgUrl": "https://image.api.playstation.com/vulcan/ap/rnd/202604/0603/7eb2357e5bac3d4353c686ffc089ca4955e1d1f936b5cc99.jpg",
+      "title": "官方截图（简中）· 暗色翼兽演出（第 8 章首领卡头图）",
+      "license": "Square Enix 官方公开素材（PS Store 官方截图，3840×2160）；私人本地使用"
     },
     "boss-ch8-3": {
       "src": "images/dist/boss-ch8-3-800x450.jpg",
@@ -1650,6 +1816,46 @@
       "title": "第 1 章 步骤截图",
       "license": "game8.jp 攻略站截图；仅私人本地站使用（不进公网、不分发）"
     },
+    "step-1-04": {
+      "src": "images/dist/step-1-04-960x540.jpg",
+      "w": 960,
+      "h": 540,
+      "srcset": [
+        ["images/dist/step-1-04-640x360.jpg", 640]
+      ],
+      "fit": "cover",
+      "credit": "截图：游民星空（英文界面）",
+      "source": "游民星空（英文界面）",
+      "sourceUrl": "https://www.gamersky.com/handbook/202610/2234220.shtml",
+      "alt": "",
+      "orig": "images/external/gamersky/gk-p07-01-33.jpg",
+      "origin": "external",
+      "site": "gamersky",
+      "page": "https://www.gamersky.com/handbook/202610/2234220_7.shtml",
+      "imgUrl": "https://img1.gamersky.com/image2026/10/20261031_zyt_753_4/33.jpg",
+      "title": "游民星空全流程攻略 · 第 7 页「第一章 前往雷因的家」",
+      "license": "游民星空攻略站截图（《最终幻想共鸣》全流程图文攻略，英文界面）；仅私人本地站使用（不进公网、不分发）"
+    },
+    "step-1-05": {
+      "src": "images/dist/step-1-05-960x540.jpg",
+      "w": 960,
+      "h": 540,
+      "srcset": [
+        ["images/dist/step-1-05-640x360.jpg", 640]
+      ],
+      "fit": "cover",
+      "credit": "截图：游民星空（英文界面）",
+      "source": "游民星空（英文界面）",
+      "sourceUrl": "https://www.gamersky.com/handbook/202610/2234220.shtml",
+      "alt": "",
+      "orig": "images/external/gamersky/gk-p07-04-36.jpg",
+      "origin": "external",
+      "site": "gamersky",
+      "page": "https://www.gamersky.com/handbook/202610/2234220_7.shtml",
+      "imgUrl": "https://img1.gamersky.com/image2026/10/20261031_zyt_753_4/36.jpg",
+      "title": "游民星空全流程攻略 · 第 7 页「第一章 前往雷因的家」",
+      "license": "游民星空攻略站截图（《最终幻想共鸣》全流程图文攻略，英文界面）；仅私人本地站使用（不进公网、不分发）"
+    },
     "step-1-06": {
       "src": "images/dist/step-1-06-960x540.jpg",
       "w": 960,
@@ -1689,6 +1895,26 @@
       "imgUrl": "https://img.game8.jp/13049364/6596f287aecfec7558263ff257d05349.webp/show",
       "title": "第 1 章 步骤截图",
       "license": "game8.jp 攻略站截图；仅私人本地站使用（不进公网、不分发）"
+    },
+    "step-1-08": {
+      "src": "images/dist/step-1-08-960x540.jpg",
+      "w": 960,
+      "h": 540,
+      "srcset": [
+        ["images/dist/step-1-08-640x360.jpg", 640]
+      ],
+      "fit": "cover",
+      "credit": "© SQUARE ENIX",
+      "source": "PS Store HK（官方截图）",
+      "sourceUrl": "https://www.playstation.com/zh-hans-hk/games/final-fantasy-resonance/",
+      "alt": "过场：铠甲军团立于王座大厅阶梯",
+      "orig": "images/external/ps/ps-05.jpg",
+      "origin": "external",
+      "site": "ps",
+      "page": "",
+      "imgUrl": "https://image.api.playstation.com/vulcan/ap/rnd/202604/0603/c7e7a91040406e0b7fbc3ffa63a08bb3c0d38f9f10c38526.jpg",
+      "title": "官方截图（简中）· 过场：铠甲军团立于王座大厅阶梯",
+      "license": "Square Enix 官方公开素材（PS Store 官方截图，3840×2160）；私人本地使用"
     },
     "step-1-09": {
       "src": "images/dist/step-1-09-960x540.jpg",
@@ -2010,6 +2236,46 @@
       "title": "第 2 章 步骤截图",
       "license": "game8.jp 攻略站截图；仅私人本地站使用（不进公网、不分发）"
     },
+    "step-2-08": {
+      "src": "images/dist/step-2-08-960x540.jpg",
+      "w": 960,
+      "h": 540,
+      "srcset": [
+        ["images/dist/step-2-08-640x360.jpg", 640]
+      ],
+      "fit": "cover",
+      "credit": "截图：游民星空（英文界面）",
+      "source": "游民星空（英文界面）",
+      "sourceUrl": "https://www.gamersky.com/handbook/202610/2234220.shtml",
+      "alt": "",
+      "orig": "images/external/gamersky/gk-p15-01-33.jpg",
+      "origin": "external",
+      "site": "gamersky",
+      "page": "https://www.gamersky.com/handbook/202610/2234220_15.shtml",
+      "imgUrl": "https://img1.gamersky.com/image2026/10/20261024_zyt_753_57/33.jpg",
+      "title": "游民星空全流程攻略 · 第 15 页「第二章 BOSS—炸弹之母」",
+      "license": "游民星空攻略站截图（《最终幻想共鸣》全流程图文攻略，英文界面）；仅私人本地站使用（不进公网、不分发）"
+    },
+    "step-2-09": {
+      "src": "images/dist/step-2-09-960x540.jpg",
+      "w": 960,
+      "h": 540,
+      "srcset": [
+        ["images/dist/step-2-09-640x360.jpg", 640]
+      ],
+      "fit": "cover",
+      "credit": "截图：游民星空（英文界面）",
+      "source": "游民星空（英文界面）",
+      "sourceUrl": "https://www.gamersky.com/handbook/202610/2234220.shtml",
+      "alt": "",
+      "orig": "images/external/gamersky/gk-p15-04-36.jpg",
+      "origin": "external",
+      "site": "gamersky",
+      "page": "https://www.gamersky.com/handbook/202610/2234220_15.shtml",
+      "imgUrl": "https://img1.gamersky.com/image2026/10/20261024_zyt_753_57/36.jpg",
+      "title": "游民星空全流程攻略 · 第 15 页「第二章 BOSS—炸弹之母」",
+      "license": "游民星空攻略站截图（《最终幻想共鸣》全流程图文攻略，英文界面）；仅私人本地站使用（不进公网、不分发）"
+    },
     "step-2-10": {
       "src": "images/dist/step-2-10-960x540.jpg",
       "w": 960,
@@ -2029,6 +2295,26 @@
       "imgUrl": "https://img.game8.jp/13118048/8d0cfad631015cbb05b368b39710aa40.webp/show",
       "title": "第 2 章 步骤截图（区域地图）",
       "license": "game8.jp 攻略站截图；仅私人本地站使用（不进公网、不分发）"
+    },
+    "step-2-11": {
+      "src": "images/dist/step-2-11-960x540.jpg",
+      "w": 960,
+      "h": 540,
+      "srcset": [
+        ["images/dist/step-2-11-640x360.jpg", 640]
+      ],
+      "fit": "cover",
+      "credit": "截图：游民星空（英文界面）",
+      "source": "游民星空（英文界面）",
+      "sourceUrl": "https://www.gamersky.com/handbook/202610/2234220.shtml",
+      "alt": "",
+      "orig": "images/external/gamersky/gk-p16-12-50.jpg",
+      "origin": "external",
+      "site": "gamersky",
+      "page": "https://www.gamersky.com/handbook/202610/2234220_16.shtml",
+      "imgUrl": "https://img1.gamersky.com/image2026/10/20261024_zyt_753_57/50.jpg",
+      "title": "游民星空全流程攻略 · 第 16 页「第二章 莫布里兹飞空艇工厂」",
+      "license": "游民星空攻略站截图（《最终幻想共鸣》全流程图文攻略，英文界面）；仅私人本地站使用（不进公网、不分发）"
     },
     "step-2-12": {
       "src": "images/dist/step-2-12-960x540.jpg",
@@ -2090,6 +2376,126 @@
       "title": "第 2 章 步骤截图",
       "license": "game8.jp 攻略站截图；仅私人本地站使用（不进公网、不分发）"
     },
+    "step-2-15": {
+      "src": "images/dist/step-2-15-960x540.jpg",
+      "w": 960,
+      "h": 540,
+      "srcset": [
+        ["images/dist/step-2-15-640x360.jpg", 640]
+      ],
+      "fit": "cover",
+      "credit": "截图：游民星空（英文界面）",
+      "source": "游民星空（英文界面）",
+      "sourceUrl": "https://www.gamersky.com/handbook/202610/2234220.shtml",
+      "alt": "",
+      "orig": "images/external/gamersky/gk-p21-02-86.jpg",
+      "origin": "external",
+      "site": "gamersky",
+      "page": "https://www.gamersky.com/handbook/202610/2234220_21.shtml",
+      "imgUrl": "https://img1.gamersky.com/image2026/10/20261024_zyt_753_57/86.jpg",
+      "title": "游民星空全流程攻略 · 第 21 页「第二章 迪尔马基亚（2）」",
+      "license": "游民星空攻略站截图（《最终幻想共鸣》全流程图文攻略，英文界面）；仅私人本地站使用（不进公网、不分发）"
+    },
+    "step-2-16": {
+      "src": "images/dist/step-2-16-960x540.jpg",
+      "w": 960,
+      "h": 540,
+      "srcset": [
+        ["images/dist/step-2-16-640x360.jpg", 640]
+      ],
+      "fit": "cover",
+      "credit": "© SQUARE ENIX",
+      "source": "PS Store HK（官方截图）",
+      "sourceUrl": "https://www.playstation.com/zh-hans-hk/games/final-fantasy-resonance/",
+      "alt": "世界地图：红色飞空艇飞越群岛",
+      "orig": "images/external/ps/ps-03.jpg",
+      "origin": "external",
+      "site": "ps",
+      "page": "",
+      "imgUrl": "https://image.api.playstation.com/vulcan/ap/rnd/202604/0603/3a568fad4ed4c1a59c4833a07d9645766e6099182efd764c.jpg",
+      "title": "官方截图（简中）· 世界地图：红色飞空艇飞越群岛",
+      "license": "Square Enix 官方公开素材（PS Store 官方截图，3840×2160）；私人本地使用"
+    },
+    "step-3-01": {
+      "src": "images/dist/step-3-01-960x540.jpg",
+      "w": 960,
+      "h": 540,
+      "srcset": [
+        ["images/dist/step-3-01-640x360.jpg", 640]
+      ],
+      "fit": "cover",
+      "credit": "© SQUARE ENIX",
+      "source": "PS Store HK（官方截图）",
+      "sourceUrl": "https://www.playstation.com/zh-hans-hk/games/final-fantasy-resonance/",
+      "alt": "城镇探索画面：雾中广场、蓝色水晶、莫古利",
+      "orig": "images/external/ps/ps-02.jpg",
+      "origin": "external",
+      "site": "ps",
+      "page": "",
+      "imgUrl": "https://image.api.playstation.com/vulcan/ap/rnd/202604/0603/88652a11ae601f747f7e6f7251ac4afc42bfdeeb8dbf21ed.jpg",
+      "title": "官方截图（简中）· 城镇探索：雾中广场、蓝色水晶、莫古利",
+      "license": "Square Enix 官方公开素材（PS Store 官方截图，3840×2160）；私人本地使用"
+    },
+    "step-3-02": {
+      "src": "images/dist/step-3-02-960x540.jpg",
+      "w": 960,
+      "h": 540,
+      "srcset": [
+        ["images/dist/step-3-02-640x360.jpg", 640]
+      ],
+      "fit": "cover",
+      "credit": "© SQUARE ENIX",
+      "source": "PS Store HK（官方截图）",
+      "sourceUrl": "https://www.playstation.com/zh-hans-hk/games/final-fantasy-resonance/",
+      "alt": "城镇探索画面：雾中广场、蓝色水晶、莫古利",
+      "orig": "images/external/ps/ps-02.jpg",
+      "origin": "external",
+      "site": "ps",
+      "page": "",
+      "imgUrl": "https://image.api.playstation.com/vulcan/ap/rnd/202604/0603/88652a11ae601f747f7e6f7251ac4afc42bfdeeb8dbf21ed.jpg",
+      "title": "官方截图（简中）· 城镇探索：雾中广场、蓝色水晶、莫古利",
+      "license": "Square Enix 官方公开素材（PS Store 官方截图，3840×2160）；私人本地使用"
+    },
+    "step-3-03": {
+      "src": "images/dist/step-3-03-960x540.jpg",
+      "w": 960,
+      "h": 540,
+      "srcset": [
+        ["images/dist/step-3-03-640x360.jpg", 640]
+      ],
+      "fit": "cover",
+      "credit": "© SQUARE ENIX",
+      "source": "PS Store HK（官方截图）",
+      "sourceUrl": "https://www.playstation.com/zh-hans-hk/games/final-fantasy-resonance/",
+      "alt": "城镇探索画面：雾中广场、蓝色水晶、莫古利",
+      "orig": "images/external/ps/ps-02.jpg",
+      "origin": "external",
+      "site": "ps",
+      "page": "",
+      "imgUrl": "https://image.api.playstation.com/vulcan/ap/rnd/202604/0603/88652a11ae601f747f7e6f7251ac4afc42bfdeeb8dbf21ed.jpg",
+      "title": "官方截图（简中）· 城镇探索：雾中广场、蓝色水晶、莫古利",
+      "license": "Square Enix 官方公开素材（PS Store 官方截图，3840×2160）；私人本地使用"
+    },
+    "step-3-04": {
+      "src": "images/dist/step-3-04-960x540.jpg",
+      "w": 960,
+      "h": 540,
+      "srcset": [
+        ["images/dist/step-3-04-640x360.jpg", 640]
+      ],
+      "fit": "cover",
+      "credit": "截图：游民星空（英文界面）",
+      "source": "游民星空（英文界面）",
+      "sourceUrl": "https://www.gamersky.com/handbook/202610/2234220.shtml",
+      "alt": "",
+      "orig": "images/external/gamersky/gk-p22-16-16.jpg",
+      "origin": "external",
+      "site": "gamersky",
+      "page": "https://www.gamersky.com/handbook/202610/2234220_22.shtml",
+      "imgUrl": "https://img1.gamersky.com/image2026/10/20261031_zyt_753_2/16.jpg",
+      "title": "游民星空全流程攻略 · 第 22 页「第三章 水都的守护者」",
+      "license": "游民星空攻略站截图（《最终幻想共鸣》全流程图文攻略，英文界面）；仅私人本地站使用（不进公网、不分发）"
+    },
     "step-3-05": {
       "src": "images/dist/step-3-05-960x540.jpg",
       "w": 960,
@@ -2130,6 +2536,146 @@
       "title": "第 3 章 步骤截图",
       "license": "game8.jp 攻略站截图；仅私人本地站使用（不进公网、不分发）"
     },
+    "step-3-07": {
+      "src": "images/dist/step-3-07-960x540.jpg",
+      "w": 960,
+      "h": 540,
+      "srcset": [
+        ["images/dist/step-3-07-640x360.jpg", 640]
+      ],
+      "fit": "cover",
+      "credit": "截图：游民星空（英文界面）",
+      "source": "游民星空（英文界面）",
+      "sourceUrl": "https://www.gamersky.com/handbook/202610/2234220.shtml",
+      "alt": "",
+      "orig": "images/external/gamersky/gk-p24-04-36.jpg",
+      "origin": "external",
+      "site": "gamersky",
+      "page": "https://www.gamersky.com/handbook/202610/2234220_24.shtml",
+      "imgUrl": "https://img1.gamersky.com/image2026/10/20261031_zyt_753_2/36.jpg",
+      "title": "游民星空全流程攻略 · 第 24 页「第三章 BOSS—海浪罗普罗斯」",
+      "license": "游民星空攻略站截图（《最终幻想共鸣》全流程图文攻略，英文界面）；仅私人本地站使用（不进公网、不分发）"
+    },
+    "step-3-08": {
+      "src": "images/dist/step-3-08-960x540.jpg",
+      "w": 960,
+      "h": 540,
+      "srcset": [
+        ["images/dist/step-3-08-640x360.jpg", 640]
+      ],
+      "fit": "cover",
+      "credit": "截图：游民星空（英文界面）",
+      "source": "游民星空（英文界面）",
+      "sourceUrl": "https://www.gamersky.com/handbook/202610/2234220.shtml",
+      "alt": "",
+      "orig": "images/external/gamersky/gk-p25-02-38.jpg",
+      "origin": "external",
+      "site": "gamersky",
+      "page": "https://www.gamersky.com/handbook/202610/2234220_25.shtml",
+      "imgUrl": "https://img1.gamersky.com/image2026/10/20261031_zyt_753_2/38.jpg",
+      "title": "游民星空全流程攻略 · 第 25 页「第三章 奥尔德里昂（1）」",
+      "license": "游民星空攻略站截图（《最终幻想共鸣》全流程图文攻略，英文界面）；仅私人本地站使用（不进公网、不分发）"
+    },
+    "step-3-09": {
+      "src": "images/dist/step-3-09-960x540.jpg",
+      "w": 960,
+      "h": 540,
+      "srcset": [
+        ["images/dist/step-3-09-640x360.jpg", 640]
+      ],
+      "fit": "cover",
+      "credit": "截图：游民星空（英文界面）",
+      "source": "游民星空（英文界面）",
+      "sourceUrl": "https://www.gamersky.com/handbook/202610/2234220.shtml",
+      "alt": "",
+      "orig": "images/external/gamersky/gk-p25-08-44.jpg",
+      "origin": "external",
+      "site": "gamersky",
+      "page": "https://www.gamersky.com/handbook/202610/2234220_25.shtml",
+      "imgUrl": "https://img1.gamersky.com/image2026/10/20261031_zyt_753_2/44.jpg",
+      "title": "游民星空全流程攻略 · 第 25 页「第三章 奥尔德里昂（1）」",
+      "license": "游民星空攻略站截图（《最终幻想共鸣》全流程图文攻略，英文界面）；仅私人本地站使用（不进公网、不分发）"
+    },
+    "step-3-10": {
+      "src": "images/dist/step-3-10-960x540.jpg",
+      "w": 960,
+      "h": 540,
+      "srcset": [
+        ["images/dist/step-3-10-640x360.jpg", 640]
+      ],
+      "fit": "cover",
+      "credit": "截图：游民星空（英文界面）",
+      "source": "游民星空（英文界面）",
+      "sourceUrl": "https://www.gamersky.com/handbook/202610/2234220.shtml",
+      "alt": "",
+      "orig": "images/external/gamersky/gk-p25-09-45.jpg",
+      "origin": "external",
+      "site": "gamersky",
+      "page": "https://www.gamersky.com/handbook/202610/2234220_25.shtml",
+      "imgUrl": "https://img1.gamersky.com/image2026/10/20261031_zyt_753_2/45.jpg",
+      "title": "游民星空全流程攻略 · 第 25 页「第三章 奥尔德里昂（1）」",
+      "license": "游民星空攻略站截图（《最终幻想共鸣》全流程图文攻略，英文界面）；仅私人本地站使用（不进公网、不分发）"
+    },
+    "step-3-11": {
+      "src": "images/dist/step-3-11-960x540.jpg",
+      "w": 960,
+      "h": 540,
+      "srcset": [
+        ["images/dist/step-3-11-640x360.jpg", 640]
+      ],
+      "fit": "cover",
+      "credit": "截图：游民星空（英文界面）",
+      "source": "游民星空（英文界面）",
+      "sourceUrl": "https://www.gamersky.com/handbook/202610/2234220.shtml",
+      "alt": "",
+      "orig": "images/external/gamersky/gk-p25-10-46.jpg",
+      "origin": "external",
+      "site": "gamersky",
+      "page": "https://www.gamersky.com/handbook/202610/2234220_25.shtml",
+      "imgUrl": "https://img1.gamersky.com/image2026/10/20261031_zyt_753_2/46.jpg",
+      "title": "游民星空全流程攻略 · 第 25 页「第三章 奥尔德里昂（1）」",
+      "license": "游民星空攻略站截图（《最终幻想共鸣》全流程图文攻略，英文界面）；仅私人本地站使用（不进公网、不分发）"
+    },
+    "step-3-12": {
+      "src": "images/dist/step-3-12-960x540.jpg",
+      "w": 960,
+      "h": 540,
+      "srcset": [
+        ["images/dist/step-3-12-640x360.jpg", 640]
+      ],
+      "fit": "cover",
+      "credit": "截图：游民星空（英文界面）",
+      "source": "游民星空（英文界面）",
+      "sourceUrl": "https://www.gamersky.com/handbook/202610/2234220.shtml",
+      "alt": "",
+      "orig": "images/external/gamersky/gk-p25-16-52.jpg",
+      "origin": "external",
+      "site": "gamersky",
+      "page": "https://www.gamersky.com/handbook/202610/2234220_25.shtml",
+      "imgUrl": "https://img1.gamersky.com/image2026/10/20261031_zyt_753_2/52.jpg",
+      "title": "游民星空全流程攻略 · 第 25 页「第三章 奥尔德里昂（1）」",
+      "license": "游民星空攻略站截图（《最终幻想共鸣》全流程图文攻略，英文界面）；仅私人本地站使用（不进公网、不分发）"
+    },
+    "step-3-13": {
+      "src": "images/dist/step-3-13-960x540.jpg",
+      "w": 960,
+      "h": 540,
+      "srcset": [
+        ["images/dist/step-3-13-640x360.jpg", 640]
+      ],
+      "fit": "cover",
+      "credit": "截图：游民星空（英文界面）",
+      "source": "游民星空（英文界面）",
+      "sourceUrl": "https://www.gamersky.com/handbook/202610/2234220.shtml",
+      "alt": "",
+      "orig": "images/external/gamersky/gk-p25-03-39.jpg",
+      "origin": "external",
+      "site": "gamersky",
+      "page": "https://www.gamersky.com/handbook/202610/2234220_25.shtml",
+      "imgUrl": "https://img1.gamersky.com/image2026/10/20261031_zyt_753_2/39.jpg",
+      "title": "游民星空全流程攻略 · 第 25 页「第三章 奥尔德里昂（1）」",
+      "license": "游民星空攻略站截图（《最终幻想共鸣》全流程图文攻略，英文界面）；仅私人本地站使用（不进公网、不分发）"
+    },
     "step-3-14": {
       "src": "images/dist/step-3-14-960x540.jpg",
       "w": 960,
@@ -2169,6 +2715,26 @@
       "imgUrl": "https://img.game8.jp/13123208/127574f27463bd60bc823c31b856d678.webp/show",
       "title": "第 3 章 步骤截图",
       "license": "game8.jp 攻略站截图；仅私人本地站使用（不进公网、不分发）"
+    },
+    "step-3-16": {
+      "src": "images/dist/step-3-16-960x540.jpg",
+      "w": 960,
+      "h": 540,
+      "srcset": [
+        ["images/dist/step-3-16-640x360.jpg", 640]
+      ],
+      "fit": "cover",
+      "credit": "截图：游民星空（英文界面）",
+      "source": "游民星空（英文界面）",
+      "sourceUrl": "https://www.gamersky.com/handbook/202610/2234220.shtml",
+      "alt": "",
+      "orig": "images/external/gamersky/gk-p28-07-68.jpg",
+      "origin": "external",
+      "site": "gamersky",
+      "page": "https://www.gamersky.com/handbook/202610/2234220_28.shtml",
+      "imgUrl": "https://img1.gamersky.com/image2026/10/20261031_zyt_753_2/68.jpg",
+      "title": "游民星空全流程攻略 · 第 28 页「第三章 BOSS—利维亚桑」",
+      "license": "游民星空攻略站截图（《最终幻想共鸣》全流程图文攻略，英文界面）；仅私人本地站使用（不进公网、不分发）"
     },
     "step-3-18": {
       "src": "images/dist/step-3-18-960x540.jpg",
@@ -2270,6 +2836,66 @@
       "title": "第 3 章 步骤截图（区域地图）",
       "license": "game8.jp 攻略站截图；仅私人本地站使用（不进公网、不分发）"
     },
+    "step-3-23": {
+      "src": "images/dist/step-3-23-960x540.jpg",
+      "w": 960,
+      "h": 540,
+      "srcset": [
+        ["images/dist/step-3-23-640x360.jpg", 640]
+      ],
+      "fit": "cover",
+      "credit": "截图：游民星空（英文界面）",
+      "source": "游民星空（英文界面）",
+      "sourceUrl": "https://www.gamersky.com/handbook/202610/2234220.shtml",
+      "alt": "",
+      "orig": "images/external/gamersky/gk-p33-01-133.jpg",
+      "origin": "external",
+      "site": "gamersky",
+      "page": "https://www.gamersky.com/handbook/202610/2234220_33.shtml",
+      "imgUrl": "https://img1.gamersky.com/image2026/10/20261031_zyt_753_2/133.jpg",
+      "title": "游民星空全流程攻略 · 第 33 页「第三章 奥尔德里昂（2）」",
+      "license": "游民星空攻略站截图（《最终幻想共鸣》全流程图文攻略，英文界面）；仅私人本地站使用（不进公网、不分发）"
+    },
+    "step-3-24": {
+      "src": "images/dist/step-3-24-960x540.jpg",
+      "w": 960,
+      "h": 540,
+      "srcset": [
+        ["images/dist/step-3-24-640x360.jpg", 640]
+      ],
+      "fit": "cover",
+      "credit": "截图：游民星空（英文界面）",
+      "source": "游民星空（英文界面）",
+      "sourceUrl": "https://www.gamersky.com/handbook/202610/2234220.shtml",
+      "alt": "",
+      "orig": "images/external/gamersky/gk-p33-02-134.jpg",
+      "origin": "external",
+      "site": "gamersky",
+      "page": "https://www.gamersky.com/handbook/202610/2234220_33.shtml",
+      "imgUrl": "https://img1.gamersky.com/image2026/10/20261031_zyt_753_2/134.jpg",
+      "title": "游民星空全流程攻略 · 第 33 页「第三章 奥尔德里昂（2）」",
+      "license": "游民星空攻略站截图（《最终幻想共鸣》全流程图文攻略，英文界面）；仅私人本地站使用（不进公网、不分发）"
+    },
+    "step-3-25": {
+      "src": "images/dist/step-3-25-960x540.jpg",
+      "w": 960,
+      "h": 540,
+      "srcset": [
+        ["images/dist/step-3-25-640x360.jpg", 640]
+      ],
+      "fit": "cover",
+      "credit": "截图：游民星空（英文界面）",
+      "source": "游民星空（英文界面）",
+      "sourceUrl": "https://www.gamersky.com/handbook/202610/2234220.shtml",
+      "alt": "",
+      "orig": "images/external/gamersky/gk-p33-06-138.jpg",
+      "origin": "external",
+      "site": "gamersky",
+      "page": "https://www.gamersky.com/handbook/202610/2234220_33.shtml",
+      "imgUrl": "https://img1.gamersky.com/image2026/10/20261031_zyt_753_2/138.jpg",
+      "title": "游民星空全流程攻略 · 第 33 页「第三章 奥尔德里昂（2）」",
+      "license": "游民星空攻略站截图（《最终幻想共鸣》全流程图文攻略，英文界面）；仅私人本地站使用（不进公网、不分发）"
+    },
     "step-4-01": {
       "src": "images/dist/step-4-01-960x540.jpg",
       "w": 960,
@@ -2309,6 +2935,86 @@
       "imgUrl": "https://img.game8.jp/13119151/a33dbdb96d98aeceea074190e107d139.webp/show",
       "title": "第 4 章 步骤截图",
       "license": "game8.jp 攻略站截图；仅私人本地站使用（不进公网、不分发）"
+    },
+    "step-4-03": {
+      "src": "images/dist/step-4-03-960x540.jpg",
+      "w": 960,
+      "h": 540,
+      "srcset": [
+        ["images/dist/step-4-03-640x360.jpg", 640]
+      ],
+      "fit": "cover",
+      "credit": "截图：游民星空（英文界面）",
+      "source": "游民星空（英文界面）",
+      "sourceUrl": "https://www.gamersky.com/handbook/202610/2234220.shtml",
+      "alt": "",
+      "orig": "images/external/gamersky/gk-p34-07-7.jpg",
+      "origin": "external",
+      "site": "gamersky",
+      "page": "https://www.gamersky.com/handbook/202610/2234220_34.shtml",
+      "imgUrl": "https://img1.gamersky.com/image2026/10/20261031_zyt_753_3/7.jpg",
+      "title": "游民星空全流程攻略 · 第 34 页「第四章 向这面旗帜起誓」",
+      "license": "游民星空攻略站截图（《最终幻想共鸣》全流程图文攻略，英文界面）；仅私人本地站使用（不进公网、不分发）"
+    },
+    "step-4-04": {
+      "src": "images/dist/step-4-04-960x540.jpg",
+      "w": 960,
+      "h": 540,
+      "srcset": [
+        ["images/dist/step-4-04-640x360.jpg", 640]
+      ],
+      "fit": "cover",
+      "credit": "截图：游民星空（英文界面）",
+      "source": "游民星空（英文界面）",
+      "sourceUrl": "https://www.gamersky.com/handbook/202610/2234220.shtml",
+      "alt": "",
+      "orig": "images/external/gamersky/gk-p34-08-8.jpg",
+      "origin": "external",
+      "site": "gamersky",
+      "page": "https://www.gamersky.com/handbook/202610/2234220_34.shtml",
+      "imgUrl": "https://img1.gamersky.com/image2026/10/20261031_zyt_753_3/8.jpg",
+      "title": "游民星空全流程攻略 · 第 34 页「第四章 向这面旗帜起誓」",
+      "license": "游民星空攻略站截图（《最终幻想共鸣》全流程图文攻略，英文界面）；仅私人本地站使用（不进公网、不分发）"
+    },
+    "step-4-05": {
+      "src": "images/dist/step-4-05-960x540.jpg",
+      "w": 960,
+      "h": 540,
+      "srcset": [
+        ["images/dist/step-4-05-640x360.jpg", 640]
+      ],
+      "fit": "cover",
+      "credit": "截图：游民星空（英文界面）",
+      "source": "游民星空（英文界面）",
+      "sourceUrl": "https://www.gamersky.com/handbook/202610/2234220.shtml",
+      "alt": "",
+      "orig": "images/external/gamersky/gk-p34-09-9.jpg",
+      "origin": "external",
+      "site": "gamersky",
+      "page": "https://www.gamersky.com/handbook/202610/2234220_34.shtml",
+      "imgUrl": "https://img1.gamersky.com/image2026/10/20261031_zyt_753_3/9.jpg",
+      "title": "游民星空全流程攻略 · 第 34 页「第四章 向这面旗帜起誓」",
+      "license": "游民星空攻略站截图（《最终幻想共鸣》全流程图文攻略，英文界面）；仅私人本地站使用（不进公网、不分发）"
+    },
+    "step-4-06": {
+      "src": "images/dist/step-4-06-960x540.jpg",
+      "w": 960,
+      "h": 540,
+      "srcset": [
+        ["images/dist/step-4-06-640x360.jpg", 640]
+      ],
+      "fit": "cover",
+      "credit": "截图：游民星空（英文界面）",
+      "source": "游民星空（英文界面）",
+      "sourceUrl": "https://www.gamersky.com/handbook/202610/2234220.shtml",
+      "alt": "",
+      "orig": "images/external/gamersky/gk-p34-10-10.jpg",
+      "origin": "external",
+      "site": "gamersky",
+      "page": "https://www.gamersky.com/handbook/202610/2234220_34.shtml",
+      "imgUrl": "https://img1.gamersky.com/image2026/10/20261031_zyt_753_3/10.jpg",
+      "title": "游民星空全流程攻略 · 第 34 页「第四章 向这面旗帜起誓」",
+      "license": "游民星空攻略站截图（《最终幻想共鸣》全流程图文攻略，英文界面）；仅私人本地站使用（不进公网、不分发）"
     },
     "step-4-07": {
       "src": "images/dist/step-4-07-960x540.jpg",
@@ -2690,6 +3396,66 @@
       "title": "第 4 章 步骤截图",
       "license": "game8.jp 攻略站截图；仅私人本地站使用（不进公网、不分发）"
     },
+    "step-4-26": {
+      "src": "images/dist/step-4-26-960x540.jpg",
+      "w": 960,
+      "h": 540,
+      "srcset": [
+        ["images/dist/step-4-26-640x360.jpg", 640]
+      ],
+      "fit": "cover",
+      "credit": "截图：游民星空（英文界面）",
+      "source": "游民星空（英文界面）",
+      "sourceUrl": "https://www.gamersky.com/handbook/202610/2234220.shtml",
+      "alt": "",
+      "orig": "images/external/gamersky/gk-p41-05-119.jpg",
+      "origin": "external",
+      "site": "gamersky",
+      "page": "https://www.gamersky.com/handbook/202610/2234220_41.shtml",
+      "imgUrl": "https://img1.gamersky.com/image2026/10/20261031_zyt_753_3/119.jpg",
+      "title": "游民星空全流程攻略 · 第 41 页「第四章 BOSS—拉扎罗夫博士」",
+      "license": "游民星空攻略站截图（《最终幻想共鸣》全流程图文攻略，英文界面）；仅私人本地站使用（不进公网、不分发）"
+    },
+    "step-5-01": {
+      "src": "images/dist/step-5-01-960x540.jpg",
+      "w": 960,
+      "h": 540,
+      "srcset": [
+        ["images/dist/step-5-01-640x360.jpg", 640]
+      ],
+      "fit": "cover",
+      "credit": "截图：游民星空（英文界面）",
+      "source": "游民星空（英文界面）",
+      "sourceUrl": "https://www.gamersky.com/handbook/202610/2234220.shtml",
+      "alt": "",
+      "orig": "images/external/gamersky/gk-p42-08-8.jpg",
+      "origin": "external",
+      "site": "gamersky",
+      "page": "https://www.gamersky.com/handbook/202610/2234220_42.shtml",
+      "imgUrl": "https://img1.gamersky.com/image2026/10/20261031_zyt_753_5/8.jpg",
+      "title": "游民星空全流程攻略 · 第 42 页「第五章 时间留下的伤痕」",
+      "license": "游民星空攻略站截图（《最终幻想共鸣》全流程图文攻略，英文界面）；仅私人本地站使用（不进公网、不分发）"
+    },
+    "step-5-02": {
+      "src": "images/dist/step-5-02-960x540.jpg",
+      "w": 960,
+      "h": 540,
+      "srcset": [
+        ["images/dist/step-5-02-640x360.jpg", 640]
+      ],
+      "fit": "cover",
+      "credit": "截图：游民星空（英文界面）",
+      "source": "游民星空（英文界面）",
+      "sourceUrl": "https://www.gamersky.com/handbook/202610/2234220.shtml",
+      "alt": "",
+      "orig": "images/external/gamersky/gk-p43-01-10.jpg",
+      "origin": "external",
+      "site": "gamersky",
+      "page": "https://www.gamersky.com/handbook/202610/2234220_43.shtml",
+      "imgUrl": "https://img1.gamersky.com/image2026/10/20261031_zyt_753_5/10.jpg",
+      "title": "游民星空全流程攻略 · 第 43 页「第五章 进入飞空艇内部」",
+      "license": "游民星空攻略站截图（《最终幻想共鸣》全流程图文攻略，英文界面）；仅私人本地站使用（不进公网、不分发）"
+    },
     "step-5-03": {
       "src": "images/dist/step-5-03-960x540.jpg",
       "w": 960,
@@ -2709,6 +3475,46 @@
       "imgUrl": "https://img.game8.jp/13129809/c316f722cfcffa4a45368e2529629aba.webp/show",
       "title": "第 5 章 步骤截图",
       "license": "game8.jp 攻略站截图；仅私人本地站使用（不进公网、不分发）"
+    },
+    "step-5-04": {
+      "src": "images/dist/step-5-04-960x540.jpg",
+      "w": 960,
+      "h": 540,
+      "srcset": [
+        ["images/dist/step-5-04-640x360.jpg", 640]
+      ],
+      "fit": "cover",
+      "credit": "截图：游民星空（英文界面）",
+      "source": "游民星空（英文界面）",
+      "sourceUrl": "https://www.gamersky.com/handbook/202610/2234220.shtml",
+      "alt": "",
+      "orig": "images/external/gamersky/gk-p44-08-25.jpg",
+      "origin": "external",
+      "site": "gamersky",
+      "page": "https://www.gamersky.com/handbook/202610/2234220_44.shtml",
+      "imgUrl": "https://img1.gamersky.com/image2026/10/20261031_zyt_753_5/25.jpg",
+      "title": "游民星空全流程攻略 · 第 44 页「第五章 密西迪亚」",
+      "license": "游民星空攻略站截图（《最终幻想共鸣》全流程图文攻略，英文界面）；仅私人本地站使用（不进公网、不分发）"
+    },
+    "step-5-05": {
+      "src": "images/dist/step-5-05-960x540.jpg",
+      "w": 960,
+      "h": 540,
+      "srcset": [
+        ["images/dist/step-5-05-640x360.jpg", 640]
+      ],
+      "fit": "cover",
+      "credit": "截图：游民星空（英文界面）",
+      "source": "游民星空（英文界面）",
+      "sourceUrl": "https://www.gamersky.com/handbook/202610/2234220.shtml",
+      "alt": "",
+      "orig": "images/external/gamersky/gk-p44-13-30.jpg",
+      "origin": "external",
+      "site": "gamersky",
+      "page": "https://www.gamersky.com/handbook/202610/2234220_44.shtml",
+      "imgUrl": "https://img1.gamersky.com/image2026/10/20261031_zyt_753_5/30.jpg",
+      "title": "游民星空全流程攻略 · 第 44 页「第五章 密西迪亚」",
+      "license": "游民星空攻略站截图（《最终幻想共鸣》全流程图文攻略，英文界面）；仅私人本地站使用（不进公网、不分发）"
     },
     "step-5-06": {
       "src": "images/dist/step-5-06-960x540.jpg",
@@ -2950,6 +3756,26 @@
       "title": "第 5 章 步骤截图",
       "license": "game8.jp 攻略站截图；仅私人本地站使用（不进公网、不分发）"
     },
+    "step-5-18": {
+      "src": "images/dist/step-5-18-960x540.jpg",
+      "w": 960,
+      "h": 540,
+      "srcset": [
+        ["images/dist/step-5-18-640x360.jpg", 640]
+      ],
+      "fit": "cover",
+      "credit": "截图：游民星空（英文界面）",
+      "source": "游民星空（英文界面）",
+      "sourceUrl": "https://www.gamersky.com/handbook/202610/2234220.shtml",
+      "alt": "",
+      "orig": "images/external/gamersky/gk-p47-10-73.jpg",
+      "origin": "external",
+      "site": "gamersky",
+      "page": "https://www.gamersky.com/handbook/202610/2234220_47.shtml",
+      "imgUrl": "https://img1.gamersky.com/image2026/10/20261031_zyt_753_5/73.jpg",
+      "title": "游民星空全流程攻略 · 第 47 页「第五章 魔道图书馆」",
+      "license": "游民星空攻略站截图（《最终幻想共鸣》全流程图文攻略，英文界面）；仅私人本地站使用（不进公网、不分发）"
+    },
     "step-5-19": {
       "src": "images/dist/step-5-19-960x540.jpg",
       "w": 960,
@@ -2990,6 +3816,26 @@
       "title": "第 5 章 步骤截图",
       "license": "game8.jp 攻略站截图；仅私人本地站使用（不进公网、不分发）"
     },
+    "step-5-21": {
+      "src": "images/dist/step-5-21-960x540.jpg",
+      "w": 960,
+      "h": 540,
+      "srcset": [
+        ["images/dist/step-5-21-640x360.jpg", 640]
+      ],
+      "fit": "cover",
+      "credit": "截图：游民星空（英文界面）",
+      "source": "游民星空（英文界面）",
+      "sourceUrl": "https://www.gamersky.com/handbook/202610/2234220.shtml",
+      "alt": "",
+      "orig": "images/external/gamersky/gk-p48-12-86.jpg",
+      "origin": "external",
+      "site": "gamersky",
+      "page": "https://www.gamersky.com/handbook/202610/2234220_48.shtml",
+      "imgUrl": "https://img1.gamersky.com/image2026/10/20261031_zyt_753_5/86.jpg",
+      "title": "游民星空全流程攻略 · 第 48 页「第五章 BOSS战—拜布洛斯」",
+      "license": "游民星空攻略站截图（《最终幻想共鸣》全流程图文攻略，英文界面）；仅私人本地站使用（不进公网、不分发）"
+    },
     "step-5-22": {
       "src": "images/dist/step-5-22-960x540.jpg",
       "w": 960,
@@ -3009,6 +3855,46 @@
       "imgUrl": "https://img.game8.jp/13127860/286f1ebd1b684a24d1ecfff39238e5d9.webp/show",
       "title": "第 5 章 步骤截图",
       "license": "game8.jp 攻略站截图；仅私人本地站使用（不进公网、不分发）"
+    },
+    "step-5-23": {
+      "src": "images/dist/step-5-23-960x540.jpg",
+      "w": 960,
+      "h": 540,
+      "srcset": [
+        ["images/dist/step-5-23-640x360.jpg", 640]
+      ],
+      "fit": "cover",
+      "credit": "截图：游民星空（英文界面）",
+      "source": "游民星空（英文界面）",
+      "sourceUrl": "https://www.gamersky.com/handbook/202610/2234220.shtml",
+      "alt": "",
+      "orig": "images/external/gamersky/gk-p48-14-88.jpg",
+      "origin": "external",
+      "site": "gamersky",
+      "page": "https://www.gamersky.com/handbook/202610/2234220_48.shtml",
+      "imgUrl": "https://img1.gamersky.com/image2026/10/20261031_zyt_753_5/88.jpg",
+      "title": "游民星空全流程攻略 · 第 48 页「第五章 BOSS战—拜布洛斯」",
+      "license": "游民星空攻略站截图（《最终幻想共鸣》全流程图文攻略，英文界面）；仅私人本地站使用（不进公网、不分发）"
+    },
+    "step-5-24": {
+      "src": "images/dist/step-5-24-960x540.jpg",
+      "w": 960,
+      "h": 540,
+      "srcset": [
+        ["images/dist/step-5-24-640x360.jpg", 640]
+      ],
+      "fit": "cover",
+      "credit": "截图：游民星空（英文界面）",
+      "source": "游民星空（英文界面）",
+      "sourceUrl": "https://www.gamersky.com/handbook/202610/2234220.shtml",
+      "alt": "",
+      "orig": "images/external/gamersky/gk-p48-15-89.jpg",
+      "origin": "external",
+      "site": "gamersky",
+      "page": "https://www.gamersky.com/handbook/202610/2234220_48.shtml",
+      "imgUrl": "https://img1.gamersky.com/image2026/10/20261031_zyt_753_5/89.jpg",
+      "title": "游民星空全流程攻略 · 第 48 页「第五章 BOSS战—拜布洛斯」",
+      "license": "游民星空攻略站截图（《最终幻想共鸣》全流程图文攻略，英文界面）；仅私人本地站使用（不进公网、不分发）"
     },
     "step-5-25": {
       "src": "images/dist/step-5-25-960x540.jpg",
@@ -3090,6 +3976,226 @@
       "title": "第 5 章 步骤截图",
       "license": "game8.jp 攻略站截图；仅私人本地站使用（不进公网、不分发）"
     },
+    "step-5-29": {
+      "src": "images/dist/step-5-29-960x540.jpg",
+      "w": 960,
+      "h": 540,
+      "srcset": [
+        ["images/dist/step-5-29-640x360.jpg", 640]
+      ],
+      "fit": "cover",
+      "credit": "截图：游民星空（英文界面）",
+      "source": "游民星空（英文界面）",
+      "sourceUrl": "https://www.gamersky.com/handbook/202610/2234220.shtml",
+      "alt": "",
+      "orig": "images/external/gamersky/gk-p49-05-96.jpg",
+      "origin": "external",
+      "site": "gamersky",
+      "page": "https://www.gamersky.com/handbook/202610/2234220_49.shtml",
+      "imgUrl": "https://img1.gamersky.com/image2026/10/20261031_zyt_753_5/96.jpg",
+      "title": "游民星空全流程攻略 · 第 49 页「第五章 密西迪亚塔」",
+      "license": "游民星空攻略站截图（《最终幻想共鸣》全流程图文攻略，英文界面）；仅私人本地站使用（不进公网、不分发）"
+    },
+    "step-5-30": {
+      "src": "images/dist/step-5-30-960x540.jpg",
+      "w": 960,
+      "h": 540,
+      "srcset": [
+        ["images/dist/step-5-30-640x360.jpg", 640]
+      ],
+      "fit": "cover",
+      "credit": "截图：游民星空（英文界面）",
+      "source": "游民星空（英文界面）",
+      "sourceUrl": "https://www.gamersky.com/handbook/202610/2234220.shtml",
+      "alt": "",
+      "orig": "images/external/gamersky/gk-p50-03-100.jpg",
+      "origin": "external",
+      "site": "gamersky",
+      "page": "https://www.gamersky.com/handbook/202610/2234220_50.shtml",
+      "imgUrl": "https://img1.gamersky.com/image2026/10/20261031_zyt_753_5/100.jpg",
+      "title": "游民星空全流程攻略 · 第 50 页「第五章 BOSS战—魔界花」",
+      "license": "游民星空攻略站截图（《最终幻想共鸣》全流程图文攻略，英文界面）；仅私人本地站使用（不进公网、不分发）"
+    },
+    "step-5-31": {
+      "src": "images/dist/step-5-31-960x540.jpg",
+      "w": 960,
+      "h": 540,
+      "srcset": [
+        ["images/dist/step-5-31-640x360.jpg", 640]
+      ],
+      "fit": "cover",
+      "credit": "截图：游民星空（英文界面）",
+      "source": "游民星空（英文界面）",
+      "sourceUrl": "https://www.gamersky.com/handbook/202610/2234220.shtml",
+      "alt": "",
+      "orig": "images/external/gamersky/gk-p50-06-103.jpg",
+      "origin": "external",
+      "site": "gamersky",
+      "page": "https://www.gamersky.com/handbook/202610/2234220_50.shtml",
+      "imgUrl": "https://img1.gamersky.com/image2026/10/20261031_zyt_753_5/103.jpg",
+      "title": "游民星空全流程攻略 · 第 50 页「第五章 BOSS战—魔界花」",
+      "license": "游民星空攻略站截图（《最终幻想共鸣》全流程图文攻略，英文界面）；仅私人本地站使用（不进公网、不分发）"
+    },
+    "step-5-32": {
+      "src": "images/dist/step-5-32-960x540.jpg",
+      "w": 960,
+      "h": 540,
+      "srcset": [
+        ["images/dist/step-5-32-640x360.jpg", 640]
+      ],
+      "fit": "cover",
+      "credit": "截图：游民星空（英文界面）",
+      "source": "游民星空（英文界面）",
+      "sourceUrl": "https://www.gamersky.com/handbook/202610/2234220.shtml",
+      "alt": "",
+      "orig": "images/external/gamersky/gk-p50-08-105.jpg",
+      "origin": "external",
+      "site": "gamersky",
+      "page": "https://www.gamersky.com/handbook/202610/2234220_50.shtml",
+      "imgUrl": "https://img1.gamersky.com/image2026/10/20261031_zyt_753_5/105.jpg",
+      "title": "游民星空全流程攻略 · 第 50 页「第五章 BOSS战—魔界花」",
+      "license": "游民星空攻略站截图（《最终幻想共鸣》全流程图文攻略，英文界面）；仅私人本地站使用（不进公网、不分发）"
+    },
+    "step-5-33": {
+      "src": "images/dist/step-5-33-960x540.jpg",
+      "w": 960,
+      "h": 540,
+      "srcset": [
+        ["images/dist/step-5-33-640x360.jpg", 640]
+      ],
+      "fit": "cover",
+      "credit": "截图：游民星空（英文界面）",
+      "source": "游民星空（英文界面）",
+      "sourceUrl": "https://www.gamersky.com/handbook/202610/2234220.shtml",
+      "alt": "",
+      "orig": "images/external/gamersky/gk-p50-08-105.jpg",
+      "origin": "external",
+      "site": "gamersky",
+      "page": "https://www.gamersky.com/handbook/202610/2234220_50.shtml",
+      "imgUrl": "https://img1.gamersky.com/image2026/10/20261031_zyt_753_5/105.jpg",
+      "title": "游民星空全流程攻略 · 第 50 页「第五章 BOSS战—魔界花」",
+      "license": "游民星空攻略站截图（《最终幻想共鸣》全流程图文攻略，英文界面）；仅私人本地站使用（不进公网、不分发）"
+    },
+    "step-5-34": {
+      "src": "images/dist/step-5-34-960x540.jpg",
+      "w": 960,
+      "h": 540,
+      "srcset": [
+        ["images/dist/step-5-34-640x360.jpg", 640]
+      ],
+      "fit": "cover",
+      "credit": "截图：游民星空（英文界面）",
+      "source": "游民星空（英文界面）",
+      "sourceUrl": "https://www.gamersky.com/handbook/202610/2234220.shtml",
+      "alt": "",
+      "orig": "images/external/gamersky/gk-p50-08-105.jpg",
+      "origin": "external",
+      "site": "gamersky",
+      "page": "https://www.gamersky.com/handbook/202610/2234220_50.shtml",
+      "imgUrl": "https://img1.gamersky.com/image2026/10/20261031_zyt_753_5/105.jpg",
+      "title": "游民星空全流程攻略 · 第 50 页「第五章 BOSS战—魔界花」",
+      "license": "游民星空攻略站截图（《最终幻想共鸣》全流程图文攻略，英文界面）；仅私人本地站使用（不进公网、不分发）"
+    },
+    "step-5-35": {
+      "src": "images/dist/step-5-35-960x540.jpg",
+      "w": 960,
+      "h": 540,
+      "srcset": [
+        ["images/dist/step-5-35-640x360.jpg", 640]
+      ],
+      "fit": "cover",
+      "credit": "截图：游民星空（英文界面）",
+      "source": "游民星空（英文界面）",
+      "sourceUrl": "https://www.gamersky.com/handbook/202610/2234220.shtml",
+      "alt": "",
+      "orig": "images/external/gamersky/gk-p50-08-105.jpg",
+      "origin": "external",
+      "site": "gamersky",
+      "page": "https://www.gamersky.com/handbook/202610/2234220_50.shtml",
+      "imgUrl": "https://img1.gamersky.com/image2026/10/20261031_zyt_753_5/105.jpg",
+      "title": "游民星空全流程攻略 · 第 50 页「第五章 BOSS战—魔界花」",
+      "license": "游民星空攻略站截图（《最终幻想共鸣》全流程图文攻略，英文界面）；仅私人本地站使用（不进公网、不分发）"
+    },
+    "step-5-36": {
+      "src": "images/dist/step-5-36-960x540.jpg",
+      "w": 960,
+      "h": 540,
+      "srcset": [
+        ["images/dist/step-5-36-640x360.jpg", 640]
+      ],
+      "fit": "cover",
+      "credit": "截图：游民星空（英文界面）",
+      "source": "游民星空（英文界面）",
+      "sourceUrl": "https://www.gamersky.com/handbook/202610/2234220.shtml",
+      "alt": "",
+      "orig": "images/external/gamersky/gk-p50-08-105.jpg",
+      "origin": "external",
+      "site": "gamersky",
+      "page": "https://www.gamersky.com/handbook/202610/2234220_50.shtml",
+      "imgUrl": "https://img1.gamersky.com/image2026/10/20261031_zyt_753_5/105.jpg",
+      "title": "游民星空全流程攻略 · 第 50 页「第五章 BOSS战—魔界花」",
+      "license": "游民星空攻略站截图（《最终幻想共鸣》全流程图文攻略，英文界面）；仅私人本地站使用（不进公网、不分发）"
+    },
+    "step-5-37": {
+      "src": "images/dist/step-5-37-960x540.jpg",
+      "w": 960,
+      "h": 540,
+      "srcset": [
+        ["images/dist/step-5-37-640x360.jpg", 640]
+      ],
+      "fit": "cover",
+      "credit": "截图：游民星空（英文界面）",
+      "source": "游民星空（英文界面）",
+      "sourceUrl": "https://www.gamersky.com/handbook/202610/2234220.shtml",
+      "alt": "",
+      "orig": "images/external/gamersky/gk-p50-08-105.jpg",
+      "origin": "external",
+      "site": "gamersky",
+      "page": "https://www.gamersky.com/handbook/202610/2234220_50.shtml",
+      "imgUrl": "https://img1.gamersky.com/image2026/10/20261031_zyt_753_5/105.jpg",
+      "title": "游民星空全流程攻略 · 第 50 页「第五章 BOSS战—魔界花」",
+      "license": "游民星空攻略站截图（《最终幻想共鸣》全流程图文攻略，英文界面）；仅私人本地站使用（不进公网、不分发）"
+    },
+    "step-5-38": {
+      "src": "images/dist/step-5-38-960x540.jpg",
+      "w": 960,
+      "h": 540,
+      "srcset": [
+        ["images/dist/step-5-38-640x360.jpg", 640]
+      ],
+      "fit": "cover",
+      "credit": "截图：游民星空（英文界面）",
+      "source": "游民星空（英文界面）",
+      "sourceUrl": "https://www.gamersky.com/handbook/202610/2234220.shtml",
+      "alt": "",
+      "orig": "images/external/gamersky/gk-p50-08-105.jpg",
+      "origin": "external",
+      "site": "gamersky",
+      "page": "https://www.gamersky.com/handbook/202610/2234220_50.shtml",
+      "imgUrl": "https://img1.gamersky.com/image2026/10/20261031_zyt_753_5/105.jpg",
+      "title": "游民星空全流程攻略 · 第 50 页「第五章 BOSS战—魔界花」",
+      "license": "游民星空攻略站截图（《最终幻想共鸣》全流程图文攻略，英文界面）；仅私人本地站使用（不进公网、不分发）"
+    },
+    "step-5-39": {
+      "src": "images/dist/step-5-39-960x540.jpg",
+      "w": 960,
+      "h": 540,
+      "srcset": [
+        ["images/dist/step-5-39-640x360.jpg", 640]
+      ],
+      "fit": "cover",
+      "credit": "截图：游民星空（英文界面）",
+      "source": "游民星空（英文界面）",
+      "sourceUrl": "https://www.gamersky.com/handbook/202610/2234220.shtml",
+      "alt": "",
+      "orig": "images/external/gamersky/gk-p50-10-107.jpg",
+      "origin": "external",
+      "site": "gamersky",
+      "page": "https://www.gamersky.com/handbook/202610/2234220_50.shtml",
+      "imgUrl": "https://img1.gamersky.com/image2026/10/20261031_zyt_753_5/107.jpg",
+      "title": "游民星空全流程攻略 · 第 50 页「第五章 BOSS战—魔界花」",
+      "license": "游民星空攻略站截图（《最终幻想共鸣》全流程图文攻略，英文界面）；仅私人本地站使用（不进公网、不分发）"
+    },
     "step-5-40": {
       "src": "images/dist/step-5-40-960x540.jpg",
       "w": 960,
@@ -3109,6 +4215,86 @@
       "imgUrl": "https://img.game8.jp/13127860/286f1ebd1b684a24d1ecfff39238e5d9.webp/show",
       "title": "第 5 章 步骤截图",
       "license": "game8.jp 攻略站截图；仅私人本地站使用（不进公网、不分发）"
+    },
+    "step-5-41": {
+      "src": "images/dist/step-5-41-960x540.jpg",
+      "w": 960,
+      "h": 540,
+      "srcset": [
+        ["images/dist/step-5-41-640x360.jpg", 640]
+      ],
+      "fit": "cover",
+      "credit": "截图：游民星空（英文界面）",
+      "source": "游民星空（英文界面）",
+      "sourceUrl": "https://www.gamersky.com/handbook/202610/2234220.shtml",
+      "alt": "",
+      "orig": "images/external/gamersky/gk-p50-15-112.jpg",
+      "origin": "external",
+      "site": "gamersky",
+      "page": "https://www.gamersky.com/handbook/202610/2234220_50.shtml",
+      "imgUrl": "https://img1.gamersky.com/image2026/10/20261031_zyt_753_5/112.jpg",
+      "title": "游民星空全流程攻略 · 第 50 页「第五章 BOSS战—魔界花」",
+      "license": "游民星空攻略站截图（《最终幻想共鸣》全流程图文攻略，英文界面）；仅私人本地站使用（不进公网、不分发）"
+    },
+    "step-5-42": {
+      "src": "images/dist/step-5-42-960x540.jpg",
+      "w": 960,
+      "h": 540,
+      "srcset": [
+        ["images/dist/step-5-42-640x360.jpg", 640]
+      ],
+      "fit": "cover",
+      "credit": "截图：游民星空（英文界面）",
+      "source": "游民星空（英文界面）",
+      "sourceUrl": "https://www.gamersky.com/handbook/202610/2234220.shtml",
+      "alt": "",
+      "orig": "images/external/gamersky/gk-p52-01-122.jpg",
+      "origin": "external",
+      "site": "gamersky",
+      "page": "https://www.gamersky.com/handbook/202610/2234220_52.shtml",
+      "imgUrl": "https://img1.gamersky.com/image2026/10/20261031_zyt_753_5/122.jpg",
+      "title": "游民星空全流程攻略 · 第 52 页「第五章 BOSS—王土之维利亚斯」",
+      "license": "游民星空攻略站截图（《最终幻想共鸣》全流程图文攻略，英文界面）；仅私人本地站使用（不进公网、不分发）"
+    },
+    "step-5-43": {
+      "src": "images/dist/step-5-43-960x540.jpg",
+      "w": 960,
+      "h": 540,
+      "srcset": [
+        ["images/dist/step-5-43-640x360.jpg", 640]
+      ],
+      "fit": "cover",
+      "credit": "截图：游民星空（英文界面）",
+      "source": "游民星空（英文界面）",
+      "sourceUrl": "https://www.gamersky.com/handbook/202610/2234220.shtml",
+      "alt": "",
+      "orig": "images/external/gamersky/gk-p52-06-127.jpg",
+      "origin": "external",
+      "site": "gamersky",
+      "page": "https://www.gamersky.com/handbook/202610/2234220_52.shtml",
+      "imgUrl": "https://img1.gamersky.com/image2026/10/20261031_zyt_753_5/127.jpg",
+      "title": "游民星空全流程攻略 · 第 52 页「第五章 BOSS—王土之维利亚斯」",
+      "license": "游民星空攻略站截图（《最终幻想共鸣》全流程图文攻略，英文界面）；仅私人本地站使用（不进公网、不分发）"
+    },
+    "step-5-44": {
+      "src": "images/dist/step-5-44-960x540.jpg",
+      "w": 960,
+      "h": 540,
+      "srcset": [
+        ["images/dist/step-5-44-640x360.jpg", 640]
+      ],
+      "fit": "cover",
+      "credit": "© SQUARE ENIX",
+      "source": "PS Store HK（官方截图）",
+      "sourceUrl": "https://www.playstation.com/zh-hans-hk/games/final-fantasy-resonance/",
+      "alt": "世界地图：红色飞空艇飞越群岛",
+      "orig": "images/external/ps/ps-03.jpg",
+      "origin": "external",
+      "site": "ps",
+      "page": "",
+      "imgUrl": "https://image.api.playstation.com/vulcan/ap/rnd/202604/0603/3a568fad4ed4c1a59c4833a07d9645766e6099182efd764c.jpg",
+      "title": "官方截图（简中）· 世界地图：红色飞空艇飞越群岛",
+      "license": "Square Enix 官方公开素材（PS Store 官方截图，3840×2160）；私人本地使用"
     },
     "step-6-01": {
       "src": "images/dist/step-6-01-960x540.jpg",
@@ -3188,6 +4374,26 @@
       "page": "https://game8.jp/ffrs/834422",
       "imgUrl": "https://img.game8.jp/13128929/547032a0cb0dd3a62db2e7e708659261.webp/show",
       "title": "第 6 章 步骤截图",
+      "license": "game8.jp 攻略站截图；仅私人本地站使用（不进公网、不分发）"
+    },
+    "step-6-05": {
+      "src": "images/dist/step-6-05-960x540.jpg",
+      "w": 960,
+      "h": 540,
+      "srcset": [
+        ["images/dist/step-6-05-640x360.jpg", 640]
+      ],
+      "fit": "cover",
+      "credit": "截图：game8.jp（日文界面）",
+      "source": "game8.jp（日文界面）",
+      "sourceUrl": "https://game8.jp/ffrs",
+      "alt": "おばばに白輝石を渡す",
+      "orig": "images/external/game8/ch6-ov-6557c64d.webp",
+      "origin": "external",
+      "site": "game8",
+      "page": "https://game8.jp/ffrs/834422",
+      "imgUrl": "https://img.game8.jp/13125489/6557c64dfa8c91ecd194c0e11ff1877e.webp/show",
+      "title": "第 6 章 · game8 章节攻略页截图（おばばに白輝石を渡す）",
       "license": "game8.jp 攻略站截图；仅私人本地站使用（不进公网、不分发）"
     },
     "step-6-08": {
@@ -3310,6 +4516,46 @@
       "title": "第 6 章 步骤截图",
       "license": "game8.jp 攻略站截图；仅私人本地站使用（不进公网、不分发）"
     },
+    "step-6-14": {
+      "src": "images/dist/step-6-14-960x540.jpg",
+      "w": 960,
+      "h": 540,
+      "srcset": [
+        ["images/dist/step-6-14-640x360.jpg", 640]
+      ],
+      "fit": "cover",
+      "credit": "截图：game8.jp（日文界面）",
+      "source": "game8.jp（日文界面）",
+      "sourceUrl": "https://game8.jp/ffrs",
+      "alt": "ラスウェル",
+      "orig": "images/external/game8/ch6-ov-ebff38c7.webp",
+      "origin": "external",
+      "site": "game8",
+      "page": "https://game8.jp/ffrs/834422",
+      "imgUrl": "https://img.game8.jp/13137820/ebff38c7c77c3889d4fed7c1af29eb37.webp/show",
+      "title": "第 6 章 · game8 章节攻略页截图（ラスウェル）",
+      "license": "game8.jp 攻略站截图；仅私人本地站使用（不进公网、不分发）"
+    },
+    "step-6-15": {
+      "src": "images/dist/step-6-15-960x540.jpg",
+      "w": 960,
+      "h": 540,
+      "srcset": [
+        ["images/dist/step-6-15-640x360.jpg", 640]
+      ],
+      "fit": "cover",
+      "credit": "截图：game8.jp（日文界面）",
+      "source": "game8.jp（日文界面）",
+      "sourceUrl": "https://game8.jp/ffrs",
+      "alt": "氷刃のヴェリアス",
+      "orig": "images/external/game8/ch6-ov-d15c5a7a.webp",
+      "origin": "external",
+      "site": "game8",
+      "page": "https://game8.jp/ffrs/834422",
+      "imgUrl": "https://img.game8.jp/13137959/d15c5a7a5bee53e6befa301be1f625c6.webp/show",
+      "title": "第 6 章 · game8 章节攻略页截图（氷刃のヴェリアス）",
+      "license": "game8.jp 攻略站截图；仅私人本地站使用（不进公网、不分发）"
+    },
     "step-7-01": {
       "src": "images/dist/step-7-01-960x540.jpg",
       "w": 960,
@@ -3388,6 +4634,26 @@
       "page": "https://game8.jp/ffrs/834861",
       "imgUrl": "https://img.game8.jp/13132931/d98c046e2ef60f5cc874ecaea7f41539.webp/show",
       "title": "第 7 章 步骤截图",
+      "license": "game8.jp 攻略站截图；仅私人本地站使用（不进公网、不分发）"
+    },
+    "step-7-05": {
+      "src": "images/dist/step-7-05-960x540.jpg",
+      "w": 960,
+      "h": 540,
+      "srcset": [
+        ["images/dist/step-7-05-640x360.jpg", 640]
+      ],
+      "fit": "cover",
+      "credit": "截图：game8.jp（日文界面）",
+      "source": "game8.jp（日文界面）",
+      "sourceUrl": "https://game8.jp/ffrs",
+      "alt": "水華のヴェリアス（2戦目）画像",
+      "orig": "images/external/game8/ch7-ov-6df2c886.webp",
+      "origin": "external",
+      "site": "game8",
+      "page": "https://game8.jp/ffrs/834861",
+      "imgUrl": "https://img.game8.jp/13130416/6df2c88642ea287dd952ab4ba796d7b3.webp/show",
+      "title": "第 7 章 · game8 章节攻略页截图（水華のヴェリアス（2戦目）画像）",
       "license": "game8.jp 攻略站截图；仅私人本地站使用（不进公网、不分发）"
     },
     "step-7-06": {
@@ -4059,6 +5325,8 @@
     "SE 日本官网": "https://www.jp.square-enix.com/FFRS/",
     "SE 日本官网 角色页": "https://www.jp.square-enix.com/FFRS/character/",
     "game8.jp（日文界面）": "https://game8.jp/ffrs",
-    "Fextralife（英文界面）": "https://finalfantasyresonance.wiki.fextralife.com/Walkthrough"
+    "Fextralife（英文界面）": "https://finalfantasyresonance.wiki.fextralife.com/Walkthrough",
+    "PS Store HK（官方截图）": "https://www.playstation.com/zh-hans-hk/games/final-fantasy-resonance/",
+    "游民星空（英文界面）": "https://www.gamersky.com/handbook/202610/2234220.shtml"
   };
 })();

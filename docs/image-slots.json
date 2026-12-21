@@ -38,9 +38,9 @@
       "pages": [
         "battle.html"
       ],
-      "img": "",
-      "credit": "",
-      "where": "机制笔记 · "
+      "img": "images/external/ps/ps-07.jpg",
+      "credit": "© SQUARE ENIX",
+      "where": "机制笔记 · 幻兵与成长"
     },
     {
       "key": "battle-ui",
@@ -48,9 +48,9 @@
       "pages": [
         "battle.html"
       ],
-      "img": "",
-      "credit": "",
-      "where": "战斗循环 · 游戏内战斗界面：行动顺序条与破防槽"
+      "img": "images/external/ps/ps-06.jpg",
+      "credit": "© SQUARE ENIX",
+      "where": "战斗循环 · 战斗指令菜单：战斗 / 招式 / 提达的招式 / 防御 / 道具 / 逃走；顶部行动顺序条，队伍 雷因 / 拉斯韦尔 / 菲娜 / 莉德"
     },
     {
       "key": "boss-antlion",
@@ -108,8 +108,8 @@
       "pages": [
         "chapter-2.html"
       ],
-      "img": "",
-      "credit": "",
+      "img": "images/external/gamersky/gk-p16-14-52.jpg",
+      "credit": "截图：游民星空（英文界面）",
       "where": "本章首领与关键战 · 厄庇墨透斯"
     },
     {
@@ -138,8 +138,8 @@
       "pages": [
         "chapter-4.html"
       ],
-      "img": "",
-      "credit": "",
+      "img": "images/external/gamersky/gk-p40-01-107.jpg",
+      "credit": "截图：游民星空（英文界面）",
       "where": "本章首领与关键战 · 埃文"
     },
     {
@@ -148,8 +148,8 @@
       "pages": [
         "chapter-4.html"
       ],
-      "img": "",
-      "credit": "",
+      "img": "images/external/gamersky/gk-p41-02-116.jpg",
+      "credit": "截图：游民星空（英文界面）",
       "where": "本章首领与关键战 · 饿鬼 Ver5 再战"
     },
     {
@@ -168,8 +168,8 @@
       "pages": [
         "chapter-4.html"
       ],
-      "img": "",
-      "credit": "",
+      "img": "images/external/gamersky/gk-p41-04-118.jpg",
+      "credit": "截图：游民星空（英文界面）",
       "where": "本章首领与关键战 · 999 号"
     },
     {
@@ -178,8 +178,8 @@
       "pages": [
         "chapter-5.html"
       ],
-      "img": "",
-      "credit": "",
+      "img": "images/external/game8/boss-ch5-1.webp",
+      "credit": "截图：game8.jp（日文界面）",
       "where": "本章首领与关键战 · 魔列车的本体"
     },
     {
@@ -218,8 +218,8 @@
       "pages": [
         "chapter-5.html"
       ],
-      "img": "",
-      "credit": "",
+      "img": "images/external/game8/boss-ch5-5.webp",
+      "credit": "截图：game8.jp（日文界面）",
       "where": "本章首领与关键战 · 提丰"
     },
     {
@@ -308,8 +308,8 @@
       "pages": [
         "chapter-8.html"
       ],
-      "img": "",
-      "credit": "",
+      "img": "images/external/ps/ps-01.jpg",
+      "credit": "© SQUARE ENIX",
       "where": "本章首领与关键战 · 暗黑巴哈姆特"
     },
     {
@@ -1118,8 +1118,8 @@
       "pages": [
         "chapter-1.html"
       ],
-      "img": "",
-      "credit": "",
+      "img": "images/external/gamersky/gk-p07-01-33.jpg",
+      "credit": "截图：游民星空（英文界面）",
       "where": "目标时间线 · 第 04 步 前往雷因的家"
     },
     {
@@ -1128,8 +1128,8 @@
       "pages": [
         "chapter-1.html"
       ],
-      "img": "",
-      "credit": "",
+      "img": "images/external/gamersky/gk-p07-04-36.jpg",
+      "credit": "截图：游民星空（英文界面）",
       "where": "目标时间线 · 第 05 步 调查雷因的家"
     },
     {
@@ -1158,8 +1158,8 @@
       "pages": [
         "chapter-1.html"
       ],
-      "img": "",
-      "credit": "",
+      "img": "images/external/ps/ps-05.jpg",
+      "credit": "© SQUARE ENIX",
       "where": "目标时间线 · 第 08 步 拯救格兰谢尔特王"
     },
     {
@@ -1348,8 +1348,8 @@
       "pages": [
         "chapter-2.html"
       ],
-      "img": "",
-      "credit": "",
+      "img": "images/external/gamersky/gk-p15-01-33.jpg",
+      "credit": "截图：游民星空（英文界面）",
       "where": "目标时间线 · 第 08 步 打倒盘踞工坊的魔物"
     },
     {
@@ -1358,8 +1358,8 @@
       "pages": [
         "chapter-2.html"
       ],
-      "img": "",
-      "credit": "",
+      "img": "images/external/gamersky/gk-p15-04-36.jpg",
+      "credit": "截图：游民星空（英文界面）",
       "where": "目标时间线 · 第 09 步 向波林报告"
     },
     {
@@ -1378,8 +1378,8 @@
       "pages": [
         "chapter-2.html"
       ],
-      "img": "",
-      "credit": "",
+      "img": "images/external/gamersky/gk-p16-12-50.jpg",
+      "credit": "截图：游民星空（英文界面）",
       "where": "目标时间线 · 第 11 步 在限定时间内逃出工厂"
     },
     {
@@ -1418,8 +1418,8 @@
       "pages": [
         "chapter-2.html"
       ],
-      "img": "",
-      "credit": "",
+      "img": "images/external/gamersky/gk-p21-02-86.jpg",
+      "credit": "截图：游民星空（英文界面）",
       "where": "目标时间线 · 第 15 步 与莉德对话"
     },
     {
@@ -1428,8 +1428,8 @@
       "pages": [
         "chapter-2.html"
       ],
-      "img": "",
-      "credit": "",
+      "img": "images/external/ps/ps-03.jpg",
+      "credit": "© SQUARE ENIX",
       "where": "目标时间线 · 第 16 步 搭乘莉德的飞空艇前往奥尔德里昂大陆"
     },
     {
@@ -1438,8 +1438,8 @@
       "pages": [
         "chapter-3.html"
       ],
-      "img": "",
-      "credit": "",
+      "img": "images/external/ps/ps-02.jpg",
+      "credit": "© SQUARE ENIX",
       "where": "目标时间线 · 第 01 步 前往水都奥尔德里昂"
     },
     {
@@ -1448,8 +1448,8 @@
       "pages": [
         "chapter-3.html"
       ],
-      "img": "",
-      "credit": "",
+      "img": "images/external/ps/ps-02.jpg",
+      "credit": "© SQUARE ENIX",
       "where": "目标时间线 · 第 02 步 在水都奥尔德里昂收集情报1/2"
     },
     {
@@ -1458,8 +1458,8 @@
       "pages": [
         "chapter-3.html"
       ],
-      "img": "",
-      "credit": "",
+      "img": "images/external/ps/ps-02.jpg",
+      "credit": "© SQUARE ENIX",
       "where": "目标时间线 · 第 03 步 在水都奥尔德里昂收集情报2/2"
     },
     {
@@ -1468,8 +1468,8 @@
       "pages": [
         "chapter-3.html"
       ],
-      "img": "",
-      "credit": "",
+      "img": "images/external/gamersky/gk-p22-16-16.jpg",
+      "credit": "截图：游民星空（英文界面）",
       "where": "目标时间线 · 第 04 步 与水之守护者对话"
     },
     {
@@ -1498,8 +1498,8 @@
       "pages": [
         "chapter-3.html"
       ],
-      "img": "",
-      "credit": "",
+      "img": "images/external/gamersky/gk-p24-04-36.jpg",
+      "credit": "截图：游民星空（英文界面）",
       "where": "目标时间线 · 第 07 步 前往水都奥尔德里昂"
     },
     {
@@ -1508,8 +1508,8 @@
       "pages": [
         "chapter-3.html"
       ],
-      "img": "",
-      "credit": "",
+      "img": "images/external/gamersky/gk-p25-02-38.jpg",
+      "credit": "截图：游民星空（英文界面）",
       "where": "目标时间线 · 第 08 步 与露露卡一同净化被污染的水1/3"
     },
     {
@@ -1518,8 +1518,8 @@
       "pages": [
         "chapter-3.html"
       ],
-      "img": "",
-      "credit": "",
+      "img": "images/external/gamersky/gk-p25-08-44.jpg",
+      "credit": "截图：游民星空（英文界面）",
       "where": "目标时间线 · 第 09 步 与露露卡一同净化被污染的水2/3"
     },
     {
@@ -1528,8 +1528,8 @@
       "pages": [
         "chapter-3.html"
       ],
-      "img": "",
-      "credit": "",
+      "img": "images/external/gamersky/gk-p25-09-45.jpg",
+      "credit": "截图：游民星空（英文界面）",
       "where": "目标时间线 · 第 10 步 与露露卡一同净化被污染的水3/3"
     },
     {
@@ -1538,8 +1538,8 @@
       "pages": [
         "chapter-3.html"
       ],
-      "img": "",
-      "credit": "",
+      "img": "images/external/gamersky/gk-p25-10-46.jpg",
+      "credit": "截图：游民星空（英文界面）",
       "where": "目标时间线 · 第 11 步 前往奥尔德里昂旧市区"
     },
     {
@@ -1548,8 +1548,8 @@
       "pages": [
         "chapter-3.html"
       ],
-      "img": "",
-      "credit": "",
+      "img": "images/external/gamersky/gk-p25-16-52.jpg",
+      "credit": "截图：游民星空（英文界面）",
       "where": "目标时间线 · 第 12 步 打倒袭击旧市区的魔物"
     },
     {
@@ -1558,8 +1558,8 @@
       "pages": [
         "chapter-3.html"
       ],
-      "img": "",
-      "credit": "",
+      "img": "images/external/gamersky/gk-p25-03-39.jpg",
+      "credit": "截图：游民星空（英文界面）",
       "where": "目标时间线 · 第 13 步 与露露卡一同净化被污染的水"
     },
     {
@@ -1588,8 +1588,8 @@
       "pages": [
         "chapter-3.html"
       ],
-      "img": "",
-      "credit": "",
+      "img": "images/external/gamersky/gk-p28-07-68.jpg",
+      "credit": "截图：游民星空（英文界面）",
       "where": "目标时间线 · 第 16 步 前往水都奥尔德里昂"
     },
     {
@@ -1658,8 +1658,8 @@
       "pages": [
         "chapter-3.html"
       ],
-      "img": "",
-      "credit": "",
+      "img": "images/external/gamersky/gk-p33-01-133.jpg",
+      "credit": "截图：游民星空（英文界面）",
       "where": "目标时间线 · 第 23 步 前往水都奥尔德里昂"
     },
     {
@@ -1668,8 +1668,8 @@
       "pages": [
         "chapter-3.html"
       ],
-      "img": "",
-      "credit": "",
+      "img": "images/external/gamersky/gk-p33-02-134.jpg",
+      "credit": "截图：游民星空（英文界面）",
       "where": "目标时间线 · 第 24 步 追上阿尔莎"
     },
     {
@@ -1678,8 +1678,8 @@
       "pages": [
         "chapter-3.html"
       ],
-      "img": "",
-      "credit": "",
+      "img": "images/external/gamersky/gk-p33-06-138.jpg",
+      "credit": "截图：游民星空（英文界面）",
       "where": "目标时间线 · 第 25 步 从奥尔德里昂东南方港口前往佐尔达多大陆"
     },
     {
@@ -1708,8 +1708,8 @@
       "pages": [
         "chapter-4.html"
       ],
-      "img": "",
-      "credit": "",
+      "img": "images/external/gamersky/gk-p34-07-7.jpg",
+      "credit": "截图：游民星空（英文界面）",
       "where": "目标时间线 · 第 03 步 与伙伴们对话1/4"
     },
     {
@@ -1718,8 +1718,8 @@
       "pages": [
         "chapter-4.html"
       ],
-      "img": "",
-      "credit": "",
+      "img": "images/external/gamersky/gk-p34-08-8.jpg",
+      "credit": "截图：游民星空（英文界面）",
       "where": "目标时间线 · 第 04 步 与伙伴们对话2/4"
     },
     {
@@ -1728,8 +1728,8 @@
       "pages": [
         "chapter-4.html"
       ],
-      "img": "",
-      "credit": "",
+      "img": "images/external/gamersky/gk-p34-09-9.jpg",
+      "credit": "截图：游民星空（英文界面）",
       "where": "目标时间线 · 第 05 步 与伙伴们对话3/4"
     },
     {
@@ -1738,8 +1738,8 @@
       "pages": [
         "chapter-4.html"
       ],
-      "img": "",
-      "credit": "",
+      "img": "images/external/gamersky/gk-p34-10-10.jpg",
+      "credit": "截图：游民星空（英文界面）",
       "where": "目标时间线 · 第 06 步 与伙伴们对话4/4"
     },
     {
@@ -1938,8 +1938,8 @@
       "pages": [
         "chapter-4.html"
       ],
-      "img": "",
-      "credit": "",
+      "img": "images/external/gamersky/gk-p41-05-119.jpg",
+      "credit": "截图：游民星空（英文界面）",
       "where": "目标时间线 · 第 26 步 搭乘企业号击败拉扎罗夫"
     },
     {
@@ -1948,8 +1948,8 @@
       "pages": [
         "chapter-5.html"
       ],
-      "img": "",
-      "credit": "",
+      "img": "images/external/gamersky/gk-p42-08-8.jpg",
+      "credit": "截图：游民星空（英文界面）",
       "where": "目标时间线 · 第 01 步 去搭乘停在帝都附近原野上的飞空艇"
     },
     {
@@ -1958,8 +1958,8 @@
       "pages": [
         "chapter-5.html"
       ],
-      "img": "",
-      "credit": "",
+      "img": "images/external/gamersky/gk-p43-01-10.jpg",
+      "credit": "截图：游民星空（英文界面）",
       "where": "目标时间线 · 第 02 步 在搭乘飞空艇的状态下移动到飞空艇内部"
     },
     {
@@ -1978,8 +1978,8 @@
       "pages": [
         "chapter-5.html"
       ],
-      "img": "",
-      "credit": "",
+      "img": "images/external/gamersky/gk-p44-08-25.jpg",
+      "credit": "截图：游民星空（英文界面）",
       "where": "目标时间线 · 第 04 步 前往樱的家"
     },
     {
@@ -1988,8 +1988,8 @@
       "pages": [
         "chapter-5.html"
       ],
-      "img": "",
-      "credit": "",
+      "img": "images/external/gamersky/gk-p44-13-30.jpg",
+      "credit": "截图：游民星空（英文界面）",
       "where": "目标时间线 · 第 05 步 前往恢复药工厂"
     },
     {
@@ -2118,8 +2118,8 @@
       "pages": [
         "chapter-5.html"
       ],
-      "img": "",
-      "credit": "",
+      "img": "images/external/gamersky/gk-p47-10-73.jpg",
+      "credit": "截图：游民星空（英文界面）",
       "where": "目标时间线 · 第 18 步 前往禁书库取得魔道书"
     },
     {
@@ -2148,8 +2148,8 @@
       "pages": [
         "chapter-5.html"
       ],
-      "img": "",
-      "credit": "",
+      "img": "images/external/gamersky/gk-p48-12-86.jpg",
+      "credit": "截图：游民星空（英文界面）",
       "where": "目标时间线 · 第 21 步 追上魔人菲娜"
     },
     {
@@ -2168,8 +2168,8 @@
       "pages": [
         "chapter-5.html"
       ],
-      "img": "",
-      "credit": "",
+      "img": "images/external/gamersky/gk-p48-14-88.jpg",
+      "credit": "截图：游民星空（英文界面）",
       "where": "目标时间线 · 第 23 步 调查四周"
     },
     {
@@ -2178,8 +2178,8 @@
       "pages": [
         "chapter-5.html"
       ],
-      "img": "",
-      "credit": "",
+      "img": "images/external/gamersky/gk-p48-15-89.jpg",
+      "credit": "截图：游民星空（英文界面）",
       "where": "目标时间线 · 第 24 步 回到原本的世界"
     },
     {
@@ -2228,8 +2228,8 @@
       "pages": [
         "chapter-5.html"
       ],
-      "img": "",
-      "credit": "",
+      "img": "images/external/gamersky/gk-p49-05-96.jpg",
+      "credit": "截图：游民星空（英文界面）",
       "where": "目标时间线 · 第 29 步 沿着新的记忆之路前进"
     },
     {
@@ -2238,8 +2238,8 @@
       "pages": [
         "chapter-5.html"
       ],
-      "img": "",
-      "credit": "",
+      "img": "images/external/gamersky/gk-p50-03-100.jpg",
+      "credit": "截图：游民星空（英文界面）",
       "where": "目标时间线 · 第 30 步 前往赫斯的基地"
     },
     {
@@ -2248,8 +2248,8 @@
       "pages": [
         "chapter-5.html"
       ],
-      "img": "",
-      "credit": "",
+      "img": "images/external/gamersky/gk-p50-06-103.jpg",
+      "credit": "截图：游民星空（英文界面）",
       "where": "目标时间线 · 第 31 步 前往常暗之维利亚斯的据点"
     },
     {
@@ -2258,8 +2258,8 @@
       "pages": [
         "chapter-5.html"
       ],
-      "img": "",
-      "credit": "",
+      "img": "images/external/gamersky/gk-p50-08-105.jpg",
+      "credit": "截图：游民星空（英文界面）",
       "where": "目标时间线 · 第 32 步 与维利亚斯等人对话1/7"
     },
     {
@@ -2268,8 +2268,8 @@
       "pages": [
         "chapter-5.html"
       ],
-      "img": "",
-      "credit": "",
+      "img": "images/external/gamersky/gk-p50-08-105.jpg",
+      "credit": "截图：游民星空（英文界面）",
       "where": "目标时间线 · 第 33 步 与维利亚斯等人对话2/7"
     },
     {
@@ -2278,8 +2278,8 @@
       "pages": [
         "chapter-5.html"
       ],
-      "img": "",
-      "credit": "",
+      "img": "images/external/gamersky/gk-p50-08-105.jpg",
+      "credit": "截图：游民星空（英文界面）",
       "where": "目标时间线 · 第 34 步 与维利亚斯等人对话3/7"
     },
     {
@@ -2288,8 +2288,8 @@
       "pages": [
         "chapter-5.html"
       ],
-      "img": "",
-      "credit": "",
+      "img": "images/external/gamersky/gk-p50-08-105.jpg",
+      "credit": "截图：游民星空（英文界面）",
       "where": "目标时间线 · 第 35 步 与维利亚斯等人对话4/7"
     },
     {
@@ -2298,8 +2298,8 @@
       "pages": [
         "chapter-5.html"
       ],
-      "img": "",
-      "credit": "",
+      "img": "images/external/gamersky/gk-p50-08-105.jpg",
+      "credit": "截图：游民星空（英文界面）",
       "where": "目标时间线 · 第 36 步 与维利亚斯等人对话5/7"
     },
     {
@@ -2308,8 +2308,8 @@
       "pages": [
         "chapter-5.html"
       ],
-      "img": "",
-      "credit": "",
+      "img": "images/external/gamersky/gk-p50-08-105.jpg",
+      "credit": "截图：游民星空（英文界面）",
       "where": "目标时间线 · 第 37 步 与维利亚斯等人对话6/7"
     },
     {
@@ -2318,8 +2318,8 @@
       "pages": [
         "chapter-5.html"
       ],
-      "img": "",
-      "credit": "",
+      "img": "images/external/gamersky/gk-p50-08-105.jpg",
+      "credit": "截图：游民星空（英文界面）",
       "where": "目标时间线 · 第 38 步 与维利亚斯等人对话7/7"
     },
     {
@@ -2328,8 +2328,8 @@
       "pages": [
         "chapter-5.html"
       ],
-      "img": "",
-      "credit": "",
+      "img": "images/external/gamersky/gk-p50-10-107.jpg",
+      "credit": "截图：游民星空（英文界面）",
       "where": "目标时间线 · 第 39 步 与常暗之维利亚斯对话"
     },
     {
@@ -2348,8 +2348,8 @@
       "pages": [
         "chapter-5.html"
       ],
-      "img": "",
-      "credit": "",
+      "img": "images/external/gamersky/gk-p50-15-112.jpg",
+      "credit": "截图：游民星空（英文界面）",
       "where": "目标时间线 · 第 41 步 前往最终决战之地"
     },
     {
@@ -2358,8 +2358,8 @@
       "pages": [
         "chapter-5.html"
       ],
-      "img": "",
-      "credit": "",
+      "img": "images/external/gamersky/gk-p52-01-122.jpg",
+      "credit": "截图：游民星空（英文界面）",
       "where": "目标时间线 · 第 42 步 与王土之维利亚斯战斗"
     },
     {
@@ -2368,8 +2368,8 @@
       "pages": [
         "chapter-5.html"
       ],
-      "img": "",
-      "credit": "",
+      "img": "images/external/gamersky/gk-p52-06-127.jpg",
+      "credit": "截图：游民星空（英文界面）",
       "where": "目标时间线 · 第 43 步 前往樱的家"
     },
     {
@@ -2378,8 +2378,8 @@
       "pages": [
         "chapter-5.html"
       ],
-      "img": "",
-      "credit": "",
+      "img": "images/external/ps/ps-03.jpg",
+      "credit": "© SQUARE ENIX",
       "where": "目标时间线 · 第 44 步 搭乘飞空艇前往格罗诺亚大陆"
     },
     {
@@ -2428,8 +2428,8 @@
       "pages": [
         "chapter-6.html"
       ],
-      "img": "",
-      "credit": "",
+      "img": "images/external/game8/ch6-ov-6557c64d.webp",
+      "credit": "截图：game8.jp（日文界面）",
       "where": "目标时间线 · 第 05 步 将白辉石交给婆婆"
     },
     {
@@ -2518,8 +2518,8 @@
       "pages": [
         "chapter-6.html"
       ],
-      "img": "",
-      "credit": "",
+      "img": "images/external/game8/ch6-ov-ebff38c7.webp",
+      "credit": "截图：game8.jp（日文界面）",
       "where": "目标时间线 · 第 14 步 与拉斯韦尔战斗"
     },
     {
@@ -2528,8 +2528,8 @@
       "pages": [
         "chapter-6.html"
       ],
-      "img": "",
-      "credit": "",
+      "img": "images/external/game8/ch6-ov-d15c5a7a.webp",
+      "credit": "截图：game8.jp（日文界面）",
       "where": "目标时间线 · 第 15 步 前往冰刃之维利亚斯所在之处"
     },
     {
@@ -2588,8 +2588,8 @@
       "pages": [
         "chapter-7.html"
       ],
-      "img": "",
-      "credit": "",
+      "img": "images/external/game8/ch7-ov-6df2c886.webp",
+      "credit": "截图：game8.jp（日文界面）",
       "where": "目标时间线 · 第 05 步 追上水华之维利亚斯"
     },
     {

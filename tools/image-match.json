@@ -1,5 +1,5 @@
 {
-  "_note": "外部配图规则（手写，改完重跑 node tools/fetch-images.js）：places / actions 把 game8 章节攻略页的截图（alt 日文）配到站点步骤（目标文本简中）；bossAlias 补自动对照（names.json 06 的 ja→zh）对不上的 BOSS 日文名。匹配只认关键词命中，宁缺勿错。",
+  "_note": "外部配图规则（手写，改完重跑 node tools/fetch-images.js）：places / actions 把 game8 章节攻略页的截图（alt 日文）配到站点步骤（目标文本简中）；bossAlias 补自动对照（names.json 06 的 ja→zh）对不上的 BOSS 日文名；psSlots 是 PS Store 官方截图总览人工分类后的图位映射；gamersky 是游民星空全流程攻略（第 1–5 章）按小节配到步骤 / 首领卡的清单（page=分页号，img=该页第几张图）；game8ExtraBosses / game8StepOverrides 是第二轮从 game8 支线页、章节页补的图。匹配只认关键词命中，宁缺勿错。",
   "places": [
     {
       "zh": [
@@ -463,5 +463,348 @@
     "暴走魔導兵器": "失控魔导兵器",
     "しんりゅう": "神龙",
     "オメガ": "欧米茄"
-  }
+  },
+  "psSlots": [
+    {
+      "slot": "battle-ui",
+      "file": "ps-06.jpg",
+      "title": "官方截图（简中）· 战斗指令菜单：战斗 / 招式 / 提达的招式 / 防御 / 道具 / 逃走",
+      "alt": "简中界面的战斗指令菜单：战斗、招式、提达的招式、防御、道具、逃走，顶部行动顺序条与队伍状态"
+    },
+    {
+      "slot": "battle-resonance",
+      "file": "ps-07.jpg",
+      "title": "官方截图（简中）· 全面破防横幅「完全破击」，队伍 雷因 / 拉斯韦尔 / 尼科尔 / 杰科",
+      "alt": "简中界面的全面破防演出：横幅「完全破击」，行动顺序条与 BREAK 破防槽，队伍 雷因 / 拉斯韦尔 / 尼科尔 / 杰科"
+    },
+    {
+      "slot": "step-3-01",
+      "file": "ps-02.jpg",
+      "title": "官方截图（简中）· 城镇探索：雾中广场、蓝色水晶、莫古利",
+      "alt": "城镇探索画面：雾中广场、蓝色水晶、莫古利"
+    },
+    {
+      "slot": "step-3-02",
+      "file": "ps-02.jpg",
+      "title": "官方截图（简中）· 城镇探索：雾中广场、蓝色水晶、莫古利",
+      "alt": "城镇探索画面：雾中广场、蓝色水晶、莫古利"
+    },
+    {
+      "slot": "step-3-03",
+      "file": "ps-02.jpg",
+      "title": "官方截图（简中）· 城镇探索：雾中广场、蓝色水晶、莫古利",
+      "alt": "城镇探索画面：雾中广场、蓝色水晶、莫古利"
+    },
+    {
+      "slot": "step-5-44",
+      "file": "ps-03.jpg",
+      "title": "官方截图（简中）· 世界地图：红色飞空艇飞越群岛",
+      "alt": "世界地图：红色飞空艇飞越群岛"
+    },
+    {
+      "slot": "step-2-16",
+      "file": "ps-03.jpg",
+      "title": "官方截图（简中）· 世界地图：红色飞空艇飞越群岛",
+      "alt": "世界地图：红色飞空艇飞越群岛"
+    },
+    {
+      "slot": "step-1-08",
+      "file": "ps-05.jpg",
+      "title": "官方截图（简中）· 过场：铠甲军团立于王座大厅阶梯",
+      "alt": "过场：铠甲军团立于王座大厅阶梯"
+    },
+    {
+      "slot": "boss-ch8-2",
+      "file": "ps-01.jpg",
+      "title": "官方截图（简中）· 暗色翼兽演出（第 8 章首领卡头图）",
+      "alt": "官方截图 · 暗色翼兽演出"
+    }
+  ],
+  "gamersky": {
+    "_page": "https://www.gamersky.com/handbook/202610/2234220.shtml",
+    "_how": "page=分页号（1 为主页 2234220.shtml，n≥2 为 2234220_n.shtml）；img=该页正文第几张图（从 1 起，按页面 HTML 里图片出现顺序）。",
+    "entries": [
+      {
+        "slot": "step-1-04",
+        "page": 7,
+        "img": 1
+      },
+      {
+        "slot": "step-1-05",
+        "page": 7,
+        "img": 4
+      },
+      {
+        "slot": "step-2-08",
+        "page": 15,
+        "img": 1
+      },
+      {
+        "slot": "step-2-09",
+        "page": 15,
+        "img": 4
+      },
+      {
+        "slot": "step-2-11",
+        "page": 16,
+        "img": 12
+      },
+      {
+        "slot": "step-2-15",
+        "page": 21,
+        "img": 2
+      },
+      {
+        "slot": "step-3-04",
+        "page": 22,
+        "img": 16
+      },
+      {
+        "slot": "step-3-07",
+        "page": 24,
+        "img": 4
+      },
+      {
+        "slot": "step-3-08",
+        "page": 25,
+        "img": 2
+      },
+      {
+        "slot": "step-3-09",
+        "page": 25,
+        "img": 8
+      },
+      {
+        "slot": "step-3-10",
+        "page": 25,
+        "img": 9
+      },
+      {
+        "slot": "step-3-11",
+        "page": 25,
+        "img": 10
+      },
+      {
+        "slot": "step-3-12",
+        "page": 25,
+        "img": 16
+      },
+      {
+        "slot": "step-3-13",
+        "page": 25,
+        "img": 3
+      },
+      {
+        "slot": "step-3-16",
+        "page": 28,
+        "img": 7
+      },
+      {
+        "slot": "step-3-23",
+        "page": 33,
+        "img": 1
+      },
+      {
+        "slot": "step-3-24",
+        "page": 33,
+        "img": 2
+      },
+      {
+        "slot": "step-3-25",
+        "page": 33,
+        "img": 6
+      },
+      {
+        "slot": "step-4-03",
+        "page": 34,
+        "img": 7
+      },
+      {
+        "slot": "step-4-04",
+        "page": 34,
+        "img": 8
+      },
+      {
+        "slot": "step-4-05",
+        "page": 34,
+        "img": 9
+      },
+      {
+        "slot": "step-4-06",
+        "page": 34,
+        "img": 10
+      },
+      {
+        "slot": "step-4-26",
+        "page": 41,
+        "img": 5
+      },
+      {
+        "slot": "step-5-01",
+        "page": 42,
+        "img": 8
+      },
+      {
+        "slot": "step-5-02",
+        "page": 43,
+        "img": 1
+      },
+      {
+        "slot": "step-5-04",
+        "page": 44,
+        "img": 8
+      },
+      {
+        "slot": "step-5-05",
+        "page": 44,
+        "img": 13
+      },
+      {
+        "slot": "step-5-18",
+        "page": 47,
+        "img": 10
+      },
+      {
+        "slot": "step-5-21",
+        "page": 48,
+        "img": 12
+      },
+      {
+        "slot": "step-5-23",
+        "page": 48,
+        "img": 14
+      },
+      {
+        "slot": "step-5-24",
+        "page": 48,
+        "img": 15
+      },
+      {
+        "slot": "step-5-29",
+        "page": 49,
+        "img": 5
+      },
+      {
+        "slot": "step-5-30",
+        "page": 50,
+        "img": 3
+      },
+      {
+        "slot": "step-5-31",
+        "page": 50,
+        "img": 6
+      },
+      {
+        "slot": "step-5-32",
+        "page": 50,
+        "img": 8
+      },
+      {
+        "slot": "step-5-33",
+        "page": 50,
+        "img": 8
+      },
+      {
+        "slot": "step-5-34",
+        "page": 50,
+        "img": 8
+      },
+      {
+        "slot": "step-5-35",
+        "page": 50,
+        "img": 8
+      },
+      {
+        "slot": "step-5-36",
+        "page": 50,
+        "img": 8
+      },
+      {
+        "slot": "step-5-37",
+        "page": 50,
+        "img": 8
+      },
+      {
+        "slot": "step-5-38",
+        "page": 50,
+        "img": 8
+      },
+      {
+        "slot": "step-5-39",
+        "page": 50,
+        "img": 10
+      },
+      {
+        "slot": "step-5-41",
+        "page": 50,
+        "img": 15
+      },
+      {
+        "slot": "step-5-42",
+        "page": 52,
+        "img": 1
+      },
+      {
+        "slot": "step-5-43",
+        "page": 52,
+        "img": 6
+      },
+      {
+        "slot": "boss-ch2-4",
+        "page": 16,
+        "img": 14
+      },
+      {
+        "slot": "boss-ch4-2",
+        "page": 40,
+        "img": 1
+      },
+      {
+        "slot": "boss-ch4-5",
+        "page": 41,
+        "img": 2
+      },
+      {
+        "slot": "boss-ch4-7",
+        "page": 41,
+        "img": 4
+      }
+    ]
+  },
+  "game8ExtraBosses": [
+    {
+      "slot": "boss-ch5-5",
+      "page": "834063",
+      "alt": "テュポーン",
+      "title": "提丰（テュポーン）· game8 支线「あの空の彼方へ」攻略页"
+    },
+    {
+      "slot": "boss-ch5-1",
+      "page": "834066",
+      "alt": "魔列車の本体",
+      "title": "魔列车的本体（魔列車の本体）· game8 支线「魔列車の呼び声」攻略页"
+    }
+  ],
+  "game8StepOverrides": [
+    {
+      "slot": "step-6-05",
+      "chapter": 6,
+      "alt": "おばばに白輝石を渡す"
+    },
+    {
+      "slot": "step-6-14",
+      "chapter": 6,
+      "alt": "ラスウェル"
+    },
+    {
+      "slot": "step-6-15",
+      "chapter": 6,
+      "alt": "氷刃のヴェリアス"
+    },
+    {
+      "slot": "step-7-05",
+      "chapter": 7,
+      "alt": "水華のヴェリアス（2戦目）画像"
+    }
+  ]
 }

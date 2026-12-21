@@ -523,11 +523,125 @@ figcaption b{color:#ffd24a;font-size:15px}figcaption span{color:#9aa}
   log(`  已下载 ${files.length} 张 → images/external/ps/，总览 ${sheets} 张 contact-sheet-*.png`);
 }
 
+/* ================= 7. PS Store 官方截图 → 图位（第十一轮：总览分类后的手写映射） ================= */
+async function doPSslots() {
+  if (!want('pslots')) return;
+  log('\n== PS Store 官方截图 → 图位（tools/image-match.json 的 psSlots） ==');
+  const list = MATCH.psSlots || [];
+  Object.keys(entries).forEach(k => { if (entries[k] && entries[k].site === 'ps') delete entries[k]; });
+  let urls = [];
+  try { urls = JSON.parse(fs.readFileSync(path.join(EXT, 'ps/ps-urls.json'), 'utf8')).urls || []; } catch (e) { /* ignore */ }
+  let n = 0;
+  for (const it of list) {
+    const rel = 'ps/' + it.file;
+    if (!fs.existsSync(path.join(EXT, rel))) { log('  ✗ 原图不存在：images/external/' + rel); continue; }
+    const idx = parseInt(String(it.file).replace(/\D/g, ''), 10) - 1;
+    put(it.slot, { from: rel, site: 'ps', alt: it.alt || '', title: it.title || '', url: urls[idx] || 'https://www.playstation.com/zh-hans-hk/games/final-fantasy-resonance/' });
+    n++;
+  }
+  log(`  配入 ${n} 个图位：${list.map(x => x.slot + '←' + x.file).join('、')}`);
+}
+
+/* ================= 8. 游民星空全流程图文攻略（第 1–5 章；手写清单见 image-match.json 的 gamersky） ================= */
+function parseGamersky(html) {
+  const strip = x => x.replace(/<[^>]+>/g, '').replace(/&amp;/g, '&').replace(/&nbsp;/g, ' ').replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/\s+/g, ' ').trim();
+  let start = html.indexOf('class="GsWeTxt2"'); if (start < 0) start = html.indexOf('class="GsWeTxt3"'); if (start < 0) start = html.indexOf('GsImageLabel');
+  let end = html.indexOf('<!--{pe.begin.pagination}-->'); if (end < 0) end = html.indexOf('更多相关内容请关注'); if (end < 0) end = html.length;
+  const titleM = html.match(/<title>([^<]*)<\/title>/);
+  const title = titleM ? strip(titleM[1]).replace(/《最终幻想共鸣》全流程图文攻略_?/, '').replace(/-游民星空.*/, '').trim() : '';
+  const images = [];
+  if (start >= 0 && end > start) {
+    const body = html.slice(start, end);
+    for (const m of body.matchAll(/<p class="GsImageLabel"[\s\S]*?<\/p>/g)) {
+      const blk = m[0];
+      const hrefM = blk.match(/href="([^"]+)"/);
+      const srcM = blk.match(/data-src="([^"]+)"/);
+      let url = srcM ? srcM[1] : '';
+      if (hrefM) { const o = hrefM[1].replace(/&amp;/g, '&').match(/id_gamersky\.shtml\?([^"]+)$/); if (o) url = o[1]; }
+      if (url && /^https?:/.test(url)) images.push({ url, thumb: srcM ? srcM[1] : '' });
+    }
+  }
+  return { title, images };
+}
+async function doGamersky() {
+  if (!want('gamersky')) return;
+  const list = (MATCH.gamersky || {}).entries || [];
+  const base = 'https://www.gamersky.com/handbook/202610/2234220.shtml';
+  const pageUrl = n => n === 1 ? base : base.replace(/\.shtml$/, '_' + n + '.shtml');
+  log('\n== 游民星空全流程图文攻略（手写清单 ' + list.length + ' 条） ==');
+  Object.keys(entries).forEach(k => { if (entries[k] && entries[k].site === 'gamersky') delete entries[k]; });
+  const pages = {};
+  async function getPage(n) {
+    if (!pages[n]) pages[n] = parseGamersky(await getText(pageUrl(n), base, false));
+    return pages[n];
+  }
+  const files = {};
+  let ok = 0; const miss = [];
+  for (const it of list) {
+    const pg = await getPage(it.page);
+    const im = pg.images[it.img - 1];
+    if (!im) { miss.push(it.slot + '(p' + it.page + ' 第 ' + it.img + ' 张没有，共 ' + pg.images.length + ' 张)'); continue; }
+    const key = it.page + '#' + it.img;
+    if (files[key]) { put(it.slot, { ...files[key] }); ok++; continue; }
+    if (FORBIDDEN.test(im.url)) throw new Error('禁用来源：' + im.url);
+    const num = (im.url.match(/(\d+)\.\w+(?:\?.*)?$/) || [])[1] || String(it.img);
+    const rel = 'gamersky/gk-p' + String(it.page).padStart(2, '0') + '-' + String(it.img).padStart(2, '0') + '-' + num + '.jpg';
+    let abs;
+    try { abs = saveFile(rel, im.url, pageUrl(it.page)); } catch (e) { miss.push(it.slot + '(' + e.message + ')'); continue; }
+    const dim = imgDims(abs);
+    if (dim[0] && dim[0] < 500) { miss.push(it.slot + '(原图太小 ' + dim[0] + '×' + dim[1] + ')'); continue; }
+    const ent = { from: rel, site: 'gamersky', alt: '', title: '游民星空全流程攻略 · 第 ' + it.page + ' 页「' + pg.title + '」', url: im.url, page: pageUrl(it.page) };
+    files[key] = ent;
+    put(it.slot, { ...ent });
+    ok++;
+  }
+  log('  配入 ' + ok + ' / ' + list.length + ' 个图位（源图 ' + Object.keys(files).length + ' 张 → images/external/gamersky/）');
+  if (miss.length) log('  ✗ 未配：' + miss.join('；'));
+}
+
+/* ================= 9. game8 第二轮补图：支线页首领图 + 章节页步骤指定图 ================= */
+async function doGame8Extra() {
+  if (!want('g8extra')) return;
+  log('\n== game8 第二轮补图（支线页首领 / 章节页指定步骤图） ==');
+  for (const it of (MATCH.game8ExtraBosses || [])) {
+    delete entries[it.slot];
+    const pageUrl = g8url(it.page);
+    const items = parseArticle(await getText(pageUrl)).filter(x => x.alt === it.alt || x.alt === it.alt + '画像');
+    items.sort((a, b) => (b.w || 0) - (a.w || 0));
+    const img = items[0];
+    if (!img) { log('  ✗ ' + it.slot + '：' + pageUrl + ' 没有「' + it.alt + '」图'); continue; }
+    const url = img.src.replace(/^\/\//, 'https://');
+    const rel = 'game8/boss-' + it.slot.replace(/^boss-/, '') + '.webp';
+    let abs; try { abs = saveFile(rel, url, pageUrl); } catch (e) { log('  ✗ ' + it.slot + '：' + e.message); continue; }
+    const dim = imgDims(abs);
+    if (dim[0] && dim[0] < 300) { log('  ✗ ' + it.slot + '：原图太小 ' + dim[0] + '×' + dim[1]); continue; }
+    put(it.slot, { from: rel, site: 'game8', alt: img.alt, url, title: it.title || it.alt, page: pageUrl });
+    log('  ✓ ' + it.slot + ' ← ' + it.page + '「' + img.alt + '」' + dim[0] + '×' + dim[1]);
+  }
+  for (const it of (MATCH.game8StepOverrides || [])) {
+    delete entries[it.slot];
+    const ch = it.chapter;
+    const { pageUrl, all } = await loadChapter(ch);
+    const items = all.filter(x => x.alt === it.alt);
+    items.sort((a, b) => (b.w || 0) - (a.w || 0));
+    const img = items[0];
+    if (!img) { log('  ✗ ' + it.slot + '：第 ' + ch + ' 章页没有「' + it.alt + '」'); continue; }
+    const url = img.src.replace(/^\/\//, 'https://');
+    const hash = (url.match(/\/([0-9a-f]{12})[0-9a-f]*\.webp/) || url.match(/\/([0-9a-f]{12})/) || [0, '', 'ov' + ch])[1].slice(0, 8);
+    const rel = 'game8/ch' + ch + '-ov-' + hash + '.webp';
+    let abs; try { abs = saveFile(rel, url, pageUrl); } catch (e) { log('  ✗ ' + it.slot + '：' + e.message); continue; }
+    const dim = imgDims(abs);
+    if (dim[0] && dim[0] < 300) { log('  ✗ ' + it.slot + '：原图太小 ' + dim[0] + '×' + dim[1]); continue; }
+    put(it.slot, { from: rel, site: 'game8', alt: img.alt, url, title: '第 ' + ch + ' 章 · game8 章节攻略页截图（' + it.alt + '）', page: pageUrl });
+    log('  ✓ ' + it.slot + ' ← 第 ' + ch + ' 章「' + it.alt + '」' + dim[0] + '×' + dim[1]);
+  }
+}
+
 /* ================= 主流程 ================= */
 (async () => {
   const t0 = Date.now();
   if (ARGS.includes('--sheets-only')) { await doPS(); return; }
-  const order = ['chars', 'fextra', 'visions', 'bosses', 'steps', 'espers', 'ps'];
+  const order = ['chars', 'fextra', 'visions', 'bosses', 'steps', 'espers', 'ps', 'pslots', 'g8extra', 'gamersky'];
   for (const step of order) {
     if (step === 'chars') await doChars();
     else if (step === 'fextra') await doFextra();
@@ -536,6 +650,9 @@ figcaption b{color:#ffd24a;font-size:15px}figcaption span{color:#9aa}
     else if (step === 'steps') await doSteps();
     else if (step === 'espers') await doEspers();
     else if (step === 'ps') await doPS();
+    else if (step === 'pslots') await doPSslots();
+    else if (step === 'g8extra') await doGame8Extra();
+    else if (step === 'gamersky') await doGamersky();
   }
   // 落盘：只保留仍是图位的条目，按 key 排序；保留上一轮 _bossDone 以免 --only=steps 时丢 BOSS 配图
   if (EXT_JSON._bossDone) for (const [k, v] of Object.entries(EXT_JSON._bossDone)) if (!entries[k] && SLOT_KEYS.has(k)) entries[k] = v;

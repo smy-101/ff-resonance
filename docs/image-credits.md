@@ -8,11 +8,13 @@
 
 | 分类 | 来源站 | 图位数 | 许可 / 使用范围 | 来源页 |
 | --- | --- | --- | --- | --- |
+| 官方公开素材 | PS Store HK（官方截图） | 9 | Square Enix 官方公开素材（PS Store 官方截图，3840×2160）；私人本地使用 | <https://www.playstation.com/zh-hans-hk/games/final-fantasy-resonance/> |
 | 官方公开素材 | SE 日本官网 | 3 | Square Enix 官方公开素材 © SQUARE ENIX；私人本地站使用 | <https://www.jp.square-enix.com/FFRS/> |
 | 官方公开素材 | SE 日本官网 角色页 | 8 | Square Enix 官方公开素材（角色页立绘）；私人本地使用 | <https://www.jp.square-enix.com/FFRS/character/> |
 | 官方公开素材 | Steam 商店页 | 8 | Square Enix 官方公开素材 © SQUARE ENIX；私人本地站使用 | <https://store.steampowered.com/app/3259780/FINAL_FANTASY_RESONANCE/> |
 | 攻略站截图 | Fextralife Walkthrough | 16 | Fextralife 攻略站截图；仅私人本地站使用（不进公网、不分发） | <https://finalfantasyresonance.wiki.fextralife.com/Walkthrough> |
-| 攻略站截图 | game8.jp 攻略站 | 180 | game8.jp 攻略站截图；仅私人本地站使用（不进公网、不分发） | <https://game8.jp/ffrs> |
+| 攻略站截图 | game8.jp 攻略站 | 186 | game8.jp 攻略站截图；仅私人本地站使用（不进公网、不分发） | <https://game8.jp/ffrs> |
+| 攻略站截图 | 游民星空全流程图文攻略 | 49 | 游民星空攻略站截图（《最终幻想共鸣》全流程图文攻略，英文界面）；仅私人本地站使用（不进公网、不分发） | <https://www.gamersky.com/handbook/202610/2234220.shtml> |
 
 ## 官方公开素材（© SQUARE ENIX）
 
@@ -21,6 +23,9 @@
 | `battle-command` | battle.html | 战斗循环 · 指令菜单：战斗 / 招式 / 提达的招式 / 防御 / 道具 / 逃走 | `official/steam/steam-03.jpg` | <https://store.steampowered.com/app/3259780/FINAL_FANTASY_RESONANCE/> | 海边洞窟的战斗画面，右侧是指令菜单：战斗、招式、提达的招式、防御、道具、逃走 |
 | `battle-equip` | battle.html | 战斗循环 · 菜单「装备 & 能力」：ROLE 治疗者，AP 110/180 | `official/steam/steam-06.jpg` | <https://store.steampowered.com/app/3259780/FINAL_FANTASY_RESONANCE/> | 菜单「装备 & 能力」：菲娜 Lv.40，ROLE 治疗者，状态、装备、幻兵、能力列表与可装备列表 |
 | `battle-fullbreak` | battle.html | 战斗循环 · 全面破防：横幅、行动顺序条与 BREAK 破防槽 | `official/steam/steam-02.jpg` | <https://store.steampowered.com/app/3259780/FINAL_FANTASY_RESONANCE/> | 战斗画面：中央弹出「全面破防」横幅，上方是行动顺序条，敌人血条下方标着 BREAK |
+| `battle-resonance` | battle.html | 机制笔记 · 幻兵与成长 | `external/ps/ps-07.jpg` | <https://image.api.playstation.com/vulcan/ap/rnd/202604/2403/1af875fbb13076583dd21bd5082d27bb54ae09f02e37df06.jpg> | 官方截图（简中）· 全面破防横幅「完全破击」，队伍 雷因 / 拉斯韦尔 / 尼科尔 / 杰科 · 简中界面的全面破防演出：横幅「完全破击」，行动顺序条与 BREAK 破防槽，队伍 雷因 / 拉斯韦尔 / 尼科尔 / 杰科 |
+| `battle-ui` | battle.html | 战斗循环 · 战斗指令菜单：战斗 / 招式 / 提达的招式 / 防御 / 道具 / 逃走；顶部行动顺序条，队伍 雷因 / 拉斯韦尔 / 菲娜 / 莉德 | `external/ps/ps-06.jpg` | <https://image.api.playstation.com/vulcan/ap/rnd/202606/1810/1bc4542b0a310e5707fdc5e6f14e48e474ab2c2379603f4f.jpg> | 官方截图（简中）· 战斗指令菜单：战斗 / 招式 / 提达的招式 / 防御 / 道具 / 逃走 · 简中界面的战斗指令菜单：战斗、招式、提达的招式、防御、道具、逃走，顶部行动顺序条与队伍状态 |
+| `boss-ch8-2` | chapter-8.html | 本章首领与关键战 · 暗黑巴哈姆特 | `external/ps/ps-01.jpg` | <https://image.api.playstation.com/vulcan/ap/rnd/202604/0603/7eb2357e5bac3d4353c686ffc089ca4955e1d1f936b5cc99.jpg> | 官方截图（简中）· 暗色翼兽演出（第 8 章首领卡头图） · 官方截图 · 暗色翼兽演出 |
 | `boss-gilgamesh` | bosses.html | 终盘 BOSS · 吉尔伽美什「驾到！」：初战（Lv11）打不赢，会偷走源氏护手离开 | `official/steam/steam-09.jpg` | <https://store.steampowered.com/app/3259780/FINAL_FANTASY_RESONANCE/> | 过场：大厅里的吉尔伽美什「驾到！」，队伍与幻兵列阵 |
 | `char-dark-fina` | characters.html | 剧透折叠区 · 立绘（角色卡的半身像） | `external/se-char/char-05.webp` | <https://www.jp.square-enix.com/FFRS/assets/img/character/05/archive.webp> |  |
 | `char-fina` | characters.html | 全部角色 · 菲娜 | `external/se-char/char-03.webp` | <https://www.jp.square-enix.com/FFRS/assets/img/character/03/archive.webp> |  |
@@ -36,6 +41,12 @@
 | `home-hero` | index.html | 首页 · 主视觉 | `official/steam/steam-01.jpg` | <https://store.steampowered.com/app/3259780/FINAL_FANTASY_RESONANCE/> | 原野战斗演出：火属性攻击命中敌方 |
 | `home-logo` | index.html | 首页页头 · 游戏标志 | `official/se/top_kv_logo.webp` | <https://www.jp.square-enix.com/FFRS/> | FINAL FANTASY RESONANCE 游戏标志 |
 | `home-overview` | index.html | 游戏概览 · 游戏画面截图位 · 16:9 · 960×540 | `official/steam/steam-11.jpg` | <https://store.steampowered.com/app/3259780/FINAL_FANTASY_RESONANCE/> | 世界地图：红色飞空艇飞越群岛 |
+| `step-1-08` | chapter-1.html | 目标时间线 · 第 08 步 拯救格兰谢尔特王 | `external/ps/ps-05.jpg` | <https://image.api.playstation.com/vulcan/ap/rnd/202604/0603/c7e7a91040406e0b7fbc3ffa63a08bb3c0d38f9f10c38526.jpg> | 官方截图（简中）· 过场：铠甲军团立于王座大厅阶梯 · 过场：铠甲军团立于王座大厅阶梯 |
+| `step-2-16` | chapter-2.html | 目标时间线 · 第 16 步 搭乘莉德的飞空艇前往奥尔德里昂大陆 | `external/ps/ps-03.jpg` | <https://image.api.playstation.com/vulcan/ap/rnd/202604/0603/3a568fad4ed4c1a59c4833a07d9645766e6099182efd764c.jpg> | 官方截图（简中）· 世界地图：红色飞空艇飞越群岛 · 世界地图：红色飞空艇飞越群岛 |
+| `step-3-01` | chapter-3.html | 目标时间线 · 第 01 步 前往水都奥尔德里昂 | `external/ps/ps-02.jpg` | <https://image.api.playstation.com/vulcan/ap/rnd/202604/0603/88652a11ae601f747f7e6f7251ac4afc42bfdeeb8dbf21ed.jpg> | 官方截图（简中）· 城镇探索：雾中广场、蓝色水晶、莫古利 · 城镇探索画面：雾中广场、蓝色水晶、莫古利 |
+| `step-3-02` | chapter-3.html | 目标时间线 · 第 02 步 在水都奥尔德里昂收集情报1/2 | `external/ps/ps-02.jpg` | <https://image.api.playstation.com/vulcan/ap/rnd/202604/0603/88652a11ae601f747f7e6f7251ac4afc42bfdeeb8dbf21ed.jpg> | 官方截图（简中）· 城镇探索：雾中广场、蓝色水晶、莫古利 · 城镇探索画面：雾中广场、蓝色水晶、莫古利 |
+| `step-3-03` | chapter-3.html | 目标时间线 · 第 03 步 在水都奥尔德里昂收集情报2/2 | `external/ps/ps-02.jpg` | <https://image.api.playstation.com/vulcan/ap/rnd/202604/0603/88652a11ae601f747f7e6f7251ac4afc42bfdeeb8dbf21ed.jpg> | 官方截图（简中）· 城镇探索：雾中广场、蓝色水晶、莫古利 · 城镇探索画面：雾中广场、蓝色水晶、莫古利 |
+| `step-5-44` | chapter-5.html | 目标时间线 · 第 44 步 搭乘飞空艇前往格罗诺亚大陆 | `external/ps/ps-03.jpg` | <https://image.api.playstation.com/vulcan/ap/rnd/202604/0603/3a568fad4ed4c1a59c4833a07d9645766e6099182efd764c.jpg> | 官方截图（简中）· 世界地图：红色飞空艇飞越群岛 · 世界地图：红色飞空艇飞越群岛 |
 | `visions-cloud-scene` | visions.html | 幻兵系统要点 · 历代主角以幻兵登场：克劳德 | `official/steam/steam-08.jpg` | <https://store.steampowered.com/app/3259780/FINAL_FANTASY_RESONANCE/> | 过场：克劳德的特写，身前是带电流的护手 |
 
 ## 攻略站截图（仅私人本地站使用，不进公网、不分发）
@@ -65,7 +76,7 @@
 | `chapter-8` | index.html | 八章主线 · 生命之梦的终结 | `external/fextralife/chapter-8.jpg` | <https://static0.fextralifeimages.com/file/finalfantasyresonance/3/37/Finalfantasyresonance-scene-chapter-8.jpg> | 第 8 章章节缩略图 / 章节页头图 · 第 8 章 · 章节场景（Fextralife Walkthrough） |
 | `chapter-8-route` | chapter-8.html | 本章速查 | `external/fextralife/chapter-8.jpg` | <https://static0.fextralifeimages.com/file/finalfantasyresonance/3/37/Finalfantasyresonance-scene-chapter-8.jpg> | 第 8 章流程页图（1200×675） · 第 8 章 · 章节场景（Fextralife Walkthrough） |
 
-### game8.jp 攻略站（180 个图位）
+### game8.jp 攻略站（186 个图位）
 
 - 来源页：<https://game8.jp/ffrs>
 - 许可 / 使用范围：game8.jp 攻略站截图；仅私人本地站使用（不进公网、不分发）；页面图注「截图：game8.jp（日文界面）」
@@ -79,9 +90,11 @@
 | `boss-ch2-2` | chapter-2.html | 本章首领与关键战 · 炸弹之母 | `external/game8/boss-ch2-2.webp` | <https://img.game8.jp/13116752/4c1782efbc4681f7fbb92cf62cc917b6.webp/show> 页：<https://game8.jp/ffrs/821514> | 炸弹之母（マザーボム）· 首领页 · マザーボム画像 |
 | `boss-ch2-3` | chapter-2.html | 本章首领与关键战 · 阿德剌斯特亚 | `external/game8/boss-ch2-3.webp` | <https://img.game8.jp/13117302/9a241a0e45c86a047a03dadb4b8ba486.webp/show> 页：<https://game8.jp/ffrs/821514> | 阿德剌斯特亚（アドラステア）· 首领页 · アドラステア画像 |
 | `boss-ch3-2` | chapter-3.html | 本章首领与关键战 · 水龙 | `external/game8/boss-ch3-2.webp` | <https://img.game8.jp/13121621/bb0de9439e47746e21276b2f1447d43d.webp/show> 页：<https://game8.jp/ffrs/821514> | 水龙（水竜）· 首领页 · 水竜画像 |
+| `boss-ch5-1` | chapter-5.html | 本章首领与关键战 · 魔列车的本体 | `external/game8/boss-ch5-1.webp` | <https://img.game8.jp/13123587/c2d75ed43aeeeb22c86470992bc5ee5c.webp/show> 页：<https://game8.jp/ffrs/834066> | 魔列车的本体（魔列車の本体）· game8 支线「魔列車の呼び声」攻略页 · 魔列車の本体 |
 | `boss-ch5-2` | chapter-5.html | 本章首领与关键战 · 矿地爬虫 | `external/game8/boss-ch5-2.webp` | <https://img.game8.jp/13130628/f4a04e0ed04cddb953ba386619355d0e.webp/show> 页：<https://game8.jp/ffrs/821514> | 矿地爬虫（スラッグクロウラ）· 首领页 · スラッグクロウラ画像 |
 | `boss-ch5-3` | chapter-5.html | 本章首领与关键战 · 铁巨人 | `external/game8/boss-ch5-3.webp` | <https://img.game8.jp/13122017/f5e58c96d770b82779c4803745f0c6cd.webp/show> 页：<https://game8.jp/ffrs/834242> | 铁巨人（鉄巨人戦）· 第 5 章攻略页 · 鉄巨人戦 |
 | `boss-ch5-4` | chapter-5.html | 本章首领与关键战 · 液态火焰 | `external/game8/boss-ch5-4.webp` | <https://img.game8.jp/13130789/4db21c3c6b43f903a707f543b14cd6e1.webp/show> 页：<https://game8.jp/ffrs/834242> | 液态火焰（リクイドフレイム）· 第 5 章攻略页 · リクイドフレイム |
+| `boss-ch5-5` | chapter-5.html | 本章首领与关键战 · 提丰 | `external/game8/boss-ch5-5.webp` | <https://img.game8.jp/13126527/3cbf3fb477a9da9462c130906df25ad2.webp/show> 页：<https://game8.jp/ffrs/834063> | 提丰（テュポーン）· game8 支线「あの空の彼方へ」攻略页 · テュポーン |
 | `boss-ch5-6` | chapter-5.html | 本章首领与关键战 · 比布罗斯 | `external/game8/boss-ch5-6.webp` | <https://img.game8.jp/13131425/4cf64d21a39cb3e728f4d60a4db82fb6.webp/show> 页：<https://game8.jp/ffrs/821514> | 比布罗斯（ビブロス）· 首领页 · ビブロス画像 |
 | `boss-ch6-1` | chapter-6.html | 本章首领与关键战 · 方舟石像鬼 | `external/game8/boss-ch6-1.webp` | <https://img.game8.jp/13137648/264fe298ecf2654b1377d798c367088e.webp/show> 页：<https://game8.jp/ffrs/821514> | 方舟石像鬼（アークガーゴイル）· 首领页 · アークガーゴイル画像 |
 | `boss-ch6-2` | chapter-6.html | 本章首领与关键战 · 锐牙魔石兽 | `external/game8/boss-ch6-2.webp` | <https://img.game8.jp/13136588/eed24e6a68c013bd4d8643f82b89f0f2.webp/show> 页：<https://game8.jp/ffrs/821514> | 锐牙魔石兽（ヤクハナティ）· 首领页 · ヤクハナティ画像 |
@@ -208,16 +221,20 @@
 | `step-6-02` | chapter-6.html | 目标时间线 · 第 02 步 收集笼罩格罗诺亚大陆的瘴气的情报 | `external/game8/ch6-36-6e528722.webp` | <https://img.game8.jp/13131159/6e52872216227954626f199356d4d7f7.webp/show> 页：<https://game8.jp/ffrs/834422> | 第 6 章 步骤截图 · ゴロノア神殿 |
 | `step-6-03` | chapter-6.html | 目标时间线 · 第 03 步 取得研究所废墟的白辉石1/2 | `external/game8/ch6-09-547032a0.webp` | <https://img.game8.jp/13128929/547032a0cb0dd3a62db2e7e708659261.webp/show> 页：<https://game8.jp/ffrs/834422> | 第 6 章 步骤截图 · 研究所廃墟 |
 | `step-6-04` | chapter-6.html | 目标时间线 · 第 04 步 取得研究所废墟的白辉石2/2 | `external/game8/ch6-09-547032a0.webp` | <https://img.game8.jp/13128929/547032a0cb0dd3a62db2e7e708659261.webp/show> 页：<https://game8.jp/ffrs/834422> | 第 6 章 步骤截图 · 研究所廃墟 |
+| `step-6-05` | chapter-6.html | 目标时间线 · 第 05 步 将白辉石交给婆婆 | `external/game8/ch6-ov-6557c64d.webp` | <https://img.game8.jp/13125489/6557c64dfa8c91ecd194c0e11ff1877e.webp/show> 页：<https://game8.jp/ffrs/834422> | 第 6 章 · game8 章节攻略页截图（おばばに白輝石を渡す） · おばばに白輝石を渡す |
 | `step-6-08` | chapter-6.html | 目标时间线 · 第 08 步 前往格罗诺亚神殿1/3 | `external/game8/ch6-36-6e528722.webp` | <https://img.game8.jp/13131159/6e52872216227954626f199356d4d7f7.webp/show> 页：<https://game8.jp/ffrs/834422> | 第 6 章 步骤截图 · ゴロノア神殿 |
 | `step-6-09` | chapter-6.html | 目标时间线 · 第 09 步 前往格罗诺亚神殿2/3 | `external/game8/ch6-36-6e528722.webp` | <https://img.game8.jp/13131159/6e52872216227954626f199356d4d7f7.webp/show> 页：<https://game8.jp/ffrs/834422> | 第 6 章 步骤截图 · ゴロノア神殿 |
 | `step-6-10` | chapter-6.html | 目标时间线 · 第 10 步 前往格罗诺亚神殿3/3 | `external/game8/ch6-36-6e528722.webp` | <https://img.game8.jp/13131159/6e52872216227954626f199356d4d7f7.webp/show> 页：<https://game8.jp/ffrs/834422> | 第 6 章 步骤截图 · ゴロノア神殿 |
 | `step-6-11` | chapter-6.html | 目标时间线 · 第 11 步 前往格罗诺亚神殿最深处 | `external/game8/ch6-36-6e528722.webp` | <https://img.game8.jp/13131159/6e52872216227954626f199356d4d7f7.webp/show> 页：<https://game8.jp/ffrs/834422> | 第 6 章 步骤截图 · ゴロノア神殿 |
 | `step-6-12` | chapter-6.html | 目标时间线 · 第 12 步 前往至圣殿 | `external/game8/ch6-45-ffc7d8de.webp` | <https://img.game8.jp/13131614/ffc7d8de2f190ab6d3289df3ebc5a883.webp/show> 页：<https://game8.jp/ffrs/834422> | 第 6 章 步骤截图 · 至聖殿 |
 | `step-6-13` | chapter-6.html | 目标时间线 · 第 13 步 前往至圣殿最深处 | `external/game8/ch6-45-ffc7d8de.webp` | <https://img.game8.jp/13131614/ffc7d8de2f190ab6d3289df3ebc5a883.webp/show> 页：<https://game8.jp/ffrs/834422> | 第 6 章 步骤截图 · 至聖殿 |
+| `step-6-14` | chapter-6.html | 目标时间线 · 第 14 步 与拉斯韦尔战斗 | `external/game8/ch6-ov-ebff38c7.webp` | <https://img.game8.jp/13137820/ebff38c7c77c3889d4fed7c1af29eb37.webp/show> 页：<https://game8.jp/ffrs/834422> | 第 6 章 · game8 章节攻略页截图（ラスウェル） · ラスウェル |
+| `step-6-15` | chapter-6.html | 目标时间线 · 第 15 步 前往冰刃之维利亚斯所在之处 | `external/game8/ch6-ov-d15c5a7a.webp` | <https://img.game8.jp/13137959/d15c5a7a5bee53e6befa301be1f625c6.webp/show> 页：<https://game8.jp/ffrs/834422> | 第 6 章 · game8 章节攻略页截图（氷刃のヴェリアス） · 氷刃のヴェリアス |
 | `step-7-01` | chapter-7.html | 目标时间线 · 第 01 步 前往紫安镇 | `external/game8/ch7-02-29b185b9.webp` | <https://img.game8.jp/13125303/29b185b9ff09463752f53f2afa28ea29.webp/show> 页：<https://game8.jp/ffrs/834861> | 第 7 章 步骤截图 · 森を抜けてシアンの町へ向かう |
 | `step-7-02` | chapter-7.html | 目标时间线 · 第 02 步 在紫安镇收集情报 | `external/game8/ch7-02-29b185b9.webp` | <https://img.game8.jp/13125303/29b185b9ff09463752f53f2afa28ea29.webp/show> 页：<https://game8.jp/ffrs/834861> | 第 7 章 步骤截图 · 森を抜けてシアンの町へ向かう |
 | `step-7-03` | chapter-7.html | 目标时间线 · 第 03 步 前往灵峰山 | `external/game8/ch7-10-d98c046e.webp` | <https://img.game8.jp/13132931/d98c046e2ef60f5cc874ecaea7f41539.webp/show> 页：<https://game8.jp/ffrs/834861> | 第 7 章 步骤截图 · レイホウ山 |
 | `step-7-04` | chapter-7.html | 目标时间线 · 第 04 步 登上灵峰山 | `external/game8/ch7-10-d98c046e.webp` | <https://img.game8.jp/13132931/d98c046e2ef60f5cc874ecaea7f41539.webp/show> 页：<https://game8.jp/ffrs/834861> | 第 7 章 步骤截图 · レイホウ山 |
+| `step-7-05` | chapter-7.html | 目标时间线 · 第 05 步 追上水华之维利亚斯 | `external/game8/ch7-ov-6df2c886.webp` | <https://img.game8.jp/13130416/6df2c88642ea287dd952ab4ba796d7b3.webp/show> 页：<https://game8.jp/ffrs/834861> | 第 7 章 · game8 章节攻略页截图（水華のヴェリアス（2戦目）画像） · 水華のヴェリアス（2戦目）画像 |
 | `step-7-06` | chapter-7.html | 目标时间线 · 第 06 步 前往漂浮大陆 | `external/game8/ch7-27-c600601b.webp` | <https://img.game8.jp/13133277/c600601b69c200973dd5e751cd2f15e8.webp/show> 页：<https://game8.jp/ffrs/834861> | 第 7 章 步骤截图 · 浮遊大陸 |
 | `step-7-07` | chapter-7.html | 目标时间线 · 第 07 步 深入漂浮大陆1/2 | `external/game8/ch7-27-c600601b.webp` | <https://img.game8.jp/13133277/c600601b69c200973dd5e751cd2f15e8.webp/show> 页：<https://game8.jp/ffrs/834861> | 第 7 章 步骤截图 · 浮遊大陸 |
 | `step-7-08` | chapter-7.html | 目标时间线 · 第 08 步 深入漂浮大陆2/2 | `external/game8/ch7-27-c600601b.webp` | <https://img.game8.jp/13133277/c600601b69c200973dd5e751cd2f15e8.webp/show> 页：<https://game8.jp/ffrs/834861> | 第 7 章 步骤截图 · 浮遊大陸 |
@@ -253,3 +270,61 @@
 | `vision-xialuote` | visions.html | 26 具幻兵 · 夏洛特 | `external/game8/vision-xialuote.webp` | <https://img.game8.jp/13122346/0264a370f409f5b95b130fd1390cc5d9.webp/show> 页：<https://game8.jp/ffrs/833799> | 夏洛特 · 幻兵头像（シャルロット） · シャルロット画像 |
 | `vision-yshtola` | visions.html | 26 具幻兵 · 雅·修特拉 | `external/game8/vision-yshtola.webp` | <https://img.game8.jp/13118517/335c671b5bcad0e83fdb79b4eab9a611.webp/show> 页：<https://game8.jp/ffrs/833807> | 雅·修特拉 · 幻兵头像（ヤ・シュトラ） · ヤ・シュトラ画像 |
 | `vision-zidane` | visions.html | 26 具幻兵 · 吉坦 | `external/game8/vision-zidane.webp` | <https://img.game8.jp/13116775/e6e72af08f1d674efbd99051947a00c6.webp/show> 页：<https://game8.jp/ffrs/833818> | 吉坦 · 幻兵头像（ジタン） · ジタン画像 |
+
+### 游民星空全流程图文攻略（49 个图位）
+
+- 来源页：<https://www.gamersky.com/handbook/202610/2234220.shtml>
+- 许可 / 使用范围：游民星空攻略站截图（《最终幻想共鸣》全流程图文攻略，英文界面）；仅私人本地站使用（不进公网、不分发）；页面图注「截图：游民星空（英文界面）」
+- 原图目录：`images/external/gamersky/`
+
+| 图位 | 页面 | 位置 | 原图 | 原始 URL / 来源页 | 备注（alt / 标题） |
+| --- | --- | --- | --- | --- | --- |
+| `boss-ch2-4` | chapter-2.html | 本章首领与关键战 · 厄庇墨透斯 | `external/gamersky/gk-p16-14-52.jpg` | <https://img1.gamersky.com/image2026/10/20261024_zyt_753_57/52.jpg> 页：<https://www.gamersky.com/handbook/202610/2234220_16.shtml> | 游民星空全流程攻略 · 第 16 页「第二章 莫布里兹飞空艇工厂」 |
+| `boss-ch4-2` | chapter-4.html | 本章首领与关键战 · 埃文 | `external/gamersky/gk-p40-01-107.jpg` | <https://img1.gamersky.com/image2026/10/20261031_zyt_753_3/107.jpg> 页：<https://www.gamersky.com/handbook/202610/2234220_40.shtml> | 游民星空全流程攻略 · 第 40 页「第四章 BOSS—埃文」 |
+| `boss-ch4-5` | chapter-4.html | 本章首领与关键战 · 饿鬼 Ver5 再战 | `external/gamersky/gk-p41-02-116.jpg` | <https://img1.gamersky.com/image2026/10/20261031_zyt_753_3/116.jpg> 页：<https://www.gamersky.com/handbook/202610/2234220_41.shtml> | 游民星空全流程攻略 · 第 41 页「第四章 BOSS—拉扎罗夫博士」 |
+| `boss-ch4-7` | chapter-4.html | 本章首领与关键战 · 999 号 | `external/gamersky/gk-p41-04-118.jpg` | <https://img1.gamersky.com/image2026/10/20261031_zyt_753_3/118.jpg> 页：<https://www.gamersky.com/handbook/202610/2234220_41.shtml> | 游民星空全流程攻略 · 第 41 页「第四章 BOSS—拉扎罗夫博士」 |
+| `step-1-04` | chapter-1.html | 目标时间线 · 第 04 步 前往雷因的家 | `external/gamersky/gk-p07-01-33.jpg` | <https://img1.gamersky.com/image2026/10/20261031_zyt_753_4/33.jpg> 页：<https://www.gamersky.com/handbook/202610/2234220_7.shtml> | 游民星空全流程攻略 · 第 7 页「第一章 前往雷因的家」 |
+| `step-1-05` | chapter-1.html | 目标时间线 · 第 05 步 调查雷因的家 | `external/gamersky/gk-p07-04-36.jpg` | <https://img1.gamersky.com/image2026/10/20261031_zyt_753_4/36.jpg> 页：<https://www.gamersky.com/handbook/202610/2234220_7.shtml> | 游民星空全流程攻略 · 第 7 页「第一章 前往雷因的家」 |
+| `step-2-08` | chapter-2.html | 目标时间线 · 第 08 步 打倒盘踞工坊的魔物 | `external/gamersky/gk-p15-01-33.jpg` | <https://img1.gamersky.com/image2026/10/20261024_zyt_753_57/33.jpg> 页：<https://www.gamersky.com/handbook/202610/2234220_15.shtml> | 游民星空全流程攻略 · 第 15 页「第二章 BOSS—炸弹之母」 |
+| `step-2-09` | chapter-2.html | 目标时间线 · 第 09 步 向波林报告 | `external/gamersky/gk-p15-04-36.jpg` | <https://img1.gamersky.com/image2026/10/20261024_zyt_753_57/36.jpg> 页：<https://www.gamersky.com/handbook/202610/2234220_15.shtml> | 游民星空全流程攻略 · 第 15 页「第二章 BOSS—炸弹之母」 |
+| `step-2-11` | chapter-2.html | 目标时间线 · 第 11 步 在限定时间内逃出工厂 | `external/gamersky/gk-p16-12-50.jpg` | <https://img1.gamersky.com/image2026/10/20261024_zyt_753_57/50.jpg> 页：<https://www.gamersky.com/handbook/202610/2234220_16.shtml> | 游民星空全流程攻略 · 第 16 页「第二章 莫布里兹飞空艇工厂」 |
+| `step-2-15` | chapter-2.html | 目标时间线 · 第 15 步 与莉德对话 | `external/gamersky/gk-p21-02-86.jpg` | <https://img1.gamersky.com/image2026/10/20261024_zyt_753_57/86.jpg> 页：<https://www.gamersky.com/handbook/202610/2234220_21.shtml> | 游民星空全流程攻略 · 第 21 页「第二章 迪尔马基亚（2）」 |
+| `step-3-04` | chapter-3.html | 目标时间线 · 第 04 步 与水之守护者对话 | `external/gamersky/gk-p22-16-16.jpg` | <https://img1.gamersky.com/image2026/10/20261031_zyt_753_2/16.jpg> 页：<https://www.gamersky.com/handbook/202610/2234220_22.shtml> | 游民星空全流程攻略 · 第 22 页「第三章 水都的守护者」 |
+| `step-3-07` | chapter-3.html | 目标时间线 · 第 07 步 前往水都奥尔德里昂 | `external/gamersky/gk-p24-04-36.jpg` | <https://img1.gamersky.com/image2026/10/20261031_zyt_753_2/36.jpg> 页：<https://www.gamersky.com/handbook/202610/2234220_24.shtml> | 游民星空全流程攻略 · 第 24 页「第三章 BOSS—海浪罗普罗斯」 |
+| `step-3-08` | chapter-3.html | 目标时间线 · 第 08 步 与露露卡一同净化被污染的水1/3 | `external/gamersky/gk-p25-02-38.jpg` | <https://img1.gamersky.com/image2026/10/20261031_zyt_753_2/38.jpg> 页：<https://www.gamersky.com/handbook/202610/2234220_25.shtml> | 游民星空全流程攻略 · 第 25 页「第三章 奥尔德里昂（1）」 |
+| `step-3-09` | chapter-3.html | 目标时间线 · 第 09 步 与露露卡一同净化被污染的水2/3 | `external/gamersky/gk-p25-08-44.jpg` | <https://img1.gamersky.com/image2026/10/20261031_zyt_753_2/44.jpg> 页：<https://www.gamersky.com/handbook/202610/2234220_25.shtml> | 游民星空全流程攻略 · 第 25 页「第三章 奥尔德里昂（1）」 |
+| `step-3-10` | chapter-3.html | 目标时间线 · 第 10 步 与露露卡一同净化被污染的水3/3 | `external/gamersky/gk-p25-09-45.jpg` | <https://img1.gamersky.com/image2026/10/20261031_zyt_753_2/45.jpg> 页：<https://www.gamersky.com/handbook/202610/2234220_25.shtml> | 游民星空全流程攻略 · 第 25 页「第三章 奥尔德里昂（1）」 |
+| `step-3-11` | chapter-3.html | 目标时间线 · 第 11 步 前往奥尔德里昂旧市区 | `external/gamersky/gk-p25-10-46.jpg` | <https://img1.gamersky.com/image2026/10/20261031_zyt_753_2/46.jpg> 页：<https://www.gamersky.com/handbook/202610/2234220_25.shtml> | 游民星空全流程攻略 · 第 25 页「第三章 奥尔德里昂（1）」 |
+| `step-3-12` | chapter-3.html | 目标时间线 · 第 12 步 打倒袭击旧市区的魔物 | `external/gamersky/gk-p25-16-52.jpg` | <https://img1.gamersky.com/image2026/10/20261031_zyt_753_2/52.jpg> 页：<https://www.gamersky.com/handbook/202610/2234220_25.shtml> | 游民星空全流程攻略 · 第 25 页「第三章 奥尔德里昂（1）」 |
+| `step-3-13` | chapter-3.html | 目标时间线 · 第 13 步 与露露卡一同净化被污染的水 | `external/gamersky/gk-p25-03-39.jpg` | <https://img1.gamersky.com/image2026/10/20261031_zyt_753_2/39.jpg> 页：<https://www.gamersky.com/handbook/202610/2234220_25.shtml> | 游民星空全流程攻略 · 第 25 页「第三章 奥尔德里昂（1）」 |
+| `step-3-16` | chapter-3.html | 目标时间线 · 第 16 步 前往水都奥尔德里昂 | `external/gamersky/gk-p28-07-68.jpg` | <https://img1.gamersky.com/image2026/10/20261031_zyt_753_2/68.jpg> 页：<https://www.gamersky.com/handbook/202610/2234220_28.shtml> | 游民星空全流程攻略 · 第 28 页「第三章 BOSS—利维亚桑」 |
+| `step-3-23` | chapter-3.html | 目标时间线 · 第 23 步 前往水都奥尔德里昂 | `external/gamersky/gk-p33-01-133.jpg` | <https://img1.gamersky.com/image2026/10/20261031_zyt_753_2/133.jpg> 页：<https://www.gamersky.com/handbook/202610/2234220_33.shtml> | 游民星空全流程攻略 · 第 33 页「第三章 奥尔德里昂（2）」 |
+| `step-3-24` | chapter-3.html | 目标时间线 · 第 24 步 追上阿尔莎 | `external/gamersky/gk-p33-02-134.jpg` | <https://img1.gamersky.com/image2026/10/20261031_zyt_753_2/134.jpg> 页：<https://www.gamersky.com/handbook/202610/2234220_33.shtml> | 游民星空全流程攻略 · 第 33 页「第三章 奥尔德里昂（2）」 |
+| `step-3-25` | chapter-3.html | 目标时间线 · 第 25 步 从奥尔德里昂东南方港口前往佐尔达多大陆 | `external/gamersky/gk-p33-06-138.jpg` | <https://img1.gamersky.com/image2026/10/20261031_zyt_753_2/138.jpg> 页：<https://www.gamersky.com/handbook/202610/2234220_33.shtml> | 游民星空全流程攻略 · 第 33 页「第三章 奥尔德里昂（2）」 |
+| `step-4-03` | chapter-4.html | 目标时间线 · 第 03 步 与伙伴们对话1/4 | `external/gamersky/gk-p34-07-7.jpg` | <https://img1.gamersky.com/image2026/10/20261031_zyt_753_3/7.jpg> 页：<https://www.gamersky.com/handbook/202610/2234220_34.shtml> | 游民星空全流程攻略 · 第 34 页「第四章 向这面旗帜起誓」 |
+| `step-4-04` | chapter-4.html | 目标时间线 · 第 04 步 与伙伴们对话2/4 | `external/gamersky/gk-p34-08-8.jpg` | <https://img1.gamersky.com/image2026/10/20261031_zyt_753_3/8.jpg> 页：<https://www.gamersky.com/handbook/202610/2234220_34.shtml> | 游民星空全流程攻略 · 第 34 页「第四章 向这面旗帜起誓」 |
+| `step-4-05` | chapter-4.html | 目标时间线 · 第 05 步 与伙伴们对话3/4 | `external/gamersky/gk-p34-09-9.jpg` | <https://img1.gamersky.com/image2026/10/20261031_zyt_753_3/9.jpg> 页：<https://www.gamersky.com/handbook/202610/2234220_34.shtml> | 游民星空全流程攻略 · 第 34 页「第四章 向这面旗帜起誓」 |
+| `step-4-06` | chapter-4.html | 目标时间线 · 第 06 步 与伙伴们对话4/4 | `external/gamersky/gk-p34-10-10.jpg` | <https://img1.gamersky.com/image2026/10/20261031_zyt_753_3/10.jpg> 页：<https://www.gamersky.com/handbook/202610/2234220_34.shtml> | 游民星空全流程攻略 · 第 34 页「第四章 向这面旗帜起誓」 |
+| `step-4-26` | chapter-4.html | 目标时间线 · 第 26 步 搭乘企业号击败拉扎罗夫 | `external/gamersky/gk-p41-05-119.jpg` | <https://img1.gamersky.com/image2026/10/20261031_zyt_753_3/119.jpg> 页：<https://www.gamersky.com/handbook/202610/2234220_41.shtml> | 游民星空全流程攻略 · 第 41 页「第四章 BOSS—拉扎罗夫博士」 |
+| `step-5-01` | chapter-5.html | 目标时间线 · 第 01 步 去搭乘停在帝都附近原野上的飞空艇 | `external/gamersky/gk-p42-08-8.jpg` | <https://img1.gamersky.com/image2026/10/20261031_zyt_753_5/8.jpg> 页：<https://www.gamersky.com/handbook/202610/2234220_42.shtml> | 游民星空全流程攻略 · 第 42 页「第五章 时间留下的伤痕」 |
+| `step-5-02` | chapter-5.html | 目标时间线 · 第 02 步 在搭乘飞空艇的状态下移动到飞空艇内部 | `external/gamersky/gk-p43-01-10.jpg` | <https://img1.gamersky.com/image2026/10/20261031_zyt_753_5/10.jpg> 页：<https://www.gamersky.com/handbook/202610/2234220_43.shtml> | 游民星空全流程攻略 · 第 43 页「第五章 进入飞空艇内部」 |
+| `step-5-04` | chapter-5.html | 目标时间线 · 第 04 步 前往樱的家 | `external/gamersky/gk-p44-08-25.jpg` | <https://img1.gamersky.com/image2026/10/20261031_zyt_753_5/25.jpg> 页：<https://www.gamersky.com/handbook/202610/2234220_44.shtml> | 游民星空全流程攻略 · 第 44 页「第五章 密西迪亚」 |
+| `step-5-05` | chapter-5.html | 目标时间线 · 第 05 步 前往恢复药工厂 | `external/gamersky/gk-p44-13-30.jpg` | <https://img1.gamersky.com/image2026/10/20261031_zyt_753_5/30.jpg> 页：<https://www.gamersky.com/handbook/202610/2234220_44.shtml> | 游民星空全流程攻略 · 第 44 页「第五章 密西迪亚」 |
+| `step-5-18` | chapter-5.html | 目标时间线 · 第 18 步 前往禁书库取得魔道书 | `external/gamersky/gk-p47-10-73.jpg` | <https://img1.gamersky.com/image2026/10/20261031_zyt_753_5/73.jpg> 页：<https://www.gamersky.com/handbook/202610/2234220_47.shtml> | 游民星空全流程攻略 · 第 47 页「第五章 魔道图书馆」 |
+| `step-5-21` | chapter-5.html | 目标时间线 · 第 21 步 追上魔人菲娜 | `external/gamersky/gk-p48-12-86.jpg` | <https://img1.gamersky.com/image2026/10/20261031_zyt_753_5/86.jpg> 页：<https://www.gamersky.com/handbook/202610/2234220_48.shtml> | 游民星空全流程攻略 · 第 48 页「第五章 BOSS战—拜布洛斯」 |
+| `step-5-23` | chapter-5.html | 目标时间线 · 第 23 步 调查四周 | `external/gamersky/gk-p48-14-88.jpg` | <https://img1.gamersky.com/image2026/10/20261031_zyt_753_5/88.jpg> 页：<https://www.gamersky.com/handbook/202610/2234220_48.shtml> | 游民星空全流程攻略 · 第 48 页「第五章 BOSS战—拜布洛斯」 |
+| `step-5-24` | chapter-5.html | 目标时间线 · 第 24 步 回到原本的世界 | `external/gamersky/gk-p48-15-89.jpg` | <https://img1.gamersky.com/image2026/10/20261031_zyt_753_5/89.jpg> 页：<https://www.gamersky.com/handbook/202610/2234220_48.shtml> | 游民星空全流程攻略 · 第 48 页「第五章 BOSS战—拜布洛斯」 |
+| `step-5-29` | chapter-5.html | 目标时间线 · 第 29 步 沿着新的记忆之路前进 | `external/gamersky/gk-p49-05-96.jpg` | <https://img1.gamersky.com/image2026/10/20261031_zyt_753_5/96.jpg> 页：<https://www.gamersky.com/handbook/202610/2234220_49.shtml> | 游民星空全流程攻略 · 第 49 页「第五章 密西迪亚塔」 |
+| `step-5-30` | chapter-5.html | 目标时间线 · 第 30 步 前往赫斯的基地 | `external/gamersky/gk-p50-03-100.jpg` | <https://img1.gamersky.com/image2026/10/20261031_zyt_753_5/100.jpg> 页：<https://www.gamersky.com/handbook/202610/2234220_50.shtml> | 游民星空全流程攻略 · 第 50 页「第五章 BOSS战—魔界花」 |
+| `step-5-31` | chapter-5.html | 目标时间线 · 第 31 步 前往常暗之维利亚斯的据点 | `external/gamersky/gk-p50-06-103.jpg` | <https://img1.gamersky.com/image2026/10/20261031_zyt_753_5/103.jpg> 页：<https://www.gamersky.com/handbook/202610/2234220_50.shtml> | 游民星空全流程攻略 · 第 50 页「第五章 BOSS战—魔界花」 |
+| `step-5-32` | chapter-5.html | 目标时间线 · 第 32 步 与维利亚斯等人对话1/7 | `external/gamersky/gk-p50-08-105.jpg` | <https://img1.gamersky.com/image2026/10/20261031_zyt_753_5/105.jpg> 页：<https://www.gamersky.com/handbook/202610/2234220_50.shtml> | 游民星空全流程攻略 · 第 50 页「第五章 BOSS战—魔界花」 |
+| `step-5-33` | chapter-5.html | 目标时间线 · 第 33 步 与维利亚斯等人对话2/7 | `external/gamersky/gk-p50-08-105.jpg` | <https://img1.gamersky.com/image2026/10/20261031_zyt_753_5/105.jpg> 页：<https://www.gamersky.com/handbook/202610/2234220_50.shtml> | 游民星空全流程攻略 · 第 50 页「第五章 BOSS战—魔界花」 |
+| `step-5-34` | chapter-5.html | 目标时间线 · 第 34 步 与维利亚斯等人对话3/7 | `external/gamersky/gk-p50-08-105.jpg` | <https://img1.gamersky.com/image2026/10/20261031_zyt_753_5/105.jpg> 页：<https://www.gamersky.com/handbook/202610/2234220_50.shtml> | 游民星空全流程攻略 · 第 50 页「第五章 BOSS战—魔界花」 |
+| `step-5-35` | chapter-5.html | 目标时间线 · 第 35 步 与维利亚斯等人对话4/7 | `external/gamersky/gk-p50-08-105.jpg` | <https://img1.gamersky.com/image2026/10/20261031_zyt_753_5/105.jpg> 页：<https://www.gamersky.com/handbook/202610/2234220_50.shtml> | 游民星空全流程攻略 · 第 50 页「第五章 BOSS战—魔界花」 |
+| `step-5-36` | chapter-5.html | 目标时间线 · 第 36 步 与维利亚斯等人对话5/7 | `external/gamersky/gk-p50-08-105.jpg` | <https://img1.gamersky.com/image2026/10/20261031_zyt_753_5/105.jpg> 页：<https://www.gamersky.com/handbook/202610/2234220_50.shtml> | 游民星空全流程攻略 · 第 50 页「第五章 BOSS战—魔界花」 |
+| `step-5-37` | chapter-5.html | 目标时间线 · 第 37 步 与维利亚斯等人对话6/7 | `external/gamersky/gk-p50-08-105.jpg` | <https://img1.gamersky.com/image2026/10/20261031_zyt_753_5/105.jpg> 页：<https://www.gamersky.com/handbook/202610/2234220_50.shtml> | 游民星空全流程攻略 · 第 50 页「第五章 BOSS战—魔界花」 |
+| `step-5-38` | chapter-5.html | 目标时间线 · 第 38 步 与维利亚斯等人对话7/7 | `external/gamersky/gk-p50-08-105.jpg` | <https://img1.gamersky.com/image2026/10/20261031_zyt_753_5/105.jpg> 页：<https://www.gamersky.com/handbook/202610/2234220_50.shtml> | 游民星空全流程攻略 · 第 50 页「第五章 BOSS战—魔界花」 |
+| `step-5-39` | chapter-5.html | 目标时间线 · 第 39 步 与常暗之维利亚斯对话 | `external/gamersky/gk-p50-10-107.jpg` | <https://img1.gamersky.com/image2026/10/20261031_zyt_753_5/107.jpg> 页：<https://www.gamersky.com/handbook/202610/2234220_50.shtml> | 游民星空全流程攻略 · 第 50 页「第五章 BOSS战—魔界花」 |
+| `step-5-41` | chapter-5.html | 目标时间线 · 第 41 步 前往最终决战之地 | `external/gamersky/gk-p50-15-112.jpg` | <https://img1.gamersky.com/image2026/10/20261031_zyt_753_5/112.jpg> 页：<https://www.gamersky.com/handbook/202610/2234220_50.shtml> | 游民星空全流程攻略 · 第 50 页「第五章 BOSS战—魔界花」 |
+| `step-5-42` | chapter-5.html | 目标时间线 · 第 42 步 与王土之维利亚斯战斗 | `external/gamersky/gk-p52-01-122.jpg` | <https://img1.gamersky.com/image2026/10/20261031_zyt_753_5/122.jpg> 页：<https://www.gamersky.com/handbook/202610/2234220_52.shtml> | 游民星空全流程攻略 · 第 52 页「第五章 BOSS—王土之维利亚斯」 |
+| `step-5-43` | chapter-5.html | 目标时间线 · 第 43 步 前往樱的家 | `external/gamersky/gk-p52-06-127.jpg` | <https://img1.gamersky.com/image2026/10/20261031_zyt_753_5/127.jpg> 页：<https://www.gamersky.com/handbook/202610/2234220_52.shtml> | 游民星空全流程攻略 · 第 52 页「第五章 BOSS—王土之维利亚斯」 |
