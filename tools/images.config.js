@@ -2,6 +2,7 @@
    tools/images.config.js —— 官方素材 → 图位 的对应表（手写）
    ---------------------------------------------------------------------
    图位 key 的约定见 docs/image-slots.md 或 assets/data/site.js 的 slotSpecs。
+   优先级：images/own/（自己截的图）> tools/images.external.json（攻略站截图）> 这里的 official。
    两类图会自动进站点，不需要写在这里：
      1. images/own/<key>.jpg|png|webp   主人自己截的图，文件名就是图位 key
      2. images/official/<key>.jpg|…     官方图文件名恰好等于 key 的情况
@@ -20,8 +21,25 @@ module.exports = {
   credit: '© SQUARE ENIX',
   sources: {
     'Steam 商店页': 'https://store.steampowered.com/app/3259780/FINAL_FANTASY_RESONANCE/',
-    'SE 日本官网': 'https://www.jp.square-enix.com/FFRS/'
+    'SE 日本官网': 'https://www.jp.square-enix.com/FFRS/',
+    'SE 日本官网 角色页': 'https://www.jp.square-enix.com/FFRS/character/',
+    'game8.jp（日文界面）': 'https://game8.jp/ffrs',
+    'Fextralife（英文界面）': 'https://finalfantasyresonance.wiki.fextralife.com/Walkthrough'
   },
+
+  /* 外部攻略站截图（第十轮）：原图在 images/external/<目录>/，映射由 tools/fetch-images.js 生成到
+     tools/images.external.json。仅私人本地使用，不进公网、不分发；ffresonance.wiki 图片禁用。
+     每个站点：source 资料来源库分组名（要在上面 sources 里有来源页）、credit 页面角标与图注前缀、
+     license 许可 / 使用范围（写进 docs/image-credits.md）。 */
+  externalSites: {
+    'se-char': { source: 'SE 日本官网 角色页', credit: '© SQUARE ENIX', license: 'Square Enix 官方公开素材（角色页立绘）；私人本地使用',
+      url: 'https://www.jp.square-enix.com/FFRS/character/', label: 'SE 日本官网 角色页' },
+    'fextralife': { source: 'Fextralife（英文界面）', credit: '截图：Fextralife（英文界面）', license: 'Fextralife 攻略站截图；仅私人本地站使用（不进公网、不分发）',
+      url: 'https://finalfantasyresonance.wiki.fextralife.com/Walkthrough', label: 'Fextralife Walkthrough' },
+    'game8': { source: 'game8.jp（日文界面）', credit: '截图：game8.jp（日文界面）', license: 'game8.jp 攻略站截图；仅私人本地站使用（不进公网、不分发）',
+      url: 'https://game8.jp/ffrs', label: 'game8.jp 攻略站' }
+  },
+  external: require('./images.external.json').entries,
 
   official: {
     /* ---- 首页 ---- */

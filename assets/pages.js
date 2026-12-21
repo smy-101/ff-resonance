@@ -702,8 +702,11 @@
     ]));
     panel.appendChild(el('p', { class: 'quick-ref__tip' }, [ico('i-info', 'ico ico--sm'), el('span', null, ['卡 BOSS 可以先把难度调低：轻松 / 普通 / 专家随时切换，内容相同。等级不够时破防槽很难削动。'])]));
     var fig = el('figure', { class: 'shot quick-ref__map' });
-    fig.appendChild(A.phEl({ key: 'chapter-' + c.n + '-route', type: '路线示意图位', size: '16:9 · 1200×675', icon: 'i-map', label: '第 ' + c.n + ' 章路线示意图位，比例 16:9，尺寸 1200×675', alt: '第 ' + c.n + ' 章路线示意图' }));
-    fig.appendChild(el('figcaption', null, [el('span', { class: 'shot__cap' }, ['第 ' + c.n + ' 章路线示意图位']), el('span', { class: 'shot__src' }, ['来源：自制示意图（待绘制）'])]));
+    var routeIm = A.imageFor('chapter-' + c.n + '-route');
+    fig.appendChild(A.phEl({ key: 'chapter-' + c.n + '-route', type: '章节场景位', size: '16:9 · 1200×675', icon: 'i-map', label: '第 ' + c.n + ' 章章节场景（' + (routeIm ? routeIm.title || routeIm.source : '路线示意图位') + '）', alt: routeIm ? (routeIm.alt || ('第 ' + c.n + ' 章章节场景')) : ('第 ' + c.n + ' 章路线示意图') }));
+    /* 有图（攻略站章节场景）时图注写来源；没图才保留「自制示意图待绘制」的占位说明 */
+    if (routeIm) fig.appendChild(el('figcaption', null, [el('span', { class: 'shot__cap' }, ['第 ' + c.n + ' 章 · 章节场景']), el('span', { class: 'shot__src' }, [routeIm.credit && routeIm.source && routeIm.credit.indexOf(routeIm.source) >= 0 ? routeIm.credit : [routeIm.credit, routeIm.source].filter(Boolean).join(' · ')])]));
+    else fig.appendChild(el('figcaption', null, [el('span', { class: 'shot__cap' }, ['第 ' + c.n + ' 章路线示意图位']), el('span', { class: 'shot__src' }, ['来源：自制示意图（待绘制）'])]));
     panel.appendChild(fig);
     host.appendChild(panel);
     initSpy(nav);
@@ -2545,14 +2548,20 @@
         var h = el('h3', { class: 'src-group__h' }, [g, el('span', { class: 'src-group__n' }, [list.length ? list.length + ' 张' : '暂无'])]);
         if (url) h.appendChild(el('a', { class: 'src-group__link', href: url, target: '_blank', rel: 'noopener noreferrer' }, ['来源页', ico('i-external', 'ico ico--sm'), el('span', { class: 'sr-only' }, ['（新窗口打开）'])]));
         sec.appendChild(h);
-        sec.appendChild(el('p', { class: 'src-group__d' }, [g === '自己截的图' ? '主人自己截的图放在 images/own/，文件名用图位 key（见 docs/image-slots.md）。' : 'Square Enix 官方公开宣传素材，仅用于个人本地攻略站；页面上每张都标注 ' + (list[0] ? list[0].im.credit : '© SQUARE ENIX') + '。']));
+        var firstIm = list[0] ? list[0].im : null;
+        var isExt = firstIm && firstIm.origin === 'external' && firstIm.site !== 'se-char'; // SE 角色页立绘算官方素材
+        sec.appendChild(el('p', { class: 'src-group__d' }, [g === '自己截的图'
+          ? '主人自己截的图放在 images/own/，文件名用图位 key（见 docs/image-slots.md）。'
+          : isExt
+            ? '攻略站截图 · ' + (firstIm.source || g) + '：仅私人本地站使用、不进公网、不分发；页面上每张标注「' + firstIm.credit + '」，逐张原始 URL 与许可见 docs/image-credits.md。'
+            : 'Square Enix 官方公开宣传素材，仅用于个人本地攻略站；页面上每张都标注 ' + (firstIm ? firstIm.credit : '© SQUARE ENIX') + '。']));
         /* 同一张原图用在几个图位时合并成一行 */
         if (list.length) {
           var byOrig = {};
           list.forEach(function (it) { (byOrig[it.im.orig] = byOrig[it.im.orig] || []).push(it.key); });
           sec.appendChild(el('ul', { class: 'src-list src-list--lib' }, Object.keys(byOrig).map(function (orig) {
             var first = list.filter(function (it) { return it.im.orig === orig; })[0].im;
-            var li = el('li', null, [el('span', { class: 'src-file' }, [orig.replace(/^images\/official\//, '')]), el('span', { class: 'src-key' }, ['图位 ' + byOrig[orig].join('、')])]);
+            var li = el('li', null, [el('span', { class: 'src-file' }, [orig.replace(/^images\/(official|external)\//, '')]), el('span', { class: 'src-key' }, ['图位 ' + byOrig[orig].join('、')])]);
             if (first.alt) li.appendChild(el('p', { class: 'src-note' }, [first.alt]));
             return li;
           })));

@@ -34,6 +34,7 @@ const cfg = require('./images.config');
 const ROOT = path.resolve(__dirname, '..');
 const OWN = path.join(ROOT, 'images', 'own');
 const OFF = path.join(ROOT, 'images', 'official');
+const EXT = path.join(ROOT, 'images', 'external');
 const DIST = path.join(ROOT, 'images', 'dist');
 const MANIFEST = path.join(ROOT, 'assets', 'data', 'gen', 'images.js');
 const FORCE = process.argv.includes('--force');
@@ -105,6 +106,11 @@ const RENDER = `async (job) => {
     sx = Math.max(0, Math.min(sw0 - 1, job.crop[0])); sy = Math.max(0, Math.min(sh0 - 1, job.crop[1]));
     sw = Math.max(1, Math.min(job.crop[2], sw0 - sx)); sh = Math.max(1, Math.min(job.crop[3], sh0 - sy));
   }
+  /* inset：按原图宽度的比例在四边各裁掉同样像素（去掉攻略站截图自带的装饰边框） */
+  if (job.inset) {
+    const pin = Math.round(sw0 * job.inset);
+    sx += pin; sy += pin; sw = Math.max(1, sw - 2 * pin); sh = Math.max(1, sh - 2 * pin);
+  }
   const outW = job.w, outH = job.h;
   const scale = job.fit === 'contain' ? Math.min(outW / sw, outH / sh) : Math.max(outW / sw, outH / sh);
   const dw = sw * scale, dh = sh * scale;
@@ -151,14 +157,25 @@ async function main() {
     own[stem] = f;
   });
 
+  const extSites = cfg.externalSites || {};
+  const extMap = cfg.external || {};
   const jobs = [];
-  const keys = Array.from(new Set(Object.keys(cfg.official).concat(Object.keys(own)))).sort();
+  const keys = Array.from(new Set(Object.keys(cfg.official).concat(Object.keys(own)).concat(Object.keys(extMap)))).sort();
   keys.forEach(key => {
     const spec = specFor(specs, key);
     if (!spec) { warn('「' + key + '」不是任何一种图位（图位 key 见 docs/image-slots.md），不会使用'); return; }
     let src = null;
     if (own[key]) {
       src = { file: path.join(OWN, own[key]), rel: 'images/own/' + own[key], origin: 'own', credit: '', source: '自己截的图', sourceUrl: '', alt: '', crop: null, fit: spec.fit };
+    } else if (extMap[key]) {
+      const e = extMap[key];
+      const site = extSites[e.site];
+      if (!site) { warn('图位「' + key + '」的外部来源站点没登记：' + e.site + '（见 tools/images.config.js 的 externalSites）'); return; }
+      if (/ffresonance\.wiki/i.test(e.url || '') || /ffresonance\.wiki/i.test(e.from || '')) { warn('图位「' + key + '」指向 ffresonance.wiki（禁用来源），跳过'); return; }
+      const file = path.join(EXT, e.from);
+      if (!fs.existsSync(file)) { warn('图位「' + key + '」的外部原图不存在：images/external/' + e.from + '（先跑 node tools/fetch-images.js）'); return; }
+      src = { file, rel: 'images/external/' + e.from, origin: 'external', siteKey: e.site, credit: site.credit, source: site.source, sourceUrl: site.url || '',
+        alt: e.alt || '', crop: e.crop || null, inset: e.inset || 0, fit: e.fit || spec.fit, page: e.page || '', imgUrl: e.url || '', license: site.license || '', title: e.title || '', label: site.label || '' };
     } else {
       const m = cfg.official[key];
       if (m) {
@@ -175,7 +192,7 @@ async function main() {
     jobs.push({ key, spec, src });
   });
   Object.keys(own).forEach(stem => { if (cfg.official[stem]) console.log('  图位「' + stem + '」映射表里有官方图，但 images/own/ 里有自己截的图，以自己截的为准'); });
-  console.log('图片：自己截的 ' + ownFiles.length + ' 个，官方 ' + offFiles.length + ' 个；对上图位 ' + jobs.length + ' 个（其中自己截的 ' + jobs.filter(j => j.src.origin === 'own').length + ' 个）');
+  console.log('图片：自己截的 ' + ownFiles.length + ' 个，官方 ' + offFiles.length + ' 个，攻略站 ' + Object.keys(extMap).length + ' 个图位映射；对上图位 ' + jobs.length + ' 个（自己截 ' + jobs.filter(j => j.src.origin === 'own').length + ' / 攻略站 ' + jobs.filter(j => j.src.origin === 'external').length + ' / 官方 ' + jobs.filter(j => j.src.origin === 'official').length + '）');
   if (!jobs.length) { console.log('没有要处理的图片。'); return writeManifest({}); }
 
   const stamp = Math.max(mtime(__filename), mtime(path.join(__dirname, 'images.config.js')), mtime(path.join(__dirname, 'lib', 'chrome.js')));
@@ -197,7 +214,7 @@ async function main() {
         const existFile = exist[0] ? path.join(DIST, exist[0]) : null;
         if (existFile && !FORCE && mtime(existFile) >= srcStamp) { outs.push({ file: existFile, w, h, ext: path.extname(existFile).slice(1) }); skipped++; continue; }
         const b64 = fs.readFileSync(job.src.file).toString('base64');
-        const r = await page.cdp.eval(`(${RENDER})(${JSON.stringify({ b64, mime: mimeOf(job.src.file), w, h, fit: job.src.fit, crop: job.src.crop })})`);
+        const r = await page.cdp.eval(`(${RENDER})(${JSON.stringify({ b64, mime: mimeOf(job.src.file), w, h, fit: job.src.fit, crop: job.src.crop, inset: job.src.inset || 0 })})`);
         exist.forEach(f => fs.unlinkSync(path.join(DIST, f)));
         const file = path.join(DIST, job.key + '-' + w + 'x' + h + '.' + r.ext);
         const buf = Buffer.from(r.b64, 'base64');
@@ -215,8 +232,11 @@ async function main() {
         srcset: outs.filter(o => o !== main).map(o => [rel(o.file), o.w]),
         fit: job.src.fit === 'contain' ? 'contain' : 'cover',
         credit: job.src.credit, source: job.src.source, sourceUrl: job.src.sourceUrl,
-        alt: job.src.alt, orig: job.src.rel
+        alt: job.src.alt, orig: job.src.rel, origin: job.src.origin
       };
+      if (job.src.origin === 'external') {
+        Object.assign(manifest[job.key], { site: job.src.siteKey, page: job.src.page, imgUrl: job.src.imgUrl, title: job.src.title, license: job.src.license });
+      }
       console.log('  ' + (fresh ? '生成' : '沿用') + ' ' + job.key.padEnd(20) + outs.map(o => o.w + 'x' + o.h + '.' + o.ext).join('  '));
     }
     await page.close();
@@ -239,8 +259,9 @@ function writeManifest(manifest) {
   const text = `/* ---------------------------------------------------------------------
    自动生成，请勿手改 —— node tools/build-images.js
    图位 key → 压缩版图片（images/dist/）。有图的图位页面显示图片，其余显示占位框。
-   原图在 images/official/（官方公开素材，© SQUARE ENIX）或 images/own/（自己截的图）；
-   对应关系见 tools/images.config.js 与 docs/image-slots.md
+   原图在 images/official/（官方公开素材，© SQUARE ENIX）、images/own/（自己截的图）
+   或 images/external/（攻略站截图，仅私人本地使用，逐张来源见 docs/image-credits.md）；
+   对应关系见 tools/images.config.js、tools/images.external.json 与 docs/image-slots.md
    --------------------------------------------------------------------- */
 (function () {
   'use strict';

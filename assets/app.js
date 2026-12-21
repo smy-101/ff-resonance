@@ -114,7 +114,7 @@
     if (im) {
       box.classList.add('ph--img');
       if (im.credit) box.setAttribute('data-credit', im.credit);
-      var img = el('img', { src: im.src, width: String(im.w), height: String(im.h), alt: o.alt || o.label, decoding: 'async' });
+      var img = el('img', { src: im.src, width: String(im.w), height: String(im.h), alt: o.alt || im.alt || o.label, decoding: 'async' });
       if (!o.eager) img.setAttribute('loading', 'lazy');
       if (im.srcset && im.srcset.length) {
         img.setAttribute('srcset', im.srcset.map(function (v) { return v[0] + ' ' + v[1] + 'w'; }).join(', '));
@@ -145,7 +145,8 @@
   }
   function shotEl(o) {
     var im = imageFor(o.key);
-    var src = im ? [im.credit, im.source].filter(Boolean).join(' · ') : (o.src || '来源：官方截图（待置入）');
+    /* 图注：官方图「© SQUARE ENIX · 来源页」；攻略站截图用「截图：<站点>」（credit 里已含站点名，不再重复拼 source） */
+    var src = im ? (im.credit && im.source && im.credit.indexOf(im.source) >= 0 ? im.credit : [im.credit, im.source].filter(Boolean).join(' · ')) : (o.src || '来源：官方截图（待置入）');
     return el('figure', { class: 'shot' }, [
       phEl(o),
       el('figcaption', null, [

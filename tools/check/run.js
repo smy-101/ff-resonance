@@ -171,6 +171,29 @@ const SLOTS = `((FILE) => {
 })(FILE)`;
 
 /* ---------- 主流程 ---------- */
+/* 禁用来源检查：manifest / 外部映射 / images/external 文件名里都不能出现 ffresonance.wiki */
+function checkForbiddenSource(problems) {
+  const hit = [];
+  const scan = (rel) => { try { const t = fs.readFileSync(path.join(ROOT, rel), 'utf8'); if (/ffresonance\.wiki/i.test(t)) hit.push(rel); } catch (e) { /* ignore */ } };
+  scan('assets/data/gen/images.js'); scan('tools/images.external.json');
+  /* 配置表按字段查（注释里会写「ffresonance.wiki 禁用」，不能按文本查） */
+  try {
+    const cfg2 = require('../images.config');
+    const bad = [];
+    Object.keys(cfg2.external || {}).forEach(k => { if (/ffresonance\.wiki/i.test((cfg2.external[k] || {}).url || '')) bad.push('external.' + k); });
+    Object.keys(cfg2.externalSites || {}).forEach(k => { if (/ffresonance\.wiki/i.test((cfg2.externalSites[k] || {}).url || '')) bad.push('externalSites.' + k); });
+    Object.keys(cfg2.official || {}).forEach(k => { if (/ffresonance\.wiki/i.test(JSON.stringify(cfg2.official[k]))) bad.push('official.' + k); });
+    if (bad.length) { hit.push('tools/images.config.js（' + bad.join('、') + '）'); }
+  } catch (e) { /* ignore */ }
+  try {
+    const dirs = ['images/external'];
+    const walk = d => fs.readdirSync(path.join(ROOT, d), { withFileTypes: true }).forEach(e => { const rd = d + '/' + e.name; if (e.isDirectory()) walk(rd); else if (/ffresonance\.wiki/i.test(e.name)) hit.push(rd); });
+    if (fs.existsSync(path.join(ROOT, 'images/external'))) walk('images/external');
+  } catch (e) { /* ignore */ }
+  if (hit.length) { console.log('  出现禁用来源 ffresonance.wiki：' + hit.join('、')); problems.push('禁用来源 ffresonance.wiki 出现在：' + hit.join('、')); }
+  else console.log('禁用来源检查：manifest / external 映射 / images/external 文件名均不含 ffresonance.wiki');
+}
+
 async function main() {
   const site = await loadSite();
   let pages = site.pages.map(p => p.file);
@@ -286,16 +309,18 @@ async function main() {
 
     if (OPT.slots) {
       const site2 = await loadSite();
-      const { md, json } = renderSlots(slotData, site2);
+      const { md, json, credits } = renderSlots(slotData, site2);
       fs.writeFileSync(path.join(ROOT, 'docs', 'image-slots.md'), md);
       fs.writeFileSync(path.join(ROOT, 'docs', 'image-slots.json'), json);
+      fs.writeFileSync(path.join(ROOT, 'docs', 'image-credits.md'), credits);
       const total = Object.values(slotData).reduce((s, d) => s + d.slots.length, 0);
       const withImg = Object.values(slotData).reduce((s, d) => s + d.slots.filter(x => x.img).length, 0);
-      console.log('\n图位清单：docs/image-slots.md 与 docs/image-slots.json，共 ' + total + ' 处图位，其中 ' + withImg + ' 处已有图片');
+      console.log('\n图位清单：docs/image-slots.md 与 docs/image-slots.json，共 ' + total + ' 处图位，其中 ' + withImg + ' 处已有图片；来源清单 docs/image-credits.md');
     }
   } finally {
     await browser.close();
   }
+  checkForbiddenSource(problems);
   console.log('\n' + (problems.length ? '✗ 发现 ' + problems.length + ' 个问题：' : '✓ 全部页面在 ' + VIEWPORTS.map(v => v[0]).join(' / ') + ' 宽度下无横向滚动、无控制台报错。'));
   problems.forEach(p => console.log('  - ' + p));
   process.exitCode = problems.length ? 1 : 0;
@@ -1190,7 +1215,7 @@ function renderSlots(data, site) {
       bySize[x.size] = (bySize[x.size] || 0) + 1;
       const k = keys[x.key] = keys[x.key] || { key: x.key, size: x.size, pages: [], img: x.img || '', credit: x.credit || '', where: x.where };
       if (!k.pages.includes(file)) k.pages.push(file);
-      const used = x.img ? (x.img.indexOf('images/own/') === 0 ? '自己截的图' : '官方图（' + x.credit + (x.src && x.src.indexOf('·') > 0 ? ' · ' + x.src.split('·').slice(1).join('·').trim() : '') + '）') : '**待补**';
+      const used = x.img ? (x.img.indexOf('images/own/') === 0 ? '自己截的图' : x.img.indexOf('images/external/') === 0 && (x.credit || '').indexOf('©') !== 0 ? '攻略站图（' + x.credit + '）' : '官方图（' + x.credit + (x.src && x.src.indexOf('·') > 0 ? ' · ' + x.src.split('·').slice(1).join('·').trim() : '') + '）') : '**待补**';
       const name = x.key + (x.img ? '' : '.jpg（.png / .webp 也行）');
       lines.push('| ' + x.n + ' | ' + x.type + ' | ' + x.size + ' | ' + x.where + ' | ' + (x.cap || '—') + ' | ' + used + (x.img ? ' `' + x.img + '`' : '') + ' | `' + name + '` |');
     });
@@ -1220,7 +1245,86 @@ function renderSlots(data, site) {
   sizes.forEach(sz => head.push('| ' + sz + ' | ' + bySize[sz] + ' |'));
   head.push('');
   const json = JSON.stringify({ note: '由 tools/check/run.js --slots 导出：页面上全部图位 key、尺寸与当前使用的图', exported: new Date().toISOString().slice(0, 10), slots: Object.values(keys).sort((a, b) => a.key.localeCompare(b.key, 'en', { numeric: true })) }, null, 2) + '\n';
-  return { md: head.join('\n') + '\n' + lines.join('\n'), json };
+  return { md: head.join('\n') + '\n' + lines.join('\n'), json, credits: renderCredits(keys) };
+}
+
+/* 图片来源与许可清单：docs/image-credits.md（每个有图的图位一行：来源站 / 原始 URL / 用在哪页 / 许可） */
+function renderCredits(keys) {
+  let man = {};
+  try {
+    const vm = require('vm');
+    const sb = { window: {} };
+    vm.runInNewContext(fs.readFileSync(path.join(ROOT, 'assets', 'data', 'gen', 'images.js'), 'utf8'), sb);
+    man = (sb.window.FFRS_DATA && sb.window.FFRS_DATA.images) || {};
+  } catch (e) { /* 没有清单就只写标题 */ }
+  const cfg = require('../images.config');
+  const sites = cfg.externalSites || {};
+  const list = Object.keys(keys).map(k => ({ k, slot: keys[k], im: man[k] })).filter(x => x.im);
+  const byCat = { official: [], external: [], own: [] };
+  /* SE 日本官网角色页立绘（site: se-char）算官方公开素材，其余 external 是攻略站截图 */
+  list.forEach(x => { const o = x.im.origin === 'own' ? 'own' : x.im.origin === 'external' && x.im.site !== 'se-char' ? 'external' : 'official'; (byCat[o] = byCat[o] || []).push(x); });
+  const L = [];
+  L.push('# 图片来源与许可（image-credits）');
+  L.push('');
+  L.push('> 由 `node tools/check/run.js --slots` 自动生成，不要手改。逐张记录：图位 key → 原图 → 来源站 / 原始 URL → 用在哪些页面。');
+  L.push('> 许可口径见 research/00-来源与术语.md §一（2026-12-21 更新）：官方公开素材 © SQUARE ENIX；攻略站截图仅私人本地站使用（不进公网、不分发），逐张注明来源；ffresonance.wiki 图片禁用（站内不含该站图片）。');
+  L.push('> 原图在 `images/official/`、`images/external/`（PS Store 官方截图 54 张的原始 URL 见 `images/external/ps/ps-urls.json`，编号总览 `images/external/ps/contact-sheet-*.png`）；页面用的是 `images/dist/` 压缩版。');
+  L.push('');
+  L.push('## 汇总');
+  L.push('');
+  L.push('| 分类 | 来源站 | 图位数 | 许可 / 使用范围 | 来源页 |');
+  L.push('| --- | --- | --- | --- | --- |');
+  const groups = {};
+  list.forEach(x => { const cat = x.im.origin === 'own' ? '自己截的图' : x.im.origin === 'external' && x.im.site !== 'se-char' ? '攻略站截图' : '官方公开素材'; const gk = cat + '|' + (cat === '攻略站截图' ? x.im.site : cat === '自己截的图' ? 'own' : (x.im.source || '')); (groups[gk] = groups[gk] || []).push(x); });
+  Object.keys(groups).sort().forEach(gk => {
+    const [cat, site] = gk.split('|');
+    const one = groups[gk][0].im;
+    const st = site && sites[site] ? sites[site] : null;
+    const lic = one.license || (cat === '自己截的图' ? '主人自己截的图' : 'Square Enix 官方公开素材 © SQUARE ENIX；私人本地站使用');
+    const url = (st && st.url) || one.sourceUrl || '';
+    L.push('| ' + cat + ' | ' + (cat === '官方公开素材' ? (one.source || '官方公开素材') : st ? st.label : cat === '自己截的图' ? '—' : site) + ' | ' + groups[gk].length + ' | ' + lic + ' | ' + (url ? '<' + url + '>' : '—') + ' |');
+  });
+  L.push('');
+  const table = arr => {
+    const out = ['| 图位 | 页面 | 位置 | 原图 | 原始 URL / 来源页 | 备注（alt / 标题） |', '| --- | --- | --- | --- | --- | --- |'];
+    arr.sort((a, b) => a.k.localeCompare(b.k)).forEach(x => {
+      const im = x.im;
+      const pages = (x.slot.pages || []).join('、');
+      const urls = [];
+      if (im.imgUrl) urls.push('<' + im.imgUrl + '>');
+      if (im.page && im.page !== im.imgUrl) urls.push('页：<' + im.page + '>');
+      if (!im.imgUrl && im.sourceUrl) urls.push('<' + im.sourceUrl + '>');
+      const note = [im.title || '', im.alt || ''].filter(Boolean).join(' · ');
+      out.push('| `' + x.k + '` | ' + pages + ' | ' + String(x.slot.where || '').replace(/\|/g, '\\|') + ' | `' + String(im.orig || '').replace(/^images\//, '') + '` | ' + (urls.join(' ') || '—') + ' | ' + note.replace(/\|/g, '\\|') + ' |');
+    });
+    return out;
+  };
+  L.push('## 官方公开素材（© SQUARE ENIX）');
+  L.push('');
+  L.push(...table(byCat.official || []));
+  L.push('');
+  L.push('## 攻略站截图（仅私人本地站使用，不进公网、不分发）');
+  Object.keys(sites).forEach(sk => {
+    const arr = (byCat.external || []).filter(x => x.im.site === sk);
+    if (!arr.length) return;
+    const st = sites[sk];
+    L.push('');
+    L.push('### ' + st.label + '（' + (arr.length) + ' 个图位）');
+    L.push('');
+    L.push('- 来源页：<' + st.url + '>');
+    L.push('- 许可 / 使用范围：' + st.license + '；页面图注「' + st.credit + '」');
+    L.push('- 原图目录：`images/external/' + sk + '/`');
+    L.push('');
+    L.push(...table(arr));
+  });
+  if ((byCat.own || []).length) {
+    L.push('');
+    L.push('## 自己截的图（images/own/）');
+    L.push('');
+    L.push(...table(byCat.own));
+  }
+  L.push('');
+  return L.join('\n');
 }
 
 main().catch(e => { console.error('✗ ' + e.message); process.exit(1); });
