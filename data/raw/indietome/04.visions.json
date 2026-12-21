@@ -1,0 +1,888 @@
+[
+ {
+  "id": "13100",
+  "name": "光之战士",
+  "jpName": "ウォーリアオブライト",
+  "enName": "Warrior of Light",
+  "role": "防御者",
+  "attack": "物理",
+  "elements": [
+   {
+    "key": "Light",
+    "name": "光"
+   },
+   {
+    "key": "Thunder",
+    "name": "雷"
+   },
+   {
+    "key": "Earth",
+    "name": "土"
+   },
+   {
+    "key": "Recovery",
+    "name": "恢复"
+   }
+  ],
+  "master": {
+   "id": "1310000",
+   "name": "光之战士　MASTER",
+   "cost": 95
+  },
+  "limit": {
+   "id": "440010",
+   "name": "水晶勇者"
+  },
+  "activeCount": 16,
+  "passiveCount": 11,
+  "awakeningCount": 4,
+  "masteryCount": 10
+ },
+ {
+  "id": "13101",
+  "name": "弗利奥尼尔",
+  "jpName": "フリオニール",
+  "enName": "Firion",
+  "role": "破坏者",
+  "attack": "物理",
+  "elements": [
+   {
+    "key": "Light",
+    "name": "光"
+   },
+   {
+    "key": "Thunder",
+    "name": "雷"
+   },
+   {
+    "key": "Wind",
+    "name": "风"
+   },
+   {
+    "key": "Recovery",
+    "name": "恢复"
+   }
+  ],
+  "master": {
+   "id": "1310100",
+   "name": "弗利奥尼尔　MASTER",
+   "cost": 120
+  },
+  "limit": {
+   "id": "440020",
+   "name": "武器大师"
+  },
+  "activeCount": 15,
+  "passiveCount": 9,
+  "awakeningCount": 4,
+  "masteryCount": 10
+ },
+ {
+  "id": "13102",
+  "name": "洋葱剑士",
+  "jpName": "オニオンナイト",
+  "enName": "Onion Knight",
+  "role": "攻击者",
+  "attack": "魔法",
+  "elements": [
+   {
+    "key": "Fire",
+    "name": "火"
+   },
+   {
+    "key": "Wind",
+    "name": "风"
+   },
+   {
+    "key": "Earth",
+    "name": "土"
+   }
+  ],
+  "master": {
+   "id": "1310200",
+   "name": "洋葱剑士　MASTER",
+   "cost": 100
+  },
+  "limit": {
+   "id": "440030",
+   "name": "转职攻击"
+  },
+  "activeCount": 13,
+  "passiveCount": 11,
+  "awakeningCount": 4,
+  "masteryCount": 10
+ },
+ {
+  "id": "13103",
+  "name": "塞西尔",
+  "jpName": "セシル",
+  "enName": "Cecil",
+  "role": "防御者",
+  "attack": "物理",
+  "elements": [
+   {
+    "key": "Light",
+    "name": "光"
+   },
+   {
+    "key": "Dark",
+    "name": "暗"
+   },
+   {
+    "key": "Recovery",
+    "name": "恢复"
+   }
+  ],
+  "master": {
+   "id": "1310300",
+   "name": "塞西尔　MASTER",
+   "cost": 95
+  },
+  "limit": {
+   "id": "440040",
+   "name": "双面骑士"
+  },
+  "activeCount": 16,
+  "passiveCount": 10,
+  "awakeningCount": 4,
+  "masteryCount": 10
+ },
+ {
+  "id": "13105",
+  "name": "巴兹",
+  "jpName": "バッツ",
+  "enName": "Bartz",
+  "role": "破坏者",
+  "attack": "物理",
+  "elements": [
+   {
+    "key": "Thunder",
+    "name": "雷"
+   },
+   {
+    "key": "Wind",
+    "name": "风"
+   },
+   {
+    "key": "Earth",
+    "name": "土"
+   }
+  ],
+  "master": {
+   "id": "1310500",
+   "name": "巴兹　MASTER",
+   "cost": 95
+  },
+  "limit": {
+   "id": "440060",
+   "name": "魔法剑二刀流乱击"
+  },
+  "activeCount": 14,
+  "passiveCount": 9,
+  "awakeningCount": 4,
+  "masteryCount": 10
+ },
+ {
+  "id": "13108",
+  "name": "蒂娜",
+  "jpName": "ティナ",
+  "enName": "Terra",
+  "role": "攻击者",
+  "attack": "魔法",
+  "elements": [
+   {
+    "key": "Fire",
+    "name": "火"
+   },
+   {
+    "key": "Ice",
+    "name": "冰"
+   },
+   {
+    "key": "Water",
+    "name": "水"
+   }
+  ],
+  "master": {
+   "id": "1310800",
+   "name": "蒂娜　MASTER",
+   "cost": 95
+  },
+  "limit": {
+   "id": "440090",
+   "name": "白莲·真空斩"
+  },
+  "activeCount": 14,
+  "passiveCount": 11,
+  "awakeningCount": 4,
+  "masteryCount": 10
+ },
+ {
+  "id": "13110",
+  "name": "克劳德",
+  "jpName": "クラウド",
+  "enName": "Cloud",
+  "role": "破坏者",
+  "attack": "物理",
+  "elements": [
+   {
+    "key": "Thunder",
+    "name": "雷"
+   },
+   {
+    "key": "Water",
+    "name": "水"
+   },
+   {
+    "key": "Recovery",
+    "name": "恢复"
+   }
+  ],
+  "master": {
+   "id": "1311000",
+   "name": "克劳德　MASTER",
+   "cost": 105
+  },
+  "limit": {
+   "id": "440110",
+   "name": "凌空破"
+  },
+  "activeCount": 14,
+  "passiveCount": 11,
+  "awakeningCount": 4,
+  "masteryCount": 10
+ },
+ {
+  "id": "13116",
+  "name": "斯考尔",
+  "jpName": "スコール",
+  "enName": "Squall",
+  "role": "攻击者",
+  "attack": "物理",
+  "elements": [
+   {
+    "key": "Fire",
+    "name": "火"
+   },
+   {
+    "key": "Water",
+    "name": "水"
+   }
+  ],
+  "master": {
+   "id": "1311600",
+   "name": "斯考尔　MASTER",
+   "cost": 105
+  },
+  "limit": {
+   "id": "440170",
+   "name": "燃烧领域"
+  },
+  "activeCount": 14,
+  "passiveCount": 10,
+  "awakeningCount": 4,
+  "masteryCount": 10
+ },
+ {
+  "id": "13118",
+  "name": "吉坦",
+  "jpName": "ジタン",
+  "enName": "Zidane",
+  "role": "阻碍者",
+  "attack": "物理",
+  "elements": [
+   {
+    "key": "Water",
+    "name": "水"
+   },
+   {
+    "key": "Wind",
+    "name": "风"
+   }
+  ],
+  "master": {
+   "id": "1311800",
+   "name": "吉坦　MASTER",
+   "cost": 90
+  },
+  "limit": {
+   "id": "440190",
+   "name": "巅峰之刃"
+  },
+  "activeCount": 11,
+  "passiveCount": 12,
+  "awakeningCount": 4,
+  "masteryCount": 10
+ },
+ {
+  "id": "13120",
+  "name": "提达",
+  "jpName": "ティーダ",
+  "enName": "Tidus",
+  "role": "破坏者",
+  "attack": "物理",
+  "elements": [
+   {
+    "key": "Water",
+    "name": "水"
+   },
+   {
+    "key": "Wind",
+    "name": "风"
+   },
+   {
+    "key": "Recovery",
+    "name": "恢复"
+   }
+  ],
+  "master": {
+   "id": "1312000",
+   "name": "提达　MASTER",
+   "cost": 90
+  },
+  "limit": {
+   "id": "440210",
+   "name": "水斗球王牌"
+  },
+  "activeCount": 15,
+  "passiveCount": 10,
+  "awakeningCount": 4,
+  "masteryCount": 10
+ },
+ {
+  "id": "13123",
+  "name": "香托托",
+  "jpName": "シャントット",
+  "enName": "Shantotto",
+  "role": "攻击者",
+  "attack": "魔法",
+  "elements": [
+   {
+    "key": "Dark",
+    "name": "暗"
+   },
+   {
+    "key": "Thunder",
+    "name": "雷"
+   },
+   {
+    "key": "Water",
+    "name": "水"
+   }
+  ],
+  "master": {
+   "id": "1312300",
+   "name": "香托托　MASTER",
+   "cost": 120
+  },
+  "limit": {
+   "id": "440240",
+   "name": "巨大香托托Ⅱ"
+  },
+  "activeCount": 15,
+  "passiveCount": 10,
+  "awakeningCount": 4,
+  "masteryCount": 10
+ },
+ {
+  "id": "13124",
+  "name": "梵",
+  "jpName": "ヴァン",
+  "enName": "Vaan",
+  "role": "破坏者",
+  "attack": "物理",
+  "elements": [
+   {
+    "key": "Fire",
+    "name": "火"
+   },
+   {
+    "key": "Earth",
+    "name": "土"
+   },
+   {
+    "key": "Recovery",
+    "name": "恢复"
+   }
+  ],
+  "master": {
+   "id": "1312400",
+   "name": "梵　MASTER",
+   "cost": 90
+  },
+  "limit": {
+   "id": "440250",
+   "name": "真·深红熔体"
+  },
+  "activeCount": 14,
+  "passiveCount": 10,
+  "awakeningCount": 4,
+  "masteryCount": 10
+ },
+ {
+  "id": "13125",
+  "name": "雷光",
+  "jpName": "ライトニング",
+  "enName": "Lightning",
+  "role": "破坏者",
+  "attack": "物理",
+  "elements": [
+   {
+    "key": "Ice",
+    "name": "冰"
+   },
+   {
+    "key": "Thunder",
+    "name": "雷"
+   },
+   {
+    "key": "Recovery",
+    "name": "恢复"
+   }
+  ],
+  "master": {
+   "id": "1312500",
+   "name": "雷光　MASTER",
+   "cost": 95
+  },
+  "limit": {
+   "id": "440260",
+   "name": "斩铁剑"
+  },
+  "activeCount": 13,
+  "passiveCount": 11,
+  "awakeningCount": 4,
+  "masteryCount": 10
+ },
+ {
+  "id": "13127",
+  "name": "雅·修特拉",
+  "jpName": "ヤ・シュトラ",
+  "enName": "Y’shtola",
+  "role": "破坏者",
+  "attack": "魔法",
+  "elements": [
+   {
+    "key": "Ice",
+    "name": "冰"
+   },
+   {
+    "key": "Wind",
+    "name": "风"
+   }
+  ],
+  "master": {
+   "id": "1312700",
+   "name": "雅·修特拉　MASTER",
+   "cost": 95
+  },
+  "limit": {
+   "id": "440280",
+   "name": "以太风华"
+  },
+  "activeCount": 14,
+  "passiveCount": 11,
+  "awakeningCount": 4,
+  "masteryCount": 10
+ },
+ {
+  "id": "13128",
+  "name": "诺克提斯",
+  "jpName": "ノクティス",
+  "enName": "Noctis",
+  "role": "攻击者",
+  "attack": "物理",
+  "elements": [
+   {
+    "key": "Light",
+    "name": "光"
+   },
+   {
+    "key": "Ice",
+    "name": "冰"
+   },
+   {
+    "key": "Thunder",
+    "name": "雷"
+   }
+  ],
+  "master": {
+   "id": "1312800",
+   "name": "诺克提斯　MASTER",
+   "cost": 100
+  },
+  "limit": {
+   "id": "440290",
+   "name": "真·幻影剑"
+  },
+  "activeCount": 9,
+  "passiveCount": 14,
+  "awakeningCount": 4,
+  "masteryCount": 10
+ },
+ {
+  "id": "13130",
+  "name": "克莱夫",
+  "jpName": "クライヴ",
+  "enName": "Clive",
+  "role": "破坏者",
+  "attack": "物理",
+  "elements": [
+   {
+    "key": "Fire",
+    "name": "火"
+   },
+   {
+    "key": "Wind",
+    "name": "风"
+   }
+  ],
+  "master": {
+   "id": "1313000",
+   "name": "克莱夫　MASTER",
+   "cost": 95
+  },
+  "limit": {
+   "id": "440310",
+   "name": "真·伊弗利特降世"
+  },
+  "activeCount": 9,
+  "passiveCount": 12,
+  "awakeningCount": 4,
+  "masteryCount": 10
+ },
+ {
+  "id": "13113",
+  "name": "萨菲罗斯",
+  "jpName": "セフィロス",
+  "enName": "Sephiroth",
+  "role": "攻击者",
+  "attack": "物理",
+  "elements": [
+   {
+    "key": "Dark",
+    "name": "暗"
+   },
+   {
+    "key": "Fire",
+    "name": "火"
+   },
+   {
+    "key": "Ice",
+    "name": "冰"
+   },
+   {
+    "key": "Thunder",
+    "name": "雷"
+   },
+   {
+    "key": "Recovery",
+    "name": "恢复"
+   }
+  ],
+  "master": {
+   "id": "1313100",
+   "name": "萨菲罗斯　MASTER",
+   "cost": 130
+  },
+  "limit": {
+   "id": "440140",
+   "name": "真·八刀一闪"
+  },
+  "activeCount": 11,
+  "passiveCount": 10,
+  "awakeningCount": 4,
+  "masteryCount": 10
+ },
+ {
+  "id": "13024",
+  "name": "特伦",
+  "jpName": "トロン",
+  "enName": "Tronn",
+  "role": "破坏者",
+  "attack": "魔法",
+  "elements": [
+   {
+    "key": "Fire",
+    "name": "火"
+   },
+   {
+    "key": "Ice",
+    "name": "冰"
+   },
+   {
+    "key": "Thunder",
+    "name": "雷"
+   },
+   {
+    "key": "Recovery",
+    "name": "恢复"
+   }
+  ],
+  "master": {
+   "id": "1302400",
+   "name": "特伦　MASTER",
+   "cost": 110
+  },
+  "limit": {
+   "id": "414090",
+   "name": "冰之乱舞"
+  },
+  "activeCount": 15,
+  "passiveCount": 10,
+  "awakeningCount": 4,
+  "masteryCount": 10
+ },
+ {
+  "id": "13045",
+  "name": "莉亚",
+  "jpName": "リーア",
+  "enName": "Leah",
+  "role": "治疗者",
+  "attack": "魔法",
+  "elements": [
+   {
+    "key": "Light",
+    "name": "光"
+   },
+   {
+    "key": "Recovery",
+    "name": "恢复"
+   }
+  ],
+  "master": {
+   "id": "1304500",
+   "name": "莉亚　MASTER",
+   "cost": 105
+  },
+  "limit": {
+   "id": "414100",
+   "name": "疗愈之风"
+  },
+  "activeCount": 15,
+  "passiveCount": 10,
+  "awakeningCount": 4,
+  "masteryCount": 10
+ },
+ {
+  "id": "13017",
+  "name": "艾美利亚",
+  "jpName": "アメリア",
+  "enName": "Amelia",
+  "role": "阻碍者",
+  "attack": "魔法",
+  "elements": [
+   {
+    "key": "Fire",
+    "name": "火"
+   },
+   {
+    "key": "Earth",
+    "name": "土"
+   }
+  ],
+  "master": {
+   "id": "1301700",
+   "name": "艾美利亚　MASTER",
+   "cost": 100
+  },
+  "limit": {
+   "id": "412170",
+   "name": "战斗结束"
+  },
+  "activeCount": 13,
+  "passiveCount": 11,
+  "awakeningCount": 4,
+  "masteryCount": 10
+ },
+ {
+  "id": "13033",
+  "name": "卡米尔",
+  "jpName": "カーミル",
+  "enName": "Camille",
+  "role": "攻击者",
+  "attack": "魔法",
+  "elements": [
+   {
+    "key": "Water",
+    "name": "水"
+   },
+   {
+    "key": "Earth",
+    "name": "土"
+   }
+  ],
+  "master": {
+   "id": "1303300",
+   "name": "卡米尔　MASTER",
+   "cost": 110
+  },
+  "limit": {
+   "id": "412330",
+   "name": "水地灵剑·葬"
+  },
+  "activeCount": 11,
+  "passiveCount": 12,
+  "awakeningCount": 4,
+  "masteryCount": 10
+ },
+ {
+  "id": "13062",
+  "name": "维鲁赫鲁姆",
+  "jpName": "ヴィルヘルム",
+  "enName": "Wilhelm",
+  "role": "防御者",
+  "attack": "物理",
+  "elements": [
+   {
+    "key": "Water",
+    "name": "水"
+   },
+   {
+    "key": "Earth",
+    "name": "土"
+   }
+  ],
+  "master": {
+   "id": "1306200",
+   "name": "维鲁赫鲁姆　MASTER",
+   "cost": 90
+  },
+  "limit": {
+   "id": "412620",
+   "name": "伟大圣壁"
+  },
+  "activeCount": 13,
+  "passiveCount": 11,
+  "awakeningCount": 4,
+  "masteryCount": 10
+ },
+ {
+  "id": "13080",
+  "name": "艾琳",
+  "jpName": "アイリーン",
+  "enName": "Aileen",
+  "role": "破坏者",
+  "attack": "物理",
+  "elements": [
+   {
+    "key": "Ice",
+    "name": "冰"
+   },
+   {
+    "key": "Earth",
+    "name": "土"
+   },
+   {
+    "key": "Recovery",
+    "name": "恢复"
+   }
+  ],
+  "master": {
+   "id": "1308000",
+   "name": "艾琳　MASTER",
+   "cost": 95
+  },
+  "limit": {
+   "id": "412800",
+   "name": "毁灭冲击"
+  },
+  "activeCount": 15,
+  "passiveCount": 11,
+  "awakeningCount": 4,
+  "masteryCount": 10
+ },
+ {
+  "id": "13060",
+  "name": "夏洛特",
+  "jpName": "シャルロット",
+  "enName": "Charlotte",
+  "role": "防御者",
+  "attack": "物理",
+  "elements": [
+   {
+    "key": "Ice",
+    "name": "冰"
+   },
+   {
+    "key": "Water",
+    "name": "水"
+   }
+  ],
+  "master": {
+   "id": "1306000",
+   "name": "夏洛特　MASTER",
+   "cost": 105
+  },
+  "limit": {
+   "id": "412600",
+   "name": "不破要塞"
+  },
+  "activeCount": 12,
+  "passiveCount": 12,
+  "awakeningCount": 4,
+  "masteryCount": 10
+ },
+ {
+  "id": "13027",
+  "name": "维多利亚",
+  "jpName": "ビクトリア",
+  "enName": "Victoria",
+  "role": "攻击者",
+  "attack": "魔法",
+  "elements": [
+   {
+    "key": "Dark",
+    "name": "暗"
+   },
+   {
+    "key": "Ice",
+    "name": "冰"
+   },
+   {
+    "key": "Wind",
+    "name": "风"
+   }
+  ],
+  "master": {
+   "id": "1302700",
+   "name": "维多利亚　MASTER",
+   "cost": 100
+  },
+  "limit": {
+   "id": "412270",
+   "name": "傲慢"
+  },
+  "activeCount": 18,
+  "passiveCount": 9,
+  "awakeningCount": 4,
+  "masteryCount": 10
+ },
+ {
+  "id": "13051",
+  "name": "彩花",
+  "jpName": "アヤカ",
+  "enName": "Ayaka",
+  "role": "治疗者",
+  "attack": "未设定",
+  "elements": [
+   {
+    "key": "Recovery",
+    "name": "恢复"
+   }
+  ],
+  "master": {
+   "id": "1305100",
+   "name": "彩花　MASTER",
+   "cost": 95
+  },
+  "limit": {
+   "id": "412510",
+   "name": "天使轻羽"
+  },
+  "activeCount": 17,
+  "passiveCount": 10,
+  "awakeningCount": 4,
+  "masteryCount": 10
+ }
+]

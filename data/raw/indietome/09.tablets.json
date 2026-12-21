@@ -1,0 +1,2852 @@
+{
+ "regions": [
+  {
+   "id": "Grandshelt",
+   "name": "格兰谢尔特",
+   "count": 2
+  },
+  {
+   "id": "Lanzelt",
+   "name": "兰泽尔特",
+   "count": 7
+  },
+  {
+   "id": "Kolobos",
+   "name": "科尔波斯",
+   "count": 4
+  },
+  {
+   "id": "Dirnado",
+   "name": "迪尔纳特",
+   "count": 15
+  },
+  {
+   "id": "Olderion",
+   "name": "奥尔德里昂",
+   "count": 15
+  },
+  {
+   "id": "Zoldaad",
+   "name": "佐尔达德",
+   "count": 15
+  },
+  {
+   "id": "MagiNationMysidia",
+   "name": "密西迪亚",
+   "count": 17
+  },
+  {
+   "id": "Gronoa",
+   "name": "格罗诺亚",
+   "count": 12
+  },
+  {
+   "id": "Pharm",
+   "name": "法姆",
+   "count": 9
+  },
+  {
+   "id": "LandOfTheCrystals",
+   "name": "水晶大地",
+   "count": 3
+  }
+ ],
+ "points": [
+  {
+   "id": 1,
+   "key": "2015:actor:687d6521-41be63fa-1d9fc7be-94a721f5",
+   "mapId": 2015,
+   "mapName": "商业区",
+   "region": "Grandshelt",
+   "regionName": "格兰谢尔特",
+   "number": 30,
+   "world": {
+    "X": 26699.0,
+    "Y": 5917.0,
+    "Z": -397.0
+   },
+   "actor": "BP_MapGimmick_FieldItem_Medal_C_1",
+   "uid": 4,
+   "aliases": [
+    {
+     "mapId": 2015,
+     "mapName": "商业区",
+     "key": "2015:actor:687d6521-41be63fa-1d9fc7be-94a721f5",
+     "number": 30
+    }
+   ]
+  },
+  {
+   "id": 2,
+   "key": "2016:actor:008fb073-48144040-c3ec1491-db72ade8",
+   "mapId": 2016,
+   "mapName": "竞技场",
+   "region": "Grandshelt",
+   "regionName": "格兰谢尔特",
+   "number": 21,
+   "world": {
+    "X": 25789.0,
+    "Y": -10567.0,
+    "Z": 40.0
+   },
+   "actor": "BP_MapGimmick_FieldItem_Medal_C_1",
+   "uid": 2,
+   "aliases": [
+    {
+     "mapId": 2016,
+     "mapName": "竞技场",
+     "key": "2016:actor:008fb073-48144040-c3ec1491-db72ade8",
+     "number": 21
+    }
+   ]
+  },
+  {
+   "id": 3,
+   "key": "2020:actor:f48c2fb9-427dcd3f-6f8f5780-d4df6810",
+   "mapId": 2020,
+   "mapName": "柯尔村",
+   "region": "Lanzelt",
+   "regionName": "兰泽尔特",
+   "number": 18,
+   "world": {
+    "X": 6363.0,
+    "Y": 4532.0,
+    "Z": -100.0
+   },
+   "actor": "BP_MapGimmick_FieldItem_Medal_C_3",
+   "uid": 5,
+   "aliases": [
+    {
+     "mapId": 2020,
+     "mapName": "柯尔村",
+     "key": "2020:actor:f48c2fb9-427dcd3f-6f8f5780-d4df6810",
+     "number": 18
+    }
+   ]
+  },
+  {
+   "id": 4,
+   "key": "2030:actor:82da8bb5-4e51e9ac-30c3929c-7ed4db5e",
+   "mapId": 2030,
+   "mapName": "港都格兰珀特",
+   "region": "Lanzelt",
+   "regionName": "兰泽尔特",
+   "number": 38,
+   "world": {
+    "X": 801.0,
+    "Y": -5811.0,
+    "Z": 205.0
+   },
+   "actor": "BP_MapGimmick_FieldItem_Medal_C_5",
+   "uid": 8,
+   "aliases": [
+    {
+     "mapId": 2030,
+     "mapName": "港都格兰珀特",
+     "key": "2030:actor:82da8bb5-4e51e9ac-30c3929c-7ed4db5e",
+     "number": 38
+    }
+   ]
+  },
+  {
+   "id": 5,
+   "key": "2030:actor:b1cc903d-4b2e5d9d-673f2c9f-f3f2d90a",
+   "mapId": 2030,
+   "mapName": "港都格兰珀特",
+   "region": "Lanzelt",
+   "regionName": "兰泽尔特",
+   "number": 39,
+   "world": {
+    "X": -2665.0,
+    "Y": -4083.0,
+    "Z": 216.0
+   },
+   "actor": "BP_MapGimmick_FieldItem_Medal_C_7",
+   "uid": 9,
+   "aliases": [
+    {
+     "mapId": 2030,
+     "mapName": "港都格兰珀特",
+     "key": "2030:actor:b1cc903d-4b2e5d9d-673f2c9f-f3f2d90a",
+     "number": 39
+    }
+   ]
+  },
+  {
+   "id": 6,
+   "key": "3030:actor:88046fb6-4291bf0d-a722af9b-acc41ec6",
+   "mapId": 3030,
+   "mapName": "塞壬之塔",
+   "region": "Lanzelt",
+   "regionName": "兰泽尔特",
+   "number": 4,
+   "world": {
+    "X": 12322.0,
+    "Y": -871.0,
+    "Z": 5598.4
+   },
+   "actor": "BP_MapGimmick_FieldItem_Medal_C_1",
+   "uid": 6,
+   "aliases": [
+    {
+     "mapId": 3030,
+     "mapName": "塞壬之塔",
+     "key": "3030:actor:88046fb6-4291bf0d-a722af9b-acc41ec6",
+     "number": 4
+    }
+   ]
+  },
+  {
+   "id": 7,
+   "key": "3030:actor:96878806-4ed7321e-55b5798c-c7c320b2",
+   "mapId": 3030,
+   "mapName": "塞壬之塔",
+   "region": "Lanzelt",
+   "regionName": "兰泽尔特",
+   "number": 5,
+   "world": {
+    "X": 2126.0,
+    "Y": 1297.0,
+    "Z": 4447.4
+   },
+   "actor": "BP_MapGimmick_FieldItem_Medal_C_3",
+   "uid": 7,
+   "aliases": [
+    {
+     "mapId": 3030,
+     "mapName": "塞壬之塔",
+     "key": "3030:actor:96878806-4ed7321e-55b5798c-c7c320b2",
+     "number": 5
+    }
+   ]
+  },
+  {
+   "id": 8,
+   "key": "3030:actor:1e4cd8ca-4a2e39b6-18d9959d-5632fef7",
+   "mapId": 3030,
+   "mapName": "塞壬之塔",
+   "region": "Lanzelt",
+   "regionName": "兰泽尔特",
+   "number": 6,
+   "world": {
+    "X": 1576.0,
+    "Y": 1957.0,
+    "Z": 820.0
+   },
+   "actor": "BP_MapGimmick_FieldItem_Medal_C_5",
+   "uid": 8,
+   "aliases": [
+    {
+     "mapId": 3030,
+     "mapName": "塞壬之塔",
+     "key": "3030:actor:1e4cd8ca-4a2e39b6-18d9959d-5632fef7",
+     "number": 6
+    }
+   ]
+  },
+  {
+   "id": 9,
+   "key": "3031:actor:ed51fd6d-49c986d2-c2725781-866372e9",
+   "mapId": 3031,
+   "mapName": "剑之洞窟",
+   "region": "Lanzelt",
+   "regionName": "兰泽尔特",
+   "number": 2,
+   "world": {
+    "X": 5868.0,
+    "Y": -769.0,
+    "Z": 11.0
+   },
+   "actor": "BP_MapGimmick_FieldItem_Medal_C_1",
+   "uid": 0,
+   "aliases": [
+    {
+     "mapId": 3031,
+     "mapName": "剑之洞窟",
+     "key": "3031:actor:ed51fd6d-49c986d2-c2725781-866372e9",
+     "number": 2
+    }
+   ]
+  },
+  {
+   "id": 10,
+   "key": "2040:actor:bc6efeb9-4b1ad0c1-39ea31b9-54cda3e4",
+   "mapId": 2040,
+   "mapName": "纳夏特镇",
+   "region": "Kolobos",
+   "regionName": "科尔波斯",
+   "number": 32,
+   "world": {
+    "X": -2733.0,
+    "Y": -3948.0,
+    "Z": 917.0
+   },
+   "actor": "BP_MapGimmick_FieldItem_Medal_C_1",
+   "uid": 8,
+   "aliases": [
+    {
+     "mapId": 2040,
+     "mapName": "纳夏特镇",
+     "key": "2040:actor:bc6efeb9-4b1ad0c1-39ea31b9-54cda3e4",
+     "number": 32
+    }
+   ]
+  },
+  {
+   "id": 11,
+   "key": "2040:actor:78fa4ab2-4995394d-3e327597-eb57540a",
+   "mapId": 2040,
+   "mapName": "纳夏特镇",
+   "region": "Kolobos",
+   "regionName": "科尔波斯",
+   "number": 33,
+   "world": {
+    "X": -1651.0,
+    "Y": 471.0,
+    "Z": 23.0
+   },
+   "actor": "BP_MapGimmick_FieldItem_Medal_C_3",
+   "uid": 9,
+   "aliases": [
+    {
+     "mapId": 2040,
+     "mapName": "纳夏特镇",
+     "key": "2040:actor:78fa4ab2-4995394d-3e327597-eb57540a",
+     "number": 33
+    }
+   ]
+  },
+  {
+   "id": 12,
+   "key": "3040:actor:76e23a9f-4b24e342-6f13e290-461148f4",
+   "mapId": 3040,
+   "mapName": "克罗伯斯遗迹",
+   "region": "Kolobos",
+   "regionName": "科尔波斯",
+   "number": 17,
+   "world": {
+    "X": 6076.0,
+    "Y": 12989.0,
+    "Z": -350.0
+   },
+   "actor": "BP_MapGimmick_FieldItem_Medal_C_1",
+   "uid": 14,
+   "aliases": [
+    {
+     "mapId": 3040,
+     "mapName": "克罗伯斯遗迹",
+     "key": "3040:actor:76e23a9f-4b24e342-6f13e290-461148f4",
+     "number": 17
+    }
+   ]
+  },
+  {
+   "id": 13,
+   "key": "3040:actor:26072828-4e050b0c-1c3ad28b-953550a9",
+   "mapId": 3040,
+   "mapName": "克罗伯斯遗迹",
+   "region": "Kolobos",
+   "regionName": "科尔波斯",
+   "number": 18,
+   "world": {
+    "X": 5781.0,
+    "Y": 9202.0,
+    "Z": -372.0
+   },
+   "actor": "BP_MapGimmick_FieldItem_Medal_C_3",
+   "uid": 15,
+   "aliases": [
+    {
+     "mapId": 3040,
+     "mapName": "克罗伯斯遗迹",
+     "key": "3040:actor:26072828-4e050b0c-1c3ad28b-953550a9",
+     "number": 18
+    }
+   ]
+  },
+  {
+   "id": 14,
+   "key": "2050:actor:7161cfbe-44dc42b0-3f9e6bb3-d3f440ad",
+   "mapId": 2050,
+   "mapName": "矮人的工坊",
+   "region": "Dirnado",
+   "regionName": "迪尔纳特",
+   "number": 30,
+   "world": {
+    "X": 4871.0,
+    "Y": -5050.0,
+    "Z": -2762.0
+   },
+   "actor": "BP_MapGimmick_FieldItem_Medal_C_1",
+   "uid": 5,
+   "aliases": [
+    {
+     "mapId": 2050,
+     "mapName": "矮人的工坊",
+     "key": "2050:actor:7161cfbe-44dc42b0-3f9e6bb3-d3f440ad",
+     "number": 30
+    }
+   ]
+  },
+  {
+   "id": 15,
+   "key": "2050:actor:de4f6f9c-4a0b00b1-c581a398-4fdeab39",
+   "mapId": 2050,
+   "mapName": "矮人的工坊",
+   "region": "Dirnado",
+   "regionName": "迪尔纳特",
+   "number": 31,
+   "world": {
+    "X": 4855.0,
+    "Y": -5749.0,
+    "Z": -1967.0
+   },
+   "actor": "BP_MapGimmick_FieldItem_Medal_C_3",
+   "uid": 6,
+   "aliases": [
+    {
+     "mapId": 2050,
+     "mapName": "矮人的工坊",
+     "key": "2050:actor:de4f6f9c-4a0b00b1-c581a398-4fdeab39",
+     "number": 31
+    }
+   ]
+  },
+  {
+   "id": 16,
+   "key": "2060:actor:f4cca512-43effc9a-cb413f8b-0dfd967a",
+   "mapId": 2060,
+   "mapName": "工业都市迪尔马基亚",
+   "region": "Dirnado",
+   "regionName": "迪尔纳特",
+   "number": 27,
+   "world": {
+    "X": 861.0,
+    "Y": -1506.0,
+    "Z": 7.0
+   },
+   "actor": "BP_MapGimmick_FieldItem_Medal_C_1",
+   "uid": 5,
+   "aliases": [
+    {
+     "mapId": 2060,
+     "mapName": "工业都市迪尔马基亚",
+     "key": "2060:actor:f4cca512-43effc9a-cb413f8b-0dfd967a",
+     "number": 27
+    }
+   ]
+  },
+  {
+   "id": 17,
+   "key": "2060:actor:be1724e0-4f108ab1-63aa55a0-1b6df19e",
+   "mapId": 2060,
+   "mapName": "工业都市迪尔马基亚",
+   "region": "Dirnado",
+   "regionName": "迪尔纳特",
+   "number": 28,
+   "world": {
+    "X": 6702.0,
+    "Y": 584.0,
+    "Z": 19.0
+   },
+   "actor": "BP_MapGimmick_FieldItem_Medal_C_4",
+   "uid": 6,
+   "aliases": [
+    {
+     "mapId": 2060,
+     "mapName": "工业都市迪尔马基亚",
+     "key": "2060:actor:be1724e0-4f108ab1-63aa55a0-1b6df19e",
+     "number": 28
+    }
+   ]
+  },
+  {
+   "id": 18,
+   "key": "2061:actor:bf15b2b2-4faca461-e9e272a9-eaa790bc",
+   "mapId": 2061,
+   "mapName": "造船厂",
+   "region": "Dirnado",
+   "regionName": "迪尔纳特",
+   "number": 27,
+   "world": {
+    "X": 6778.0,
+    "Y": -7576.0,
+    "Z": 1607.0
+   },
+   "actor": "BP_MapGimmick_FieldItem_Medal_C_1",
+   "uid": 12,
+   "aliases": [
+    {
+     "mapId": 2061,
+     "mapName": "造船厂",
+     "key": "2061:actor:bf15b2b2-4faca461-e9e272a9-eaa790bc",
+     "number": 27
+    }
+   ]
+  },
+  {
+   "id": 19,
+   "key": "2061:actor:42b9ebeb-4e934a61-954cc6bc-d897021a",
+   "mapId": 2061,
+   "mapName": "造船厂",
+   "region": "Dirnado",
+   "regionName": "迪尔纳特",
+   "number": 28,
+   "world": {
+    "X": 6722.0,
+    "Y": 5122.0,
+    "Z": 31.0
+   },
+   "actor": "BP_MapGimmick_FieldItem_Medal_C_3",
+   "uid": 13,
+   "aliases": [
+    {
+     "mapId": 2061,
+     "mapName": "造船厂",
+     "key": "2061:actor:42b9ebeb-4e934a61-954cc6bc-d897021a",
+     "number": 28
+    }
+   ]
+  },
+  {
+   "id": 20,
+   "key": "3050:actor:bcb281fb-4cb8eb91-d89296aa-553892b5",
+   "mapId": 3050,
+   "mapName": "雷鸣山",
+   "region": "Dirnado",
+   "regionName": "迪尔纳特",
+   "number": 17,
+   "world": {
+    "X": 9671.0,
+    "Y": 356.0,
+    "Z": 2019.0
+   },
+   "actor": "BP_MapGimmick_FieldItem_Medal_C_1",
+   "uid": 21,
+   "aliases": [
+    {
+     "mapId": 3050,
+     "mapName": "雷鸣山",
+     "key": "3050:actor:bcb281fb-4cb8eb91-d89296aa-553892b5",
+     "number": 17
+    }
+   ]
+  },
+  {
+   "id": 21,
+   "key": "3050:actor:5b53b7ad-4d10c239-53742da5-f33cc691",
+   "mapId": 3050,
+   "mapName": "雷鸣山",
+   "region": "Dirnado",
+   "regionName": "迪尔纳特",
+   "number": 18,
+   "world": {
+    "X": 5812.0,
+    "Y": 6583.0,
+    "Z": 409.50015
+   },
+   "actor": "BP_MapGimmick_FieldItem_Medal_C_10",
+   "uid": 22,
+   "aliases": [
+    {
+     "mapId": 3050,
+     "mapName": "雷鸣山",
+     "key": "3050:actor:5b53b7ad-4d10c239-53742da5-f33cc691",
+     "number": 18
+    }
+   ]
+  },
+  {
+   "id": 22,
+   "key": "3050:actor:a002c25f-45ef45c1-ab67fd83-50a11576",
+   "mapId": 3050,
+   "mapName": "雷鸣山",
+   "region": "Dirnado",
+   "regionName": "迪尔纳特",
+   "number": 19,
+   "world": {
+    "X": 8561.0,
+    "Y": -2590.0,
+    "Z": 2422.0
+   },
+   "actor": "BP_MapGimmick_FieldItem_Medal_C_4",
+   "uid": 23,
+   "aliases": [
+    {
+     "mapId": 3050,
+     "mapName": "雷鸣山",
+     "key": "3050:actor:a002c25f-45ef45c1-ab67fd83-50a11576",
+     "number": 19
+    }
+   ]
+  },
+  {
+   "id": 23,
+   "key": "3060:actor:53292676-4fbb31ea-1d9b2791-b8a99008",
+   "mapId": 3060,
+   "mapName": "莫布里兹飞空艇工厂",
+   "region": "Dirnado",
+   "regionName": "迪尔纳特",
+   "number": 93,
+   "world": {
+    "X": 1553.0,
+    "Y": -5547.0,
+    "Z": 28.0
+   },
+   "actor": "BP_MapGimmick_FieldItem_Medal_C_0",
+   "uid": 71,
+   "aliases": [
+    {
+     "mapId": 3060,
+     "mapName": "莫布里兹飞空艇工厂",
+     "key": "3060:actor:53292676-4fbb31ea-1d9b2791-b8a99008",
+     "number": 93
+    }
+   ]
+  },
+  {
+   "id": 24,
+   "key": "3060:actor:9a58380f-4d384510-00014285-f28d731e",
+   "mapId": 3060,
+   "mapName": "莫布里兹飞空艇工厂",
+   "region": "Dirnado",
+   "regionName": "迪尔纳特",
+   "number": 94,
+   "world": {
+    "X": 2195.0,
+    "Y": 9299.0,
+    "Z": 811.0
+   },
+   "actor": "BP_MapGimmick_FieldItem_Medal_C_1",
+   "uid": 78,
+   "aliases": [
+    {
+     "mapId": 3060,
+     "mapName": "莫布里兹飞空艇工厂",
+     "key": "3060:actor:9a58380f-4d384510-00014285-f28d731e",
+     "number": 94
+    }
+   ]
+  },
+  {
+   "id": 25,
+   "key": "3060:actor:3e0b7d61-4f5df23d-de7cc5b5-196095f8",
+   "mapId": 3060,
+   "mapName": "莫布里兹飞空艇工厂",
+   "region": "Dirnado",
+   "regionName": "迪尔纳特",
+   "number": 95,
+   "world": {
+    "X": 4550.0,
+    "Y": 13247.0,
+    "Z": 1600.0
+   },
+   "actor": "BP_MapGimmick_FieldItem_Medal_C_2",
+   "uid": 79,
+   "aliases": [
+    {
+     "mapId": 3060,
+     "mapName": "莫布里兹飞空艇工厂",
+     "key": "3060:actor:3e0b7d61-4f5df23d-de7cc5b5-196095f8",
+     "number": 95
+    }
+   ]
+  },
+  {
+   "id": 26,
+   "key": "3070:actor:e7b82bb1-4c9aff12-a26c2383-f3608c98",
+   "mapId": 3070,
+   "mapName": "风之神殿",
+   "region": "Dirnado",
+   "regionName": "迪尔纳特",
+   "number": 70,
+   "world": {
+    "X": 7632.0,
+    "Y": 37609.0,
+    "Z": 814.0
+   },
+   "actor": "BP_MapGimmick_FieldItem_Medal_C_1",
+   "uid": 59,
+   "aliases": [
+    {
+     "mapId": 3070,
+     "mapName": "风之神殿",
+     "key": "3070:actor:e7b82bb1-4c9aff12-a26c2383-f3608c98",
+     "number": 70
+    }
+   ]
+  },
+  {
+   "id": 27,
+   "key": "3070:actor:b2544153-43ef5484-18b934a1-0b28f320",
+   "mapId": 3070,
+   "mapName": "风之神殿",
+   "region": "Dirnado",
+   "regionName": "迪尔纳特",
+   "number": 71,
+   "world": {
+    "X": 12949.0,
+    "Y": 43245.0,
+    "Z": 2417.0
+   },
+   "actor": "BP_MapGimmick_FieldItem_Medal_C_3",
+   "uid": 60,
+   "aliases": [
+    {
+     "mapId": 3070,
+     "mapName": "风之神殿",
+     "key": "3070:actor:b2544153-43ef5484-18b934a1-0b28f320",
+     "number": 71
+    }
+   ]
+  },
+  {
+   "id": 28,
+   "key": "3070:actor:3501a4b7-41e6ecc4-d99f32b7-7231d259",
+   "mapId": 3070,
+   "mapName": "风之神殿",
+   "region": "Dirnado",
+   "regionName": "迪尔纳特",
+   "number": 72,
+   "world": {
+    "X": 10775.0,
+    "Y": 39637.0,
+    "Z": 1209.0
+   },
+   "actor": "BP_MapGimmick_FieldItem_Medal_C_5",
+   "uid": 61,
+   "aliases": [
+    {
+     "mapId": 3070,
+     "mapName": "风之神殿",
+     "key": "3070:actor:3501a4b7-41e6ecc4-d99f32b7-7231d259",
+     "number": 72
+    }
+   ]
+  },
+  {
+   "id": 29,
+   "key": "2070:actor:76d76b1d-44d00fe7-135be3a2-918eb903",
+   "mapId": 2070,
+   "mapName": "水都奥尔德里昂",
+   "region": "Olderion",
+   "regionName": "奥尔德里昂",
+   "number": 74,
+   "world": {
+    "X": 598.0,
+    "Y": 874.0,
+    "Z": 59.0
+   },
+   "actor": "BP_MapGimmick_FieldItem_Medal_C_1",
+   "uid": 26,
+   "aliases": [
+    {
+     "mapId": 2070,
+     "mapName": "水都奥尔德里昂",
+     "key": "2070:actor:76d76b1d-44d00fe7-135be3a2-918eb903",
+     "number": 74
+    }
+   ]
+  },
+  {
+   "id": 30,
+   "key": "2070:actor:bfde409b-4e4950f2-3369a0a9-21621146",
+   "mapId": 2070,
+   "mapName": "水都奥尔德里昂",
+   "region": "Olderion",
+   "regionName": "奥尔德里昂",
+   "number": 75,
+   "world": {
+    "X": 4857.0,
+    "Y": -752.0,
+    "Z": 143.0
+   },
+   "actor": "BP_MapGimmick_FieldItem_Medal_C_2",
+   "uid": 29,
+   "aliases": [
+    {
+     "mapId": 2070,
+     "mapName": "水都奥尔德里昂",
+     "key": "2070:actor:bfde409b-4e4950f2-3369a0a9-21621146",
+     "number": 75
+    }
+   ]
+  },
+  {
+   "id": 31,
+   "key": "2070:actor:d6763f37-490461fd-df94de9b-75be9200",
+   "mapId": 2070,
+   "mapName": "水都奥尔德里昂",
+   "region": "Olderion",
+   "regionName": "奥尔德里昂",
+   "number": 76,
+   "world": {
+    "X": 8329.0,
+    "Y": 5091.0,
+    "Z": 1056.0
+   },
+   "actor": "BP_MapGimmick_FieldItem_Medal_C_3",
+   "uid": 27,
+   "aliases": [
+    {
+     "mapId": 2070,
+     "mapName": "水都奥尔德里昂",
+     "key": "2070:actor:d6763f37-490461fd-df94de9b-75be9200",
+     "number": 76
+    }
+   ]
+  },
+  {
+   "id": 32,
+   "key": "2070:actor:d27991fc-4ef29b6a-acf6bb8c-7c37a6ba",
+   "mapId": 2070,
+   "mapName": "水都奥尔德里昂",
+   "region": "Olderion",
+   "regionName": "奥尔德里昂",
+   "number": 77,
+   "world": {
+    "X": 7866.0,
+    "Y": -19.0,
+    "Z": 735.0
+   },
+   "actor": "BP_MapGimmick_FieldItem_Medal_C_5",
+   "uid": 28,
+   "aliases": [
+    {
+     "mapId": 2070,
+     "mapName": "水都奥尔德里昂",
+     "key": "2070:actor:d27991fc-4ef29b6a-acf6bb8c-7c37a6ba",
+     "number": 77
+    }
+   ]
+  },
+  {
+   "id": 33,
+   "key": "2090:actor:04f86327-4d56c39c-ff00c894-da7189cd",
+   "mapId": 2090,
+   "mapName": "阿穆尔镇",
+   "region": "Olderion",
+   "regionName": "奥尔德里昂",
+   "number": 22,
+   "world": {
+    "X": 1344.0,
+    "Y": 3790.0,
+    "Z": 133.0
+   },
+   "actor": "BP_MapGimmick_FieldItem_Medal_C_1",
+   "uid": 6,
+   "aliases": [
+    {
+     "mapId": 2090,
+     "mapName": "阿穆尔镇",
+     "key": "2090:actor:04f86327-4d56c39c-ff00c894-da7189cd",
+     "number": 22
+    }
+   ]
+  },
+  {
+   "id": 34,
+   "key": "2090:actor:e533a543-4340d0a6-72298eb9-64a24b70",
+   "mapId": 2090,
+   "mapName": "阿穆尔镇",
+   "region": "Olderion",
+   "regionName": "奥尔德里昂",
+   "number": 23,
+   "world": {
+    "X": 4985.0,
+    "Y": 3022.0,
+    "Z": 135.0
+   },
+   "actor": "BP_MapGimmick_FieldItem_Medal_C_3",
+   "uid": 7,
+   "aliases": [
+    {
+     "mapId": 2090,
+     "mapName": "阿穆尔镇",
+     "key": "2090:actor:e533a543-4340d0a6-72298eb9-64a24b70",
+     "number": 23
+    }
+   ]
+  },
+  {
+   "id": 35,
+   "key": "3080:actor:6b80e6c4-4d00a2ae-67e2de96-c8164254",
+   "mapId": 3080,
+   "mapName": "水之洞窟",
+   "region": "Olderion",
+   "regionName": "奥尔德里昂",
+   "number": 30,
+   "world": {
+    "X": 2645.0,
+    "Y": 11122.0,
+    "Z": 16.0
+   },
+   "actor": "BP_MapGimmick_FieldItem_Medal_C_1",
+   "uid": 38,
+   "aliases": [
+    {
+     "mapId": 3080,
+     "mapName": "水之洞窟",
+     "key": "3080:actor:6b80e6c4-4d00a2ae-67e2de96-c8164254",
+     "number": 30
+    }
+   ]
+  },
+  {
+   "id": 36,
+   "key": "3080:actor:f3dd5fcb-41c85806-4c107481-f62e6efb",
+   "mapId": 3080,
+   "mapName": "水之洞窟",
+   "region": "Olderion",
+   "regionName": "奥尔德里昂",
+   "number": 31,
+   "world": {
+    "X": 1736.6688,
+    "Y": -9321.943,
+    "Z": 1117.2142
+   },
+   "actor": "BP_MapGimmick_FieldItem_Medal_C_2",
+   "uid": 40,
+   "aliases": [
+    {
+     "mapId": 3080,
+     "mapName": "水之洞窟",
+     "key": "3080:actor:f3dd5fcb-41c85806-4c107481-f62e6efb",
+     "number": 31
+    }
+   ]
+  },
+  {
+   "id": 37,
+   "key": "3080:actor:28ba9bd6-4434f2f5-55af949f-c857a142",
+   "mapId": 3080,
+   "mapName": "水之洞窟",
+   "region": "Olderion",
+   "regionName": "奥尔德里昂",
+   "number": 32,
+   "world": {
+    "X": 2780.0,
+    "Y": 1151.0,
+    "Z": 810.0
+   },
+   "actor": "BP_MapGimmick_FieldItem_Medal_C_3",
+   "uid": 39,
+   "aliases": [
+    {
+     "mapId": 3080,
+     "mapName": "水之洞窟",
+     "key": "3080:actor:28ba9bd6-4434f2f5-55af949f-c857a142",
+     "number": 32
+    }
+   ]
+  },
+  {
+   "id": 38,
+   "key": "3100:actor:3bd44476-4adc01d9-15250e8a-5271b521",
+   "mapId": 3100,
+   "mapName": "瀑布回廊",
+   "region": "Olderion",
+   "regionName": "奥尔德里昂",
+   "number": 18,
+   "world": {
+    "X": -138.0,
+    "Y": 13952.0,
+    "Z": 521.0
+   },
+   "actor": "BP_MapGimmick_FieldItem_Medal_C_1",
+   "uid": 11,
+   "aliases": [
+    {
+     "mapId": 3100,
+     "mapName": "瀑布回廊",
+     "key": "3100:actor:3bd44476-4adc01d9-15250e8a-5271b521",
+     "number": 18
+    }
+   ]
+  },
+  {
+   "id": 39,
+   "key": "3100:actor:6084f16c-4676844a-136ad6a3-e8a59bdc",
+   "mapId": 3100,
+   "mapName": "瀑布回廊",
+   "region": "Olderion",
+   "regionName": "奥尔德里昂",
+   "number": 19,
+   "world": {
+    "X": -1294.0,
+    "Y": -7522.0,
+    "Z": 12.0
+   },
+   "actor": "BP_MapGimmick_FieldItem_Medal_C_3",
+   "uid": 12,
+   "aliases": [
+    {
+     "mapId": 3100,
+     "mapName": "瀑布回廊",
+     "key": "3100:actor:6084f16c-4676844a-136ad6a3-e8a59bdc",
+     "number": 19
+    }
+   ]
+  },
+  {
+   "id": 40,
+   "key": "3100:actor:0bb43c6f-41db5455-d4f975af-19d140bc",
+   "mapId": 3100,
+   "mapName": "瀑布回廊",
+   "region": "Olderion",
+   "regionName": "奥尔德里昂",
+   "number": 20,
+   "world": {
+    "X": 1238.0,
+    "Y": -7845.0,
+    "Z": 1215.0
+   },
+   "actor": "BP_MapGimmick_FieldItem_Medal_C_5",
+   "uid": 13,
+   "aliases": [
+    {
+     "mapId": 3100,
+     "mapName": "瀑布回廊",
+     "key": "3100:actor:0bb43c6f-41db5455-d4f975af-19d140bc",
+     "number": 20
+    }
+   ]
+  },
+  {
+   "id": 41,
+   "key": "3110:actor:687830f2-4645f6a8-0dcd79ba-1c151398",
+   "mapId": 3110,
+   "mapName": "水之神殿",
+   "region": "Olderion",
+   "regionName": "奥尔德里昂",
+   "number": 33,
+   "world": {
+    "X": -589.0,
+    "Y": 30687.0,
+    "Z": -3481.0
+   },
+   "actor": "BP_MapGimmick_FieldItem_Medal_C_1",
+   "uid": 58,
+   "aliases": [
+    {
+     "mapId": 3110,
+     "mapName": "水之神殿",
+     "key": "3110:actor:687830f2-4645f6a8-0dcd79ba-1c151398",
+     "number": 33
+    }
+   ]
+  },
+  {
+   "id": 42,
+   "key": "3110:actor:0c68eb6e-40d7fc59-6b763e8d-479b1eb7",
+   "mapId": 3110,
+   "mapName": "水之神殿",
+   "region": "Olderion",
+   "regionName": "奥尔德里昂",
+   "number": 34,
+   "world": {
+    "X": -1108.0,
+    "Y": 12631.0,
+    "Z": 127.0
+   },
+   "actor": "BP_MapGimmick_FieldItem_Medal_C_3",
+   "uid": 59,
+   "aliases": [
+    {
+     "mapId": 3110,
+     "mapName": "水之神殿",
+     "key": "3110:actor:0c68eb6e-40d7fc59-6b763e8d-479b1eb7",
+     "number": 34
+    }
+   ]
+  },
+  {
+   "id": 43,
+   "key": "3110:actor:8821a27a-4c6d8d3d-2db968af-1fd40cce",
+   "mapId": 3110,
+   "mapName": "水之神殿",
+   "region": "Olderion",
+   "regionName": "奥尔德里昂",
+   "number": 35,
+   "world": {
+    "X": 620.0,
+    "Y": 31745.0,
+    "Z": -1874.0
+   },
+   "actor": "BP_MapGimmick_FieldItem_Medal_C_5",
+   "uid": 60,
+   "aliases": [
+    {
+     "mapId": 3110,
+     "mapName": "水之神殿",
+     "key": "3110:actor:8821a27a-4c6d8d3d-2db968af-1fd40cce",
+     "number": 35
+    }
+   ]
+  },
+  {
+   "id": 44,
+   "key": "2100:actor:c11358b1-4180a912-99db84a6-2aaee3e0",
+   "mapId": 2100,
+   "mapName": "摩组尔站",
+   "region": "Zoldaad",
+   "regionName": "佐尔达德",
+   "number": 10,
+   "world": {
+    "X": -804.0,
+    "Y": -2875.0,
+    "Z": 24.0
+   },
+   "actor": "BP_MapGimmick_FieldItem_Medal_C_1",
+   "uid": 2,
+   "aliases": [
+    {
+     "mapId": 2100,
+     "mapName": "摩组尔站",
+     "key": "2100:actor:c11358b1-4180a912-99db84a6-2aaee3e0",
+     "number": 10
+    }
+   ]
+  },
+  {
+   "id": 45,
+   "key": "2102:actor:0576815f-4ebeb9f7-4f3e168f-06e40987",
+   "mapId": 2102,
+   "mapName": "帝都前车站",
+   "region": "Zoldaad",
+   "regionName": "佐尔达德",
+   "number": 7,
+   "world": {
+    "X": 421.0,
+    "Y": 1722.0,
+    "Z": 19.0
+   },
+   "actor": "BP_MapGimmick_FieldItem_Medal_C_1",
+   "uid": 1,
+   "aliases": [
+    {
+     "mapId": 2102,
+     "mapName": "帝都前车站",
+     "key": "2102:actor:0576815f-4ebeb9f7-4f3e168f-06e40987",
+     "number": 7
+    }
+   ]
+  },
+  {
+   "id": 46,
+   "key": "2111:actor:091fad67-47c40176-ee39c3ac-6c936093",
+   "mapId": 2111,
+   "mapName": "佐尔达多城前广场",
+   "region": "Zoldaad",
+   "regionName": "佐尔达德",
+   "number": 18,
+   "world": {
+    "X": 505.0,
+    "Y": 1157.0,
+    "Z": 25.0
+   },
+   "actor": "BP_MapGimmick_FieldItem_Medal_C_1",
+   "uid": 4,
+   "aliases": [
+    {
+     "mapId": 2111,
+     "mapName": "佐尔达多城前广场",
+     "key": "2111:actor:091fad67-47c40176-ee39c3ac-6c936093",
+     "number": 18
+    }
+   ]
+  },
+  {
+   "id": 47,
+   "key": "2113:actor:69e0c269-40ee312d-2a4aabb9-082a8340",
+   "mapId": 2113,
+   "mapName": "帝都居住区",
+   "region": "Zoldaad",
+   "regionName": "佐尔达德",
+   "number": 13,
+   "world": {
+    "X": -158.0,
+    "Y": 784.0,
+    "Z": 11.0
+   },
+   "actor": "BP_MapGimmick_FieldItem_Medal_C_1",
+   "uid": 4,
+   "aliases": [
+    {
+     "mapId": 2113,
+     "mapName": "帝都居住区",
+     "key": "2113:actor:69e0c269-40ee312d-2a4aabb9-082a8340",
+     "number": 13
+    }
+   ]
+  },
+  {
+   "id": 48,
+   "key": "2114:actor:8feb6e70-46dfa5ad-f0502298-e942c860",
+   "mapId": 2114,
+   "mapName": "贫民窟",
+   "region": "Zoldaad",
+   "regionName": "佐尔达德",
+   "number": 10,
+   "world": {
+    "X": 916.0,
+    "Y": 112.0,
+    "Z": 13.0
+   },
+   "actor": "BP_MapGimmick_FieldItem_Medal_C_1",
+   "uid": 2,
+   "aliases": [
+    {
+     "mapId": 2114,
+     "mapName": "贫民窟",
+     "key": "2114:actor:8feb6e70-46dfa5ad-f0502298-e942c860",
+     "number": 10
+    }
+   ]
+  },
+  {
+   "id": 49,
+   "key": "2120:actor:3c3d9326-4d035eb4-ac61c1a1-c21a0754",
+   "mapId": 2120,
+   "mapName": "反叛军的基地",
+   "region": "Zoldaad",
+   "regionName": "佐尔达德",
+   "number": 26,
+   "world": {
+    "X": 2850.0,
+    "Y": 1140.0,
+    "Z": 214.0
+   },
+   "actor": "BP_MapGimmick_FieldItem_Medal_C_1",
+   "uid": 10,
+   "aliases": [
+    {
+     "mapId": 2120,
+     "mapName": "反叛军的基地",
+     "key": "2120:actor:3c3d9326-4d035eb4-ac61c1a1-c21a0754",
+     "number": 26
+    }
+   ]
+  },
+  {
+   "id": 50,
+   "key": "2120:actor:815449b8-44a52976-44cba3b1-f2d2ba71",
+   "mapId": 2120,
+   "mapName": "反叛军的基地",
+   "region": "Zoldaad",
+   "regionName": "佐尔达德",
+   "number": 27,
+   "world": {
+    "X": 2282.0,
+    "Y": -2063.0,
+    "Z": 821.0
+   },
+   "actor": "BP_MapGimmick_FieldItem_Medal_C_3",
+   "uid": 11,
+   "aliases": [
+    {
+     "mapId": 2120,
+     "mapName": "反叛军的基地",
+     "key": "2120:actor:815449b8-44a52976-44cba3b1-f2d2ba71",
+     "number": 27
+    }
+   ]
+  },
+  {
+   "id": 51,
+   "key": "3130:actor:55fae349-4a280504-32ca2f93-13b485d7",
+   "mapId": 3130,
+   "mapName": "兵器工厂",
+   "region": "Zoldaad",
+   "regionName": "佐尔达德",
+   "number": 48,
+   "world": {
+    "X": 3144.0,
+    "Y": 12498.0,
+    "Z": 2111.0
+   },
+   "actor": "BP_MapGimmick_FieldItem_Medal_C_1",
+   "uid": 45,
+   "aliases": [
+    {
+     "mapId": 3130,
+     "mapName": "兵器工厂",
+     "key": "3130:actor:55fae349-4a280504-32ca2f93-13b485d7",
+     "number": 48
+    }
+   ]
+  },
+  {
+   "id": 52,
+   "key": "3130:actor:995f636e-4af86330-2c15029d-2a81b6d0",
+   "mapId": 3130,
+   "mapName": "兵器工厂",
+   "region": "Zoldaad",
+   "regionName": "佐尔达德",
+   "number": 49,
+   "world": {
+    "X": 3243.0,
+    "Y": 8854.0,
+    "Z": 712.0
+   },
+   "actor": "BP_MapGimmick_FieldItem_Medal_C_4",
+   "uid": 46,
+   "aliases": [
+    {
+     "mapId": 3130,
+     "mapName": "兵器工厂",
+     "key": "3130:actor:995f636e-4af86330-2c15029d-2a81b6d0",
+     "number": 49
+    }
+   ]
+  },
+  {
+   "id": 53,
+   "key": "3140:actor:bc1e0064-44f894a9-52e592be-fb471545",
+   "mapId": 3140,
+   "mapName": "地下隧道",
+   "region": "Zoldaad",
+   "regionName": "佐尔达德",
+   "number": 13,
+   "world": {
+    "X": -7608.0,
+    "Y": 14620.0,
+    "Z": -775.0
+   },
+   "actor": "BP_MapGimmick_FieldItem_Medal_C_1",
+   "uid": 10,
+   "aliases": [
+    {
+     "mapId": 3140,
+     "mapName": "地下隧道",
+     "key": "3140:actor:bc1e0064-44f894a9-52e592be-fb471545",
+     "number": 13
+    }
+   ]
+  },
+  {
+   "id": 54,
+   "key": "3140:actor:ef99e07c-4b3dbd94-862c1da0-abddc0d8",
+   "mapId": 3140,
+   "mapName": "地下隧道",
+   "region": "Zoldaad",
+   "regionName": "佐尔达德",
+   "number": 14,
+   "world": {
+    "X": -7154.0,
+    "Y": 8664.0,
+    "Z": -1400.0
+   },
+   "actor": "BP_MapGimmick_FieldItem_Medal_C_3",
+   "uid": 11,
+   "aliases": [
+    {
+     "mapId": 3140,
+     "mapName": "地下隧道",
+     "key": "3140:actor:ef99e07c-4b3dbd94-862c1da0-abddc0d8",
+     "number": 14
+    }
+   ]
+  },
+  {
+   "id": 55,
+   "key": "3150:actor:65ca54ad-4d39e18c-609c8082-04bd3595",
+   "mapId": 3150,
+   "mapName": "地牢",
+   "region": "Zoldaad",
+   "regionName": "佐尔达德",
+   "number": 19,
+   "world": {
+    "X": 887.0,
+    "Y": -36515.0,
+    "Z": 13.0
+   },
+   "actor": "BP_MapGimmick_FieldItem_Medal_C_1",
+   "uid": 2,
+   "aliases": [
+    {
+     "mapId": 3150,
+     "mapName": "地牢",
+     "key": "3150:actor:65ca54ad-4d39e18c-609c8082-04bd3595",
+     "number": 19
+    }
+   ]
+  },
+  {
+   "id": 56,
+   "key": "3150:actor:e3a6fdaa-4ba396b3-4e145aaf-bedecc28",
+   "mapId": 3150,
+   "mapName": "地牢",
+   "region": "Zoldaad",
+   "regionName": "佐尔达德",
+   "number": 20,
+   "world": {
+    "X": 941.0,
+    "Y": -70598.0,
+    "Z": 11.0
+   },
+   "actor": "BP_MapGimmick_FieldItem_Medal_C_3",
+   "uid": 3,
+   "aliases": [
+    {
+     "mapId": 3150,
+     "mapName": "地牢",
+     "key": "3150:actor:e3a6fdaa-4ba396b3-4e145aaf-bedecc28",
+     "number": 20
+    }
+   ]
+  },
+  {
+   "id": 57,
+   "key": "3160:actor:1db9d7d7-4e50543a-10f179b1-a7fa4b3a",
+   "mapId": 3160,
+   "mapName": "佐尔达多城",
+   "region": "Zoldaad",
+   "regionName": "佐尔达德",
+   "number": 32,
+   "world": {
+    "X": 29089.0,
+    "Y": -1073.0,
+    "Z": 414.0
+   },
+   "actor": "BP_MapGimmick_FieldItem_Medal_C_1",
+   "uid": 10,
+   "aliases": [
+    {
+     "mapId": 3160,
+     "mapName": "佐尔达多城",
+     "key": "3160:actor:1db9d7d7-4e50543a-10f179b1-a7fa4b3a",
+     "number": 32
+    }
+   ]
+  },
+  {
+   "id": 58,
+   "key": "3160:actor:f977146e-47696512-921e54b3-dd46f4a1",
+   "mapId": 3160,
+   "mapName": "佐尔达多城",
+   "region": "Zoldaad",
+   "regionName": "佐尔达德",
+   "number": 33,
+   "world": {
+    "X": 30460.0,
+    "Y": 3846.0,
+    "Z": 1196.0
+   },
+   "actor": "BP_MapGimmick_FieldItem_Medal_C_5",
+   "uid": 11,
+   "aliases": [
+    {
+     "mapId": 3160,
+     "mapName": "佐尔达多城",
+     "key": "3160:actor:f977146e-47696512-921e54b3-dd46f4a1",
+     "number": 33
+    }
+   ]
+  },
+  {
+   "id": 59,
+   "key": "2130:actor:e95ae448-47f2a39e-fa088680-033c7b43",
+   "mapId": 2130,
+   "mapName": "魔道都市密西迪亚",
+   "region": "MagiNationMysidia",
+   "regionName": "密西迪亚",
+   "number": 61,
+   "world": {
+    "X": 12238.0,
+    "Y": 1548.0,
+    "Z": 61.0
+   },
+   "actor": "BP_MapGimmick_FieldItem_Medal_C_1",
+   "uid": 16,
+   "aliases": [
+    {
+     "mapId": 2130,
+     "mapName": "魔道都市密西迪亚",
+     "key": "2130:actor:e95ae448-47f2a39e-fa088680-033c7b43",
+     "number": 61
+    }
+   ]
+  },
+  {
+   "id": 60,
+   "key": "2130:actor:20b966f0-45893631-782162bb-49ceb00d",
+   "mapId": 2130,
+   "mapName": "魔道都市密西迪亚",
+   "region": "MagiNationMysidia",
+   "regionName": "密西迪亚",
+   "number": 62,
+   "world": {
+    "X": 16913.0,
+    "Y": 3019.0,
+    "Z": 170.0
+   },
+   "actor": "BP_MapGimmick_FieldItem_Medal_C_3",
+   "uid": 17,
+   "aliases": [
+    {
+     "mapId": 2130,
+     "mapName": "魔道都市密西迪亚",
+     "key": "2130:actor:20b966f0-45893631-782162bb-49ceb00d",
+     "number": 62
+    }
+   ]
+  },
+  {
+   "id": 61,
+   "key": "2130:actor:707f1b6f-49f0a164-4ce10d89-4dca7376",
+   "mapId": 2130,
+   "mapName": "魔道都市密西迪亚",
+   "region": "MagiNationMysidia",
+   "regionName": "密西迪亚",
+   "number": 63,
+   "world": {
+    "X": 18651.0,
+    "Y": 2979.0,
+    "Z": 5362.0
+   },
+   "actor": "BP_MapGimmick_FieldItem_Medal_C_5",
+   "uid": 18,
+   "aliases": [
+    {
+     "mapId": 2130,
+     "mapName": "魔道都市密西迪亚",
+     "key": "2130:actor:707f1b6f-49f0a164-4ce10d89-4dca7376",
+     "number": 63
+    }
+   ]
+  },
+  {
+   "id": 62,
+   "key": "2140:actor:3c4baa66-49f66c75-6320da85-dc0ee1ea",
+   "mapId": 2140,
+   "mapName": "苏尼乌村",
+   "region": "MagiNationMysidia",
+   "regionName": "密西迪亚",
+   "number": 25,
+   "world": {
+    "X": 3630.0,
+    "Y": -3116.0,
+    "Z": -5.0
+   },
+   "actor": "BP_MapGimmick_FieldItem_Medal_C_1",
+   "uid": 3,
+   "aliases": [
+    {
+     "mapId": 2140,
+     "mapName": "苏尼乌村",
+     "key": "2140:actor:3c4baa66-49f66c75-6320da85-dc0ee1ea",
+     "number": 25
+    }
+   ]
+  },
+  {
+   "id": 63,
+   "key": "2140:actor:8e391f47-4a322604-2c6eb5b1-40ec3e69",
+   "mapId": 2140,
+   "mapName": "苏尼乌村",
+   "region": "MagiNationMysidia",
+   "regionName": "密西迪亚",
+   "number": 26,
+   "world": {
+    "X": 2548.0,
+    "Y": 2975.0,
+    "Z": 24.0
+   },
+   "actor": "BP_MapGimmick_FieldItem_Medal_C_3",
+   "uid": 4,
+   "aliases": [
+    {
+     "mapId": 2140,
+     "mapName": "苏尼乌村",
+     "key": "2140:actor:8e391f47-4a322604-2c6eb5b1-40ec3e69",
+     "number": 26
+    }
+   ]
+  },
+  {
+   "id": 64,
+   "key": "3180:actor:6138c1f1-4b0ac2a6-b4ba4abb-ad6db288",
+   "mapId": 3180,
+   "mapName": "无名古城",
+   "region": "MagiNationMysidia",
+   "regionName": "密西迪亚",
+   "number": 15,
+   "world": {
+    "X": 176.0,
+    "Y": -4233.0,
+    "Z": 111.0
+   },
+   "actor": "BP_MapGimmick_FieldItem_Medal_C_1",
+   "uid": 13,
+   "aliases": [
+    {
+     "mapId": 3180,
+     "mapName": "无名古城",
+     "key": "3180:actor:6138c1f1-4b0ac2a6-b4ba4abb-ad6db288",
+     "number": 15
+    }
+   ]
+  },
+  {
+   "id": 65,
+   "key": "3180:actor:5b1aa86c-4334b7a7-83e528a5-a33e13b5",
+   "mapId": 3180,
+   "mapName": "无名古城",
+   "region": "MagiNationMysidia",
+   "regionName": "密西迪亚",
+   "number": 16,
+   "world": {
+    "X": 2234.0,
+    "Y": -26980.0,
+    "Z": 504.0
+   },
+   "actor": "BP_MapGimmick_FieldItem_Medal_C_3",
+   "uid": 14,
+   "aliases": [
+    {
+     "mapId": 3180,
+     "mapName": "无名古城",
+     "key": "3180:actor:5b1aa86c-4334b7a7-83e528a5-a33e13b5",
+     "number": 16
+    }
+   ]
+  },
+  {
+   "id": 66,
+   "key": "3190:actor:b3b2b203-4a96b07c-3e9d77af-d436f234",
+   "mapId": 3190,
+   "mapName": "魔道图书馆",
+   "region": "MagiNationMysidia",
+   "regionName": "密西迪亚",
+   "number": 41,
+   "world": {
+    "X": 29632.0,
+    "Y": 45864.0,
+    "Z": 508.0
+   },
+   "actor": "BP_MapGimmick_FieldItem_Medal_C_1",
+   "uid": 25,
+   "aliases": [
+    {
+     "mapId": 3190,
+     "mapName": "魔道图书馆",
+     "key": "3190:actor:b3b2b203-4a96b07c-3e9d77af-d436f234",
+     "number": 41
+    }
+   ]
+  },
+  {
+   "id": 67,
+   "key": "3190:actor:759ac835-4dddc667-b187bba7-4462f1ce",
+   "mapId": 3190,
+   "mapName": "魔道图书馆",
+   "region": "MagiNationMysidia",
+   "regionName": "密西迪亚",
+   "number": 42,
+   "world": {
+    "X": 30200.0,
+    "Y": 44714.0,
+    "Z": 12226.0
+   },
+   "actor": "BP_MapGimmick_FieldItem_Medal_C_3",
+   "uid": 26,
+   "aliases": [
+    {
+     "mapId": 3190,
+     "mapName": "魔道图书馆",
+     "key": "3190:actor:759ac835-4dddc667-b187bba7-4462f1ce",
+     "number": 42
+    }
+   ]
+  },
+  {
+   "id": 68,
+   "key": "3200:actor:f3e55e6c-44add3d1-fd8b6883-57f1168b",
+   "mapId": 3200,
+   "mapName": "密西迪亚塔",
+   "region": "MagiNationMysidia",
+   "regionName": "密西迪亚",
+   "number": 22,
+   "world": {
+    "X": 7612.0,
+    "Y": 3.0,
+    "Z": 928.0
+   },
+   "actor": "BP_MapGimmick_FieldItem_Medal_C_1",
+   "uid": 4,
+   "aliases": [
+    {
+     "mapId": 3200,
+     "mapName": "密西迪亚塔",
+     "key": "3200:actor:f3e55e6c-44add3d1-fd8b6883-57f1168b",
+     "number": 22
+    }
+   ]
+  },
+  {
+   "id": 69,
+   "key": "3200:actor:0284789a-4178a0d5-f6f16b87-4cfad04c",
+   "mapId": 3200,
+   "mapName": "密西迪亚塔",
+   "region": "MagiNationMysidia",
+   "regionName": "密西迪亚",
+   "number": 23,
+   "world": {
+    "X": 6899.0,
+    "Y": 1394.0,
+    "Z": 2708.5828
+   },
+   "actor": "BP_MapGimmick_FieldItem_Medal_C_3",
+   "uid": 5,
+   "aliases": [
+    {
+     "mapId": 3200,
+     "mapName": "密西迪亚塔",
+     "key": "3200:actor:0284789a-4178a0d5-f6f16b87-4cfad04c",
+     "number": 23
+    }
+   ]
+  },
+  {
+   "id": 70,
+   "key": "3200:actor:ddbb352f-44ac5c68-c075ce97-2ac8e6c9",
+   "mapId": 3200,
+   "mapName": "密西迪亚塔",
+   "region": "MagiNationMysidia",
+   "regionName": "密西迪亚",
+   "number": 24,
+   "world": {
+    "X": 7106.0,
+    "Y": -2384.0,
+    "Z": 3224.0
+   },
+   "actor": "BP_MapGimmick_FieldItem_Medal_C_5",
+   "uid": 6,
+   "aliases": [
+    {
+     "mapId": 3200,
+     "mapName": "密西迪亚塔",
+     "key": "3200:actor:ddbb352f-44ac5c68-c075ce97-2ac8e6c9",
+     "number": 24
+    }
+   ]
+  },
+  {
+   "id": 71,
+   "key": "3200:actor:a7bfd5d8-423c5a7f-5bbc54b0-390e6984",
+   "mapId": 3200,
+   "mapName": "密西迪亚塔",
+   "region": "MagiNationMysidia",
+   "regionName": "密西迪亚",
+   "number": 25,
+   "world": {
+    "X": 8381.0,
+    "Y": 1415.0,
+    "Z": 4460.0
+   },
+   "actor": "BP_MapGimmick_FieldItem_Medal_C_7",
+   "uid": 7,
+   "aliases": [
+    {
+     "mapId": 3200,
+     "mapName": "密西迪亚塔",
+     "key": "3200:actor:a7bfd5d8-423c5a7f-5bbc54b0-390e6984",
+     "number": 25
+    }
+   ]
+  },
+  {
+   "id": 72,
+   "key": "3210:actor:b2fdd873-45dc6774-ee261dbb-d91ad15d",
+   "mapId": 3210,
+   "mapName": "菲娜的精神世界",
+   "region": "MagiNationMysidia",
+   "regionName": "密西迪亚",
+   "number": 11,
+   "world": {
+    "X": -418.0,
+    "Y": 14431.0,
+    "Z": 82.0
+   },
+   "actor": "BP_MapGimmick_FieldItem_Medal_C_1",
+   "uid": 26,
+   "aliases": [
+    {
+     "mapId": 3210,
+     "mapName": "菲娜的精神世界",
+     "key": "3210:actor:b2fdd873-45dc6774-ee261dbb-d91ad15d",
+     "number": 11
+    }
+   ]
+  },
+  {
+   "id": 73,
+   "key": "3211:actor:bde0510f-47a6f971-f1741594-e3b582e7",
+   "mapId": 3211,
+   "mapName": "菲娜的精神世界",
+   "region": "MagiNationMysidia",
+   "regionName": "密西迪亚",
+   "number": 28,
+   "world": {
+    "X": -1155.0,
+    "Y": 115556.0,
+    "Z": 17.0001
+   },
+   "actor": "BP_MapGimmick_FieldItem_Medal_C_1",
+   "uid": 3,
+   "aliases": [
+    {
+     "mapId": 3211,
+     "mapName": "菲娜的精神世界",
+     "key": "3211:actor:bde0510f-47a6f971-f1741594-e3b582e7",
+     "number": 28
+    }
+   ]
+  },
+  {
+   "id": 74,
+   "key": "3211:actor:000ebf8c-49538e08-0b0bd4b1-c7bfdc4c",
+   "mapId": 3211,
+   "mapName": "菲娜的精神世界",
+   "region": "MagiNationMysidia",
+   "regionName": "密西迪亚",
+   "number": 29,
+   "world": {
+    "X": -3382.0,
+    "Y": 79694.0,
+    "Z": 118.0
+   },
+   "actor": "BP_MapGimmick_FieldItem_Medal_C_2",
+   "uid": 4,
+   "aliases": [
+    {
+     "mapId": 3211,
+     "mapName": "菲娜的精神世界",
+     "key": "3211:actor:000ebf8c-49538e08-0b0bd4b1-c7bfdc4c",
+     "number": 29
+    }
+   ]
+  },
+  {
+   "id": 75,
+   "key": "3212:actor:65da9c72-4234684b-1a5a48ab-637ac34b",
+   "mapId": 3212,
+   "mapName": "菲娜的精神世界",
+   "region": "MagiNationMysidia",
+   "regionName": "密西迪亚",
+   "number": 8,
+   "world": {
+    "X": 618.0,
+    "Y": -31891.0,
+    "Z": 34.0
+   },
+   "actor": "BP_MapGimmick_FieldItem_Medal_C_1",
+   "uid": 4,
+   "aliases": [
+    {
+     "mapId": 3212,
+     "mapName": "菲娜的精神世界",
+     "key": "3212:actor:65da9c72-4234684b-1a5a48ab-637ac34b",
+     "number": 8
+    }
+   ]
+  },
+  {
+   "id": 76,
+   "key": "2150:actor:bce89f8b-4cd70a8b-bcf5418b-a20f7016",
+   "mapId": 2150,
+   "mapName": "地下城镇伽贝拉达",
+   "region": "Gronoa",
+   "regionName": "格罗诺亚",
+   "number": 30,
+   "world": {
+    "X": 5909.0,
+    "Y": -3130.0,
+    "Z": 503.0
+   },
+   "actor": "BP_MapGimmick_FieldItem_Medal_C_1",
+   "uid": 9,
+   "aliases": [
+    {
+     "mapId": 2150,
+     "mapName": "地下城镇伽贝拉达",
+     "key": "2150:actor:bce89f8b-4cd70a8b-bcf5418b-a20f7016",
+     "number": 30
+    }
+   ]
+  },
+  {
+   "id": 77,
+   "key": "2160:actor:1e42699f-4588c55e-60b51f9c-e650401f",
+   "mapId": 2160,
+   "mapName": "达古尔镇",
+   "region": "Gronoa",
+   "regionName": "格罗诺亚",
+   "number": 9,
+   "world": {
+    "X": 2099.0,
+    "Y": 1408.0,
+    "Z": 18.0
+   },
+   "actor": "BP_MapGimmick_FieldItem_Medal_C_2",
+   "uid": 3,
+   "aliases": [
+    {
+     "mapId": 2160,
+     "mapName": "达古尔镇",
+     "key": "2160:actor:1e42699f-4588c55e-60b51f9c-e650401f",
+     "number": 9
+    }
+   ]
+  },
+  {
+   "id": 78,
+   "key": "3220:actor:4a8abb2a-4e3d4884-746180a7-8531f9a1",
+   "mapId": 3220,
+   "mapName": "研究所废墟",
+   "region": "Gronoa",
+   "regionName": "格罗诺亚",
+   "number": 22,
+   "world": {
+    "X": 945.0,
+    "Y": -8780.0,
+    "Z": 13.0
+   },
+   "actor": "BP_MapGimmick_FieldItem_Medal_C_1",
+   "uid": 34,
+   "aliases": [
+    {
+     "mapId": 3220,
+     "mapName": "研究所废墟",
+     "key": "3220:actor:4a8abb2a-4e3d4884-746180a7-8531f9a1",
+     "number": 22
+    },
+    {
+     "mapId": 5156,
+     "mapName": "研究所废墟",
+     "key": "5156:actor:4a8abb2a-4e3d4884-746180a7-8531f9a1",
+     "number": 19
+    }
+   ]
+  },
+  {
+   "id": 79,
+   "key": "3220:actor:e3fd1890-477611af-595893af-7da48ae9",
+   "mapId": 3220,
+   "mapName": "研究所废墟",
+   "region": "Gronoa",
+   "regionName": "格罗诺亚",
+   "number": 23,
+   "world": {
+    "X": -776.0,
+    "Y": -14001.0,
+    "Z": 307.0
+   },
+   "actor": "BP_MapGimmick_FieldItem_Medal_C_2",
+   "uid": 36,
+   "aliases": [
+    {
+     "mapId": 3220,
+     "mapName": "研究所废墟",
+     "key": "3220:actor:e3fd1890-477611af-595893af-7da48ae9",
+     "number": 23
+    },
+    {
+     "mapId": 5156,
+     "mapName": "研究所废墟",
+     "key": "5156:actor:e3fd1890-477611af-595893af-7da48ae9",
+     "number": 20
+    }
+   ]
+  },
+  {
+   "id": 80,
+   "key": "3220:actor:cdcd5b68-41ed9c51-5cacad9f-ec1a57ff",
+   "mapId": 3220,
+   "mapName": "研究所废墟",
+   "region": "Gronoa",
+   "regionName": "格罗诺亚",
+   "number": 24,
+   "world": {
+    "X": 422.0,
+    "Y": 8243.0,
+    "Z": 1566.0
+   },
+   "actor": "BP_MapGimmick_FieldItem_Medal_C_3",
+   "uid": 35,
+   "aliases": [
+    {
+     "mapId": 3220,
+     "mapName": "研究所废墟",
+     "key": "3220:actor:cdcd5b68-41ed9c51-5cacad9f-ec1a57ff",
+     "number": 24
+    },
+    {
+     "mapId": 5156,
+     "mapName": "研究所废墟",
+     "key": "5156:actor:cdcd5b68-41ed9c51-5cacad9f-ec1a57ff",
+     "number": 21
+    }
+   ]
+  },
+  {
+   "id": 81,
+   "key": "3230:actor:7ca9ed2d-4d3d4b00-22a41f9b-66504a72",
+   "mapId": 3230,
+   "mapName": "荒废的山路",
+   "region": "Gronoa",
+   "regionName": "格罗诺亚",
+   "number": 6,
+   "world": {
+    "X": -511.0,
+    "Y": -1560.0,
+    "Z": -82.0
+   },
+   "actor": "BP_MapGimmick_FieldItem_Medal_C_2",
+   "uid": 6,
+   "aliases": [
+    {
+     "mapId": 3230,
+     "mapName": "荒废的山路",
+     "key": "3230:actor:7ca9ed2d-4d3d4b00-22a41f9b-66504a72",
+     "number": 6
+    }
+   ]
+  },
+  {
+   "id": 82,
+   "key": "3230:actor:914ea4e2-4cc38154-cd9a93a9-033a98ae",
+   "mapId": 3230,
+   "mapName": "荒废的山路",
+   "region": "Gronoa",
+   "regionName": "格罗诺亚",
+   "number": 7,
+   "world": {
+    "X": 8271.0,
+    "Y": -4106.0,
+    "Z": 600.0
+   },
+   "actor": "BP_MapGimmick_FieldItem_Medal_C_4",
+   "uid": 7,
+   "aliases": [
+    {
+     "mapId": 3230,
+     "mapName": "荒废的山路",
+     "key": "3230:actor:914ea4e2-4cc38154-cd9a93a9-033a98ae",
+     "number": 7
+    }
+   ]
+  },
+  {
+   "id": 83,
+   "key": "3240:actor:7ffb4fcf-4fd8edc8-394cfbab-4ed881c7",
+   "mapId": 3240,
+   "mapName": "格罗诺亚神殿",
+   "region": "Gronoa",
+   "regionName": "格罗诺亚",
+   "number": 12,
+   "world": {
+    "X": -638.0,
+    "Y": 955.0,
+    "Z": 24.0
+   },
+   "actor": "BP_MapGimmick_FieldItem_Medal_C_1",
+   "uid": 8,
+   "aliases": [
+    {
+     "mapId": 3240,
+     "mapName": "格罗诺亚神殿",
+     "key": "3240:actor:7ffb4fcf-4fd8edc8-394cfbab-4ed881c7",
+     "number": 12
+    }
+   ]
+  },
+  {
+   "id": 84,
+   "key": "3240:actor:2b9ee7ab-415922e2-8d78d3af-77667dd8",
+   "mapId": 3240,
+   "mapName": "格罗诺亚神殿",
+   "region": "Gronoa",
+   "regionName": "格罗诺亚",
+   "number": 13,
+   "world": {
+    "X": -4924.0,
+    "Y": 2369.0,
+    "Z": -1114.0
+   },
+   "actor": "BP_MapGimmick_FieldItem_Medal_C_3",
+   "uid": 9,
+   "aliases": [
+    {
+     "mapId": 3240,
+     "mapName": "格罗诺亚神殿",
+     "key": "3240:actor:2b9ee7ab-415922e2-8d78d3af-77667dd8",
+     "number": 13
+    }
+   ]
+  },
+  {
+   "id": 85,
+   "key": "3240:actor:fe14cc83-436ee52a-40ae6997-748695dc",
+   "mapId": 3240,
+   "mapName": "格罗诺亚神殿",
+   "region": "Gronoa",
+   "regionName": "格罗诺亚",
+   "number": 14,
+   "world": {
+    "X": -2925.0,
+    "Y": -1479.0,
+    "Z": -1531.0
+   },
+   "actor": "BP_MapGimmick_FieldItem_Medal_C_5",
+   "uid": 10,
+   "aliases": [
+    {
+     "mapId": 3240,
+     "mapName": "格罗诺亚神殿",
+     "key": "3240:actor:fe14cc83-436ee52a-40ae6997-748695dc",
+     "number": 14
+    }
+   ]
+  },
+  {
+   "id": 86,
+   "key": "3250:actor:13407e05-49369e5e-8fb05baa-747258a7",
+   "mapId": 3250,
+   "mapName": "至圣殿",
+   "region": "Gronoa",
+   "regionName": "格罗诺亚",
+   "number": 126,
+   "world": {
+    "X": 1289.0,
+    "Y": 59030.0,
+    "Z": 2517.0
+   },
+   "actor": "BP_MapGimmick_FieldItem_Medal_C_1",
+   "uid": 82,
+   "aliases": [
+    {
+     "mapId": 3250,
+     "mapName": "至圣殿",
+     "key": "3250:actor:13407e05-49369e5e-8fb05baa-747258a7",
+     "number": 126
+    }
+   ]
+  },
+  {
+   "id": 87,
+   "key": "3250:actor:5c5719be-47f9b840-f3b65a9c-f216190f",
+   "mapId": 3250,
+   "mapName": "至圣殿",
+   "region": "Gronoa",
+   "regionName": "格罗诺亚",
+   "number": 127,
+   "world": {
+    "X": 92.0,
+    "Y": 100654.0,
+    "Z": 1672.0
+   },
+   "actor": "BP_MapGimmick_FieldItem_Medal_C_5",
+   "uid": 84,
+   "aliases": [
+    {
+     "mapId": 3250,
+     "mapName": "至圣殿",
+     "key": "3250:actor:5c5719be-47f9b840-f3b65a9c-f216190f",
+     "number": 127
+    }
+   ]
+  },
+  {
+   "id": 88,
+   "key": "2170:actor:a05a3575-4fda2072-3f983fbf-43ee2696",
+   "mapId": 2170,
+   "mapName": "紫安镇",
+   "region": "Pharm",
+   "regionName": "法姆",
+   "number": 32,
+   "world": {
+    "X": -872.0,
+    "Y": 2148.0,
+    "Z": 18.0
+   },
+   "actor": "BP_MapGimmick_FieldItem_Medal_C_1",
+   "uid": 4,
+   "aliases": [
+    {
+     "mapId": 2170,
+     "mapName": "紫安镇",
+     "key": "2170:actor:a05a3575-4fda2072-3f983fbf-43ee2696",
+     "number": 32
+    }
+   ]
+  },
+  {
+   "id": 89,
+   "key": "2180:actor:990bddf8-47c0415b-2b1d11a7-6d7ecb34",
+   "mapId": 2180,
+   "mapName": "流星湖",
+   "region": "Pharm",
+   "regionName": "法姆",
+   "number": 1,
+   "world": {
+    "X": -45268.0,
+    "Y": -1625.0,
+    "Z": 11.0
+   },
+   "actor": "BP_MapGimmick_FieldItem_Medal_C_1",
+   "uid": 0,
+   "aliases": [
+    {
+     "mapId": 2180,
+     "mapName": "流星湖",
+     "key": "2180:actor:990bddf8-47c0415b-2b1d11a7-6d7ecb34",
+     "number": 1
+    }
+   ]
+  },
+  {
+   "id": 90,
+   "key": "3010:actor:78892825-4629e7de-5dd2be94-31d8a6c9",
+   "mapId": 3010,
+   "mapName": "龙之颚",
+   "region": "Pharm",
+   "regionName": "法姆",
+   "number": 11,
+   "world": {
+    "X": -1827.0,
+    "Y": -5745.0,
+    "Z": 11.0
+   },
+   "actor": "BP_MapGimmick_FieldItem_Medal_C_1",
+   "uid": 4,
+   "aliases": [
+    {
+     "mapId": 3010,
+     "mapName": "龙之颚",
+     "key": "3010:actor:78892825-4629e7de-5dd2be94-31d8a6c9",
+     "number": 11
+    }
+   ]
+  },
+  {
+   "id": 91,
+   "key": "3260:actor:f05d956f-405a2a8f-f2aa3792-1e74e4ad",
+   "mapId": 3260,
+   "mapName": "灵峰山",
+   "region": "Pharm",
+   "regionName": "法姆",
+   "number": 8,
+   "world": {
+    "X": -3628.0,
+    "Y": 1303.0,
+    "Z": 516.0
+   },
+   "actor": "BP_MapGimmick_FieldItem_Medal_C_1",
+   "uid": 7,
+   "aliases": [
+    {
+     "mapId": 3260,
+     "mapName": "灵峰山",
+     "key": "3260:actor:f05d956f-405a2a8f-f2aa3792-1e74e4ad",
+     "number": 8
+    }
+   ]
+  },
+  {
+   "id": 92,
+   "key": "3260:actor:c1518d55-4df937c4-c3d3c095-2f67bca9",
+   "mapId": 3260,
+   "mapName": "灵峰山",
+   "region": "Pharm",
+   "regionName": "法姆",
+   "number": 9,
+   "world": {
+    "X": -6928.0,
+    "Y": 3811.0,
+    "Z": 1016.0
+   },
+   "actor": "BP_MapGimmick_FieldItem_Medal_C_3",
+   "uid": 8,
+   "aliases": [
+    {
+     "mapId": 3260,
+     "mapName": "灵峰山",
+     "key": "3260:actor:c1518d55-4df937c4-c3d3c095-2f67bca9",
+     "number": 9
+    }
+   ]
+  },
+  {
+   "id": 93,
+   "key": "3271:actor:bcd6c2bd-40eaf2be-dd8f5cb6-8a477363",
+   "mapId": 3271,
+   "mapName": "林间道路",
+   "region": "Pharm",
+   "regionName": "法姆",
+   "number": 3,
+   "world": {
+    "X": -4155.0,
+    "Y": 37306.0,
+    "Z": 121.0
+   },
+   "actor": "BP_MapGimmick_FieldItem_Medal_C_1",
+   "uid": 1,
+   "aliases": [
+    {
+     "mapId": 3271,
+     "mapName": "林间道路",
+     "key": "3271:actor:bcd6c2bd-40eaf2be-dd8f5cb6-8a477363",
+     "number": 3
+    }
+   ]
+  },
+  {
+   "id": 94,
+   "key": "3271:actor:6f275e70-4cee4adf-a0d15e99-f780f9a0",
+   "mapId": 3271,
+   "mapName": "林间道路",
+   "region": "Pharm",
+   "regionName": "法姆",
+   "number": 4,
+   "world": {
+    "X": 3040.0,
+    "Y": -35838.0,
+    "Z": 20.0
+   },
+   "actor": "BP_MapGimmick_FieldItem_Medal_C_2",
+   "uid": 2,
+   "aliases": [
+    {
+     "mapId": 3271,
+     "mapName": "林间道路",
+     "key": "3271:actor:6f275e70-4cee4adf-a0d15e99-f780f9a0",
+     "number": 4
+    }
+   ]
+  },
+  {
+   "id": 95,
+   "key": "3272:actor:556b6028-47e2cd7f-8e6a698a-bd80cfa3",
+   "mapId": 3272,
+   "mapName": "漂浮大陆",
+   "region": "Pharm",
+   "regionName": "法姆",
+   "number": 5,
+   "world": {
+    "X": 8030.0,
+    "Y": -1350.0,
+    "Z": 401.0
+   },
+   "actor": "BP_MapGimmick_FieldItem_Medal_C_1",
+   "uid": 0,
+   "aliases": [
+    {
+     "mapId": 3272,
+     "mapName": "漂浮大陆",
+     "key": "3272:actor:556b6028-47e2cd7f-8e6a698a-bd80cfa3",
+     "number": 5
+    }
+   ]
+  },
+  {
+   "id": 96,
+   "key": "3272:actor:4fd000b3-4d526997-c2749291-cfecaef5",
+   "mapId": 3272,
+   "mapName": "漂浮大陆",
+   "region": "Pharm",
+   "regionName": "法姆",
+   "number": 6,
+   "world": {
+    "X": 10843.0,
+    "Y": 1100.0,
+    "Z": 10.0
+   },
+   "actor": "BP_MapGimmick_FieldItem_Medal_C_3",
+   "uid": 1,
+   "aliases": [
+    {
+     "mapId": 3272,
+     "mapName": "漂浮大陆",
+     "key": "3272:actor:4fd000b3-4d526997-c2749291-cfecaef5",
+     "number": 6
+    }
+   ]
+  },
+  {
+   "id": 97,
+   "key": "3280:actor:adfac4c5-43da914d-5c688fa9-6279667f",
+   "mapId": 3280,
+   "mapName": "水晶塔",
+   "region": "LandOfTheCrystals",
+   "regionName": "水晶大地",
+   "number": 21,
+   "world": {
+    "X": 1492.0,
+    "Y": 15295.0,
+    "Z": 537.0
+   },
+   "actor": "BP_MapGimmick_FieldItem_Medal_C_1",
+   "uid": 124,
+   "aliases": [
+    {
+     "mapId": 3280,
+     "mapName": "水晶塔",
+     "key": "3280:actor:adfac4c5-43da914d-5c688fa9-6279667f",
+     "number": 21
+    }
+   ]
+  },
+  {
+   "id": 98,
+   "key": "3280:actor:f3cb74dc-491c2c5f-9e8868b8-74e90cd2",
+   "mapId": 3280,
+   "mapName": "水晶塔",
+   "region": "LandOfTheCrystals",
+   "regionName": "水晶大地",
+   "number": 22,
+   "world": {
+    "X": 7484.0,
+    "Y": 9349.0,
+    "Z": 505.0001
+   },
+   "actor": "BP_MapGimmick_FieldItem_Medal_C_4",
+   "uid": 125,
+   "aliases": [
+    {
+     "mapId": 3280,
+     "mapName": "水晶塔",
+     "key": "3280:actor:f3cb74dc-491c2c5f-9e8868b8-74e90cd2",
+     "number": 22
+    }
+   ]
+  },
+  {
+   "id": 99,
+   "key": "3280:actor:2e59ee53-491a474e-9721979e-227c641f",
+   "mapId": 3280,
+   "mapName": "水晶塔",
+   "region": "LandOfTheCrystals",
+   "regionName": "水晶大地",
+   "number": 23,
+   "world": {
+    "X": 4487.0,
+    "Y": -62438.0,
+    "Z": 931.0001
+   },
+   "actor": "BP_MapGimmick_FieldItem_Medal_C_8",
+   "uid": 126,
+   "aliases": [
+    {
+     "mapId": 3280,
+     "mapName": "水晶塔",
+     "key": "3280:actor:2e59ee53-491a474e-9721979e-227c641f",
+     "number": 23
+    }
+   ]
+  }
+ ],
+ "rewards": [
+  {
+   "row": "01_01",
+   "rid": 10573,
+   "count": 3,
+   "room": "1星房间",
+   "condition": "{progress:43}==10",
+   "treasureId": 0,
+   "treasureRid": 47900,
+   "treasureRow": "Town_02Lan_22_0",
+   "itemId": 12063,
+   "quantity": 1,
+   "name": "活力护符",
+   "itemRid": 46805,
+   "point": "treasure:2031:0",
+   "number": 42
+  },
+  {
+   "row": "01_02",
+   "rid": 10574,
+   "count": 6,
+   "room": "1星房间",
+   "condition": "{progress:43}==11",
+   "treasureId": 1,
+   "treasureRid": 47901,
+   "treasureRow": "Town_02Lan_22_1",
+   "itemId": 12023,
+   "quantity": 1,
+   "name": "耳环",
+   "itemRid": 46766,
+   "point": "treasure:2031:1",
+   "number": 43
+  },
+  {
+   "row": "01_03",
+   "rid": 10575,
+   "count": 9,
+   "room": "1星房间",
+   "condition": "{progress:43}==12",
+   "treasureId": 2,
+   "treasureRid": 47902,
+   "treasureRow": "Town_02Lan_22_2",
+   "itemId": 25000,
+   "quantity": 1,
+   "name": "魔石碎片",
+   "itemRid": 46865,
+   "point": "treasure:2031:2",
+   "number": 44
+  },
+  {
+   "row": "01_04",
+   "rid": 10576,
+   "count": 12,
+   "room": "1星房间",
+   "condition": "{progress:43}==13",
+   "treasureId": 3,
+   "treasureRid": 47903,
+   "treasureRow": "Town_02Lan_22_3",
+   "itemId": 12060,
+   "quantity": 1,
+   "name": "崩身戒指",
+   "itemRid": 46802,
+   "point": "treasure:2031:3",
+   "number": 45
+  },
+  {
+   "row": "01_05",
+   "rid": 10577,
+   "count": 16,
+   "room": "1星房间",
+   "condition": "{progress:43}==14",
+   "treasureId": 4,
+   "treasureRid": 47904,
+   "treasureRow": "Town_02Lan_22_4",
+   "itemId": 10410,
+   "quantity": 1,
+   "name": "怪鸟大翼锤",
+   "itemRid": 46507,
+   "point": "treasure:2031:4",
+   "number": 46
+  },
+  {
+   "row": "01_06",
+   "rid": 10578,
+   "count": 20,
+   "room": "1星房间",
+   "condition": "{progress:43}==15",
+   "treasureId": 5,
+   "treasureRid": 47905,
+   "treasureRow": "Town_02Lan_22_5",
+   "itemId": 10315,
+   "quantity": 1,
+   "name": "机械弓",
+   "itemRid": 46478,
+   "point": "treasure:2031:5",
+   "number": 47
+  },
+  {
+   "row": "01_07",
+   "rid": 10579,
+   "count": 24,
+   "room": "1星房间",
+   "condition": "{progress:43}==16",
+   "treasureId": 6,
+   "treasureRid": 47906,
+   "treasureRow": "Town_02Lan_22_6",
+   "itemId": 25000,
+   "quantity": 1,
+   "name": "魔石碎片",
+   "itemRid": 46865,
+   "point": "treasure:2031:6",
+   "number": 57
+  },
+  {
+   "row": "01_08",
+   "rid": 10580,
+   "count": 28,
+   "room": "1星房间",
+   "condition": "{progress:43}==17",
+   "treasureId": 7,
+   "treasureRid": 47907,
+   "treasureRow": "Town_02Lan_22_7",
+   "itemId": 11019,
+   "quantity": 1,
+   "name": "星光夹克",
+   "itemRid": 46655,
+   "point": "treasure:2031:7",
+   "number": 62
+  },
+  {
+   "row": "02_01",
+   "rid": 10581,
+   "count": 32,
+   "room": "2星房间",
+   "condition": "{progress:43}==18",
+   "treasureId": 8,
+   "treasureRid": 47908,
+   "treasureRow": "Town_02Lan_22_8",
+   "itemId": 10320,
+   "quantity": 1,
+   "name": "治愈露滴",
+   "itemRid": 46483,
+   "point": "treasure:2031:8",
+   "number": 66
+  },
+  {
+   "row": "02_02",
+   "rid": 10582,
+   "count": 36,
+   "room": "2星房间",
+   "condition": "{progress:43}==19",
+   "treasureId": 9,
+   "treasureRid": 47909,
+   "treasureRow": "Town_02Lan_22_9",
+   "itemId": 10509,
+   "quantity": 1,
+   "name": "塞拉伊诺断章",
+   "itemRid": 46540,
+   "point": "treasure:2031:9",
+   "number": 48
+  },
+  {
+   "row": "02_03",
+   "rid": 10583,
+   "count": 40,
+   "room": "2星房间",
+   "condition": "{progress:43}==20",
+   "treasureId": 10,
+   "treasureRid": 47910,
+   "treasureRow": "Town_02Lan_22_10",
+   "itemId": 25001,
+   "quantity": 1,
+   "name": "魔石",
+   "itemRid": 46866,
+   "point": "treasure:2031:10",
+   "number": 49
+  },
+  {
+   "row": "02_04",
+   "rid": 10584,
+   "count": 44,
+   "room": "2星房间",
+   "condition": "{progress:43}==21",
+   "treasureId": 11,
+   "treasureRid": 47911,
+   "treasureRow": "Town_02Lan_22_11",
+   "itemId": 11527,
+   "quantity": 1,
+   "name": "幻影长袍",
+   "itemRid": 46736,
+   "point": "treasure:2031:11",
+   "number": 50
+  },
+  {
+   "row": "02_05",
+   "rid": 10585,
+   "count": 48,
+   "room": "2星房间",
+   "condition": "{progress:43}==22",
+   "treasureId": 12,
+   "treasureRid": 47912,
+   "treasureRow": "Town_02Lan_22_12",
+   "itemId": 10709,
+   "quantity": 1,
+   "name": "连射枪",
+   "itemRid": 46592,
+   "point": "treasure:2031:12",
+   "number": 51
+  },
+  {
+   "row": "02_06",
+   "rid": 10586,
+   "count": 52,
+   "room": "2星房间",
+   "condition": "{progress:43}==23",
+   "treasureId": 13,
+   "treasureRid": 47913,
+   "treasureRow": "Town_02Lan_22_13",
+   "itemId": 11321,
+   "quantity": 1,
+   "name": "守卫兵装",
+   "itemRid": 46696,
+   "point": "treasure:2031:13",
+   "number": 52
+  },
+  {
+   "row": "02_07",
+   "rid": 10587,
+   "count": 56,
+   "room": "2星房间",
+   "condition": "{progress:43}==24",
+   "treasureId": 14,
+   "treasureRid": 47914,
+   "treasureRow": "Town_02Lan_22_14",
+   "itemId": 10125,
+   "quantity": 1,
+   "name": "荆棘剑",
+   "itemRid": 46411,
+   "point": "treasure:2031:14",
+   "number": 53
+  },
+  {
+   "row": "02_08",
+   "rid": 10588,
+   "count": 60,
+   "room": "2星房间",
+   "condition": "{progress:43}==25",
+   "treasureId": 15,
+   "treasureRid": 47915,
+   "treasureRow": "Town_02Lan_22_15",
+   "itemId": 10811,
+   "quantity": 1,
+   "name": "战镐",
+   "itemRid": 46622,
+   "point": "treasure:2031:15",
+   "number": 54
+  },
+  {
+   "row": "03_01",
+   "rid": 10589,
+   "count": 64,
+   "room": "3星房间",
+   "condition": "{progress:43}==26",
+   "treasureId": 16,
+   "treasureRid": 47916,
+   "treasureRow": "Town_02Lan_22_16",
+   "itemId": 25002,
+   "quantity": 1,
+   "name": "魔石结晶",
+   "itemRid": 46867,
+   "point": "treasure:2031:16",
+   "number": 55
+  },
+  {
+   "row": "03_02",
+   "rid": 10590,
+   "count": 68,
+   "room": "3星房间",
+   "condition": "{progress:43}==27",
+   "treasureId": 17,
+   "treasureRid": 47917,
+   "treasureRow": "Town_02Lan_22_17",
+   "itemId": 11025,
+   "quantity": 1,
+   "name": "幻象夹克",
+   "itemRid": 46661,
+   "point": "treasure:2031:17",
+   "number": 56
+  },
+  {
+   "row": "03_03",
+   "rid": 10591,
+   "count": 72,
+   "room": "3星房间",
+   "condition": "{progress:43}==28",
+   "treasureId": 18,
+   "treasureRid": 47918,
+   "treasureRow": "Town_02Lan_22_18",
+   "itemId": 10223,
+   "quantity": 1,
+   "name": "削铠大太刀",
+   "itemRid": 46447,
+   "point": "treasure:2031:18",
+   "number": 58
+  },
+  {
+   "row": "03_04",
+   "rid": 10592,
+   "count": 76,
+   "room": "3星房间",
+   "condition": "{progress:43}==29",
+   "treasureId": 19,
+   "treasureRid": 47919,
+   "treasureRow": "Town_02Lan_22_19",
+   "itemId": 10798,
+   "quantity": 1,
+   "name": "古老的火枪",
+   "itemRid": 46609,
+   "point": "treasure:2031:19",
+   "number": 59
+  },
+  {
+   "row": "03_05",
+   "rid": 10593,
+   "count": 80,
+   "room": "3星房间",
+   "condition": "{progress:43}==30",
+   "treasureId": 20,
+   "treasureRid": 47920,
+   "treasureRow": "Town_02Lan_22_20",
+   "itemId": 20016,
+   "quantity": 1,
+   "name": "坚钢石",
+   "itemRid": 46849,
+   "point": "treasure:2031:20",
+   "number": 60
+  },
+  {
+   "row": "03_06",
+   "rid": 10594,
+   "count": 84,
+   "room": "3星房间",
+   "condition": "{progress:43}==31",
+   "treasureId": 21,
+   "treasureRid": 47921,
+   "treasureRow": "Town_02Lan_22_21",
+   "itemId": 10697,
+   "quantity": 1,
+   "name": "古老的鞭",
+   "itemRid": 46580,
+   "point": "treasure:2031:21",
+   "number": 61
+  },
+  {
+   "row": "04_01",
+   "rid": 10595,
+   "count": 89,
+   "room": "4星房间",
+   "condition": "{progress:43}==32",
+   "treasureId": 22,
+   "treasureRid": 47922,
+   "treasureRow": "Town_02Lan_22_22",
+   "itemId": 20016,
+   "quantity": 1,
+   "name": "坚钢石",
+   "itemRid": 46849,
+   "point": "treasure:2031:22",
+   "number": 63
+  },
+  {
+   "row": "04_02",
+   "rid": 10596,
+   "count": 94,
+   "room": "4星房间",
+   "condition": "{progress:43}==33",
+   "treasureId": 23,
+   "treasureRid": 47923,
+   "treasureRow": "Town_02Lan_22_23",
+   "itemId": 10522,
+   "quantity": 1,
+   "name": "方舟汲取",
+   "itemRid": 46553,
+   "point": "treasure:2031:23",
+   "number": 64
+  },
+  {
+   "row": "04_03",
+   "rid": 10597,
+   "count": 99,
+   "room": "4星房间",
+   "condition": "{progress:43}==34",
+   "treasureId": 24,
+   "treasureRid": 47924,
+   "treasureRow": "Town_02Lan_22_24",
+   "itemId": 10196,
+   "quantity": 1,
+   "name": "携光之刃",
+   "itemRid": 46420,
+   "point": "treasure:2031:24",
+   "number": 65
+  }
+ ]
+}
