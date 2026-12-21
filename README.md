@@ -1,18 +1,20 @@
-# 《最终幻想：共鸣》攻略站（个人用）
+# 《最终幻想：共鸣》攻略站（个人用）· ff-resonance/
 
 主人自用的《最终幻想：共鸣 / FINAL FANTASY RESONANCE》个人攻略资料站：查流程、查首领弱点、配队、勾收集进度。
 **纯静态、无构建、无依赖**——双击 `index.html` 就能用，`file://` 下全功能可用；桌面为主，手机也能看。
+
+> 多游戏仓库：本目录（`ff-resonance/`）是一个自包含的游戏站点（页面、assets、data、images、tools、research、docs、design、`README.md`、`.gitignore` 都在这里面）；仓库根的 `index.html` 是游戏入口列表（数据在根的 `games.js`）。下面所有路径与命令都相对 `ff-resonance/`，命令请先 `cd ff-resonance` 再运行。
 
 资料由「游戏助手」收集整理（`research/`），页面设计稿由「美化助手」产出（`design/`），官方图片素材与说明在 `images/official/`，正式站点由 worker 实现。`research/`、`design/`、`images/official/` 都是只读目录，站点不引用它们。
 
 ## 打开方式
 
-- **直接打开**：双击仓库根目录的 `index.html`。所有页面都是普通 HTML，CSS / JS / 数据 / 图片全是相对路径，不需要服务器。
-- 本地服务器（可选）：在仓库根目录执行 `python3 -m http.server 8080`，访问 `http://localhost:8080/`。
+- **直接打开**：双击仓库根的 `index.html`（多游戏入口）→ 点「最终幻想：共鸣」；或直接双击本目录的 `index.html`。所有页面都是普通 HTML，CSS / JS / 数据 / 图片全是相对路径，不需要服务器。
+- 本地服务器（可选）：在仓库根执行 `python3 -m http.server 8080` 访问 `http://localhost:8080/`（入口），或在 `ff-resonance/` 内执行 `python3 -m http.server 8080` 直接看子站。
 - 联网时会加载 Google Fonts（Noto Serif SC / Noto Sans SC / Silkscreen）；断网自动降级到系统字体，版面不塌。
 - 收集进度、支线完成、主题、侧栏折叠、首页「当前章节」都存在浏览器 localStorage，换浏览器或清缓存会丢。
 
-## 页面（27 个，都在仓库根目录）
+## 页面（27 个，都在 ff-resonance/ 目录）
 
 | 页面 | 内容 | 数据状态 |
 | --- | --- | --- |
@@ -42,7 +44,7 @@
 ## 目录结构
 
 ```
-index.html … library.html     27 个页面（根目录，入口 index.html）
+index.html … library.html     27 个页面（ff-resonance/ 目录内，入口 index.html）
 assets/
   styles.css                  全站样式：tokens（深 / 浅两套）+ 组件 + 响应式；文件头有分节目录，16–21 节是正式站新增
   app.js                      共享：主题、侧栏抽屉、全局搜索、可排序表格、标签页、勾选存储、当前章节、图位（有图用图 / 无图占位）
@@ -80,7 +82,7 @@ research/  design/            只读：资料与设计稿
 
 ## 更新数据怎么做
 
-站点本身不需要构建；脚本只在你改数据、改壳或加图时用，零依赖，只需要 Node（≥ 22）与本机 Chrome / Chromium（只有自检和缩图需要）。生成的东西都提交进仓库，主人打开站点时什么都不用装。
+以下命令都在本目录（`ff-resonance/`）内运行（`cd ff-resonance`）。站点本身不需要构建；脚本只在你改数据、改壳或加图时用，零依赖，只需要 Node（≥ 22）与本机 Chrome / Chromium（只有自检和缩图需要）。生成的东西都提交进仓库，主人打开站点时什么都不用装。
 
 1. **事实先写进 `research/`**（游戏助手维护）。保持现有表格格式：
    - `06` 首领弱点表（`| 首领 | 等级 | 弱点 | 其他 | 破防槽 | 危险行动 |`，栏目标题「守护者」也认）

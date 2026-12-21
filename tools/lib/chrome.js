@@ -162,7 +162,7 @@ async function launch(tagPrefix) {
       await cdp.send('Runtime.enable');
       return {
         cdp,
-        /* 打开本地文件（相对仓库根目录），等 load 事件（最多 15 秒） */
+        /* 打开本地文件（相对当前游戏目录 ff-resonance/ 或给定 root），等 load 事件（最多 15 秒） */
         async goto(file, root) {
           const abs = path.resolve(root || process.cwd(), file);
           const url = fileUrl(abs);

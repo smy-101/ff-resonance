@@ -11,7 +11,7 @@
    - `vision-cloud.png` —— 幻兵克劳德的头像
    - `battle-resonance.jpg` —— 战斗系统页的 SELECT RESONANCE 轮盘截图
 2. 把图放进本文件夹（建子文件夹也可以，只认文件名）。JPG、JPEG、PNG、WebP 都行，尺寸不用管：工具会按图位的比例居中裁切，透明底的立绘类会完整放进图位。
-3. 在仓库根目录运行 `node tools/build-images.js`，然后刷新页面。它会把压缩版生成到 `images/dist/`、更新页面用的清单；**原图不会动**。
+3. 在 `ff-resonance/` 目录运行 `node tools/build-images.js`，然后刷新页面。它会把压缩版生成到 `images/dist/`、更新页面用的清单；**原图不会动**。
 
 ## 说明
 
