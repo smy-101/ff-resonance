@@ -42,6 +42,7 @@
 <script src="assets/data/steps-meta.js" defer></script>
 <script src="assets/data/visions.js" defer></script>
 <script src="assets/data/gen/db-report.js" defer></script>
+<script src="assets/data/gen/tw00.js" defer></script>
 <script src="assets/app.js" defer></script>
 <script src="assets/pages.js" defer></script>
 <!--/ffrs:head-->
@@ -85,6 +86,7 @@
     <div class="nav__items" id="nav-systems"><ul class="nav__list">
       <li><a class="nav__link" href="battle.html">战斗系统</a></li>
       <li><a class="nav__link" href="characters.html">角色</a></li>
+      <li><a class="nav__link" href="choices.html">对话选项</a></li>
       <li><a class="nav__link" href="espers.html">幻兽</a></li>
       <li><a class="nav__link" href="puzzles.html">迷宫谜题与祠堂</a></li>
       <li><a class="nav__link" href="arena.html">竞技场</a></li>
@@ -100,6 +102,7 @@
       <li><a class="nav__link" href="monsters.html">怪物图鉴</a></li>
       <li><a class="nav__link" href="equipment.html">装备与能力</a></li>
       <li><a class="nav__link" href="abilities.html">能力索引</a></li>
+      <li><a class="nav__link" href="shops.html">商店</a></li>
       <li><a class="nav__link" href="quests.html">支线任务</a></li>
       <li><a class="nav__link" href="endgame.html">通关与奖杯</a></li>
       <li><a class="nav__link" href="library.html" aria-current="page">资料库</a></li>
@@ -219,7 +222,11 @@
             <li><b>11.aliases.json</b><span>全站条目的日文别名与编号（物品 587 条等）</span></li>
             <li><b>12 / 13</b><span>装备性能表 714 行、147 件装备的中日名与买卖价</span></li>
             <li><b>20.boss-resists.json</b><span>首领属性相性 159 行</span></li>
-            <li><b>names.json / terms</b><span>多语言名称、日文 → 简中术语</span></li>
+            <li><b>04.visions.json</b><span>幻兵 26 条概要（职能、属性、大师能力与 AP、共鸣）；用来核对幻兵页</span></li>
+            <li><b>05.items.json</b><span>物品 589 条（装备 454 + 消耗品 51 + 贵重品 37 + 武具 19）：类型细分、买卖价、能力值、技能、掉落、出售商店、地图获取；装备全表与道具页签以它为基础</span></li>
+            <li><b>07.shops.json</b><span>商店 105 个：地区、库存（售价、限购、条件）</span></li>
+            <li><b>09.tablets.json</b><span>石板 99 个（坐标不入站）与 25 个宝箱（碎片数 → 道具，与 research/07 §二·补 对照一致）</span></li>
+            <li><b>names.json / terms</b><span>多语言名称（英文与繁中 zh-TW）、日文 → 简中术语</span></li>
           </ul>
         </article>
         <article class="panel corner db-card">
@@ -231,11 +238,20 @@
             <li><b>玩家可用能力</b><span>幻兵的技能与被动（visions 非空）、大师能力、指令菜单、角色固有技能（id 形如 40h0xx）、幻兽招式；其余归入敌方技能 / 道具效果 / 未归类。</span></li>
             <li><b>首领打法</b><span>仍以 <a href="bosses.html">首领弱点表</a>（research/06，人工整理）为准；怪物图鉴详情里两边并排，对不上的标「两源不一致」。</span></li>
             <li><b>章节推断</b><span>地区是「待关联」或无地区的记录，按 首领弱点表的章节 → 同名其他记录的地区 → 首领弱点表的地点 / 类别 → 竞技场名单 推断章节，页面上标「按…推断」。两条口径：竞技场按「第 4 章开放」归第 4 章；十二武具守护者（Lv50 / 75，通关后内容）不按类别推断章节。有地点记录的用 <code>tools/map-chapters.json</code>（地图名 → 章节，可手改）。</span></li>
+            <li><b>繁中</b><span>术语的繁中只认 research/00 的官方已确认项（破防 = 擊潰 等 7 项）；角色 / 幻兵 / 幻兽的繁中实体名取 names.json 的 zh-TW；其余繁中未核对，术语表标「待核」。</span></li>
             <li><b>更新方法</b><span>整文件替换 <code>data/raw/indietome/</code> 里的数据并改 SOURCES.md 的日期，依次运行 <code>node tools/build-data.js</code> 与 <code>node tools/build-db.js</code>。</span></li>
           </ul>
         </article>
       </div>
       <div id="db-report"></div>
+    </section>
+
+    <section class="section" id="tw-entities" aria-labelledby="tw-entities-title">
+      <div class="section__head">
+        <h2 id="tw-entities-title"><svg class="dia" viewBox="0 0 7 7" aria-hidden="true" focusable="false"><use href="#px-diamond"/></svg>繁中实体名（官方）</h2>
+        <p class="section__sub">角色 / 幻兵 / 幻兽的繁体中文名，取自 IndieTome names.json 的 zh-TW 列（SE 亚洲繁中页官方译名）；术语的繁中列见下面的术语表。</p>
+      </div>
+      <div id="tw-entities-host" class="tw-ents"></div>
     </section>
 
     <section class="section" id="glossary" aria-labelledby="glossary-title">

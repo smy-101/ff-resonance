@@ -532,101 +532,229 @@ const TYPE_BY_PREFIX = { 101: '大剑', 102: '刀', 103: '弓', 104: '锤', 105:
 const ARMOR_SUFFIX = { '鎧': '重装', '服': '轻装', 'ローブ': '法袍', 'マント': '披风' };
 const STAT_ZH = { '物理攻撃': 'atk', '魔法攻撃': 'mag', '物理防御': 'def', '魔法防御': 'mdef' };
 
-function buildGear(D, names, terms, date) {
+/* =====================================================================
+   六（第七轮）：装备全表改为以 05.items.json 为基础；道具（消耗品 / 贵重品 / 武具）；07 商店；09 / 04 / 繁中 交叉校验
+   ===================================================================== */
+const TYPE05 = { GreatSowrd: '大剑', Katana: '刀', Bow: '弓', Hammer: '锤', Grimoire: '书籍', Whip: '鞭', Gun: '火枪', Rod: '魔棒', LightArmor: '轻装', HeavyArmor: '重装', Robe: '法袍' };
+const PARAM05 = { PhysicalAttack: 'atk', MagicalAttack: 'mag', PhysicalDefense: 'def', Defence: 'def', MagicalDefense: 'mdef', Agility: 'spd', HitPoint: 'hp', MagicPoint: 'mp', Divine: 'div' };
+const REGION_CH = { Grandshelt: [1], Kolobos: [1], Lanzelt: [1], Dirnado: [2], Olderion: [3], Zoldaad: [4], MagiNationMysidia: [5], Gronoa: [6], Pharm: [7], LandOfTheCrystals: [8] };
+
+function buildGear05(D, names, terms, date) {
+  const IT = json('05.items.json');
   const S12 = json('12.equipment-stats.json');
   const E13 = json('13.equipment-names.json');
+  const AB = json('14.abilities.json');
   const Al = json('11.aliases.json').filter(a => a['分类'] === '物品');
-  const out = { date, src: 'IndieTome 11 / 12 / 13 + names.json + 站内装备', statNames: ['物理攻击', '魔法攻击', '物理防御', '魔法防御'], list: [], report: {} };
-  if (E13.length !== 147) fail('13 装备数应为 147，实际 ' + E13.length);
+  if (IT.length !== 589) fail('05 物品数应为 589，实际 ' + IT.length);
+  const N05 = names['05'] || {};
+  const abName = {}; AB.forEach(a => { abName[normId(a.id)] = a.name; });
+  const out = { date, src: 'IndieTome 05.items.json（+ 11 / 12 / 13 校验、names.json 英文、站内 research/10 装备）', list: [], items: [], report: {} };
 
-  /* 物品清单 → 装备（10xxx 武器 / 11xxx 防具 / 12xxx 饰品） */
-  const items = Al.map(a => { const m = a['别名或编号（未必是日文显示名）'].match(/^\s*(\S+)\s+(\d+)\s*$/); return m ? { zh: a['名称'], ja: m[1], id: Number(m[2]) } : null; }).filter(Boolean);
-  const eq = items.filter(i => i.id >= 10000 && i.id < 13000);
-  const byZh = {}; eq.forEach(i => (byZh[i.zh] = byZh[i.zh] || []).push(i));
-  const byJa = {}; eq.forEach(i => (byJa[i.ja] = byJa[i.ja] || []).push(i));
-  const ja13 = {}; E13.forEach(e => { ja13[e['日本語の装備名']] = e; });
-  const n05 = {}; Object.values(names['05'] || {}).forEach(x => { if (x && x.ja && !n05[x.ja]) n05[x.ja] = x; });
-  const n13 = names['13'] || {};
-  /* 12 的数值按装備名归到物品：13 的日文名 → terms（日文→简中）→ names.05 的繁中经 terms；防具名带部位后缀时去掉再试 */
-  const stats12 = {}; S12.forEach(r => { (stats12[r['装備名']] = stats12[r['装備名']] || {})[STAT_ZH[r['能力']]] = Number(r['数値']); });
-  const link = {};
-  Object.keys(stats12).forEach(j => {
-    const m = j.match(/^(.+?)(鎧|服|ローブ|マント)$/);
-    const cands = m ? [j, m[1]] : [j];
-    let zh = null, how = null;
-    for (const c of cands) {
-      if (ja13[c]) { zh = ja13[c]['中文名']; how = '13'; break; }
-      if (terms[c] && byZh[terms[c]]) { zh = terms[c]; how = 'terms'; break; }
-      const v = n05[c]; if (v && v['zh-TW'] && terms[v['zh-TW']] && byZh[terms[v['zh-TW']]]) { zh = terms[v['zh-TW']]; how = 'names.json'; break; }
-    }
-    if (!zh) { link[j] = null; return; }
-    /* 同名多件（符文射手：弓 10324 / 火枪 10714）按 12 名里的后缀 / 类型线索对不上时取第一件，并在报告里列出 */
-    let target = byZh[zh][0];
-    if (byZh[zh].length > 1) {
-      const better = byZh[zh].filter(i => i.ja === (m ? m[1] : j))[0];
-      target = better || target;
-    }
-    link[j] = { zh, how, item: target };
-  });
-  const linkedNames = Object.keys(link).filter(j => link[j]);
-  const unlinked12 = Object.keys(link).filter(j => !link[j]);
-  const statsByItem = {}; linkedNames.forEach(j => { const it = link[j].item; statsByItem[it.id] = Object.assign(statsByItem[it.id] || {}, stats12[j]); const sm = j.match(/^(.+?)(鎧|服|ローブ|マント)$/); if (sm) statsByItem[it.id].suffix = sm[2]; });
-
-  const list = eq.map(i => {
-    const p = Math.floor(i.id / 100);
-    const isW = i.id >= 10000 && i.id < 11000, isA = i.id >= 11000 && i.id < 12000, isAcc = i.id >= 12000 && i.id < 13000;
-    const st = statsByItem[i.id] || {};
-    const e13 = ja13[i.ja];
-    const n = (e13 && n13[e13['物品ID']]) || n05[i.ja] || null;
-    let t = null, ts = null;
-    if (isW) { t = TYPE_BY_PREFIX[p]; ts = 'id'; }
-    else if (isA) { t = st.suffix ? ARMOR_SUFFIX[st.suffix] : null; ts = st.suffix ? 'suffix' : null; }
-    else if (isAcc) { t = '饰品'; ts = 'id'; }
-    return { i: i.id, n: i.zh, j: e13 ? e13['日本語の装備名'] : i.ja, e: n && n.en || null, t, ts, buy: e13 ? Number(e13['基础买价']) : null, sell: e13 ? Number(e13['基础卖价']) : null, atk: st.atk == null ? null : st.atk, mag: st.mag == null ? null : st.mag, def: st.def == null ? null : st.def, mdef: st.mdef == null ? null : st.mdef, s: ['配置'], fx: null, ob: null };
+  /* --- 装备（05 的 equipment 454 件） --- */
+  const eq = IT.filter(it => it.kind === 'equipment');
+  const list = eq.map(it => {
+    const n5 = N05[String(it.rid)] || {};
+    const sub = it.fields['装备细分'];
+    const t = sub && TYPE05[sub] ? TYPE05[sub] : (it.fields['装备类型'] === 'Accessory' ? '饰品' : null);
+    const p = {};
+    (it.params || []).forEach(x => { const k = PARAM05[x.key]; if (k && x.value != null) p[k] = x.value; });
+    const e13 = E13.filter(e => e['物品ID'] === String(it.id))[0];
+    return {
+      i: it.id, n: it.name.trim(), j: it.row, e: n5.en || null, t, ts: t ? '05' : null, sl: it.fields['装备类型'] === 'Weapon' ? '武器' : it.fields['装备类型'] === 'Armor' ? '防具' : '饰品',
+      buy: it.buy, sell: it.sell, sellable: it.sellable || undefined, p,
+      eqs: (it.skills || []).map(id => [String(id), abName[normId(id)] || null]), psv: (it.passives || []).map(id => [String(id), abName[normId(id)] || null]),
+      loot: (it.loot || []).map(l => [l.name, l.type, l.rate]),
+      shops: uniqPairs((it.shops || []).map(s => [s.name, ((s.locations || [])[0] || {}).name || null, s.calculatedPrice != null ? s.calculatedPrice : null])),
+      map: uniqPairs((it.mapAcquisition || []).map(a => [a.mapName, a.type, a.num == null ? null : a.num])),
+      s: ['05'], fx: null, ob: null
+    };
   });
   const byName = {}; list.forEach(g => (byName[g.n] = byName[g.n] || []).push(g));
-  /* --- 站内装备并入（按中文名合并去重；数值只在没有时补，来源都记下来） --- */
   function merge(name, patch, src, typeHint) {
     let g = (byName[name] || [])[0];
-    if (!g) { g = { i: null, n: name, j: null, e: null, t: typeHint || null, ts: typeHint ? 'site' : null, buy: null, sell: null, atk: null, mag: null, def: null, mdef: null, s: [], fx: null, ob: null }; list.push(g); byName[name] = [g]; }
+    if (!g) { g = { i: null, n: name, j: null, e: null, t: typeHint || null, ts: typeHint ? 'site' : null, sl: typeHint === '饰品' ? '饰品' : /^(轻装|重装|法袍|披风)$/.test(typeHint || '') ? '防具' : typeHint ? '武器' : null, buy: null, sell: null, p: {}, eqs: [], psv: [], loot: [], shops: [], map: [], s: [], fx: null, ob: null }; list.push(g); byName[name] = [g]; }
     if (g.s.indexOf(src) < 0) g.s.push(src);
-    Object.keys(patch).forEach(k => { if (patch[k] != null && (g[k] == null || k === 'fx')) g[k] = patch[k]; });
+    Object.keys(patch).forEach(k => {
+      if (k === 'p') Object.keys(patch.p).forEach(pk => { if (g.p[pk] == null && patch.p[pk] != null) g.p[pk] = patch.p[pk]; });
+      else if (patch[k] != null && (g[k] == null || k === 'fx')) g[k] = patch[k];
+    });
     if (typeHint && !g.t) { g.t = typeHint; g.ts = 'site'; }
     return g;
   }
   const G = D.gear10 || {};
   (G.bestGear || []).forEach(h => {
-    (h.weapons || []).forEach(w => merge(w.name, { atk: w.num, ob: w.note }, '最强装备', h.weaponType));
-    (h.armor || []).forEach(a => a.items.forEach(it => merge(it.name, { def: it.num, ob: it.note }, '最强装备', a.slot)));
+    (h.weapons || []).forEach(w => merge(w.name, { p: { atk: w.num }, ob: w.note }, '最强装备', h.weaponType));
+    (h.armor || []).forEach(a => a.items.forEach(x => merge(x.name, { p: { def: x.num }, ob: x.note }, '最强装备', a.slot)));
   });
   (G.twelve || []).forEach(w => merge(w.weapon, { ob: '守护者 ' + w.guardian + '（' + w.type + '）' }, '十二武具', w.type));
-  (G.erinWeapons || []).forEach(w => merge(w.weapon, { atk: w.atk, fx: w.effect, ob: '艾琳打造（' + w.hero + '，坚钢石）' }, '艾琳武器', h_weaponType(D, w.hero)));
+  (G.erinWeapons || []).forEach(w => merge(w.weapon, { p: { atk: w.atk }, fx: w.effect, ob: '艾琳打造（' + w.hero + '，坚钢石）' }, '艾琳武器', h05weaponType(D, w.hero)));
   (G.accessories || []).forEach(gr => gr.items.forEach(it => merge(it.name, { fx: it.effect, ob: it.obtain }, '饰品', '饰品')));
   (D.items || []).forEach(it => { if (it.kind === 'armor' || it.kind === 'accessory') merge(it.name, { ob: it.src, fx: it.eff }, '道具表', it.type === '饰品' ? '饰品' : null); });
-  /* 同名多件（符文射手）在站内并入时可能对错：按类型再核一次 */
   list.sort((a, b) => (a.i == null ? 9e9 : a.i) - (b.i == null ? 9e9 : b.i));
+  out.list = list;
+
+  /* --- 道具：消耗品 51 / 贵重品 37 / 武具 19（2 条无名称的 seed 行与 26 个幻兵水晶不入站） --- */
+  const ITEM_KIND = { consumable: '消耗品', valuable: '贵重品', artifact: '武具' };
+  const items = IT.filter(it => ITEM_KIND[it.kind] && it.name && !/^<MISSING/.test(it.name)).map(it => {
+    const n5 = N05[String(it.rid)] || {};
+    return { i: it.id, n: it.name.trim(), j: it.row, e: n5.en || null, k: it.kind, kz: ITEM_KIND[it.kind], buy: it.buy || null, sell: it.sell || null,
+      eqs: (it.skills || []).map(id => [String(id), abName[normId(id)] || null]), psv: (it.passives || []).map(id => [String(id), abName[normId(id)] || null]),
+      loot: (it.loot || []).map(l => [l.name, l.type, l.rate]),
+      shops: uniqPairs((it.shops || []).map(s => [s.name, ((s.locations || [])[0] || {}).name || null, s.calculatedPrice != null ? s.calculatedPrice : null])),
+      map: uniqPairs((it.mapAcquisition || []).map(a => [a.mapName, a.type, a.num == null ? null : a.num])) };
+  });
+  out.items = items;
+
+  /* --- 自检与报告 --- */
   const rep = {};
-  rep.indietome = eq.length; rep.weapon = eq.filter(i => i.id >= 10000 && i.id < 11000).length; rep.armor = eq.filter(i => i.id >= 11000 && i.id < 12000).length; rep.acc = eq.filter(i => i.id >= 12000 && i.id < 13000).length;
-  rep.e13 = E13.length; rep.e13WithStats = E13.filter(e => statsByItem[(byZh[e['中文名']] || []).filter(x => x.ja === e['日本語の装備名'])[0] && (byZh[e['中文名']] || []).filter(x => x.ja === e['日本語の装備名'])[0].id]).length;
-  const withStats = list.filter(g => g.i != null && (g.atk != null || g.def != null));
-  rep.withStats = withStats.length;
-  rep.weaponWithStats = withStats.filter(g => g.i >= 10000 && g.i < 11000).length; rep.armorWithStats = withStats.filter(g => g.i >= 11000 && g.i < 12000).length;
-  rep.missingStats = eq.filter(i => i.id < 12000 && !statsByItem[i.id]).map(i => i.zh + '（' + i.ja + ' #' + i.id + '）');
-  rep.missingStatsWeapons = eq.filter(i => i.id >= 10000 && i.id < 11000 && !statsByItem[i.id]).length;
+  rep.indietome = eq.length;
+  rep.kinds = {}; ['GreatSowrd', 'Katana', 'Bow', 'Hammer', 'Grimoire', 'Whip', 'Gun', 'Rod', 'LightArmor', 'HeavyArmor', 'Robe'].forEach(k => { const c = eq.filter(i => i.fields['装备细分'] === k).length; if (c) rep.kinds[k] = c; });
+  const withP = list.filter(g => Object.keys(g.p || {}).length);
+  rep.withStats = withP.length; rep.weaponWithStats = withP.filter(g => g.sl === '武器').length; rep.armorWithStats = withP.filter(g => g.sl === '防具').length;
+  rep.withPrice = list.filter(g => g.buy != null).length; rep.withEn = list.filter(g => g.e).length;
   rep.typed = list.filter(g => g.t).length; rep.noType = list.filter(g => !g.t).map(g => g.n);
-  rep.typedById = list.filter(g => g.ts === 'id').length; rep.typedBySite = list.filter(g => g.ts === 'site').length;
-  rep.armorSubtyped = list.filter(g => g.i >= 11000 && g.i < 12000 && g.ts === 'suffix').length; rep.armorTotal = list.filter(g => g.i >= 11000 && g.i < 12000).length;
-  rep.withEn = list.filter(g => g.e).length; rep.withPrice = list.filter(g => g.buy != null).length; rep.total = list.length; rep.siteOnly = list.filter(g => g.i == null).length;
+  rep.armorSubtyped = list.filter(g => g.sl === '防具' && g.ts === '05').length; rep.armorTotal = list.filter(g => g.sl === '防具').length;
+  rep.total = list.length; rep.siteOnly = list.filter(g => g.i == null).length;
   rep.sources = {}; list.forEach(g => g.s.forEach(s => { rep.sources[s] = (rep.sources[s] || 0) + 1; }));
-  rep.unlinked12 = unlinked12; rep.linked12 = linkedNames.length; rep.names12 = Object.keys(stats12).length;
-  out.list = list; out.report = rep;
-  if (rep.e13WithStats !== 147) fail('13 的 147 件应有数值，实际对上 ' + rep.e13WithStats);
-  note('装备 ' + list.length + ' 件：IndieTome 物品 ' + eq.length + '（武器 ' + rep.weapon + ' / 防具 ' + rep.armor + ' / 饰品 ' + rep.acc + '）+ 站内独有 ' + rep.siteOnly + '；有数值 ' + withStats.length + '（武器 ' + rep.weaponWithStats + ' / 防具 ' + rep.armorWithStats + '），饰品无数值（12 里没有饰品行）');
-  note('  类型：按物品 ID 推断 ' + list.filter(g => g.ts === 'id').length + '、按 12 的部位后缀 ' + list.filter(g => g.ts === 'suffix').length + '、来自站内数据 ' + list.filter(g => g.ts === 'site').length + '、待核 ' + rep.noType.length + (rep.noType.length ? '：' + rep.noType.join('、') : ''));
-  note('  英文名 ' + rep.withEn + ' / ' + list.length + '；买价卖价 ' + rep.withPrice + '（只有 13 的 147 件有）；缺数值的武器 ' + rep.missingStatsWeapons + ' 件' + (rep.missingStats.length ? '：' + rep.missingStats.join('、') : ''));
-  note('  12 的 ' + rep.names12 + ' 个装備名对上中文名 ' + rep.linked12 + ' 个，对不上 ' + unlinked12.length + ' 个：' + unlinked12.join('、'));
+  const srcOf = g => (g.loot.length ? 1 : 0) + (g.shops.length ? 1 : 0) + (g.map.length ? 1 : 0);
+  rep.hasSource = list.filter(g => srcOf(g) > 0).length; rep.noSource = list.filter(g => srcOf(g) === 0).map(g => g.n);
+  rep.loot = list.filter(g => g.loot.length).length; rep.shopsCover = list.filter(g => g.shops.length).length; rep.mapCover = list.filter(g => g.map.length).length;
+  rep.withSkill = list.filter(g => g.eqs.length || g.psv.length).length;
+  /* 05 的 454 件与旧表（11 别名 10xxx–12xxx + 站内独有）的差集 */
+  const oldNames = new Set();
+  Al.forEach(a => { const m = a['别名或编号（未必是日文显示名）'].match(/^\s*(\S+)\s+(\d+)\s*$/); if (m && Number(m[2]) >= 10000 && Number(m[2]) < 13000) oldNames.add(a['名称']); });
+  const newNames = new Set(list.filter(g => g.i != null).map(g => g.n));
+  rep.diffOnly05 = [...newNames].filter(n => !oldNames.has(n));
+  rep.diffOnlyOldFrom11 = [...oldNames].filter(n => !newNames.has(n));
+  rep.siteOnlyNames = list.filter(g => g.i == null).map(g => g.n);
+  /* 12 交叉校验：05 的日文配置名 = 12 的装備名时，数值应当一致 */
+  const S12v = {}; S12.forEach(r => { (S12v[r['装備名']] = S12v[r['装備名']] || {})[({ '物理攻撃': 'atk', '魔法攻撃': 'mag', '物理防御': 'def', '魔法防御': 'mdef' })[r['能力']]] = Number(r['数値']); });
+  const cross = { compared: 0, diffs: [] };
+  cross.missingIn12 = []; cross.conflicts = [];
+  list.forEach(g => { if (!g.i || !S12v[g.j]) return; const s = S12v[g.j]; cross.compared++; ['atk', 'mag', 'def', 'mdef'].forEach(k => { const a = g.p[k] == null ? null : g.p[k], b = s[k] == null ? null : s[k]; if (a !== b) { const msg = g.n + ' ' + k + '：05 ' + (a == null ? '—' : a) + ' / 12 ' + (b == null ? '—' : b); if (a == null || b == null) cross.missingIn12.push(msg); else cross.conflicts.push(msg); } }); });
+  rep.cross12 = cross;
+  rep.items = { consumable: items.filter(x => x.k === 'consumable').length, valuable: items.filter(x => x.k === 'valuable').length, artifact: items.filter(x => x.k === 'artifact').length, total: items.length, skippedSeed: IT.filter(it => it.kind === 'seed').length, skippedVision: IT.filter(it => it.kind === 'vision').length };
+  out.report = rep;
+  note('装备 ' + list.length + ' 件（05 的 ' + eq.length + ' + 站内独有 ' + rep.siteOnly + '）：有配置值 ' + rep.withStats + '（武器 ' + rep.weaponWithStats + ' / 防具 ' + rep.armorWithStats + ' / 饰品 ' + (rep.withStats - rep.weaponWithStats - rep.armorWithStats) + '，含速度 ' + list.filter(g => g.p.spd != null).length + ' · HP ' + list.filter(g => g.p.hp != null).length + ' · MP ' + list.filter(g => g.p.mp != null).length + ' · 神圣力 ' + list.filter(g => g.p.div != null).length + '）、买卖价 ' + rep.withPrice + '、英文名 ' + rep.withEn + '、类型待核 ' + rep.noType.length + '；有获得途径 ' + rep.hasSource + '（商店 ' + rep.shopsCover + ' / 掉落 ' + rep.loot + ' / 地图 ' + rep.mapCover + '），来源待补 ' + rep.noSource.length + '；带附带能力 ' + rep.withSkill + ' 件');
+  note('  05 与旧表差集：05 有旧表没有 ' + rep.diffOnly05.length + ' 个（' + (rep.diffOnly05.join('、') || '无') + '）；旧表有 05 没有 ' + (rep.diffOnlyOldFrom11.length + rep.siteOnlyNames.length) + ' 个（11 里 ' + rep.diffOnlyOldFrom11.length + '，站内独有 ' + rep.siteOnlyNames.join('、') + '）');
+  note('  12 交叉校验：日文名能对上的 ' + cross.compared + ' 件；12 缺一项的 ' + cross.missingIn12.length + ' 处（' + (cross.missingIn12.join('；') || '无') + '）；两边数值不同的 ' + cross.conflicts.length + ' 处（' + (cross.conflicts.join('；') || '无') + '）');
+  note('  道具 ' + items.length + ' 件：消耗品 ' + rep.items.consumable + '、贵重品 ' + rep.items.valuable + '、武具 ' + rep.items.artifact + '（跳过无名称的 seed 行 ' + rep.items.skippedSeed + '、幻兵水晶 ' + rep.items.skippedVision + '）');
+  if (rep.withPrice !== list.filter(g => g.i != null).length) note('  （提示）有些装备没有买价');
   return out;
 }
+function uniqPairs(arr) { const seen = {}; return arr.filter(x => { const k = JSON.stringify(x); if (seen[k]) return false; seen[k] = true; return true; }); }
+function h05weaponType(D, hero) { const h = ((D.gear10 || {}).bestGear || []).filter(x => x.hero === hero)[0]; return h ? h.weaponType : null; }
+
+/* ---------- 07 商店 ---------- */
+function buildShops(D, names, date) {
+  const SH = json('07.shops.json');
+  const E = json('06.enemies.json');
+  const IT = json('05.items.json');
+  if (SH.length !== 105) fail('07 商店数应为 105，实际 ' + SH.length);
+  const MAPCH = JSON.parse(read(path.join(ROOT, 'tools', 'map-chapters.json')));
+  const MAP2CH = {}; Object.keys(MAPCH.chapters || {}).forEach(k => (MAPCH.chapters[k] || []).forEach(m => { MAP2CH[m] = Number(k); }));
+  /* 地图名 → 地区：从 06 的地点里取多数派；地图名 → 章节：map-chapters */
+  const mapReg = {};
+  E.forEach(e => e.locations.forEach(l => { if (l.region && l.region !== 'None') { mapReg[l.name] = mapReg[l.name] || {}; mapReg[l.name][l.region] = (mapReg[l.name][l.region] || 0) + 1; } }));
+  const mapRegionOf = m => { const c = mapReg[m]; if (!c) return null; return Object.keys(c).sort((a, b) => c[b] - c[a])[0]; };
+  /* 物品名 / 锚点 / 日英名 by id（条件文本与库存链接用）：05 的装备用 g-<id>，道具用 i-<id> */
+  const itemRef = {};
+  IT.forEach(it => { if (it.name && !/^<MISSING/.test(it.name)) itemRef[it.id] = { name: it.name.trim(), anchor: (it.kind === 'equipment' ? 'g-' : 'i-') + it.id, ja: it.row || null, en: ((names['05'] || {})[String(it.rid)] || {}).en || null }; });
+  const itemName = {};
+  IT.forEach(it => { if (it.name && !/^<MISSING/.test(it.name)) itemName[it.id] = it.name; });
+  json('11.aliases.json').filter(a => a['分类'] === '物品').forEach(a => { const m = a['别名或编号（未必是日文显示名）'].match(/^\s*(\S+)\s+(\d+)\s*$/); if (m && !itemName[Number(m[2])]) itemName[Number(m[2])] = a['名称']; });
+  IT.forEach(it => { if (itemName[it.id] && !itemRef[it.id]) itemRef[it.id] = { name: itemName[it.id], anchor: (it.kind === 'equipment' ? 'g-' : 'i-') + it.id, ja: it.row || null, en: null }; });
+  const condText = c => {
+    if (!c) return null;
+    const m = /\{item:(\d+)\}\s*>=\s*(\d+)/.exec(c);
+    if (m) return '需持有「' + (itemName[Number(m[1])] || ('物品 #' + m[1])) + '」' + (Number(m[2]) > 1 ? ' ×' + m[2] : '');
+    return c;
+  };
+  const RZ = (D.dbEnemies || {}).regions || {};
+  const out = { date, list: [], report: {} };
+  const inferredRegion = [], inferredCh = [];
+  /* 配置行（row）的前缀是日文地名（例「コルの村_道具　1章」「5章飛空艇_道具」）：locations 为空时按它补城镇与章节 */
+  const ROW_PLACE = [[/コルの村/, '柯尔村', 'Grandshelt'], [/ナシャト/, '纳夏特镇', 'Kolobos'], [/ミトラ/, '米特拉镇', 'Grandshelt'], [/グランポート/, '港都格兰珀特', 'Lanzelt'], [/ディルマギア/, '工业都市迪尔马基亚', 'Dirnado'], [/飛空艇/, '飞空艇', null], [/オルデリオン/, '水都奥尔德里昂', 'Olderion'], [/アムール/, '阿穆尔镇', 'Olderion'], [/ゾルダード/, '帝都佐尔达多', 'Zoldaad'], [/ミシディア/, '魔道都市密西迪亚', 'MagiNationMysidia'], [/スニウ/, '苏尼乌村', 'MagiNationMysidia'], [/至聖殿/, '至圣殿', 'Gronoa'], [/シアン/, '紫安镇', 'Pharm'], [/ガベラダ/, '地下城镇伽贝拉达', 'Gronoa'], [/ダグル/, '达古尔镇', 'Gronoa'], [/モズル/, '摩组尔站', 'Zoldaad']];
+  const rowPlace = row => ROW_PLACE.filter(x => x[0].test(row))[0] || null;
+  SH.forEach(s => {
+    const maps = uniqPairs((s.locations || []).map(l => l.name).filter(Boolean));
+    const rp = rowPlace(s.row);
+    const rowCh = Number((/^(d)章/.exec(s.row) || /^(d)章/.exec(s.row.split('_')[0]) || [])[1]) || 0;
+    let regs = (s.region || '').split(' / ').map(x => x.trim()).filter(x => x && x !== 'None' && x !== '地点待关联');
+    if (!regs.length && rp && rp[2]) { regs = [rp[2]]; inferredRegion.push(s.row + '→' + rp[2]); }
+    if (!regs.length) { /* 待关联：用地图名推 */
+      const votes = {}; maps.forEach(m => { const r = mapRegionOf(m); if (r) votes[r] = (votes[r] || 0) + 1; });
+      const ks = Object.keys(votes).sort((a, b) => votes[b] - votes[a]);
+      if (ks.length) { regs = [ks[0]]; inferredRegion.push(s.row + '→' + ks[0]); }
+    }
+    let chs = uniqPairs(maps.map(m => MAP2CH[m]).filter(Boolean)).map(Number).sort();
+    if (!chs.length && rowCh) { chs = [rowCh]; inferredCh.push(s.row + '→第 ' + rowCh + ' 章'); }
+    if (!chs.length) { chs = uniqPairs([].concat.apply([], regs.map(r => REGION_CH[r] || []))).sort((a, b) => a - b); if (chs.length) inferredCh.push(s.row + '→第 ' + chs.join('/') + ' 章'); }
+    const place = maps.join(' / ') || (rp ? rp[1] : null);
+    out.list.push({ id: s.id, name: s.name, row: s.row, regs, chs, maps, place,
+      regionZh: regs.map(r => (RZ[r] || {}).zh || r).join(' / ') || (place === '飞空艇' ? '飞空艇' : '待关联'),
+      items: (s.stock || []).map(x => { const r = itemRef[x.id] || {}; return [x.name, x.calculatedPrice != null ? x.calculatedPrice : x.basePrice, x.max > 0 ? x.max : null, condText(x.condition) || null, r.anchor || null, r.ja || null, r.en || null]; }) });
+  });
+  /* 同一城镇多家店：补上区别用的名字（原始配置行 row 里带地点 / 章） */
+  const rep = {};
+  rep.shops = out.list.length; rep.stock = out.list.reduce((n, s) => n + s.items.length, 0);
+  const nameCount = {}; out.list.forEach(s => { nameCount[s.name] = (nameCount[s.name] || 0) + 1; });
+  rep.dupNames = Object.keys(nameCount).filter(k => nameCount[k] > 1).map(k => k + ' ×' + nameCount[k]);
+  rep.places = uniqPairs(out.list.map(s => s.maps[0] || '（无地图）')).length;
+  rep.pendingInferred = inferredRegion.length; rep.pendingLeft = out.list.filter(s => !s.regs.length && s.place !== '飞空艇').length; rep.airship = out.list.filter(s => s.place === '飞空艇').length;
+  rep.limited = out.list.reduce((n, s) => n + s.items.filter(i => i[2] != null).length, 0);
+  rep.cond = out.list.reduce((n, s) => n + s.items.filter(i => i[3]).length, 0);
+  rep.noPrice = out.list.reduce((n, s) => n + s.items.filter(i => i[1] == null).length, 0);
+  rep.chInferred = inferredCh.length;
+  out.report = rep;
+  note('商店 ' + rep.shops + ' 个：库存 ' + rep.stock + ' 行（限购 ' + rep.limited + '、带条件 ' + rep.cond + '、无售价 ' + rep.noPrice + '）；地图名去重 ' + rep.places + ' 处；重名的店：' + rep.dupNames.join('、'));
+  note('  地区待关联 / 无地区的商店 ' + (rep.pendingInferred + rep.pendingLeft + rep.airship) + ' 个：按配置行地名推出地区 ' + rep.pendingInferred + ' 个，飞空艇上的 ' + rep.airship + ' 个（不属任何地区），仍待关联 ' + rep.pendingLeft + ' 个；章节推断 ' + rep.chInferred + ' 个');
+  return out;
+}
+
+/* ---------- 09 宝箱 / 04 幻兵概要 / 繁中实体名（交叉校验，结果写进 db-report） ---------- */
+function buildExtras(D, names) {
+  const out = {};
+  /* 09 rewards vs research/07 §二·补 的 25 个宝箱 */
+  const T9 = json('09.tablets.json');
+  const r9 = (T9.rewards || []).map(r => ({ count: r.count, room: r.room, item: r.name })).sort((a, b) => a.count - b.count);
+  const c7 = ((D.chests07 || {}).chests) || [];
+  const diffs = [];
+  if (r9.length !== 25) diffs.push('09 rewards 数 ' + r9.length + ' ≠ 25');
+  r9.forEach((r, i) => { const c = c7[i]; if (!c || c.count !== r.count || c.item !== r.item || c.room !== r.room) diffs.push('#' + (i + 1) + '：09 ' + r.count + ' ' + r.room + ' ' + r.item + ' / research ' + (c ? c.count + ' ' + c.room + ' ' + c.item : '无')); });
+  out.tablets = { rewards: r9.length, research07: c7.length, diffs };
+  /* 04 幻兵概要 vs research/09 / 18 */
+  const V4 = json('04.visions.json');
+  const v9 = {}; (D.visions09 || []).forEach(v => { v9[v.name] = v; });
+  const mr18 = ((D.mr18 || {}).byName) || {};
+  const vdiff = [];
+  V4.forEach(v => {
+    const r = v9[v.name]; if (!r) { vdiff.push(v.name + ' 不在 visions09 里'); return; }
+    if (r.role !== v.role) vdiff.push(v.name + ' 职能：09 ' + r.role + ' / 04 ' + v.role);
+    if (r.masterAp != null && v.master && v.master.cost != null && r.masterAp !== v.master.cost) vdiff.push(v.name + ' 大师能力 AP：09 ' + r.masterAp + ' / 04 ' + v.master.cost);
+    const mr = mr18[v.name]; if (mr && mr[8] && mr[8].t !== 'master' && mr[8].name !== v.master.name.replace(/^.+?\s+/, '')) { /* 名称写法不同，跳过 */ }
+    if (!mr) vdiff.push(v.name + ' 在 18 的 MR 表里没有');
+  });
+  out.visions04 = { count: V4.length, diffs: vdiff };
+  /* research/18 MR 表里原文截断的格子（幻兵页按原文显示并标待补） */
+  const trunc = []; Object.keys(mr18).forEach(n => (mr18[n] || []).forEach(r => { if (r.trunc) trunc.push(n + ' MR' + r.mr + '「' + r.name + '」'); }));
+  out.mr18trunc = trunc;
+  /* 繁中实体名（names.json 的 zh-TW） */
+  const N = names;
+  const findTw = (sec, pred) => { const hit = Object.keys(N[sec] || {}).map(k => N[sec][k]).filter(pred)[0]; return hit && hit['zh-TW'] || null; };
+  out.tw = {
+    characters: (D.characters || []).map(c => [c.name, findTw('03', x => (c.en && x.en === c.en) || (c.ja && x.ja === c.ja) || x['zh-TW'] === c.name)]),
+    visions: V4.map(v => [v.name, findTw('04', x => (v.enName && x.en === v.enName) || (v.jpName && x.ja === v.jpName))]),
+    espers: Object.keys(N['16'] || {}).map(k => [k, N['16'][k]['zh-TW'] || null])
+  };
+  const twMiss = [].concat(out.tw.characters, out.tw.visions, out.tw.espers).filter(x => !x[1]).map(x => x[0]);
+  out.tw.missing = twMiss;
+  note('09 宝箱与 research/07 §二·补 对照：' + (diffs.length ? diffs.length + ' 处不一致：' + diffs.slice(0, 5).join('；') : '25 个完全一致'));
+  note('04 幻兵概要 ' + V4.length + ' 条与 research/09 对照：' + (vdiff.length ? vdiff.length + ' 处不一致：' + vdiff.slice(0, 6).join('；') : '职能 / 大师能力 AP 全部一致'));
+  note('繁中实体名（names.json zh-TW）：角色 ' + out.tw.characters.filter(x => x[1]).length + ' / 幻兵 ' + out.tw.visions.filter(x => x[1]).length + ' / 幻兽 ' + out.tw.espers.filter(x => x[1]).length + (twMiss.length ? '；缺：' + twMiss.join('、') : ''));
+  return out;
+}
+
 function h_weaponType(D, hero) { const h = ((D.gear10 || {}).bestGear || []).filter(x => x.hero === hero)[0]; return h ? h.weaponType : null; }
 
 /* =====================================================================
@@ -643,7 +771,7 @@ function main() {
   const date = (src.match(/抓取日期[：:]\s*(\d{4}-\d{2}-\d{2})/) || [])[1] || null;
   if (!date) fail('SOURCES.md 里读不到抓取日期');
   console.log('读取 data/raw/indietome/（抓取日期 ' + date + '）与站点已有数据');
-  ['06.enemies.json', '14.abilities.json', '11.aliases.json', '12.equipment-stats.json', '13.equipment-names.json', '20.boss-resists.json', 'names.json', 'terms-zh-CN.json'].forEach(f => { if (!fs.existsSync(path.join(RAW, f))) fail('缺少原始数据文件 ' + f); });
+  ['06.enemies.json', '14.abilities.json', '11.aliases.json', '20.boss-resists.json', 'names.json', 'terms-zh-CN.json', '04.visions.json', '05.items.json', '07.shops.json', '09.tablets.json', '12.equipment-stats.json', '13.equipment-names.json'].forEach(f => { if (!fs.existsSync(path.join(RAW, f))) fail('缺少原始数据文件 ' + f); });
   if (problems) { console.error('✗ 原始数据不全，停止。'); process.exit(1); }
   const names = json('names.json'), terms = json('terms-zh-CN.json');
   if (!fs.existsSync(path.join(OUT, 'bosses.js'))) { console.error('✗ 先运行 node tools/build-data.js 生成 assets/data/gen/'); process.exit(1); }
@@ -653,8 +781,12 @@ function main() {
   const EN = buildEnemies(D, names, terms, date);
   console.log('\n能力索引（14）：');
   const AB = buildAbilities(D, date);
-  console.log('\n装备全表（11 + 12 + 13 + 站内）：');
-  const GE = buildGear(D, names, terms, date);
+  console.log('\n装备全表（05.items.json 为基础）+ 道具：');
+  const GE = buildGear05(D, names, terms, date);
+  console.log('\n商店（07.shops.json）：');
+  const SH = buildShops(D, names, date);
+  console.log('\n交叉校验（09 宝箱 / 04 幻兵 / 繁中实体名）：');
+  const EX = buildExtras(D, names);
 
   /* 自检汇总 */
   const report = {
@@ -662,24 +794,27 @@ function main() {
     enemies: { records: EN.counts.records, names: EN.counts.names, groups: EN.counts.groups, multiVariant: EN.counts.multiVariant, bossFlag: EN.counts.bossFlag, pendingRegion: EN.counts.pendingRegion, mapsCheck: Object.keys(EN.maps).filter(m => EN.maps[m].check), locTypes: EN.counts.locTypes, dropTypes: EN.counts.dropTypes, resistValues: EN.counts.resistValues, siteMatched: EN.counts.siteMatched, siteUnmatched: EN.bossCheck.unmatched, siteDiff: EN.bossCheck.diff, sitePartial: EN.bossCheck.partial, siteMerged: EN.bossCheck.merged, infer: EN.infer },
     boss20: { rows: EN.check20.rows, matched: EN.check20.matched, unmatched: EN.check20.unmatched, diffs: EN.check20.diffs, notInSite: EN.check20.notInSite },
     abilities: AB.counts,
-    gear: GE.report
+    gear: GE.report,
+    shops: SH.report,
+    extras: EX
   };
   emitCompact('db-enemies.js', 'dbEnemies', EN, ['来源：data/raw/indietome/06.enemies.json（抓取日期 ' + date + '）', '数值为普通难度配置值，率类字段为配置原值；字段说明见 research/16', 'groups[] 按名称合并：{k 锚点, n 中, j 日, e 英, r 种族, b 首领, tr 特性原文, vs[] 变体, site 首领弱点表并排}', '变体 vs：{i id, rw 配置名, rg 记录级地区索引[], lv, hp, mp, br 破防槽, at 攻击, df 防御, mg 魔力, md 精神, dv 神圣, ag 速度, ex 经验, gi 金币, rs 相性 8 位（W 弱 H 半 I 无 A 吸 N 无）, st 状态耐性 17 项, eh 强化, dr 掉落 [类型, 道具, 率], lc 地点 [地图, 地区, 类型, 权重, 总权重], sk 技能 [id, 几率, 角色]}', 'items = 掉落 / 偷窃反查索引；skillIndex = 敌人用到的技能名；check20 / bossCheck = 交叉校验结果', '推断章节：组 ic[]（并集）/ isrc[]，变体 ic[] / is（证据：map 地图名 · site 首领弱点表章节 · sibling 同名记录地区 · place 首领弱点表地点 · arena 竞技场名单）；infer = 统计']);
   emitCompact('db-abilities.js', 'dbAbilities', AB, ['来源：data/raw/indietome/14.abilities.json（抓取日期 ' + date + '）', 'list[]：{i id, n 中, j 日, e 英, k 原 kind, c 分类（active / passive / command / master / limit / item / enemy / other）, u 玩家可用, o 习得者, el 属性, dm 物理 / 魔法, tg 目标, mp, ap, hits 段数, brk 破防值, mult 倍率原值, hit 命中原值, crit 暴击原值, d 说明, ds 说明来源, chk needsCheck, flg 开发期标记, eu 引用它的敌人数}', '说明文字优先级：站内已有（research/02 / 07 / 09 / 10，ds = research）> data/derived/ability-desc-zh（ds = derived）> autoRules 正则（ds = auto，dsrc = autoRules）> 主动技按参数生成（ds = auto，dsrc = 按参数）> 待补；dsrc = 具体来源，ja = 日文原文（ability-desc-ja）。effects 不可读，不输出']);
-  emitCompact('db-gear.js', 'dbGear', GE, ['来源：data/raw/indietome/11.aliases.json（物品清单）+ 12.equipment-stats.json（数值）+ 13.equipment-names.json（147 件的日文显示名与买卖价）+ names.json（英文）+ 站内装备（research/10 饰品 / 最强装备 / 十二武具 / 艾琳武器、items.js 道具表）', 'list[]：{i 物品 ID, n 中, j 日, e 英, t 类型, ts 类型来源（id / suffix / site / null 待核）, buy 买价, sell 卖价, atk 物攻, mag 魔攻, def 物防, mdef 魔防, s 来源标记, fx 效果（站内）, ob 获得地点（站内）}']);
+  emitCompact('db-gear.js', 'dbGear', GE, ['来源：data/raw/indietome/05.items.json（装备 454 件 + 道具 107 件）、names.json 英文、站内 research/10 与 items.js（效果 / 获得地点 / 来源标记）；12 / 13 只做交叉校验', 'list[] 装备：{i 物品 ID, n 中, j 日（配置名）, e 英, t 类型, ts 来源（05 / site / null 待核）, sl 部位（武器 / 防具 / 饰品）, buy, sell, p 能力值 {atk, mag, def, mdef, spd, hp, mp, div}, eqs 附带能力 [[id, name]], psv 附带被动, loot 掉落 [[敌人, 类型, 率]], shops 出售商店 [[店名, 地图, 价]], map 地图获取 [[地图, 类型, 数]], s 来源标记, fx 效果, ob 获得地点}', 'items[] 道具：{i, n, j, e, k (consumable / valuable / artifact), kz 中文类别, buy, sell, eqs, psv, loot, shops, map}（消耗品 51 / 贵重品 37 / 武具 19）']);
+  emitCompact('db-shops.js', 'dbShops', SH, ['来源：data/raw/indietome/07.shops.json（抓取日期 ' + date + '）', 'list[]：{id, name 店名（日文类别）, row 配置名, regs 地区, chs 章节, maps 地图名, place 城镇, regionZh 地区简中, items [[道具名, 售价, 限购或 null, 条件文本或 null, 锚点 g-/i-, 日名, 英名]]}']);
   emitCompact('db-report.js', 'dbReport', report, ['自检与交叉校验结果（资料库页展示）']);
   /* 全站搜索用的轻量索引 */
   /* href 只存锚点，页面拼前缀（monsters.html# / abilities.html# / equipment.html#g-） */
   const idx = {
     monsters: EN.groups.map(g => [g.n, g.e || '', g.j && g.j !== g.n ? g.j : '', g.k, (g.b ? '首领 · ' : '') + 'Lv' + lvRange(g) + ' · ' + lvRace(g)]),
     abilities: AB.list.filter(r => r.u).map(r => [r.n, r.j && r.j !== r.n ? r.j : '', r.e || '', 'a-' + r.i, CAT_ZH[r.c] + (r.o.length ? ' · ' + r.o.slice(0, 2).join('、') + (r.o.length > 2 ? ' 等' : '') : '')]),
-    gear: GE.list.map(g => [g.n, g.j || '', g.e || '', 'g-' + (g.i != null ? g.i : 's-' + slug(g.n)), g.t || '类型待核'])
+    gear: GE.list.map(g => [g.n, g.j || '', g.e || '', 'g-' + (g.i != null ? g.i : 's-' + slug(g.n)), g.t || '类型待核']).concat(GE.items.map(x => [x.n, x.j || '', x.e || '', 'i-' + x.i, x.kz]))
   };
   emitCompact('db-index.js', 'dbIndex', idx, ['全站搜索用的轻量索引（怪物图鉴 / 能力索引 / 装备全表）', 'monsters[] = [中, 英, 日, 锚点 m-*, 摘要]；abilities[] = [中, 日, 英, 锚点 a-*, 摘要]；gear[] = [中, 日, 英, 锚点 g-*, 类型]', '真正的大数据文件只在对应页面加载（见 site.js 的 pages[].scripts）']);
   const total = idx.monsters.length + idx.abilities.length + idx.gear.length;
   console.log('\n搜索索引：怪物 ' + idx.monsters.length + '、能力 ' + idx.abilities.length + '、装备 ' + idx.gear.length + '，共 ' + total + ' 条');
   if (problems) { console.error('\n✗ 自检未通过（见上）。文件已生成，但请先核对 data/raw/indietome/ 与 research/16。'); process.exitCode = 1; }
-  else console.log('\n✓ 自检通过：敌人 ' + EN.counts.records + ' 条 / ' + EN.counts.names + ' 名，能力 ' + AB.list.length + ' 条（玩家可用 ' + AB.counts.usable + '），装备 ' + GE.list.length + ' 件');
+  else console.log('\n✓ 自检通过：敌人 ' + EN.counts.records + ' 条 / ' + EN.counts.names + ' 名，能力 ' + AB.list.length + ' 条（玩家可用 ' + AB.counts.usable + '），装备 ' + GE.list.length + ' 件 + 道具 ' + GE.items.length + ' 件，商店 ' + SH.list.length + ' 个');
 }
 function lvRange(g) { const lvs = g.vs.map(v => v.lv); return Math.min.apply(null, lvs) === Math.max.apply(null, lvs) ? String(lvs[0]) : Math.min.apply(null, lvs) + '–' + Math.max.apply(null, lvs); }
 function lvRace(g) { return (RACE[g.r] || g.r) + (g.vs.length > 1 ? ' · ' + g.vs.length + ' 个变体' : ''); }

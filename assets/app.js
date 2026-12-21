@@ -572,11 +572,13 @@
     /* 成就（research/12：40 个奖杯）计入收集总进度；支线（research/11：33 个）用同一个存储但单独算进度 */
     var ach = (((D.trophies12 || {}).trophies) || []).map(function (t) { return { key: 'ach-' + t.id, n: t.name, ach: t }; });
     var quest = (((D.quests11 || {}).quests) || []).map(function (q) { return { key: 'quest-' + q.n, n: q.name, quest: q }; });
-    CK.groups = { slate: slate, vision: vision, esper: esper, ach: ach, quest: quest };
-    CK.total = slate.length + vision.length + esper.length + ach.length;
+    /* 洞窟之主 15（research/20）计入收集总进度：key = cave-<序号> */
+    var cave = (((D.caves20 || {}).list) || []).map(function (c) { return { key: 'cave-' + c.n, n: c.name, cave: c }; });
+    CK.groups = { slate: slate, vision: vision, esper: esper, ach: ach, quest: quest, cave: cave };
+    CK.total = slate.length + vision.length + esper.length + ach.length + cave.length;
     CK.questTotal = quest.length;
     CK.keyGroup = {};
-    ['slate', 'vision', 'esper', 'ach', 'quest'].forEach(function (g) {
+    ['slate', 'vision', 'esper', 'ach', 'quest', 'cave'].forEach(function (g) {
       CK.groups[g].forEach(function (it) { CK.keyGroup[it.key] = g; });
     });
   }

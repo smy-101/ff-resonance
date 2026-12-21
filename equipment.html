@@ -85,6 +85,7 @@
     <div class="nav__items" id="nav-systems"><ul class="nav__list">
       <li><a class="nav__link" href="battle.html">战斗系统</a></li>
       <li><a class="nav__link" href="characters.html">角色</a></li>
+      <li><a class="nav__link" href="choices.html">对话选项</a></li>
       <li><a class="nav__link" href="espers.html">幻兽</a></li>
       <li><a class="nav__link" href="puzzles.html">迷宫谜题与祠堂</a></li>
       <li><a class="nav__link" href="arena.html">竞技场</a></li>
@@ -100,6 +101,7 @@
       <li><a class="nav__link" href="monsters.html">怪物图鉴</a></li>
       <li><a class="nav__link" href="equipment.html" aria-current="page">装备与能力</a></li>
       <li><a class="nav__link" href="abilities.html">能力索引</a></li>
+      <li><a class="nav__link" href="shops.html">商店</a></li>
       <li><a class="nav__link" href="quests.html">支线任务</a></li>
       <li><a class="nav__link" href="endgame.html">通关与奖杯</a></li>
       <li><a class="nav__link" href="library.html">资料库</a></li>
@@ -155,6 +157,7 @@
   <div class="tabs" role="tablist" aria-label="装备与能力分类" data-tabs="items">
     <button type="button" role="tab" id="tabbtn-gear" data-tab="gear" aria-selected="true" aria-controls="tab-gear" tabindex="0">武器与防具</button>
     <button type="button" role="tab" id="tabbtn-all" data-tab="all" aria-selected="false" aria-controls="tab-all" tabindex="-1">全部装备<span class="tabs__n" data-g-total>456</span></button>
+    <button type="button" role="tab" id="tabbtn-items" data-tab="items" aria-selected="false" aria-controls="tab-items" tabindex="-1">道具<span class="tabs__n" data-i-total>107</span></button>
     <button type="button" role="tab" id="tabbtn-acc" data-tab="acc" aria-selected="false" aria-controls="tab-acc" tabindex="-1">饰品<span class="tabs__n" data-acc-total>78</span></button>
     <button type="button" role="tab" id="tabbtn-limit" data-tab="limit" aria-selected="false" aria-controls="tab-limit" tabindex="-1">极限技</button>
     <button type="button" role="tab" id="tabbtn-material" data-tab="material" aria-selected="false" aria-controls="tab-material" tabindex="-1">素材</button>
@@ -255,6 +258,32 @@
       <p class="empty__t">没有匹配的装备</p>
       <p class="empty__d">换个关键词、部位或类型，或者清除筛选再看全部。</p>
       <button type="button" class="btn btn-ghost" data-g-clear>清除筛选</button>
+    </div>
+  </section>
+
+  <section class="tpanel" role="tabpanel" id="tab-items" aria-labelledby="tabbtn-items" hidden>
+    <header class="tpanel__head">
+      <h2 class="tpanel__title">道具</h2>
+      <p class="tpanel__count">显示 <b data-i-count>107</b> / <span data-i-total>107</span> 件</p>
+    </header>
+    <p class="tpanel__note">IndieTome 05.items.json 里的非装备物品：消耗品 51（恢复药、以太、卷轴…）、贵重品 37（钥匙、魔石碎片等）、武具 19（神器）。效果 / 附带能力取自配置里的技能 id（链到能力索引）；获得途径是配置里的出售商店、掉落与地图获取。商店详情见 <a href="shops.html">商店</a> 页，来源敌人可到 <a href="monsters.html#rev">掉落 / 偷窃反查</a> 查。</p>
+    <div class="controls controls--wrap" role="search" aria-label="道具筛选">
+      <div class="field field--grow">
+        <label class="sr-only" for="i-q">搜索道具</label>
+        <svg class="ico field__ico" aria-hidden="true"><use href="#i-search"/></svg>
+        <input id="i-q" type="search" placeholder="搜索中 / 日 / 英名、效果、商店或地图…" autocomplete="off">
+      </div>
+      <div class="select">
+        <label for="i-kind">类别</label>
+        <select id="i-kind"><option value="">全部</option><option value="consumable">消耗品（51）</option><option value="valuable">贵重品（37）</option><option value="artifact">武具（19）</option></select>
+      </div>
+      <button type="button" class="btn btn-text" id="i-clear" hidden>清除筛选</button>
+    </div>
+    <div id="items-host"></div>
+    <div class="empty" id="i-empty" hidden>
+      <p class="empty__t">没有匹配的道具</p>
+      <p class="empty__d">换个关键词或类别，或者清除筛选。</p>
+      <button type="button" class="btn btn-ghost" data-i-clear>清除筛选</button>
     </div>
   </section>
 

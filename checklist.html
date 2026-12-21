@@ -41,6 +41,8 @@
 <script src="assets/data/site.js" defer></script>
 <script src="assets/data/steps-meta.js" defer></script>
 <script src="assets/data/visions.js" defer></script>
+<script src="assets/data/gen/caves20.js" defer></script>
+<script src="assets/data/gen/chests07.js" defer></script>
 <script src="assets/app.js" defer></script>
 <script src="assets/pages.js" defer></script>
 <!--/ffrs:head-->
@@ -84,6 +86,7 @@
     <div class="nav__items" id="nav-systems"><ul class="nav__list">
       <li><a class="nav__link" href="battle.html">战斗系统</a></li>
       <li><a class="nav__link" href="characters.html">角色</a></li>
+      <li><a class="nav__link" href="choices.html">对话选项</a></li>
       <li><a class="nav__link" href="espers.html">幻兽</a></li>
       <li><a class="nav__link" href="puzzles.html">迷宫谜题与祠堂</a></li>
       <li><a class="nav__link" href="arena.html">竞技场</a></li>
@@ -99,6 +102,7 @@
       <li><a class="nav__link" href="monsters.html">怪物图鉴</a></li>
       <li><a class="nav__link" href="equipment.html">装备与能力</a></li>
       <li><a class="nav__link" href="abilities.html">能力索引</a></li>
+      <li><a class="nav__link" href="shops.html">商店</a></li>
       <li><a class="nav__link" href="quests.html">支线任务</a></li>
       <li><a class="nav__link" href="endgame.html">通关与奖杯</a></li>
       <li><a class="nav__link" href="library.html">资料库</a></li>
@@ -155,12 +159,13 @@
     <div class="panel corner summary">
       <h2 class="summary__title">总进度</h2>
       <p class="summary__pct"><span data-sum-pct>0</span><span class="summary__sign">%</span></p>
-      <div class="bar bar--lg" role="progressbar" aria-label="收集总进度" aria-valuemin="0" aria-valuemax="174" aria-valuenow="0" data-sum-bar><span class="bar__fill"></span></div>
-      <p class="summary__count">已收集 <b data-sum-done>0</b> / <span data-sum-total>174</span> 项</p>
+      <div class="bar bar--lg" role="progressbar" aria-label="收集总进度" aria-valuemin="0" aria-valuemax="189" aria-valuenow="0" data-sum-bar><span class="bar__fill"></span></div>
+      <p class="summary__count">已收集 <b data-sum-done>0</b> / <span data-sum-total>189</span> 项</p>
       <ul class="summary__rows">
         <li><button type="button" data-goto="slate"><span>石板碎片</span><span data-sum-slate>0 / 99</span></button></li>
         <li><button type="button" data-goto="vision"><span>幻兵</span><span data-sum-vision>0 / 26</span></button></li>
         <li><button type="button" data-goto="esper"><span>幻兽</span><span data-sum-esper>0 / 9</span></button></li>
+        <li><button type="button" data-goto="cave"><span>洞窟之主</span><span data-sum-cave>0 / 15</span></button></li>
         <li><button type="button" data-goto="ach"><span>成就</span><span data-sum-ach>0 / 40</span></button></li>
         <li class="summary__ext"><a href="quests.html"><span>支线任务（单独计）</span><span data-sum-quest>0 / 33</span></a></li>
       </ul>
@@ -175,6 +180,7 @@
       <button type="button" role="tab" id="tabbtn-slate" data-tab="slate" aria-selected="true" aria-controls="tab-slate" tabindex="0">石板碎片<span class="tabs__n" data-tabn="slate">0/99</span></button>
       <button type="button" role="tab" id="tabbtn-vision" data-tab="vision" aria-selected="false" aria-controls="tab-vision" tabindex="-1">幻兵<span class="tabs__n" data-tabn="vision">0/26</span></button>
       <button type="button" role="tab" id="tabbtn-esper" data-tab="esper" aria-selected="false" aria-controls="tab-esper" tabindex="-1">幻兽<span class="tabs__n" data-tabn="esper">0/9</span></button>
+      <button type="button" role="tab" id="tabbtn-cave" data-tab="cave" aria-selected="false" aria-controls="tab-cave" tabindex="-1">洞窟之主<span class="tabs__n" data-tabn="cave">0/15</span></button>
       <button type="button" role="tab" id="tabbtn-ach" data-tab="ach" aria-selected="false" aria-controls="tab-ach" tabindex="-1">成就<span class="tabs__n" data-tabn="ach">0/40</span></button>
       <button type="button" role="tab" id="tabbtn-magicite" data-tab="magicite" aria-selected="false" aria-controls="tab-magicite" tabindex="-1">魔石来源</button>
     </div>
@@ -192,6 +198,8 @@
         <summary class="spoil__sum"><span class="tag">奖励</span><span class="spoil__t">忘却之宫的宝箱、回忆节点与提示</span><svg class="ico spoil__chev" aria-hidden="true"><use href="#i-chevron"/></svg></summary>
         <div class="spoil__body">
           <ul class="chest-list" id="slate-chests"></ul>
+          <h3 class="sub-h" id="slate-chests25-h">忘却之宫 25 个宝箱<span class="sub-h__n">碎片数 → 房间 → 道具 · 随石板进度高亮</span></h3>
+          <div id="slate-chests25"></div>
           <ul class="col-list" id="slate-notes"></ul>
         </div>
       </details>
@@ -233,6 +241,17 @@
         <ul class="col-list" id="adamantite"></ul>
         <a class="btn btn-text" href="equipment.html#adamantite">装备与能力页看十二武具与艾琳的武器<svg class="ico ico--sm" aria-hidden="true"><use href="#i-chevron-r"/></svg></a>
       </div>
+    </section>
+
+    <section class="tpanel" role="tabpanel" id="tab-cave" aria-labelledby="tabbtn-cave" hidden>
+      <header class="tpanel__head">
+        <h2 class="tpanel__title">洞窟之主</h2>
+        <p class="tpanel__count">已勾选 <b data-ck="cave">0</b> / 15 · <span data-ckp="cave">0</span>%</p>
+        <div class="bar" role="progressbar" aria-label="洞窟之主进度" aria-valuemin="0" aria-valuemax="15" aria-valuenow="0" data-ckb="cave"><span class="bar__fill"></span></div>
+        <label class="switch"><input type="checkbox" class="vh" data-only-open="cave"><span class="switch__box" aria-hidden="true"><svg class="ico ico--sm"><use href="#i-check"/></svg></span>只看未完成</label>
+      </header>
+      <p class="tpanel__note">15 个洞窟之主（每个洞窟一个房间、一场战斗，无宝箱无保存点）。勾选对应奖杯：魔石猎人（1）/ 以弱制强（5）/ 屠猎者（15）——进度也显示在 <a href="#tab-ach" data-goto="ach">成就</a> 页签的那三个奖杯旁。打法要点与数值见 <a href="bosses.html#caves15">首领弱点表 · 洞窟之主 15 个</a>。</p>
+      <div class="ck-list" data-only-list="cave" id="cave-list"></div>
     </section>
 
     <section class="tpanel" role="tabpanel" id="tab-ach" aria-labelledby="tabbtn-ach" hidden>

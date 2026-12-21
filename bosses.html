@@ -41,6 +41,8 @@
 <script src="assets/data/site.js" defer></script>
 <script src="assets/data/steps-meta.js" defer></script>
 <script src="assets/data/visions.js" defer></script>
+<script src="assets/data/gen/tips19.js" defer></script>
+<script src="assets/data/gen/caves20.js" defer></script>
 <script src="assets/app.js" defer></script>
 <script src="assets/pages.js" defer></script>
 <!--/ffrs:head-->
@@ -84,6 +86,7 @@
     <div class="nav__items" id="nav-systems"><ul class="nav__list">
       <li><a class="nav__link" href="battle.html">战斗系统</a></li>
       <li><a class="nav__link" href="characters.html">角色</a></li>
+      <li><a class="nav__link" href="choices.html">对话选项</a></li>
       <li><a class="nav__link" href="espers.html">幻兽</a></li>
       <li><a class="nav__link" href="puzzles.html">迷宫谜题与祠堂</a></li>
       <li><a class="nav__link" href="arena.html">竞技场</a></li>
@@ -99,6 +102,7 @@
       <li><a class="nav__link" href="monsters.html">怪物图鉴</a></li>
       <li><a class="nav__link" href="equipment.html">装备与能力</a></li>
       <li><a class="nav__link" href="abilities.html">能力索引</a></li>
+      <li><a class="nav__link" href="shops.html">商店</a></li>
       <li><a class="nav__link" href="quests.html">支线任务</a></li>
       <li><a class="nav__link" href="endgame.html">通关与奖杯</a></li>
       <li><a class="nav__link" href="library.html">资料库</a></li>
@@ -155,12 +159,20 @@
     <a href="#cat-endgame">终盘 BOSS</a>
     <a href="#cat-twelve">十二武具</a>
     <a href="#cat-cave">洞窟之主</a>
+    <a href="#caves15">洞窟之主 15</a>
+    <a href="#tips-note">打法要点</a>
+    <a href="#tips19">要点全文</a>
     <a href="#cat-field">原野稀有</a>
     <a href="#cat-side">支线</a>
     <a href="#cat-urn">瓮</a>
     <a href="#monsters">怪物</a>
   </nav>
 </header>
+
+<div class="notice" role="note" id="tips-note">
+  <svg class="ico ico--sm" aria-hidden="true"><use href="#i-info"/></svg>
+  <p id="tips-note-p"></p>
+</div>
 
 <section class="section" id="howto" aria-labelledby="howto-title">
   <div class="section__head">
@@ -201,6 +213,23 @@
 </div>
 
 <div id="boss-cats"></div>
+
+<section class="section" id="caves15" aria-labelledby="caves15-title">
+  <div class="section__head">
+    <h2 id="caves15-title"><svg class="dia" viewBox="0 0 7 7" aria-hidden="true" focusable="false"><use href="#px-diamond"/></svg>洞窟之主 15 个</h2>
+    <p class="section__sub">每个洞窟只有一个房间、一场战斗，无宝箱无保存点；危险度 = 洞窟之主等级。每个除掉落外还给 1 个魔石：前 3 个魔石碎片、中 6 个魔石、后 6 个魔石结晶。奖杯：魔石猎人（1）/ 以弱制强（5）/ 屠猎者（15）——勾选在 <a href="checklist.html#tab-cave">收集清单 · 洞窟之主</a>。数值与要点来自 research/20；上面的「洞窟之主」分类表是首领弱点表（research/06）的 14 个，这里多出第 1 章的劫掠者。</p>
+  </div>
+  <ul class="col-list" id="caves15-general"></ul>
+  <div id="caves15-host"></div>
+</section>
+
+<section class="section" id="tips19" aria-labelledby="tips19-title">
+  <div class="section__head">
+    <h2 id="tips19-title"><svg class="dia" viewBox="0 0 7 7" aria-hidden="true" focusable="false"><use href="#px-diamond"/></svg>打法要点（research/19 全文）</h2>
+    <p class="section__sub">51 篇首领打法页的自写要点，按文中的分组与写法排列（合并条目如「饿鬼 / 饿鬼 Ver2」、再战等照原文）。每张首领卡下面也带同一份要点；竞技场超上级、幻兽试炼与终盘 BOSS 的「要点」链接跳到对应条目。</p>
+  </div>
+  <div id="tips19-host"></div>
+</section>
 
 <div class="empty" id="b-empty" hidden>
   <p class="empty__t">没有匹配的首领</p>

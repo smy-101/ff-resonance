@@ -5,7 +5,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>角色 · 共鸣攻略手记</title>
-<meta name="description" content="《最终幻想：共鸣》8 名可操作角色：职能、武器与攻击类型、自身属性、极限技 Lv1 / Lv2、推荐幻兵与最强武器；魔人菲娜默认折叠。">
+<meta name="description" content="《最终幻想：共鸣》8 名可操作角色：职能、武器与攻击类型、自身属性、极限技 Lv1 / Lv2、推荐幻兵与最强武器、已获得的永久加成合计（来自对话选项与支线奖励）；魔人菲娜默认折叠。">
 <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2014%2013%22%3E%3Cpath%20fill%3D%22%2327437A%22%20d%3D%22M6%200h2v1h-2zM5%201h1v1h-1zM8%201h1v1h-1zM4%202h1v1h-1zM9%202h1v1h-1zM3%203h1v1h-1zM10%203h1v1h-1zM2%204h1v1h-1zM11%204h1v1h-1zM1%205h1v1h-1zM12%205h1v1h-1zM0%206h1v1h-1zM13%206h1v1h-1zM1%207h1v1h-1zM12%207h1v1h-1zM2%208h1v1h-1zM11%208h1v1h-1zM3%209h1v1h-1zM10%209h1v1h-1zM4%2010h1v1h-1zM9%2010h1v1h-1zM5%2011h1v1h-1zM8%2011h1v1h-1zM6%2012h2v1h-2z%22%2F%3E%3Cpath%20fill%3D%22%23D9FFFB%22%20d%3D%22M6%201h1v1h-1zM5%202h1v1h-1zM4%203h1v1h-1zM3%204h1v1h-1zM2%205h1v1h-1z%22%2F%3E%3Cpath%20fill%3D%22%2362E8E0%22%20d%3D%22M6%202h2v1h-2zM5%203h4v1h-4zM4%204h6v1h-6zM3%205h8v1h-8zM1%206h11v1h-11zM2%207h9v1h-9zM3%208h7v1h-7zM4%209h5v1h-5zM5%2010h3v1h-3zM6%2011h1v1h-1z%22%2F%3E%3Cpath%20fill%3D%22%232CB5B5%22%20d%3D%22M7%201h1v1h-1zM8%202h1v1h-1zM9%203h1v1h-1zM10%204h1v1h-1zM11%205h1v1h-1zM12%206h1v1h-1zM11%207h1v1h-1zM10%208h1v1h-1zM9%209h1v1h-1zM8%2010h1v1h-1zM7%2011h1v1h-1z%22%2F%3E%3Cpath%20fill%3D%22%23F3C969%22%20d%3D%22M12%200h1v1h-1zM11%201h3v1h-3zM12%202h1v1h-1z%22%2F%3E%3C%2Fsvg%3E">
 <script>try{var t=localStorage.getItem("ffrs-theme-v1");if(t==="light"||t==="dark"){document.documentElement.setAttribute("data-theme",t)}}catch(e){}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -41,6 +41,7 @@
 <script src="assets/data/site.js" defer></script>
 <script src="assets/data/steps-meta.js" defer></script>
 <script src="assets/data/visions.js" defer></script>
+<script src="assets/data/gen/choices17.js" defer></script>
 <script src="assets/app.js" defer></script>
 <script src="assets/pages.js" defer></script>
 <!--/ffrs:head-->
@@ -84,6 +85,7 @@
     <div class="nav__items" id="nav-systems"><ul class="nav__list">
       <li><a class="nav__link" href="battle.html">战斗系统</a></li>
       <li><a class="nav__link" href="characters.html" aria-current="page">角色</a></li>
+      <li><a class="nav__link" href="choices.html">对话选项</a></li>
       <li><a class="nav__link" href="espers.html">幻兽</a></li>
       <li><a class="nav__link" href="puzzles.html">迷宫谜题与祠堂</a></li>
       <li><a class="nav__link" href="arena.html">竞技场</a></li>
@@ -99,6 +101,7 @@
       <li><a class="nav__link" href="monsters.html">怪物图鉴</a></li>
       <li><a class="nav__link" href="equipment.html">装备与能力</a></li>
       <li><a class="nav__link" href="abilities.html">能力索引</a></li>
+      <li><a class="nav__link" href="shops.html">商店</a></li>
       <li><a class="nav__link" href="quests.html">支线任务</a></li>
       <li><a class="nav__link" href="endgame.html">通关与奖杯</a></li>
       <li><a class="nav__link" href="library.html">资料库</a></li>
@@ -175,6 +178,14 @@
   </div>
   <div id="char-table-host"></div>
 </section>
+
+  <section class="section" id="permanent" aria-labelledby="permanent-title">
+    <div class="section__head">
+      <h2 id="permanent-title"><svg class="dia" viewBox="0 0 7 7" aria-hidden="true" focusable="false"><use href="#px-diamond"/></svg>永久加成合计</h2>
+      <p class="section__sub">按 <a href="choices.html">对话选项</a> 页的勾选计算（只存在本机）：8 处剧情三选一 + 8 条角色支线奖励。没有勾选时全是「—」。</p>
+    </div>
+    <div id="char-permanent"></div>
+  </section>
 
 <section class="section" id="limit-rules" aria-labelledby="limit-rules-title">
   <div class="section__head">

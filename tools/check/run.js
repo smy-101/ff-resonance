@@ -666,8 +666,8 @@ async function interactions(port, site) {
     return '筛选与勾选、跨页读取、重置都正常';
   });
 
-  /* 成就：章节奖杯默认折叠、勾选计入总进度 174、只看未完成、重置 */
-  await test('成就：章节奖杯默认折叠；勾选 1 个 → 总进度 1 / 174；只看未完成隐藏已勾选；重置', async () => {
+  /* 成就：章节奖杯默认折叠、勾选计入总进度 189（含洞窟之主 15）、只看未完成、重置 */
+  await test('成就：章节奖杯默认折叠；勾选 1 个 → 总进度 1 / 189；只看未完成隐藏已勾选；重置', async () => {
     const p = await open('checklist.html', 1280, 900, false);
     try {
       await p.ev("document.querySelector('[data-tab=\"ach\"]').click()");
@@ -678,7 +678,7 @@ async function interactions(port, site) {
       await p.ev("document.querySelector('#ach-other-list .ck input').click()");
       await sleep(100);
       const st = await p.ev("({ ach: document.querySelector('[data-sum-ach]').textContent, done: document.querySelector('[data-sum-done]').textContent, total: document.querySelector('[data-sum-total]').textContent, ck: document.querySelector('[data-ck=\"ach\"]').textContent })");
-      if (st.ach !== '1 / 40' || st.done !== '1' || st.total !== '174' || st.ck !== '1') throw new Error('总进度不对：' + JSON.stringify(st));
+      if (st.ach !== '1 / 40' || st.done !== '1' || st.total !== '189' || st.ck !== '1') throw new Error('总进度不对：' + JSON.stringify(st));
       await p.ev("(function(){ var cb = document.querySelector('[data-only-open=\"ach\"]'); cb.checked = true; cb.dispatchEvent(new Event('change', { bubbles: true })); })()");
       const hidden = await p.ev("getComputedStyle(document.querySelector('#ach-other-list .ck.is-checked')).display");
       if (hidden !== 'none') throw new Error('只看未完成没有隐藏已勾选的成就（display=' + hidden + '）');
@@ -687,7 +687,7 @@ async function interactions(port, site) {
       const after = await p.ev("document.querySelector('[data-sum-done]').textContent");
       if (after !== '0') throw new Error('重置后总进度应为 0，实际 ' + after);
       if (p.errors.length) throw new Error(p.errors.join('; '));
-      return '折叠 8 项、总 40 项、总进度 174';
+      return '折叠 8 项、总 40 项、总进度 189';
     } finally { await p.close(); }
   });
 
@@ -994,7 +994,7 @@ async function interactions(port, site) {
     const l = await open('library.html', 1280, 900, false);
     try {
       const r = await l.ev("({ cards: document.querySelectorAll('#db-report .db-card').length, x: document.querySelectorAll('#db-report .db-x').length, ok: document.querySelectorAll('#db-report .table--db .tag-cyan').length, txt: document.querySelector('#db-report .db-x p').textContent, rows: document.querySelectorAll('#db-report .table--db tbody tr').length })");
-      if (r.cards !== 3 || r.x !== 6 || r.rows < 15) throw new Error('资料库数据口径区块不对：' + JSON.stringify(r));
+      if (r.cards !== 3 || r.x !== 11 || r.rows < 25) throw new Error('资料库数据口径区块不对：' + JSON.stringify(r));
       if (!/完全对不上的名字 0 个/.test(r.txt) || !/完全不一致的 BOSS 0 个/.test(r.txt)) throw new Error('交叉校验结论文字不对：' + r.txt);
       if (l.errors.length) throw new Error(l.errors.join('; '));
       return '456 行 / 资料库 5 块';
@@ -1007,7 +1007,7 @@ async function interactions(port, site) {
       const idx = await p.ev("window.FFRS.searchIndex()");
       const pick = t => idx.filter(e => e.type === t);
       const m = pick('怪物'), a = pick('能力'), g = pick('装备');
-      if (m.length !== 413 || a.length !== 689 || g.length !== 456) throw new Error('索引数量不对：怪物 ' + m.length + ' 能力 ' + a.length + ' 装备 ' + g.length);
+      if (m.length !== 413 || a.length !== 689 || g.length !== 563) throw new Error('索引数量不对：怪物 ' + m.length + ' 能力 ' + a.length + ' 装备 ' + g.length);
       const gil = m.filter(e => e.title === '吉尔伽美什')[0];
       if (!gil || !/^monsters\.html#m-\d+$/.test(gil.href)) throw new Error('怪物索引里的吉尔伽美什不对：' + JSON.stringify(gil));
       const en = a.filter(e => e.title === '无尽驱动')[0];
@@ -1022,8 +1022,145 @@ async function interactions(port, site) {
       const shown = await p.ev("Array.from(document.querySelectorAll('dialog[open] [role=option], dialog[open] li, dialog[open] a')).map(function (n) { return n.textContent; }).filter(function (t) { return /吉尔伽美什/.test(t); }).slice(0, 6).join(' | ')");
       if (!/怪物/.test(shown)) throw new Error('搜索「吉尔伽美什」的结果里应有怪物图鉴条目：' + shown);
       if (p.errors.length) throw new Error(p.errors.join('; '));
-      return '怪物 413 / 能力 689 / 装备 456';
+      return '怪物 413 / 能力 689 / 装备 563（456 + 道具 107）';
     } finally { await p.close(); }
+  });
+
+
+  await test('第八轮 · 对话选项：8 处（5 + 折叠 3）、勾选写入本机、合计与角色页永久加成同步', async () => {
+    const p = await open('choices.html', 1280, 900, false);
+    try {
+      const n = await p.ev("({ a: document.querySelectorAll('#choice-list .choice-card').length, b: document.querySelectorAll('#choice-spoiler .choice-card').length, open: document.getElementById('spoiler-choices').open, opts: document.querySelectorAll('#choice-1 .choice-opt').length, q: document.querySelectorAll('#quest-bonus tbody tr').length, ttl: document.querySelectorAll('#bonus-summary tbody tr').length })");
+      if (n.a !== 5 || n.b !== 3 || n.open || n.opts !== 3 || n.q !== 8 || n.ttl !== 8) throw new Error('对话选项页结构不对：' + JSON.stringify(n));
+      await p.ev("localStorage.removeItem('ffrs-choices'); document.querySelector('#choice-1 .choice-opt input').click()");
+      await sleep(80);
+      const st = await p.ev("(function(){ var v = JSON.parse(localStorage.getItem('ffrs-choices') || '{}'); var row = Array.from(document.querySelectorAll('#bonus-summary tbody tr')).filter(function (tr) { return /雷因/.test(tr.textContent); })[0]; return { c1: v['choice-1'], str: row ? row.children[3].textContent : '', lif: row ? row.children[1].textContent : '', checked: document.querySelectorAll('#choice-1 .choice-opt.is-checked').length }; })()");
+      if (st.c1 !== 0 || st.checked !== 1 || st.str !== '+3' || st.lif !== '—') throw new Error('勾选雷因第 1 项后合计不对：' + JSON.stringify(st));
+      await p.ev("document.querySelector('#quest-bonus tbody tr .ck--mini input').click()");
+      await sleep(80);
+      const st2 = await p.ev("(function(){ var v = JSON.parse(localStorage.getItem('ffrs-choices') || '{}'); var row = Array.from(document.querySelectorAll('#bonus-summary tbody tr')).filter(function (tr) { return /莉德/.test(tr.textContent); })[0]; return { q1: v['quest-1'], hp: row ? row.children[1].textContent : '', str: row ? row.children[3].textContent : '' }; })()");
+      if (st2.q1 !== true || st2.hp !== '+100' || st2.str !== '+25') throw new Error('勾选莉德支线后合计不对：' + JSON.stringify(st2));
+      if (p.errors.length) throw new Error(p.errors.join('; '));
+    } finally { await p.close(); }
+    const c = await open('characters.html', 1280, 900, false);
+    try {
+      const r = await c.ev("(function(){ var rows = Array.from(document.querySelectorAll('#char-permanent tbody tr')); var rain = rows.filter(function (tr) { return /雷因/.test(tr.textContent); })[0]; return { n: rows.length, str: rain ? rain.children[3].textContent : '' }; })()");
+      if (r.n !== 8 || r.str !== '+3') throw new Error('角色页永久加成合计不对：' + JSON.stringify(r));
+      if (c.errors.length) throw new Error(c.errors.join('; '));
+      await c.ev("localStorage.removeItem('ffrs-choices')");
+      return '5 + 3、8 条支线、合计同步';
+    } finally { await c.close(); }
+  });
+
+  await test('第八轮 · 幻兵 MR 表：展开区 MR1–9 九行（含 MR4 AP+8、MR9 大师能力）、按 MR4 排序把 275 的两具排到最后', async () => {
+    const p = await open('visions.html', 1280, 900, false);
+    try {
+      await p.ev("document.querySelector('#vision-grid details.fold summary').click()");
+      const r = await p.ev("(function(){ var d = document.querySelector('#vision-grid details.fold[open] .table--mr9'); if (!d) return null; return { rows: d.querySelectorAll('tbody tr').length, ap: d.querySelectorAll('tr.mr9--ap').length, master: d.querySelectorAll('tr.mr9--master').length, first: d.querySelector('tbody tr td:last-child').textContent.slice(0, 30) }; })()");
+      if (!r || r.rows !== 9 || r.ap !== 1 || r.master !== 1) throw new Error('MR 表结构不对：' + JSON.stringify(r));
+      await p.ev("(function(){ var s = document.getElementById('v-sort'); s.value = 'mr4'; s.dispatchEvent(new Event('change', { bubbles: true })); })()");
+      await sleep(80);
+      const last = await p.ev("Array.from(document.querySelectorAll('#vision-grid .vision-card:not([hidden])')).slice(-2).map(function (c) { return c.querySelector('.vision-card__name').textContent; }).sort().join(',')");
+      if (last !== '萨菲罗斯,诺克提斯' && last !== '诺克提斯,萨菲罗斯') throw new Error('按 MR4 排序时 275 门槛的两具应排最后，实际最后两具：' + last);
+      await p.ev("(function(){ var s = document.getElementById('v-sort'); s.value = ''; s.dispatchEvent(new Event('change', { bubbles: true })); })()");
+      if (p.errors.length) throw new Error(p.errors.join('; '));
+      return 'MR1–9 九行、MR4 排序';
+    } finally { await p.close(); }
+  });
+
+  await test('第八轮 · 首领打法要点与洞窟之主 15：首领卡带要点、难度说明、15 行表、竞技场 / 幻兽 / 终盘都有要点链接', async () => {
+    const p = await open('bosses.html', 1280, 900, false);
+    try {
+      const r = await p.ev("({ tip: document.querySelectorAll('#b-belmodar-tips li').length, note: document.getElementById('tips-note-p').textContent, cv: document.querySelectorAll('#caves15-host tbody tr').length, gen: document.querySelectorAll('#caves15-general li').length, hp: (document.querySelector('#cave2 td:nth-child(4)') || {}).textContent })");
+      if (r.tip < 2 || !/普通难度数值；轻松难度 HP 与破防槽约为 60%/.test(r.note)) throw new Error('首领页要点或难度说明不对：' + JSON.stringify(r).slice(0, 200));
+      if (r.cv !== 15 || r.gen < 2) throw new Error('洞窟之主 15 表不对：' + JSON.stringify(r));
+      if (!/45,500/.test(r.hp || '')) throw new Error('修格斯的 HP 应来自 research/20（45,500），实际 ' + r.hp);
+      const tipsPage = await p.ev("window.FFRS.D.tips19.byBoss['end-8'] ? 1 : 0");
+      if (!tipsPage) throw new Error('tips19 里没有欧米茄');
+      if (p.errors.length) throw new Error(p.errors.join('; '));
+    } finally { await p.close(); }
+    const c = await open('chapter-1.html', 1280, 900, false);
+    try {
+      const t = await c.ev("({ tip: document.querySelectorAll('#b-belmodar .boss-tips li').length, siren: document.querySelectorAll('#b-siren .boss-tips li').length, raider: document.querySelectorAll('#b-raider .boss-tips li').length })");
+      if (t.tip < 2 || t.siren < 2 || t.raider < 2) throw new Error('章节页首领卡的要点不对：' + JSON.stringify(t));
+      if (c.errors.length) throw new Error(c.errors.join('; '));
+    } finally { await c.close(); }
+    const a = await open('arena.html', 1280, 900, false);
+    try {
+      const l = await a.ev("({ rows: Array.from(document.querySelectorAll('tr[id^=\"battle-超上级-\"]')).filter(function (tr) { return tr.querySelector('a[href$=\"-tips\"]'); }).length, five: document.querySelectorAll('#battle-超上级-5 a[href$=\"-tips\"]').length })");
+      if (l.rows !== 5) throw new Error('竞技场超上级 5 场应各有要点链接，实际 ' + JSON.stringify(l));
+    } finally { await a.close(); }
+    const e = await open('espers.html', 1280, 900, false);
+    try {
+      const l = await e.ev("({ rows: document.querySelectorAll('#esper-trials tbody tr[data-boss]').length, links: document.querySelectorAll('#esper-trials tbody tr[data-boss] a[href$=\"-tips\"]').length })");
+      if (l.rows < 4 || l.links !== l.rows) throw new Error('幻兽试炼表应每行有要点链接：' + JSON.stringify(l));
+    } finally { await e.close(); }
+    const g = await open('endgame.html', 1280, 900, false);
+    try {
+      const l = await g.ev("({ rows: document.querySelectorAll('#eb-table tbody tr').length, links: document.querySelectorAll('#eb-table tbody tr a[href$=\"-tips\"]').length })");
+      if (l.rows !== 8 || l.links !== 8) throw new Error('终盘 BOSS 8 行应各有要点链接：' + JSON.stringify(l));
+      if (g.errors.length) throw new Error(g.errors.join('; '));
+      return '要点 60 个首领、洞窟之主 15';
+    } finally { await g.close(); }
+  });
+
+  await test('第八轮 · 洞窟之主勾选与奖杯进度、忘却之宫 25 宝箱高亮、术语繁中与实体名', async () => {
+    const p = await open('checklist.html', 1280, 900, false);
+    try {
+      await p.ev("document.querySelector('[role=tab][data-tab=cave]').click()");
+      const c = await p.ev("({ ck: document.querySelectorAll('#cave-list .ck').length, total: document.querySelector('[data-sum-total]').textContent, tr: document.querySelectorAll('#slate-chests25 tbody tr').length, next: document.querySelectorAll('#slate-chests25 tr.is-next').length, nxtCount: (document.querySelector('#slate-chests25 tr.is-next') || {}).getAttribute ? document.querySelector('#slate-chests25 tr.is-next').getAttribute('data-count') : null })");
+      if (c.ck !== 15 || c.total !== '189' || c.tr !== 25 || c.next !== 1 || c.nxtCount !== '3') throw new Error('洞窟之主 / 宝箱结构不对：' + JSON.stringify(c));
+      await p.ev("document.querySelector('#cave-list .ck input').click()");
+      await sleep(100);
+      const st = await p.ev("(function(){ var v = JSON.parse(localStorage.getItem(Object.keys(localStorage).filter(function (k) { return /ck|collect|ffrs/i.test(k); })[0] || 'x') || '{}'); var badge = document.querySelector('[data-cave-trophy=\"1\"]'); return { cave: document.querySelector('[data-sum-cave]').textContent, done: document.querySelector('[data-sum-done]').textContent, badge: badge ? badge.textContent : '' }; })()");
+      if (st.cave !== '1 / 15' || st.done !== '1' || !/洞窟之主进度 1 \/ 15/.test(st.badge)) throw new Error('勾选后洞窟之主进度或奖杯旁进度不对：' + JSON.stringify(st));
+      await p.ev("window.confirm = function () { return true; }; document.getElementById('ck-reset').click()");
+      await sleep(100);
+      /* 宝箱：勾 1 个石板后第一个宝箱（3 个）还没开，下一个仍是 3 */
+      await p.ev("document.querySelector('[role=tab][data-tab=slate]').click(); document.querySelector('#slate-groups .cell input').click()");
+      await sleep(100);
+      const b2 = await p.ev("({ next: document.querySelectorAll('#slate-chests25 tr.is-next').length, count: (document.querySelector('#slate-chests25 tr.is-next') || {}).getAttribute ? document.querySelector('#slate-chests25 tr.is-next').getAttribute('data-count') : null, st: (document.querySelector('#slate-chests25 tr.is-next .chest25-st') || {}).textContent })");
+      if (b2.next !== 1 || b2.count !== '3' || b2.st !== '下一个') throw new Error('1 个石板时下一个宝箱应仍是 3：' + JSON.stringify(b2));
+      await p.ev("window.confirm = function () { return true; }; document.getElementById('ck-reset').click()");
+      await sleep(100);
+      if (p.errors.length) throw new Error(p.errors.join('; '));
+    } finally { await p.close(); }
+    const l = await open('library.html', 1280, 900, false);
+    try {
+      const r = await l.ev("(function(){ var rows = Array.from(document.querySelectorAll('#glossary-table tbody tr')); var pd = rows.filter(function (tr) { return tr.firstChild.textContent === '破防'; })[0]; var ents = document.querySelectorAll('#tw-entities-host .tw-ent__list li').length; return { tw: pd ? pd.children[1].textContent : '', ents: ents, note: !!document.querySelector('#tw-entities-host .table-notes') }; })()");
+      if (r.tw !== '擊潰' || r.ents !== 43 || !r.note) throw new Error('术语繁中或实体名不对：' + JSON.stringify(r));
+      if (l.errors.length) throw new Error(l.errors.join('; '));
+      return '洞窟之主 15、宝箱 25、繁中 43 个实体';
+    } finally { await l.close(); }
+  });
+
+  await test('第八轮 · 装备全表（05）与道具页签、商店页 105 家与「哪里能买」', async () => {
+    const p = await open('equipment.html', 1280, 900, false);
+    try {
+      const g = await p.ev("(function(){ var tr = document.getElementById('g-10100'); return { cells: tr ? tr.children.length : 0, txt: tr ? tr.textContent.slice(0, 120) : '', items: document.querySelectorAll('#items-host tbody tr').length, i1: !!document.getElementById('i-1') }; })()");
+      if (g.cells !== 17 || !/21/.test(g.txt) || !/9/.test(g.txt) || g.items !== 107 || !g.i1) throw new Error('装备全表 / 道具行不对：' + JSON.stringify(g));
+      await p.ev("document.querySelector('[role=tab][data-tab=items]').click()");
+      await p.ev("(function(){ var i = document.getElementById('i-q'); i.value = 'Potion'; i.dispatchEvent(new Event('input', { bubbles: true })); })()");
+      const it = await p.ev("({ n: document.querySelectorAll('#items-host tbody tr:not([hidden])').length, first: (document.querySelector('#items-host tbody tr:not([hidden]) .g-name b') || {}).textContent })");
+      if (it.n < 1 || it.first !== '恢复药') throw new Error('道具按英文名搜 Potion 应命中恢复药：' + JSON.stringify(it));
+      await p.ev("document.getElementById('i-clear').click()");
+      if (p.errors.length) throw new Error(p.errors.join('; '));
+    } finally { await p.close(); }
+    const s = await open('shops.html', 1280, 900, false);
+    try {
+      const n = await s.ev("({ cards: document.querySelectorAll('.shop-card').length, total: document.querySelector('[data-sh-total]').textContent, list: document.querySelectorAll('#sh-find-out .mute').length })");
+      if (n.cards !== 105 || n.total !== '105') throw new Error('商店数量不对：' + JSON.stringify(n));
+      await s.ev("(function(){ var i = document.getElementById('sh-q'); i.value = '恢复药'; i.dispatchEvent(new Event('input', { bubbles: true })); })()");
+      const f = await s.ev("({ items: document.querySelectorAll('#sh-find-out .rev-item').length, first: (document.querySelector('#sh-find-out .rev-item__name') || {}).textContent, sh: document.querySelectorAll('#sh-find-out .rev-item:first-child li').length })");
+      if (f.items < 1 || !/恢复药/.test(f.first || '') || f.sh < 5) throw new Error('哪里能买「恢复药」结果不对：' + JSON.stringify(f));
+      await s.ev("document.getElementById('sh-q-clear').click()");
+      await s.ev("(function(){ var c = document.getElementById('sh-ch'); c.value = '5'; c.dispatchEvent(new Event('change', { bubbles: true })); })()");
+      const c5 = await s.ev("({ n: document.querySelector('[data-sh-count]').textContent, shown: Array.from(document.querySelectorAll('.shop-card:not([hidden])')).length })");
+      if (Number(c5.n) < 5 || Number(c5.n) !== c5.shown) throw new Error('按第 5 章筛商店不对：' + JSON.stringify(c5));
+      await s.ev("document.getElementById('sh-clear').click()");
+      if (s.errors.length) throw new Error(s.errors.join('; '));
+      return '456 + 道具 107、商店 105';
+    } finally { await s.close(); }
   });
 
   return fails;

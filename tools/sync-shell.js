@@ -148,7 +148,8 @@ function main() {
   if (!D.nav || !D.pages || !D.sources) { console.error('✗ site.js 里缺少 nav / pages / sources'); process.exit(1); }
   const problems = validate(D);
   /* 页面专属数据（pages[].scripts，如大数据库的 gen/db-*.js）只在该页面的 <head> 里引入，放在通用数据之后、app.js 之前 */
-  const common = files.filter(f => f.startsWith('assets/data/') && !/\/db-(enemies|abilities|gear|report)\.js$/.test(f));
+  /* 页面专属数据：大数据库的 db-*（db-index 除外）与 research/17–20 的 choices17 / mr18 / tips19 / caves20 / chests07 / tw00，只写进声明了它的页面 */
+  const common = files.filter(f => f.startsWith('assets/data/') && !/\/(db-(enemies|abilities|gear|report|shops)|choices17|mr18|tips19|caves20|chests07|tw00)\.js$/.test(f));
   const problems2 = [];
   D.pages.forEach(page => (page.scripts || []).forEach(f => {
     if (!fs.existsSync(path.join(ROOT, f))) problems2.push(page.file + '：pages.scripts 指向不存在的文件 ' + f);

@@ -21,6 +21,7 @@
      research/13-谜题与祠堂问答.md   → gen/puzzles13.js
      research/14-竞技场偷窃与刷资源.md → gen/arena14.js、steal14.js、farming14.js、stats14.js
      research/15-通关后终盘与状态异常.md → gen/endgame15.js
+     research/17–20 与 07 §二·补、00 繁中 → gen/choices17.js、mr18.js、tips19.js、caves20.js、chests07.js、tw00.js
      assets/data/meta.js / steps-meta.js  手写补充（生成时读取并核对键）
 
    用法：
@@ -43,6 +44,11 @@ const R12 = path.join('research', '12-奖杯与通关.md');
 const R13 = path.join(ROOT, 'research', '13-谜题与祠堂问答.md');
 const R14 = path.join(ROOT, 'research', '14-竞技场偷窃与刷资源.md');
 const R15 = path.join(ROOT, 'research', '15-通关后终盘与状态异常.md');
+const R00 = path.join(ROOT, 'research', '00-来源与术语.md');
+const R17 = path.join(ROOT, 'research', '17-对话选项与属性加成.md');
+const R18 = path.join(ROOT, 'research', '18-幻兵精通等级表.md');
+const R19 = path.join(ROOT, 'research', '19-首领打法要点.md');
+const R20 = path.join(ROOT, 'research', '20-洞窟之主.md');
 const META = path.join(ROOT, 'assets', 'data', 'meta.js');
 const OUT = path.join(ROOT, 'assets', 'data', 'gen');
 
@@ -1123,6 +1129,229 @@ function buildEndgame15(knownBosses) {
   return { date, ngPlus, bosses, others, oldGear, twelveNotes, caveIntro, chests, chestNote, ships, shipNote, status, statusNotes, who, casters };
 }
 
+/* =====================================================================
+   17 对话选项 / 18 幻兵精通等级 / 19 首领打法要点 / 20 洞窟之主
+   07 §二·补 忘却之宫宝箱 / 00 繁中
+   ===================================================================== */
+const STAT_ORDER = ['生命值', '法力值', '力量', '体力', '魔力', '精神', '速度'];
+
+function buildChoices17() {
+  const md = read(R17);
+  const date = dated(md);
+  const tables = parseTables(md);
+  const optTs = tables.filter(t => t.header[0] === '章' && t.header[1] === '角色' && t.header[3] === '选项 → 加成');
+  if (optTs.length !== 2) throw new Error('research/17 的对话选项表应有 2 张，实际 ' + optTs.length);
+  const tQ = tables.find(t => t.header[0] === '角色' && /支线/.test(t.header[1]));
+  if (!tQ) throw new Error('research/17 找不到支线奖励表');
+  const statRe = /^(生命值|法力值|力量|体力|魔力|精神|速度)\s*\+(\d+)$/;
+  const choices = [];
+  optTs.forEach((t, ti) => t.rows.forEach(row => {
+    const [ch, hero, place, cell] = row;
+    const spoiler = ti === 1;
+    const options = splitTop(cell, '／').map(part => {
+      if (spoiler) { const m = /^(\d+)\s*(.+)$/.exec(part); if (!m) throw new Error('剧透选项无法解析：' + part); const sm = statRe.exec(m[2].trim()); if (!sm) throw new Error('加成无法解析：' + part); return { idx: Number(m[1]), text: null, stat: sm[1], amount: Number(sm[2]) }; }
+      const m = /^(.+?)\s*→\s*(.+)$/.exec(part); if (!m) throw new Error('选项无法解析：' + part);
+      const sm = statRe.exec(m[2].trim()); if (!sm) throw new Error('加成无法解析：' + part);
+      return { idx: null, text: m[1].trim(), stat: sm[1], amount: Number(sm[2]) };
+    });
+    if (options.length !== 3) throw new Error('「' + hero + '」的选项应为 3 个，实际 ' + options.length);
+    options.forEach(o => { if (STAT_ORDER.indexOf(o.stat) < 0) throw new Error('未知能力值：' + o.stat); });
+    choices.push({ n: choices.length + 1, ch: Number(ch), hero, place, spoiler, options });
+  }));
+  const quests = tQ.rows.map(row => {
+    const [hero, qcell, bonus] = row;
+    const qm = /^(.+?)（(.+?)）$/.exec(qcell);
+    const bonusList = splitTop(bonus, '、').map(x => { const m = statRe.exec(x.trim()); if (!m) throw new Error('支线加成无法解析：' + x); return { stat: m[1], amount: Number(m[2]) }; });
+    return { hero, quest: qm ? qm[1] : qcell, ch: qm ? Number((/第 (\d) 章/.exec(qm[2]) || [])[1] || 0) || null : null, bonus: bonusList };
+  });
+  const advice = parseSections(md).filter(s => /选择建议/.test(s.heading)).flatMap(s => bulletLines(s.body)).map(stripBold);
+  if (choices.length !== 8) fail('research/17 对话选项应为 8 处，实际 ' + choices.length);
+  if (choices.filter(c => c.spoiler).length !== 3) fail('research/17 剧透选项应为 3 处');
+  if (quests.length !== 8) fail('research/17 支线奖励应为 8 条，实际 ' + quests.length);
+  return { date, stats: STAT_ORDER, choices, quests, advice };
+}
+
+function buildMr18() {
+  const md = read(R18);
+  const date = dated(md);
+  const byName = {};
+  let rowsTotal = 0;
+  parseSections(md).forEach(sec => {
+    const name = sec.heading.trim();
+    const tables = parseTables(sec.body.join('\n'));
+    const t = tables.find(x => x.header[0] === 'MR' && x.header[1] === 'MRP');
+    if (!t || t.rows.length !== 9) { fail('research/18「' + name + '」的 MR 表不是 9 行'); return; }
+    byName[name] = t.rows.map(r => {
+      const mr = Number(r[0]), mrp = Number(r[1].replace(/,/g, '')), g = stripBold(r[2]);
+      let m;
+      if (/^AP\+8$/.test(g)) return { mr, mrp, t: 'ap' };
+      if ((m = /^(生命值|法力值|力量|体力|魔力|精神|速度)\+(\d+)$/.exec(g))) return { mr, mrp, t: 'stat', stat: m[1], n: Number(m[2]) };
+      if ((m = /^(.+?)\s+(\d+)AP\s*(.*)$/.exec(g))) {
+        let rest = m[3].trim(); let brk = null;
+        for (let k = 0; k < 2; k++) {
+          const bm = /^(\d+)破防伤害\s*(.*)$/.exec(rest); if (bm) { brk = Number(bm[1]); rest = bm[2].trim(); continue; }
+          const lm = /^(\d+)法力值\s*(.*)$/.exec(rest); if (lm) { rest = lm[2].trim(); continue; }
+        }
+        const trunc = /[，、]$/.test(rest) || (rest.length < 10 && /(中|对象)$/.test(rest));
+        return { mr, mrp, t: 'ability', name: m[1].trim(), ap: Number(m[2]), brk, desc: rest || null, trunc: trunc || null };
+      }
+      return { mr, mrp, t: 'master', name: g };
+    });
+    rowsTotal += 9;
+  });
+  const names = Object.keys(byName);
+  if (names.length !== 26) fail('research/18 应有 26 具幻兵，实际 ' + names.length);
+  if (rowsTotal !== 26 * 9) fail('research/18 行数应为 234，实际 ' + rowsTotal);
+  /* 自检：MR1 = 10、MR2 = 35、MR4 = 195 对所有幻兵相同 */
+  const mr4 = {};
+  names.forEach(n => { const r = byName[n]; if (r[0].mrp !== 10 || r[1].mrp !== 35) fail('「' + n + '」的 MR1 / MR2 门槛不是 10 / 35'); if (r[3].t !== 'ap') fail('「' + n + '」MR4 应是 AP+8'); mr4[r[3].mrp] = (mr4[r[3].mrp] || 0) + 1; if (r[8].t !== 'master' && r[8].t !== 'ability') fail('「' + n + '」MR9 既不是大师能力也不是能力'); });
+  const trunc = []; names.forEach(n => byName[n].forEach(r => { if (r.trunc) trunc.push(n + ' MR' + r.mr + '「' + r.name + '」'); }));
+  console.log('  MR4 门槛分布：' + Object.keys(mr4).map(k => k + ' ×' + mr4[k]).join('、') + '；MR9 是能力的：' + names.filter(n => byName[n][8].t === 'ability').join('、') + '；原文截断待补：' + (trunc.join('、') || '无'));
+  return { date, byName, mr4, trunc };
+}
+
+function buildTips19(B) {
+  const md = read(R19);
+  const date = dated(md);
+  const lines = md.split(/\r?\n/);
+  const dline = lines.find(l => /普通难度数值；/.test(l)) || '';
+  const di = dline.indexOf('普通难度数值；');
+  const difficulty = di >= 0 ? dline.slice(di).trim() : '';
+  if (!difficulty) fail('research/19 文首找不到难度倍率说明');
+  const secs = parseSections(md);
+  const groups = [];
+  const unresolved = [];
+  const byBoss = {};
+  function targets(rawName, secCh) {
+    const clean = rawName.replace(/（[^）]*）/g, '').trim();
+    let parts = clean.split(/→|\//).map(x => x.trim()).filter(Boolean);
+    if (/五维利亚斯再战/.test(rawName)) parts = B.bosses.filter(b => b.chapter === 7 && /维利亚斯/.test(b.name)).map(b => b.name);
+    else if (/常暗之维利亚斯再战/.test(rawName)) parts = ['常暗之维利亚斯'];
+    else if (/拉斯韦尔/.test(rawName)) parts = ['拉斯韦尔（剧情战）'];
+    const out = [];
+    parts.forEach(p => {
+      let hits = B.bosses.filter(b => b.name === p || b.base === p);
+      if (hits.length > 1 && /再战/.test(rawName) && !/五维利亚斯/.test(rawName)) { const q = hits.filter(b => b.chapter === 7); if (q.length) hits = q; }
+      if (hits.length > 1 && /第 1 章/.test(rawName)) { const q = hits.filter(b => b.chapter === 1); if (q.length) hits = q; }
+      if (hits.length > 1 && secCh) { const q = hits.filter(b => b.chapter === secCh); if (q.length) hits = q; }
+      if (hits.length > 1) { const q = hits.filter(b => b.cat === 'story'); if (q.length) hits = q; }
+      if (!hits.length) { unresolved.push(p); return; }
+      if (out.indexOf(hits[0]) < 0) out.push(hits[0]);
+    });
+    return out;
+  }
+  const splitSent = s => s.split(/(?<=。)/).map(x => x.trim()).filter(Boolean);
+  secs.forEach(sec => {
+    const h = sec.heading.trim();
+    if (/整理日期/.test(h)) return;
+    const chm = /^第 (\d) 章/.exec(h);
+    const secCh = chm ? Number(chm[1]) : null;
+    const entries = [];
+    let cur = null;
+    const pushEntry = (rawName, meta, tips) => {
+      if (!rawName) return;
+      const ids = targets(rawName, secCh);
+      const e = { raw: rawName, meta: meta || null, tips, group: h, ids: ids.map(b => b.id) };
+      entries.push(e);
+      ids.forEach(b => { if (!byBoss[b.id]) byBoss[b.id] = { raw: rawName, meta: meta || null, group: h, tips }; });
+    };
+    sec.body.forEach(line => {
+      const t = line.trim();
+      if (!t || /^整理日期/.test(t)) return;
+      const isBullet = /^- /.test(t);
+      if (!isBullet && !/^\*\*/.test(t)) return;
+      const body = isBullet ? t.replace(/^- +/, '') : t;
+      if (!/^\*\*/.test(body)) { if (cur) cur.tips.push(stripBold(body)); return; }
+      /* 一行的形态：
+         「**A**（meta）」表头式；「**A**（meta）/ **B**（meta）」合并表头；「**A**（meta）：要点」行内式；
+         同一行里也可以有多个行内条目（幻兽试炼的拉姆 / 泰坦写在同一行）：按 **名字** 切段，每段后面的文字归它 */
+      const re = /\*\*(.+?)\*\*\s*(?:（([^）]*)）)?\s*[：:]?\s*/g; let m; const toks = [];
+      while ((m = re.exec(body))) toks.push({ name: m[1], meta: m[2] != null ? m[2] : null, start: m.index, end: re.lastIndex });
+      if (!toks.length) return;
+      toks.forEach((tk, i) => { tk.text = body.slice(tk.end, i + 1 < toks.length ? toks[i + 1].start : body.length).trim(); });
+      const isSep = x => /^[/／、→。；;，,\s]*$/.test(x);
+      if (toks.length > 1 && toks.slice(0, -1).every(tk => isSep(tk.text))) {
+        /* 合并表头：**A**（meta）/ **B**（meta） */
+        cur = { raw: toks.map(x => x.name).join(' / '), meta: toks.map(x => x.meta).filter(Boolean).join('；') || null, tips: [], isHeader: true };
+        entries.push(cur);
+        return;
+      }
+      toks.forEach(tk => {
+        const text = tk.text.replace(/^[/／、]+\s*/, '').trim();
+        if (text && !isSep(text)) { cur = null; pushEntry(tk.name, tk.meta, splitSent(stripBold(text))); }
+        else { cur = { raw: tk.name, meta: tk.meta, tips: [], isHeader: true }; entries.push(cur); }
+      });
+    });
+    entries.forEach(e => { if (e.isHeader) { delete e.isHeader; e.ids = targets(e.raw, secCh).map(b => b.id); e.ids.forEach(id => { if (!byBoss[id]) byBoss[id] = { raw: e.raw, meta: e.meta, group: h, tips: e.tips }; }); } });
+    if (entries.length) groups.push({ title: h, entries });
+  });
+  const bossCount = B.bosses.filter(b => !b.noData).length;
+  const withTips = Object.keys(byBoss).length;
+  if (unresolved.length) console.log('  （提示）research/19 里这些名字没有对上首领弱点表的条目：' + unresolved.join('、'));
+  const noTips = B.bosses.filter(b => /^ch\d/.test(b.id) || b.cat === 'esper-trial' || b.cat === 'arena' || b.cat === 'endgame').filter(b => !byBoss[b.id]).map(b => b.name + '(' + b.cat + ')');
+  return { date, difficulty, groups, byBoss, unresolved, withTips, noTips };
+}
+
+function buildCaves20(B) {
+  const md = read(R20);
+  const date = dated(md);
+  const tables = parseTables(md);
+  const t = tables.find(x => /洞窟之主/.test(x.header[1]) && x.header[3] === '等级');
+  if (!t) throw new Error('research/20 找不到洞窟之主表');
+  const list = t.rows.map(r => {
+    const [no, name, caveCell, lv, hp, gauge, weak, danger, mag, tips] = r;
+    const cm = /^(.+?)\s*·\s*(.+?)（第 (\d) 章）$/.exec(caveCell);
+    return { n: Number(no), name, cave: cm ? cm[1] : caveCell, region: cm ? cm[2] : null, ch: cm ? Number(cm[3]) : null, lv: Number(lv), hp: Number(hp.replace(/,/g, '')), gauge: Number(gauge.replace(/,/g, '')), weak: weak, danger: danger, magicite: mag, tips: stripBold(tips) };
+  });
+  if (list.length !== 15) fail('research/20 洞窟之主应为 15 个，实际 ' + list.length);
+  const body = md.split(/\r?\n/);
+  const general = body.filter(l => /^- /.test(l)).map(l => stripBold(l.replace(/^- +/, '')));
+  list.forEach(c => { if (!B.bosses.some(b => b.name === c.name || b.base === c.name)) fail('research/20 的洞窟之主「' + c.name + '」不在首领弱点表里'); });
+  const caveAvg = list.map(c => c.name);
+  const catCave = B.bosses.filter(b => b.cat === 'cave').map(b => b.name);
+  return { date, list, general, notInCatCave: caveAvg.filter(n => catCave.indexOf(n) < 0), extraInCatCave: catCave.filter(n => caveAvg.indexOf(n) < 0) };
+}
+
+/* 07 §二·补：忘却之宫 25 个宝箱（碎片数 → 房间 → 道具） */
+function buildChests07() {
+  const md = read(R07);
+  const tables = parseTables(md);
+  const t = tables.find(x => x.header.join(',') === '碎片,房间,道具,碎片,房间,道具');
+  if (!t) throw new Error('research/07 找不到「忘却之宫 25 个宝箱」表（§二·补）');
+  const out = [];
+  t.rows.forEach(r => {
+    [[0, 1, 2], [3, 4, 5]].forEach(([a, b, c]) => {
+      if (r[a] === '' || r[a] == null) return;
+      out.push({ count: Number(r[a]), room: r[b], item: stripBold(r[c]) });
+    });
+  });
+  out.sort((x, y) => x.count - y.count);
+  if (out.length !== 25) fail('research/07 §二·补 宝箱应为 25 个，实际 ' + out.length);
+  out.forEach((x, i) => { if (x.count !== [3, 6, 9, 12, 16, 20, 24, 28, 32, 36, 40, 44, 48, 52, 56, 60, 64, 68, 72, 76, 80, 84, 89, 94, 99][i]) fail('宝箱第 ' + (i + 1) + ' 个的碎片数应为 ' + [3, 6, 9, 12, 16, 20, 24, 28, 32, 36, 40, 44, 48, 52, 56, 60, 64, 68, 72, 76, 80, 84, 89, 94, 99][i] + '，实际 ' + x.count); });
+  return { date: dated(md), chests: out };
+}
+
+/* 00 §二 繁中（官方已确认的几项） */
+function buildTw00() {
+  const md = read(R00);
+  const sec = parseSections(md).find(s => /术语/.test(s.heading)) || { body: [] };
+  const sub = parseSubsections(sec.body).find(s => /^繁中/.test(s.heading));
+  if (!sub) throw new Error('research/00 里找不到「繁中（官方…）」小节');
+  const line = sub.body.map(stripBold).find(l => /=/.test(l) && /；/.test(l));
+  if (!line) throw new Error('research/00 繁中小节找不到对照行');
+  const pairs = [];
+  splitTop(line, '；').forEach(cl => {
+    const m = /^(.+?)\s*=\s*(.+)$/.exec(cl);
+    if (!m) return;
+    const zhs = m[1].replace(/（.*?）/g, '').split('/').map(x => x.trim()).filter(Boolean);
+    const tws = m[2].split('/').map(x => x.trim()).filter(Boolean);
+    zhs.forEach((z, i) => pairs.push({ zh: z, tw: tws[Math.min(i, tws.length - 1)] }));
+  });
+  const note = sub.body.map(l => stripBold(l.trim())).find(l => /其余繁中译名未核对/.test(l)) || null;
+  if (!pairs.length) fail('research/00 繁中对照一条都没解析出来');
+  return { date: dated(md), pairs, note };
+}
+
 /* ---------- 输出 ---------- */
 function banner(...lines) {
   return ['/* ---------------------------------------------------------------------',
@@ -1158,7 +1387,7 @@ const main = () => {
   const stepsMeta = (loadSiteScript(path.join(ROOT, 'assets', 'data', 'steps-meta.js')) || {}).stepsMeta;
   const visionsMeta = (loadSiteScript(path.join(ROOT, 'assets', 'data', 'visions.js')) || {}).visionsMeta;
   const ds = {};
-  [R06, R07, R08, R09, R10, R11, R12, R13, R14, R15].forEach(f => { ds[path.basename(f)] = dated(fs.existsSync(f) ? read(f) : ''); });
+  [R06, R07, R08, R09, R10, R11, R12, R13, R14, R15, R17, R18, R19, R20].forEach(f => { ds[path.basename(f)] = dated(fs.existsSync(f) ? read(f) : ''); });
   console.log('读取 research/' + Object.keys(ds).map(k => k.slice(0, 2) + '（' + ds[k] + '）').join('、') + '、assets/data/meta.js');
   if (!fs.existsSync(OUT)) fs.mkdirSync(OUT, { recursive: true });
 
@@ -1203,6 +1432,22 @@ const main = () => {
   console.log('竞技场 / 偷窃 / 刷资源 / 能力值（14）：');
   const A14 = buildArena14();
   console.log('  位阶 ' + A14.ranks.length + '，战斗 ' + A14.battles.length + ' 场，道具交换处 ' + A14.shopItems.length + ' 件，只能偷到的装备 ' + A14.gearCount.rows + ' 行 / ' + A14.gearCount.items + ' 件（饰品 ' + A14.gearCount.itemsByKind['饰品'] + ' / 武器 ' + A14.gearCount.itemsByKind['武器'] + ' / 防具 ' + A14.gearCount.itemsByKind['防具'] + '），BOSS 偷窃 ' + A14.stealBoss.length + ' 条，MR ' + A14.mrTable.length + ' 阶，各章地点 ' + A14.spots.length + ' 行，能力值 Lv1→Lv99 ' + A14.growth.length + ' 人');
+  console.log('对话选项（17）：');
+  const C17 = buildChoices17();
+  console.log('  对话选项 ' + C17.choices.length + ' 处（剧透 ' + C17.choices.filter(c => c.spoiler).length + ' 处），支线奖励 ' + C17.quests.length + ' 条，建议 ' + C17.advice.length + ' 条');
+  console.log('幻兵精通等级（18）：');
+  const MR18 = buildMr18();
+  console.log('  幻兵 ' + Object.keys(MR18.byName).length + ' 具 × 9 级；MR1/2 门槛统一 10/35；MR4 均为 AP+8（' + Object.keys(MR18.mr4).map(k => k + ' ×' + MR18.mr4[k]).join('、') + '）');
+  console.log('首领打法要点（19）：');
+  const T19 = buildTips19(B);
+  console.log('  分组 ' + T19.groups.length + '，条目 ' + T19.groups.reduce((n, g) => n + g.entries.length, 0) + '，对上首领 ' + T19.withTips + ' 个，对不上 ' + T19.unresolved.length);
+  console.log('洞窟之主（20）：');
+  const CV20 = buildCaves20(B);
+  console.log('  洞窟之主 ' + CV20.list.length + ' 个；不在 06 洞窟之主分组的：' + (CV20.notInCatCave.join('、') || '无') + '；06 有而 20 没有的：' + (CV20.extraInCatCave.join('、') || "无"));
+  console.log('忘却之宫宝箱（07 §二·补）与繁中（00）：');
+  const CH07 = buildChests07();
+  const TW00 = buildTw00();
+  console.log('  宝箱 ' + CH07.chests.length + ' 个（' + CH07.chests[0].count + ' → ' + CH07.chests[24].count + '）；繁中已确认 ' + TW00.pairs.length + ' 项');
   console.log('通关后与状态异常（15）：');
   const E15 = buildEndgame15(B.bosses.filter(b => !b.noData).map(b => b.name).concat(B.bosses.map(b => b.base)));
   console.log('  终盘 BOSS ' + E15.bosses.length + ' 场，古老武具 ' + E15.oldGear.length + ' 处，商船 ' + E15.ships.length + ' 件，状态异常 ' + E15.status.length + ' 种 / 施加者 ' + E15.casters.length + ' 条');
@@ -1340,6 +1585,36 @@ const main = () => {
     '另含白金路线、可错过要素、三次无法回头、6 个需特殊回去方法、掉落补救、通关后内容'
   ]);
 
+  emit('choices17.js', 'choices17', { date: C17.date, stats: C17.stats, choices: C17.choices, quests: C17.quests, advice: C17.advice }, [
+    '自动生成，请勿手改 —— node tools/build-data.js',
+    '来源：research/17-对话选项与属性加成.md（整理日期 ' + C17.date + '）',
+    'choices[] = {n, ch, hero, place, spoiler, options[{idx, text, stat, amount}]} 8 处（spoiler 3 处只有编号与加成）；quests[] = {hero, quest, ch, bonus[{stat, amount}]} 8 条；advice[] 选择建议'
+  ]);
+  emit('mr18.js', 'mr18', { date: MR18.date, byName: MR18.byName }, [
+    '自动生成，请勿手改 —— node tools/build-data.js',
+    '来源：research/18-幻兵精通等级表.md（整理日期 ' + MR18.date + '）',
+    'byName[幻兵名] = [{mr, mrp, t: ability / stat / ap / master, name, ap, brk, desc, stat, n}] 9 级'
+  ]);
+  emit('tips19.js', 'tips19', { date: T19.date, difficulty: T19.difficulty, groups: T19.groups, byBoss: T19.byBoss, unresolved: T19.unresolved, noTips: T19.noTips }, [
+    '自动生成，请勿手改 —— node tools/build-data.js',
+    '来源：research/19-首领打法要点.md（整理日期 ' + T19.date + '）',
+    'difficulty 文首难度倍率说明；groups[] = {title, entries[{raw, meta, tips[], ids[]}]}（按文中写法分组）；byBoss[首领 id] = {raw, meta, group, tips[]}'
+  ]);
+  emit('caves20.js', 'caves20', { date: CV20.date, list: CV20.list, general: CV20.general, notInCatCave: CV20.notInCatCave, extraInCatCave: CV20.extraInCatCave }, [
+    '自动生成，请勿手改 —— node tools/build-data.js',
+    '来源：research/20-洞窟之主.md（整理日期 ' + CV20.date + '）',
+    'list[] = {n, name, cave, region, ch, lv, hp, gauge, weak, danger, magicite, tips} 15 个；general 通用对策与顺序建议'
+  ]);
+  emit('chests07.js', 'chests07', { date: CH07.date, chests: CH07.chests }, [
+    '自动生成，请勿手改 —— node tools/build-data.js',
+    '来源：research/07-幻兽与收集.md §二·补（忘却之宫 25 个宝箱；整理日期 ' + CH07.date + '）',
+    'chests[] = {count 需要的碎片数, room 房间, item 道具} 25 个，按碎片数升序'
+  ]);
+  emit('tw00.js', 'tw00', { date: TW00.date, pairs: TW00.pairs, note: TW00.note }, [
+    '自动生成，请勿手改 —— node tools/build-data.js',
+    '来源：research/00-来源与术语.md 繁中（官方，SE 亚洲繁中页已确认）小节',
+    'pairs[] = {zh, tw}：官方已确认的繁中术语；其余未核对，站内标「—」'
+  ]);
   if (process.exitCode) console.error('\n✗ 自检未通过（见上）。文件已生成，但请先核对 research/ 与本脚本。');
   else console.log('\n✓ 自检通过：首领 ' + B.bosses.length + ' 条，幻兽 ' + espers.length + ' 只，石板 ' + slate.placeCount + ' 处地点 / ' + slate.total + ' 个，魔石 ' + magicite.length + ' 组，瓮 ' + urns.length + ' 个，目标 ' + ST.total + ' 步，幻兵 ' + V9.visions.length + ' 具，极限技 ' + L10.limits.length * 2 + ' 个，饰品 ' + G10.accCount + ' 件，支线 ' + Q11.quests.length + ' 个，奖杯 ' + T12.trophies.length + ' 个，谜题 ' + P13.puzzles.length + ' 个，竞技场 ' + A14.battles.length + ' 场，只能偷到的装备 ' + A14.gearCount.rows + ' 行 / ' + A14.gearCount.items + ' 件，终盘 BOSS ' + E15.bosses.length + ' 场，状态异常 ' + E15.status.length + ' 种');
 };
