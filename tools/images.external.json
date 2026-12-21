@@ -1,0 +1,1700 @@
+{
+ "_note": "由 tools/fetch-images.js 生成（外部配图 → 图位映射）。from 相对 images/external/；url 为原图 URL；alt 为来源页 alt 原文。规则见 tools/image-match.json。不要手改本文件。",
+ "generated": "2026-12-21",
+ "entries": {
+  "boss-antlion": {
+   "from": "game8/boss-antlion.webp",
+   "site": "game8",
+   "alt": "アリジゴク画像",
+   "inset": 0.022,
+   "url": "https://img.game8.jp/13092330/43a6af86e67a796037bd3cee7e69d2df.webp/show",
+   "title": "蚁狮（アリジゴク）· 首领页",
+   "page": "https://game8.jp/ffrs/821514"
+  },
+  "boss-belmodar": {
+   "from": "game8/boss-belmodar.webp",
+   "site": "game8",
+   "alt": "ベルモーダー画像",
+   "inset": 0.022,
+   "url": "https://img.game8.jp/13092339/d686e8216e4dfc89996a8eaf0de5734e.webp/show",
+   "title": "贝尔摩达（ベルモーダー）· 首领页",
+   "page": "https://game8.jp/ffrs/821514"
+  },
+  "boss-ch2-1": {
+   "from": "game8/boss-ch2-1.webp",
+   "site": "game8",
+   "alt": "リクイドサンダー画像",
+   "inset": 0.022,
+   "url": "https://img.game8.jp/13116442/c3ad41a3a11a07c94fb1df366bdf6536.webp/show",
+   "title": "液态雷电（リクイドサンダー）· 首领页",
+   "page": "https://game8.jp/ffrs/821514"
+  },
+  "boss-ch2-2": {
+   "from": "game8/boss-ch2-2.webp",
+   "site": "game8",
+   "alt": "マザーボム画像",
+   "inset": 0.022,
+   "url": "https://img.game8.jp/13116752/4c1782efbc4681f7fbb92cf62cc917b6.webp/show",
+   "title": "炸弹之母（マザーボム）· 首领页",
+   "page": "https://game8.jp/ffrs/821514"
+  },
+  "boss-ch2-3": {
+   "from": "game8/boss-ch2-3.webp",
+   "site": "game8",
+   "alt": "アドラステア画像",
+   "inset": 0.022,
+   "url": "https://img.game8.jp/13117302/9a241a0e45c86a047a03dadb4b8ba486.webp/show",
+   "title": "阿德剌斯特亚（アドラステア）· 首领页",
+   "page": "https://game8.jp/ffrs/821514"
+  },
+  "boss-ch3-2": {
+   "from": "game8/boss-ch3-2.webp",
+   "site": "game8",
+   "alt": "水竜画像",
+   "inset": 0.022,
+   "url": "https://img.game8.jp/13121621/bb0de9439e47746e21276b2f1447d43d.webp/show",
+   "title": "水龙（水竜）· 首领页",
+   "page": "https://game8.jp/ffrs/821514"
+  },
+  "boss-ch5-2": {
+   "from": "game8/boss-ch5-2.webp",
+   "site": "game8",
+   "alt": "スラッグクロウラ画像",
+   "inset": 0.022,
+   "url": "https://img.game8.jp/13130628/f4a04e0ed04cddb953ba386619355d0e.webp/show",
+   "title": "矿地爬虫（スラッグクロウラ）· 首领页",
+   "page": "https://game8.jp/ffrs/821514"
+  },
+  "boss-ch5-3": {
+   "from": "game8/boss-ch5-3.webp",
+   "site": "game8",
+   "alt": "鉄巨人戦",
+   "inset": 0,
+   "url": "https://img.game8.jp/13122017/f5e58c96d770b82779c4803745f0c6cd.webp/show",
+   "title": "铁巨人（鉄巨人戦）· 第 5 章攻略页",
+   "page": "https://game8.jp/ffrs/834242"
+  },
+  "boss-ch5-4": {
+   "from": "game8/boss-ch5-4.webp",
+   "site": "game8",
+   "alt": "リクイドフレイム",
+   "inset": 0,
+   "url": "https://img.game8.jp/13130789/4db21c3c6b43f903a707f543b14cd6e1.webp/show",
+   "title": "液态火焰（リクイドフレイム）· 第 5 章攻略页",
+   "page": "https://game8.jp/ffrs/834242"
+  },
+  "boss-ch5-6": {
+   "from": "game8/boss-ch5-6.webp",
+   "site": "game8",
+   "alt": "ビブロス画像",
+   "inset": 0.022,
+   "url": "https://img.game8.jp/13131425/4cf64d21a39cb3e728f4d60a4db82fb6.webp/show",
+   "title": "比布罗斯（ビブロス）· 首领页",
+   "page": "https://game8.jp/ffrs/821514"
+  },
+  "boss-ch6-1": {
+   "from": "game8/boss-ch6-1.webp",
+   "site": "game8",
+   "alt": "アークガーゴイル画像",
+   "inset": 0.022,
+   "url": "https://img.game8.jp/13137648/264fe298ecf2654b1377d798c367088e.webp/show",
+   "title": "方舟石像鬼（アークガーゴイル）· 首领页",
+   "page": "https://game8.jp/ffrs/821514"
+  },
+  "boss-ch6-2": {
+   "from": "game8/boss-ch6-2.webp",
+   "site": "game8",
+   "alt": "ヤクハナティ画像",
+   "inset": 0.022,
+   "url": "https://img.game8.jp/13136588/eed24e6a68c013bd4d8643f82b89f0f2.webp/show",
+   "title": "锐牙魔石兽（ヤクハナティ）· 首领页",
+   "page": "https://game8.jp/ffrs/821514"
+  },
+  "boss-ch6-3": {
+   "from": "game8/boss-ch6-3.webp",
+   "site": "game8",
+   "alt": "アルケオエイビス画像",
+   "inset": 0.022,
+   "url": "https://img.game8.jp/13136591/eb547cec5dcae2e32e6ecd3b80d37a5e.webp/show",
+   "title": "上古壳龙（アルケオエイビス）· 首领页",
+   "page": "https://game8.jp/ffrs/821514"
+  },
+  "boss-ch6-4": {
+   "from": "game8/boss-ch6-4.webp",
+   "site": "game8",
+   "alt": "トライアライド画像",
+   "inset": 0.022,
+   "url": "https://img.game8.jp/13136589/78c3993c38a2fa2100476943dd1a37b2.webp/show",
+   "title": "试炼骑士（トライアライド）· 首领页",
+   "page": "https://game8.jp/ffrs/821514"
+  },
+  "boss-ch6-5": {
+   "from": "game8/boss-ch6-5.webp",
+   "site": "game8",
+   "alt": "ファザーボム画像",
+   "inset": 0.022,
+   "url": "https://img.game8.jp/13136590/16b879e2a151b9b9f72398800661263f.webp/show",
+   "title": "炸弹之父（ファザーボム）· 首领页",
+   "page": "https://game8.jp/ffrs/821514"
+  },
+  "boss-ch6-7": {
+   "from": "game8/boss-ch6-7.webp",
+   "site": "game8",
+   "alt": "エルダリート画像",
+   "inset": 0.022,
+   "url": "https://img.game8.jp/13134410/5c62cc351cc82c130305d1252e0052d6.webp/show",
+   "title": "艾达利特（エルダリート）· 首领页",
+   "page": "https://game8.jp/ffrs/821514"
+  },
+  "boss-ch6-8": {
+   "from": "game8/boss-ch6-8.webp",
+   "site": "game8",
+   "alt": "ドラゴン画像",
+   "inset": 0.022,
+   "url": "https://img.game8.jp/13137647/1dc861b80540216e103600044a875fc3.webp/show",
+   "title": "巨龙（ドラゴン）· 首领页",
+   "page": "https://game8.jp/ffrs/821514"
+  },
+  "boss-ch8-3": {
+   "from": "game8/boss-ch8-3.webp",
+   "site": "game8",
+   "alt": "ベヒーモス画像",
+   "inset": 0.022,
+   "url": "https://img.game8.jp/13136772/6e1776f0ab6006f07028daf1cff5e288.webp/show",
+   "title": "贝希摩斯（ベヒーモス）· 首领页",
+   "page": "https://game8.jp/ffrs/821514"
+  },
+  "boss-ch8-6": {
+   "from": "game8/boss-ch8-6.webp",
+   "site": "game8",
+   "alt": "混沌の闇 第1形態画像",
+   "inset": 0.022,
+   "url": "https://img.game8.jp/13130225/5e718a2943bd309eb2f247d0bb9857e3.webp/show",
+   "title": "混沌之暗（混沌の闇 第1形態）· 首领页",
+   "page": "https://game8.jp/ffrs/821514"
+  },
+  "boss-dark-fina": {
+   "from": "game8/boss-dark-fina.webp",
+   "site": "game8",
+   "alt": "魔人フィーナ画像",
+   "inset": 0.022,
+   "url": "https://img.game8.jp/13131427/bdef2bb3283727d0222a7418ef715e31.webp/show",
+   "title": "魔人菲娜（魔人フィーナ）· 首领页",
+   "page": "https://game8.jp/ffrs/821514"
+  },
+  "boss-hell-knight": {
+   "from": "game8/boss-hell-knight.webp",
+   "site": "game8",
+   "alt": "ヘルズハーレー画像",
+   "inset": 0.022,
+   "url": "https://img.game8.jp/13092319/b3b1cc56ba4452bee34e62f77c1f9db8.webp/show",
+   "title": "地狱骑士（ヘルズハーレー）· 首领页",
+   "page": "https://game8.jp/ffrs/821514"
+  },
+  "boss-hungerer": {
+   "from": "game8/boss-hungerer.webp",
+   "site": "game8",
+   "alt": "ハンガー画像",
+   "inset": 0.022,
+   "url": "https://img.game8.jp/13092355/58622c10d26a19d8b0f30f2cba48fa85.webp/show",
+   "title": "饿鬼（ハンガー）· 首领页",
+   "page": "https://game8.jp/ffrs/821514"
+  },
+  "boss-hungerer-v2": {
+   "from": "game8/boss-hungerer-v2.webp",
+   "site": "game8",
+   "alt": "ハンガーVer2画像",
+   "inset": 0,
+   "url": "https://img.game8.jp/13081378/ad8888821a9ce4e3ac2e50a2bb2bfe65.webp/show",
+   "title": "饿鬼 Ver2（再战）（ハンガーVer2）· 第 1 章攻略页",
+   "page": "https://game8.jp/ffrs/821548"
+  },
+  "boss-iron-giant-prologue": {
+   "from": "game8/boss-iron-giant-prologue.webp",
+   "site": "game8",
+   "alt": "鉄巨人",
+   "inset": 0,
+   "url": "https://img.game8.jp/13049200/edff282edb45c9181de37b0cb4b2bf6a.webp/show",
+   "title": "铁巨人（序章）（鉄巨人）· 第 1 章攻略页",
+   "page": "https://game8.jp/ffrs/821548"
+  },
+  "boss-lasswell-story": {
+   "from": "game8/boss-lasswell-story.webp",
+   "site": "game8",
+   "alt": "ラスウェル",
+   "inset": 0,
+   "url": "https://img.game8.jp/13137820/ebff38c7c77c3889d4fed7c1af29eb37.webp/show",
+   "title": "拉斯韦尔（剧情战）（ラスウェル）· 第 6 章攻略页",
+   "page": "https://game8.jp/ffrs/834422"
+  },
+  "boss-lazharov": {
+   "from": "game8/boss-lazharov.webp",
+   "site": "game8",
+   "alt": "ラザロフ画像",
+   "inset": 0.022,
+   "url": "https://img.game8.jp/13128566/1f412d5f7f65daea47019e7076919bdd.webp/show",
+   "title": "拉扎罗夫（ラザロフ）· 首领页",
+   "page": "https://game8.jp/ffrs/821514"
+  },
+  "boss-leviathan": {
+   "from": "game8/boss-leviathan.webp",
+   "site": "game8",
+   "alt": "リヴァイアサン画像",
+   "inset": 0.022,
+   "url": "https://img.game8.jp/13123361/9705b56279dc20e5c5e21ec7002f485c.webp/show",
+   "title": "利维亚桑（リヴァイアサン）· 首领页",
+   "page": "https://game8.jp/ffrs/821514"
+  },
+  "boss-odin-phantom": {
+   "from": "game8/boss-odin-phantom.webp",
+   "site": "game8",
+   "alt": "オーディンの幻影画像",
+   "inset": 0.022,
+   "url": "https://img.game8.jp/13133835/4bff17c41dd4f8c62115cc3ca550934b.webp/show",
+   "title": "奥丁的幻影（オーディンの幻影）· 首领页",
+   "page": "https://game8.jp/ffrs/821514"
+  },
+  "boss-raider": {
+   "from": "game8/boss-raider.webp",
+   "site": "game8",
+   "alt": "マローダー画像",
+   "inset": 0.022,
+   "url": "https://img.game8.jp/13092349/bb872cb25276be96e0fc1f97fc66a733.webp/show",
+   "title": "劫掠者（マローダー）· 首领页",
+   "page": "https://game8.jp/ffrs/821514"
+  },
+  "boss-ramuh": {
+   "from": "game8/boss-ramuh.webp",
+   "site": "game8",
+   "alt": "ラムウ画像",
+   "inset": 0.022,
+   "url": "https://img.game8.jp/13117707/6adbd178a261625466c8ceb214f934c9.webp/show",
+   "title": "拉姆（幻兽试炼）（ラムウ）· 首领页",
+   "page": "https://game8.jp/ffrs/821514"
+  },
+  "boss-siren": {
+   "from": "game8/boss-siren.webp",
+   "site": "game8",
+   "alt": "セイレーン画像",
+   "inset": 0.022,
+   "url": "https://img.game8.jp/13092445/6e6f9e46a8ff658a6f8943f3384ad5f4.webp/show",
+   "title": "塞壬（セイレーン）· 首领页",
+   "page": "https://game8.jp/ffrs/821514"
+  },
+  "boss-sol": {
+   "from": "game8/boss-sol.webp",
+   "site": "game8",
+   "alt": "ソル画像",
+   "inset": 0.022,
+   "url": "https://img.game8.jp/13140577/ab07622fa4b3e403e8a8e59e0357895b.webp/show",
+   "title": "苏尔（ソル）· 首领页",
+   "page": "https://game8.jp/ffrs/821514"
+  },
+  "boss-veritas-ch6": {
+   "from": "game8/boss-veritas-ch6.webp",
+   "site": "game8",
+   "alt": "光輝ヴェリアス画像",
+   "inset": 0.022,
+   "url": "https://img.game8.jp/13133833/f36bbea9e1b37aa748c2ac1ccb233a17.webp/show",
+   "title": "光辉之维利亚斯（光輝ヴェリアス）· 首领页",
+   "page": "https://game8.jp/ffrs/821514"
+  },
+  "boss-veritas-dark": {
+   "from": "game8/boss-veritas-dark.webp",
+   "site": "game8",
+   "alt": "常闇のヴェリアス",
+   "inset": 0,
+   "url": "https://img.game8.jp/13066971/9a5c2a3b6bfc90a311e4bf2a7bcad14b.webp/show",
+   "title": "常暗之维利亚斯（常闇のヴェリアス）· 第 1 章攻略页",
+   "page": "https://game8.jp/ffrs/821548"
+  },
+  "boss-veritas-dark-2": {
+   "from": "game8/boss-veritas-dark-2.webp",
+   "site": "game8",
+   "alt": "常闇のヴェリアス画像",
+   "inset": 0.022,
+   "url": "https://img.game8.jp/13131247/8343b527be4f4393d222802581b67d02.webp/show",
+   "title": "常暗之维利亚斯（常闇のヴェリアス）· 首领页",
+   "page": "https://game8.jp/ffrs/821514"
+  },
+  "boss-veritas-earth": {
+   "from": "game8/boss-veritas-earth.webp",
+   "site": "game8",
+   "alt": "王土のヴェリアス（1戦目）画像",
+   "inset": 0.022,
+   "url": "https://img.game8.jp/13132129/ab1d0507a8cf27da7b23f8596b883827.webp/show",
+   "title": "王土之维利亚斯（王土のヴェリアス（1戦目））· 首领页",
+   "page": "https://game8.jp/ffrs/821514"
+  },
+  "boss-veritas-earth-2": {
+   "from": "game8/boss-veritas-earth-2.webp",
+   "site": "game8",
+   "alt": "王土のヴェリアス（2戦目）画像",
+   "inset": 0.022,
+   "url": "https://img.game8.jp/13130835/9ccecbd01445d924b9e36935e1af1600.webp/show",
+   "title": "王土之维利亚斯（王土のヴェリアス（2戦目））· 首领页",
+   "page": "https://game8.jp/ffrs/821514"
+  },
+  "boss-veritas-flame": {
+   "from": "game8/boss-veritas-flame.webp",
+   "site": "game8",
+   "alt": "劫火のヴェリアス（1戦目）画像",
+   "inset": 0.022,
+   "url": "https://img.game8.jp/13125581/1887dd00d63fed5332292e7536894b3c.webp/show",
+   "title": "劫火之维利亚斯（劫火のヴェリアス（1戦目））· 首领页",
+   "page": "https://game8.jp/ffrs/821514"
+  },
+  "boss-veritas-flame-2": {
+   "from": "game8/boss-veritas-flame-2.webp",
+   "site": "game8",
+   "alt": "劫火のヴェリアス（2戦目）画像",
+   "inset": 0.022,
+   "url": "https://img.game8.jp/13129924/9a66738545143b68cf4dd09253af86e2.webp/show",
+   "title": "劫火之维利亚斯（劫火のヴェリアス（2戦目））· 首领页",
+   "page": "https://game8.jp/ffrs/821514"
+  },
+  "boss-veritas-frost": {
+   "from": "game8/boss-veritas-frost.webp",
+   "site": "game8",
+   "alt": "氷刃のヴェリアス画像",
+   "inset": 0.022,
+   "url": "https://img.game8.jp/13138590/13ab2bb480922e1fd4482b7a19f6d618.webp/show",
+   "title": "冰刃之维利亚斯（氷刃のヴェリアス）· 首领页",
+   "page": "https://game8.jp/ffrs/821514"
+  },
+  "boss-veritas-water": {
+   "from": "game8/boss-veritas-water.webp",
+   "site": "game8",
+   "alt": "水華のヴェリアス（1戦目）画像",
+   "inset": 0.022,
+   "url": "https://img.game8.jp/13123364/c305ff69d2c2a877c474797ec62fc6f5.webp/show",
+   "title": "水华之维利亚斯（水華のヴェリアス（1戦目））· 首领页",
+   "page": "https://game8.jp/ffrs/821514"
+  },
+  "boss-veritas-water-2": {
+   "from": "game8/boss-veritas-water-2.webp",
+   "site": "game8",
+   "alt": "水華のヴェリアス（2戦目）画像",
+   "inset": 0.022,
+   "url": "https://img.game8.jp/13130417/4acd45285bad4c727df9c3a78acecd20.webp/show",
+   "title": "水华之维利亚斯（水華のヴェリアス（2戦目））· 首领页",
+   "page": "https://game8.jp/ffrs/821514"
+  },
+  "boss-veritas-wind": {
+   "from": "game8/boss-veritas-wind.webp",
+   "site": "game8",
+   "alt": "天風のヴェリアス（1戦目）画像",
+   "inset": 0.022,
+   "url": "https://img.game8.jp/13118739/26309a9f4ded34430526ddc74fef0f5b.webp/show",
+   "title": "天风之维利亚斯（天風のヴェリアス（1戦目））· 首领页",
+   "page": "https://game8.jp/ffrs/821514"
+  },
+  "boss-veritas-wind-2": {
+   "from": "game8/boss-veritas-wind-2.webp",
+   "site": "game8",
+   "alt": "天風のヴェリアス（2戦目）画像",
+   "inset": 0.022,
+   "url": "https://img.game8.jp/13128803/79f6fbd238dfa5753d91d3d5e5317b0c.webp/show",
+   "title": "天风之维利亚斯（天風のヴェリアス（2戦目））· 首领页",
+   "page": "https://game8.jp/ffrs/821514"
+  },
+  "boss-wave-ropros": {
+   "from": "game8/boss-wave-ropros.webp",
+   "site": "game8",
+   "alt": "ウェイブロプロス画像",
+   "inset": 0.022,
+   "url": "https://img.game8.jp/13120722/a8c488d2bed286db6b3dea6d8982f442.webp/show",
+   "title": "海浪罗普罗斯（ウェイブロプロス）· 首领页",
+   "page": "https://game8.jp/ffrs/821514"
+  },
+  "boss-zoldaad-emperor": {
+   "from": "game8/boss-zoldaad-emperor.webp",
+   "site": "game8",
+   "alt": "ゾルダード皇帝画像",
+   "inset": 0.022,
+   "url": "https://img.game8.jp/13126634/e4ab4f129fd5e12bb30abde90964da33.webp/show",
+   "title": "佐尔达多皇帝（ゾルダード皇帝）· 首领页",
+   "page": "https://game8.jp/ffrs/821514"
+  },
+  "chapter-1": {
+   "from": "fextralife/chapter-1.jpg",
+   "site": "fextralife",
+   "alt": "第 1 章 · 章节场景（Fextralife Walkthrough）",
+   "url": "https://static0.fextralifeimages.com/file/finalfantasyresonance/e/ea/Finalfantasyresonance-scene-chapter-1.jpg",
+   "title": "第 1 章章节缩略图 / 章节页头图"
+  },
+  "chapter-1-route": {
+   "from": "fextralife/chapter-1.jpg",
+   "site": "fextralife",
+   "alt": "第 1 章 · 章节场景（Fextralife Walkthrough）",
+   "url": "https://static0.fextralifeimages.com/file/finalfantasyresonance/e/ea/Finalfantasyresonance-scene-chapter-1.jpg",
+   "title": "第 1 章流程页图（1200×675）"
+  },
+  "chapter-2": {
+   "from": "fextralife/chapter-2.jpg",
+   "site": "fextralife",
+   "alt": "第 2 章 · 章节场景（Fextralife Walkthrough）",
+   "url": "https://static0.fextralifeimages.com/file/finalfantasyresonance/2/2a/Finalfantasyresonance-scene-chapter-2.jpg",
+   "title": "第 2 章章节缩略图 / 章节页头图"
+  },
+  "chapter-2-route": {
+   "from": "fextralife/chapter-2.jpg",
+   "site": "fextralife",
+   "alt": "第 2 章 · 章节场景（Fextralife Walkthrough）",
+   "url": "https://static0.fextralifeimages.com/file/finalfantasyresonance/2/2a/Finalfantasyresonance-scene-chapter-2.jpg",
+   "title": "第 2 章流程页图（1200×675）"
+  },
+  "chapter-3": {
+   "from": "fextralife/chapter-3.jpg",
+   "site": "fextralife",
+   "alt": "第 3 章 · 章节场景（Fextralife Walkthrough）",
+   "url": "https://static0.fextralifeimages.com/file/finalfantasyresonance/d/d8/Finalfantasyresonance-scene-chapter-3.jpg",
+   "title": "第 3 章章节缩略图 / 章节页头图"
+  },
+  "chapter-3-route": {
+   "from": "fextralife/chapter-3.jpg",
+   "site": "fextralife",
+   "alt": "第 3 章 · 章节场景（Fextralife Walkthrough）",
+   "url": "https://static0.fextralifeimages.com/file/finalfantasyresonance/d/d8/Finalfantasyresonance-scene-chapter-3.jpg",
+   "title": "第 3 章流程页图（1200×675）"
+  },
+  "chapter-4": {
+   "from": "fextralife/chapter-4.jpg",
+   "site": "fextralife",
+   "alt": "第 4 章 · 章节场景（Fextralife Walkthrough）",
+   "url": "https://static0.fextralifeimages.com/file/finalfantasyresonance/1/13/Finalfantasyresonance-scene-chapter-4.jpg",
+   "title": "第 4 章章节缩略图 / 章节页头图"
+  },
+  "chapter-4-route": {
+   "from": "fextralife/chapter-4.jpg",
+   "site": "fextralife",
+   "alt": "第 4 章 · 章节场景（Fextralife Walkthrough）",
+   "url": "https://static0.fextralifeimages.com/file/finalfantasyresonance/1/13/Finalfantasyresonance-scene-chapter-4.jpg",
+   "title": "第 4 章流程页图（1200×675）"
+  },
+  "chapter-5": {
+   "from": "fextralife/chapter-5.jpg",
+   "site": "fextralife",
+   "alt": "第 5 章 · 章节场景（Fextralife Walkthrough）",
+   "url": "https://static0.fextralifeimages.com/file/finalfantasyresonance/4/4d/Finalfantasyresonance-scene-chapter-5.jpg",
+   "title": "第 5 章章节缩略图 / 章节页头图"
+  },
+  "chapter-5-route": {
+   "from": "fextralife/chapter-5.jpg",
+   "site": "fextralife",
+   "alt": "第 5 章 · 章节场景（Fextralife Walkthrough）",
+   "url": "https://static0.fextralifeimages.com/file/finalfantasyresonance/4/4d/Finalfantasyresonance-scene-chapter-5.jpg",
+   "title": "第 5 章流程页图（1200×675）"
+  },
+  "chapter-6": {
+   "from": "fextralife/chapter-6.jpg",
+   "site": "fextralife",
+   "alt": "第 6 章 · 章节场景（Fextralife Walkthrough）",
+   "url": "https://static0.fextralifeimages.com/file/finalfantasyresonance/c/c7/Finalfantasyresonance-scene-chapter-6.jpg",
+   "title": "第 6 章章节缩略图 / 章节页头图"
+  },
+  "chapter-6-route": {
+   "from": "fextralife/chapter-6.jpg",
+   "site": "fextralife",
+   "alt": "第 6 章 · 章节场景（Fextralife Walkthrough）",
+   "url": "https://static0.fextralifeimages.com/file/finalfantasyresonance/c/c7/Finalfantasyresonance-scene-chapter-6.jpg",
+   "title": "第 6 章流程页图（1200×675）"
+  },
+  "chapter-7": {
+   "from": "fextralife/chapter-7.jpg",
+   "site": "fextralife",
+   "alt": "第 7 章 · 章节场景（Fextralife Walkthrough）",
+   "url": "https://static0.fextralifeimages.com/file/finalfantasyresonance/b/bb/Finalfantasyresonance-scene-chapter-7.jpg",
+   "title": "第 7 章章节缩略图 / 章节页头图"
+  },
+  "chapter-7-route": {
+   "from": "fextralife/chapter-7.jpg",
+   "site": "fextralife",
+   "alt": "第 7 章 · 章节场景（Fextralife Walkthrough）",
+   "url": "https://static0.fextralifeimages.com/file/finalfantasyresonance/b/bb/Finalfantasyresonance-scene-chapter-7.jpg",
+   "title": "第 7 章流程页图（1200×675）"
+  },
+  "chapter-8": {
+   "from": "fextralife/chapter-8.jpg",
+   "site": "fextralife",
+   "alt": "第 8 章 · 章节场景（Fextralife Walkthrough）",
+   "url": "https://static0.fextralifeimages.com/file/finalfantasyresonance/3/37/Finalfantasyresonance-scene-chapter-8.jpg",
+   "title": "第 8 章章节缩略图 / 章节页头图"
+  },
+  "chapter-8-route": {
+   "from": "fextralife/chapter-8.jpg",
+   "site": "fextralife",
+   "alt": "第 8 章 · 章节场景（Fextralife Walkthrough）",
+   "url": "https://static0.fextralifeimages.com/file/finalfantasyresonance/3/37/Finalfantasyresonance-scene-chapter-8.jpg",
+   "title": "第 8 章流程页图（1200×675）"
+  },
+  "char-dark-fina": {
+   "from": "se-char/char-05.webp",
+   "site": "se-char",
+   "alt": "",
+   "crop": [
+    0,
+    0,
+    388,
+    517
+   ],
+   "url": "https://www.jp.square-enix.com/FFRS/assets/img/character/05/archive.webp"
+  },
+  "char-fina": {
+   "from": "se-char/char-03.webp",
+   "site": "se-char",
+   "alt": "",
+   "crop": [
+    0,
+    0,
+    388,
+    517
+   ],
+   "url": "https://www.jp.square-enix.com/FFRS/assets/img/character/03/archive.webp"
+  },
+  "char-jake": {
+   "from": "se-char/char-08.webp",
+   "site": "se-char",
+   "alt": "",
+   "crop": [
+    0,
+    0,
+    388,
+    517
+   ],
+   "url": "https://www.jp.square-enix.com/FFRS/assets/img/character/08/archive.webp"
+  },
+  "char-lasswell": {
+   "from": "se-char/char-02.webp",
+   "site": "se-char",
+   "alt": "",
+   "crop": [
+    0,
+    0,
+    388,
+    517
+   ],
+   "url": "https://www.jp.square-enix.com/FFRS/assets/img/character/02/archive.webp"
+  },
+  "char-lid": {
+   "from": "se-char/char-06.webp",
+   "site": "se-char",
+   "alt": "",
+   "crop": [
+    0,
+    0,
+    388,
+    517
+   ],
+   "url": "https://www.jp.square-enix.com/FFRS/assets/img/character/06/archive.webp"
+  },
+  "char-nichol": {
+   "from": "se-char/char-07.webp",
+   "site": "se-char",
+   "alt": "",
+   "crop": [
+    0,
+    0,
+    388,
+    517
+   ],
+   "url": "https://www.jp.square-enix.com/FFRS/assets/img/character/07/archive.webp"
+  },
+  "char-rain": {
+   "from": "se-char/char-01.webp",
+   "site": "se-char",
+   "alt": "",
+   "crop": [
+    0,
+    0,
+    388,
+    517
+   ],
+   "url": "https://www.jp.square-enix.com/FFRS/assets/img/character/01/archive.webp"
+  },
+  "char-sakura": {
+   "from": "se-char/char-09.webp",
+   "site": "se-char",
+   "alt": "",
+   "crop": [
+    0,
+    0,
+    388,
+    517
+   ],
+   "url": "https://www.jp.square-enix.com/FFRS/assets/img/character/09/archive.webp"
+  },
+  "esper-bahamut": {
+   "from": "game8/esper-bahamut.webp",
+   "site": "game8",
+   "alt": "バハムート画像",
+   "url": "https://img.game8.jp/13123203/85761e10885f3689f9b7a90348cd85ed.webp/show",
+   "title": "巴哈姆特（バハムート）· 幻兽页",
+   "page": "https://game8.jp/ffrs/834031"
+  },
+  "esper-carbuncle": {
+   "from": "game8/esper-carbuncle.webp",
+   "site": "game8",
+   "alt": "カーバンクル画像",
+   "url": "https://img.game8.jp/13119564/6aa5b2803b6bb838fc06bef57a4f7793.webp/show",
+   "title": "卡邦库尔（カーバンクル）· 幻兽页",
+   "page": "https://game8.jp/ffrs/834037"
+  },
+  "esper-ifrit": {
+   "from": "game8/esper-ifrit.webp",
+   "site": "game8",
+   "alt": "イフリート画像",
+   "url": "https://img.game8.jp/13119643/06611abcc2fd9892ad309f2a86394f04.webp/show",
+   "title": "伊弗利特（イフリート）· 幻兽页",
+   "page": "https://game8.jp/ffrs/834035"
+  },
+  "esper-leviathan": {
+   "from": "game8/esper-leviathan.webp",
+   "site": "game8",
+   "alt": "リヴァイアサン画像",
+   "url": "https://img.game8.jp/13119563/b62ad96825e4ccd85e9ce9870cc192c6.webp/show",
+   "title": "利维亚桑（リヴァイアサン）· 幻兽页",
+   "page": "https://game8.jp/ffrs/834033"
+  },
+  "esper-odin": {
+   "from": "game8/esper-odin.webp",
+   "site": "game8",
+   "alt": "オーディン画像",
+   "url": "https://img.game8.jp/13123204/90e48b0abc65f5242fb3698485c6fb07.webp/show",
+   "title": "奥丁（オーディン）· 幻兽页",
+   "page": "https://game8.jp/ffrs/834032"
+  },
+  "esper-ramuh": {
+   "from": "game8/esper-ramuh.webp",
+   "site": "game8",
+   "alt": "ラムウ画像",
+   "url": "https://img.game8.jp/13119644/5ca46aab2e37285be102eb95585b4238.webp/show",
+   "title": "拉姆（ラムウ）· 幻兽页",
+   "page": "https://game8.jp/ffrs/834038"
+  },
+  "esper-shiva": {
+   "from": "game8/esper-shiva.webp",
+   "site": "game8",
+   "alt": "シヴァ画像",
+   "url": "https://img.game8.jp/13119668/061d8137d8100a7bc7720d0e6ad5ccad.webp/show",
+   "title": "希瓦（シヴァ）· 幻兽页",
+   "page": "https://game8.jp/ffrs/834034"
+  },
+  "esper-siren": {
+   "from": "game8/esper-siren.webp",
+   "site": "game8",
+   "alt": "セイレーン画像",
+   "url": "https://img.game8.jp/13115469/fe07808230dee80415af29becbc1c569.webp/show",
+   "title": "塞壬（セイレーン）· 幻兽页",
+   "page": "https://game8.jp/ffrs/834039"
+  },
+  "esper-titan": {
+   "from": "game8/esper-titan.webp",
+   "site": "game8",
+   "alt": "タイタン画像",
+   "url": "https://img.game8.jp/13119562/926d6211e39d3f63c1a0a2265195a721.webp/show",
+   "title": "泰坦（タイタン）· 幻兽页",
+   "page": "https://game8.jp/ffrs/834036"
+  },
+  "step-1-01": {
+   "from": "game8/ch1-08-6596f287.webp",
+   "site": "game8",
+   "alt": "グランシェルト城から出る",
+   "url": "https://img.game8.jp/13049364/6596f287aecfec7558263ff257d05349.webp/show",
+   "title": "第 1 章 步骤截图",
+   "page": "https://game8.jp/ffrs/821548"
+  },
+  "step-1-02": {
+   "from": "game8/ch1-10-970a43c7.webp",
+   "site": "game8",
+   "alt": "土の神殿入り口",
+   "url": "https://img.game8.jp/13049498/970a43c703bf79033126e282bf102622.webp/show",
+   "title": "第 1 章 步骤截图",
+   "page": "https://game8.jp/ffrs/821548"
+  },
+  "step-1-03": {
+   "from": "game8/ch1-21-61f22877.webp",
+   "site": "game8",
+   "alt": "ミトラの町に向かう",
+   "url": "https://img.game8.jp/13049850/61f22877d265b383c1cb3c18ce30c782.webp/show",
+   "title": "第 1 章 步骤截图",
+   "page": "https://game8.jp/ffrs/821548"
+  },
+  "step-1-06": {
+   "from": "game8/ch1-24-09b6eb29.webp",
+   "site": "game8",
+   "alt": "ビジョンを習得",
+   "url": "https://img.game8.jp/13049920/09b6eb29dbe85e85f199e7fa1fa5b9e8.webp/show",
+   "title": "第 1 章 步骤截图",
+   "page": "https://game8.jp/ffrs/821548"
+  },
+  "step-1-07": {
+   "from": "game8/ch1-08-6596f287.webp",
+   "site": "game8",
+   "alt": "グランシェルト城から出る",
+   "url": "https://img.game8.jp/13049364/6596f287aecfec7558263ff257d05349.webp/show",
+   "title": "第 1 章 步骤截图",
+   "page": "https://game8.jp/ffrs/821548"
+  },
+  "step-1-09": {
+   "from": "game8/ch1-42-8a0cd13d.webp",
+   "site": "game8",
+   "alt": "ナシャトの町までの移動",
+   "url": "https://img.game8.jp/13070877/8a0cd13dcf67012929b45724428a653e.webp/show",
+   "title": "第 1 章 步骤截图",
+   "page": "https://game8.jp/ffrs/821548"
+  },
+  "step-1-10": {
+   "from": "game8/ch1-38-51d847d0.webp",
+   "site": "game8",
+   "alt": "コルの村への行き方",
+   "url": "https://img.game8.jp/13070484/51d847d0c1079be80f171fa65d866639.webp/show",
+   "title": "第 1 章 步骤截图",
+   "page": "https://game8.jp/ffrs/821548"
+  },
+  "step-1-11": {
+   "from": "game8/ch1-39-09e62a90.webp",
+   "site": "game8",
+   "alt": "宿屋",
+   "url": "https://img.game8.jp/13070547/09e62a9064de1ef4e2b1988e5791db21.webp/show",
+   "title": "第 1 章 步骤截图",
+   "page": "https://game8.jp/ffrs/821548"
+  },
+  "step-1-13": {
+   "from": "game8/ch1-42-8a0cd13d.webp",
+   "site": "game8",
+   "alt": "ナシャトの町までの移動",
+   "url": "https://img.game8.jp/13070877/8a0cd13dcf67012929b45724428a653e.webp/show",
+   "title": "第 1 章 步骤截图",
+   "page": "https://game8.jp/ffrs/821548"
+  },
+  "step-1-14": {
+   "from": "game8/ch1-47-f08c8178.webp",
+   "site": "game8",
+   "alt": "コロボス遺跡マップ",
+   "url": "https://img.game8.jp/13074211/f08c81785071d0cc82f66b872bea62c3.webp/show",
+   "title": "第 1 章 步骤截图（区域地图）",
+   "page": "https://game8.jp/ffrs/821548"
+  },
+  "step-1-16": {
+   "from": "game8/ch1-51-75fd10ae.webp",
+   "site": "game8",
+   "alt": "グランポートマップ",
+   "url": "https://img.game8.jp/13074357/75fd10aee27d5c281c1615a7bd0c55bb.webp/show",
+   "title": "第 1 章 步骤截图（区域地图）",
+   "page": "https://game8.jp/ffrs/821548"
+  },
+  "step-1-17": {
+   "from": "game8/ch1-53-a57d9057.webp",
+   "site": "game8",
+   "alt": "セイレーンの塔",
+   "url": "https://img.game8.jp/13074571/a57d90572aac04f05acd055b446cb1ed.webp/show",
+   "title": "第 1 章 步骤截图",
+   "page": "https://game8.jp/ffrs/821548"
+  },
+  "step-1-18": {
+   "from": "game8/ch1-63-d15c6c67.webp",
+   "site": "game8",
+   "alt": "船長",
+   "url": "https://img.game8.jp/13077147/d15c6c67cc57d02e4f6f5f7f4d983aee.webp/show",
+   "title": "第 1 章 步骤截图",
+   "page": "https://game8.jp/ffrs/821548"
+  },
+  "step-1-19": {
+   "from": "game8/ch1-52-17368f36.webp",
+   "site": "game8",
+   "alt": "船長",
+   "url": "https://img.game8.jp/13074405/17368f3668d46324e6c96148603ced48.webp/show",
+   "title": "第 1 章 步骤截图",
+   "page": "https://game8.jp/ffrs/821548"
+  },
+  "step-2-01": {
+   "from": "game8/ch2-01-f20610fd.webp",
+   "site": "game8",
+   "alt": "ディルマギア工業都市",
+   "url": "https://img.game8.jp/13137879/f20610fdeec55a3f30d77a564930a73d.webp/show",
+   "title": "第 2 章 步骤截图",
+   "page": "https://game8.jp/ffrs/833750"
+  },
+  "step-2-02": {
+   "from": "game8/ch2-01-f20610fd.webp",
+   "site": "game8",
+   "alt": "ディルマギア工業都市",
+   "url": "https://img.game8.jp/13137879/f20610fdeec55a3f30d77a564930a73d.webp/show",
+   "title": "第 2 章 步骤截图",
+   "page": "https://game8.jp/ffrs/833750"
+  },
+  "step-2-03": {
+   "from": "game8/ch2-01-f20610fd.webp",
+   "site": "game8",
+   "alt": "ディルマギア工業都市",
+   "url": "https://img.game8.jp/13137879/f20610fdeec55a3f30d77a564930a73d.webp/show",
+   "title": "第 2 章 步骤截图",
+   "page": "https://game8.jp/ffrs/833750"
+  },
+  "step-2-04": {
+   "from": "game8/ch2-01-f20610fd.webp",
+   "site": "game8",
+   "alt": "ディルマギア工業都市",
+   "url": "https://img.game8.jp/13137879/f20610fdeec55a3f30d77a564930a73d.webp/show",
+   "title": "第 2 章 步骤截图",
+   "page": "https://game8.jp/ffrs/833750"
+  },
+  "step-2-05": {
+   "from": "game8/ch2-03-d6db4b01.webp",
+   "site": "game8",
+   "alt": "造船所でリドに話しかける",
+   "url": "https://img.game8.jp/13116585/d6db4b01afe0fcd6f7de8dfbb3664640.webp/show",
+   "title": "第 2 章 步骤截图",
+   "page": "https://game8.jp/ffrs/833750"
+  },
+  "step-2-06": {
+   "from": "game8/ch2-04-f361f115.webp",
+   "site": "game8",
+   "alt": "雷鳴山まで",
+   "url": "https://img.game8.jp/13117358/f361f11530db1f993d448d566a7a74c7.webp/show",
+   "title": "第 2 章 步骤截图",
+   "page": "https://game8.jp/ffrs/833750"
+  },
+  "step-2-07": {
+   "from": "game8/ch2-10-b47c693e.webp",
+   "site": "game8",
+   "alt": "ドワーフの工房",
+   "url": "https://img.game8.jp/13138449/b47c693e920ceec9d97b19a2a9e82723.webp/show",
+   "title": "第 2 章 步骤截图",
+   "page": "https://game8.jp/ffrs/833750"
+  },
+  "step-2-10": {
+   "from": "game8/ch2-16-8d0cfad6.webp",
+   "site": "game8",
+   "alt": "モブリズ飛空艇工場マップ",
+   "url": "https://img.game8.jp/13118048/8d0cfad631015cbb05b368b39710aa40.webp/show",
+   "title": "第 2 章 步骤截图（区域地图）",
+   "page": "https://game8.jp/ffrs/833750"
+  },
+  "step-2-12": {
+   "from": "game8/ch2-32-0c041f36.webp",
+   "site": "game8",
+   "alt": "風の神殿行き方",
+   "url": "https://img.game8.jp/13119702/0c041f366f8d831527d3a4cab6c800ae.webp/show",
+   "title": "第 2 章 步骤截图",
+   "page": "https://game8.jp/ffrs/833750"
+  },
+  "step-2-13": {
+   "from": "game8/ch2-32-0c041f36.webp",
+   "site": "game8",
+   "alt": "風の神殿行き方",
+   "url": "https://img.game8.jp/13119702/0c041f366f8d831527d3a4cab6c800ae.webp/show",
+   "title": "第 2 章 步骤截图",
+   "page": "https://game8.jp/ffrs/833750"
+  },
+  "step-2-14": {
+   "from": "game8/ch2-01-f20610fd.webp",
+   "site": "game8",
+   "alt": "ディルマギア工業都市",
+   "url": "https://img.game8.jp/13137879/f20610fdeec55a3f30d77a564930a73d.webp/show",
+   "title": "第 2 章 步骤截图",
+   "page": "https://game8.jp/ffrs/833750"
+  },
+  "step-3-05": {
+   "from": "game8/ch3-19-952ecabc.webp",
+   "site": "game8",
+   "alt": "水の洞窟左ルート",
+   "url": "https://img.game8.jp/13123191/952ecabc354421b868f432491aa67861.webp/show",
+   "title": "第 3 章 步骤截图",
+   "page": "https://game8.jp/ffrs/833834"
+  },
+  "step-3-06": {
+   "from": "game8/ch3-19-952ecabc.webp",
+   "site": "game8",
+   "alt": "水の洞窟左ルート",
+   "url": "https://img.game8.jp/13123191/952ecabc354421b868f432491aa67861.webp/show",
+   "title": "第 3 章 步骤截图",
+   "page": "https://game8.jp/ffrs/833834"
+  },
+  "step-3-14": {
+   "from": "game8/ch3-20-127574f2.webp",
+   "site": "game8",
+   "alt": "ドール湖",
+   "url": "https://img.game8.jp/13123208/127574f27463bd60bc823c31b856d678.webp/show",
+   "title": "第 3 章 步骤截图",
+   "page": "https://game8.jp/ffrs/833834"
+  },
+  "step-3-15": {
+   "from": "game8/ch3-20-127574f2.webp",
+   "site": "game8",
+   "alt": "ドール湖",
+   "url": "https://img.game8.jp/13123208/127574f27463bd60bc823c31b856d678.webp/show",
+   "title": "第 3 章 步骤截图",
+   "page": "https://game8.jp/ffrs/833834"
+  },
+  "step-3-18": {
+   "from": "game8/ch3-25-2a21c3a3.webp",
+   "site": "game8",
+   "alt": "滝の回廊マップ",
+   "url": "https://img.game8.jp/13124361/2a21c3a323ec8475655ed9e9dc22e695.webp/show",
+   "title": "第 3 章 步骤截图（区域地图）",
+   "page": "https://game8.jp/ffrs/833834"
+  },
+  "step-3-19": {
+   "from": "game8/ch3-26-063318b4.webp",
+   "site": "game8",
+   "alt": "滝の回廊マップ",
+   "url": "https://img.game8.jp/13120923/063318b46ae580449f7ac78ad4c17592.webp/show",
+   "title": "第 3 章 步骤截图（区域地图）",
+   "page": "https://game8.jp/ffrs/833834"
+  },
+  "step-3-20": {
+   "from": "game8/ch3-32-eb627619.webp",
+   "site": "game8",
+   "alt": "守り人の岬",
+   "url": "https://img.game8.jp/13124745/eb627619d6aefcd013402dd645471a49.webp/show",
+   "title": "第 3 章 步骤截图",
+   "page": "https://game8.jp/ffrs/833834"
+  },
+  "step-3-21": {
+   "from": "game8/ch3-33-ceea2667.webp",
+   "site": "game8",
+   "alt": "水の神殿マップ",
+   "url": "https://img.game8.jp/13123672/ceea266753069bf80e364ba5a54ab4c1.webp/show",
+   "title": "第 3 章 步骤截图（区域地图）",
+   "page": "https://game8.jp/ffrs/833834"
+  },
+  "step-3-22": {
+   "from": "game8/ch3-33-ceea2667.webp",
+   "site": "game8",
+   "alt": "水の神殿マップ",
+   "url": "https://img.game8.jp/13123672/ceea266753069bf80e364ba5a54ab4c1.webp/show",
+   "title": "第 3 章 步骤截图（区域地图）",
+   "page": "https://game8.jp/ffrs/833834"
+  },
+  "step-4-01": {
+   "from": "game8/ch4-02-309d783e.webp",
+   "site": "game8",
+   "alt": "モズール駅",
+   "url": "https://img.game8.jp/13125925/309d783e73e23a01e81b171a7d3cae7f.webp/show",
+   "title": "第 4 章 步骤截图",
+   "page": "https://game8.jp/ffrs/833928"
+  },
+  "step-4-02": {
+   "from": "game8/ch4-46-a33dbdb9.webp",
+   "site": "game8",
+   "alt": "ゾルダード城",
+   "url": "https://img.game8.jp/13119151/a33dbdb96d98aeceea074190e107d139.webp/show",
+   "title": "第 4 章 步骤截图",
+   "page": "https://game8.jp/ffrs/833928"
+  },
+  "step-4-07": {
+   "from": "game8/ch4-06-40824aa6.webp",
+   "site": "game8",
+   "alt": "逃げる",
+   "url": "https://img.game8.jp/13126668/40824aa6453e40490363a9c6467420b5.webp/show",
+   "title": "第 4 章 步骤截图",
+   "page": "https://game8.jp/ffrs/833928"
+  },
+  "step-4-08": {
+   "from": "game8/ch4-46-a33dbdb9.webp",
+   "site": "game8",
+   "alt": "ゾルダード城",
+   "url": "https://img.game8.jp/13119151/a33dbdb96d98aeceea074190e107d139.webp/show",
+   "title": "第 4 章 步骤截图",
+   "page": "https://game8.jp/ffrs/833928"
+  },
+  "step-4-09": {
+   "from": "game8/ch4-46-a33dbdb9.webp",
+   "site": "game8",
+   "alt": "ゾルダード城",
+   "url": "https://img.game8.jp/13119151/a33dbdb96d98aeceea074190e107d139.webp/show",
+   "title": "第 4 章 步骤截图",
+   "page": "https://game8.jp/ffrs/833928"
+  },
+  "step-4-10": {
+   "from": "game8/ch4-46-a33dbdb9.webp",
+   "site": "game8",
+   "alt": "ゾルダード城",
+   "url": "https://img.game8.jp/13119151/a33dbdb96d98aeceea074190e107d139.webp/show",
+   "title": "第 4 章 步骤截图",
+   "page": "https://game8.jp/ffrs/833928"
+  },
+  "step-4-11": {
+   "from": "game8/ch4-10-8801fa21.webp",
+   "site": "game8",
+   "alt": "地下隧道マップ",
+   "url": "https://img.game8.jp/13124832/8801fa21fbd826720cb8eec3ba9f9e49.webp/show",
+   "title": "第 4 章 步骤截图（区域地图）",
+   "page": "https://game8.jp/ffrs/833928"
+  },
+  "step-4-12": {
+   "from": "game8/ch4-15-ff595b27.webp",
+   "site": "game8",
+   "alt": "ジェイク加入",
+   "url": "https://img.game8.jp/13126992/ff595b27da12793377986cee87a9d052.webp/show",
+   "title": "第 4 章 步骤截图",
+   "page": "https://game8.jp/ffrs/833928"
+  },
+  "step-4-13": {
+   "from": "game8/ch4-31-cce980e3.webp",
+   "site": "game8",
+   "alt": "ジェイクの部屋",
+   "url": "https://img.game8.jp/13127216/cce980e342572df2f5a06df0a44a3f4b.webp/show",
+   "title": "第 4 章 步骤截图",
+   "page": "https://game8.jp/ffrs/833928"
+  },
+  "step-4-14": {
+   "from": "game8/ch4-31-cce980e3.webp",
+   "site": "game8",
+   "alt": "ジェイクの部屋",
+   "url": "https://img.game8.jp/13127216/cce980e342572df2f5a06df0a44a3f4b.webp/show",
+   "title": "第 4 章 步骤截图",
+   "page": "https://game8.jp/ffrs/833928"
+  },
+  "step-4-15": {
+   "from": "game8/ch4-31-cce980e3.webp",
+   "site": "game8",
+   "alt": "ジェイクの部屋",
+   "url": "https://img.game8.jp/13127216/cce980e342572df2f5a06df0a44a3f4b.webp/show",
+   "title": "第 4 章 步骤截图",
+   "page": "https://game8.jp/ffrs/833928"
+  },
+  "step-4-16": {
+   "from": "game8/ch4-31-cce980e3.webp",
+   "site": "game8",
+   "alt": "ジェイクの部屋",
+   "url": "https://img.game8.jp/13127216/cce980e342572df2f5a06df0a44a3f4b.webp/show",
+   "title": "第 4 章 步骤截图",
+   "page": "https://game8.jp/ffrs/833928"
+  },
+  "step-4-17": {
+   "from": "game8/ch4-14-af8e3c78.webp",
+   "site": "game8",
+   "alt": "反乱軍のアジト",
+   "url": "https://img.game8.jp/13139938/af8e3c7887099409e6e870d605872fd6.webp/show",
+   "title": "第 4 章 步骤截图",
+   "page": "https://game8.jp/ffrs/833928"
+  },
+  "step-4-18": {
+   "from": "game8/ch4-16-9ea705a0.webp",
+   "site": "game8",
+   "alt": "兵器工場ルート",
+   "url": "https://img.game8.jp/13127011/9ea705a04c3ce39e20361d6988c33b47.webp/show",
+   "title": "第 4 章 步骤截图",
+   "page": "https://game8.jp/ffrs/833928"
+  },
+  "step-4-19": {
+   "from": "game8/ch4-16-9ea705a0.webp",
+   "site": "game8",
+   "alt": "兵器工場ルート",
+   "url": "https://img.game8.jp/13127011/9ea705a04c3ce39e20361d6988c33b47.webp/show",
+   "title": "第 4 章 步骤截图",
+   "page": "https://game8.jp/ffrs/833928"
+  },
+  "step-4-20": {
+   "from": "game8/ch4-30-2516545f.webp",
+   "site": "game8",
+   "alt": "反乱軍のアジト",
+   "url": "https://img.game8.jp/13119149/2516545f1942354fcabf0f5bcf423e33.webp/show",
+   "title": "第 4 章 步骤截图",
+   "page": "https://game8.jp/ffrs/833928"
+  },
+  "step-4-21": {
+   "from": "game8/ch4-31-cce980e3.webp",
+   "site": "game8",
+   "alt": "ジェイクの部屋",
+   "url": "https://img.game8.jp/13127216/cce980e342572df2f5a06df0a44a3f4b.webp/show",
+   "title": "第 4 章 步骤截图",
+   "page": "https://game8.jp/ffrs/833928"
+  },
+  "step-4-22": {
+   "from": "game8/ch4-46-a33dbdb9.webp",
+   "site": "game8",
+   "alt": "ゾルダード城",
+   "url": "https://img.game8.jp/13119151/a33dbdb96d98aeceea074190e107d139.webp/show",
+   "title": "第 4 章 步骤截图",
+   "page": "https://game8.jp/ffrs/833928"
+  },
+  "step-4-23": {
+   "from": "game8/ch4-33-d0b20018.webp",
+   "site": "game8",
+   "alt": "地下牢マップ",
+   "url": "https://img.game8.jp/13125079/d0b200184a3e2efbc6d0c853f6b5fedf.webp/show",
+   "title": "第 4 章 步骤截图（区域地图）",
+   "page": "https://game8.jp/ffrs/833928"
+  },
+  "step-4-24": {
+   "from": "game8/ch4-43-3afe2bde.webp",
+   "site": "game8",
+   "alt": "玉座の間へ",
+   "url": "https://img.game8.jp/13127411/3afe2bdec02b21779ead1c382ade7f44.webp/show",
+   "title": "第 4 章 步骤截图",
+   "page": "https://game8.jp/ffrs/833928"
+  },
+  "step-4-25": {
+   "from": "game8/ch4-46-a33dbdb9.webp",
+   "site": "game8",
+   "alt": "ゾルダード城",
+   "url": "https://img.game8.jp/13119151/a33dbdb96d98aeceea074190e107d139.webp/show",
+   "title": "第 4 章 步骤截图",
+   "page": "https://game8.jp/ffrs/833928"
+  },
+  "step-5-03": {
+   "from": "game8/ch5-11-c316f722.webp",
+   "site": "game8",
+   "alt": "ミシディア",
+   "url": "https://img.game8.jp/13129809/c316f722cfcffa4a45368e2529629aba.webp/show",
+   "title": "第 5 章 步骤截图",
+   "page": "https://game8.jp/ffrs/834242"
+  },
+  "step-5-06": {
+   "from": "game8/ch5-31-95f745c8.webp",
+   "site": "game8",
+   "alt": "スニウ村",
+   "url": "https://img.game8.jp/13119150/95f745c8fab4ca633bdd86a73fc8f0fe.webp/show",
+   "title": "第 5 章 步骤截图",
+   "page": "https://game8.jp/ffrs/834242"
+  },
+  "step-5-07": {
+   "from": "game8/ch5-37-1549e6f0.webp",
+   "site": "game8",
+   "alt": "名もなき古城",
+   "url": "https://img.game8.jp/13126663/1549e6f01e45b63324d2f6474a63a6e4.webp/show",
+   "title": "第 5 章 步骤截图",
+   "page": "https://game8.jp/ffrs/834242"
+  },
+  "step-5-08": {
+   "from": "game8/ch5-37-1549e6f0.webp",
+   "site": "game8",
+   "alt": "名もなき古城",
+   "url": "https://img.game8.jp/13126663/1549e6f01e45b63324d2f6474a63a6e4.webp/show",
+   "title": "第 5 章 步骤截图",
+   "page": "https://game8.jp/ffrs/834242"
+  },
+  "step-5-09": {
+   "from": "game8/ch5-37-1549e6f0.webp",
+   "site": "game8",
+   "alt": "名もなき古城",
+   "url": "https://img.game8.jp/13126663/1549e6f01e45b63324d2f6474a63a6e4.webp/show",
+   "title": "第 5 章 步骤截图",
+   "page": "https://game8.jp/ffrs/834242"
+  },
+  "step-5-10": {
+   "from": "game8/ch5-37-1549e6f0.webp",
+   "site": "game8",
+   "alt": "名もなき古城",
+   "url": "https://img.game8.jp/13126663/1549e6f01e45b63324d2f6474a63a6e4.webp/show",
+   "title": "第 5 章 步骤截图",
+   "page": "https://game8.jp/ffrs/834242"
+  },
+  "step-5-11": {
+   "from": "game8/ch5-37-1549e6f0.webp",
+   "site": "game8",
+   "alt": "名もなき古城",
+   "url": "https://img.game8.jp/13126663/1549e6f01e45b63324d2f6474a63a6e4.webp/show",
+   "title": "第 5 章 步骤截图",
+   "page": "https://game8.jp/ffrs/834242"
+  },
+  "step-5-12": {
+   "from": "game8/ch5-47-8ba2a0fd.webp",
+   "site": "game8",
+   "alt": "魔道図書館",
+   "url": "https://img.game8.jp/13127577/8ba2a0fd8dbb31b665135df8fb608363.webp/show",
+   "title": "第 5 章 步骤截图",
+   "page": "https://game8.jp/ffrs/834242"
+  },
+  "step-5-13": {
+   "from": "game8/ch5-47-8ba2a0fd.webp",
+   "site": "game8",
+   "alt": "魔道図書館",
+   "url": "https://img.game8.jp/13127577/8ba2a0fd8dbb31b665135df8fb608363.webp/show",
+   "title": "第 5 章 步骤截图",
+   "page": "https://game8.jp/ffrs/834242"
+  },
+  "step-5-14": {
+   "from": "game8/ch5-47-8ba2a0fd.webp",
+   "site": "game8",
+   "alt": "魔道図書館",
+   "url": "https://img.game8.jp/13127577/8ba2a0fd8dbb31b665135df8fb608363.webp/show",
+   "title": "第 5 章 步骤截图",
+   "page": "https://game8.jp/ffrs/834242"
+  },
+  "step-5-15": {
+   "from": "game8/ch5-47-8ba2a0fd.webp",
+   "site": "game8",
+   "alt": "魔道図書館",
+   "url": "https://img.game8.jp/13127577/8ba2a0fd8dbb31b665135df8fb608363.webp/show",
+   "title": "第 5 章 步骤截图",
+   "page": "https://game8.jp/ffrs/834242"
+  },
+  "step-5-16": {
+   "from": "game8/ch5-47-8ba2a0fd.webp",
+   "site": "game8",
+   "alt": "魔道図書館",
+   "url": "https://img.game8.jp/13127577/8ba2a0fd8dbb31b665135df8fb608363.webp/show",
+   "title": "第 5 章 步骤截图",
+   "page": "https://game8.jp/ffrs/834242"
+  },
+  "step-5-17": {
+   "from": "game8/ch5-47-8ba2a0fd.webp",
+   "site": "game8",
+   "alt": "魔道図書館",
+   "url": "https://img.game8.jp/13127577/8ba2a0fd8dbb31b665135df8fb608363.webp/show",
+   "title": "第 5 章 步骤截图",
+   "page": "https://game8.jp/ffrs/834242"
+  },
+  "step-5-19": {
+   "from": "game8/ch5-59-286f1ebd.webp",
+   "site": "game8",
+   "alt": "精神世界",
+   "url": "https://img.game8.jp/13127860/286f1ebd1b684a24d1ecfff39238e5d9.webp/show",
+   "title": "第 5 章 步骤截图",
+   "page": "https://game8.jp/ffrs/834242"
+  },
+  "step-5-20": {
+   "from": "game8/ch5-77-286f1ebd.webp",
+   "site": "game8",
+   "alt": "精神世界",
+   "url": "https://img.game8.jp/13127860/286f1ebd1b684a24d1ecfff39238e5d9.webp/show",
+   "title": "第 5 章 步骤截图",
+   "page": "https://game8.jp/ffrs/834242"
+  },
+  "step-5-22": {
+   "from": "game8/ch5-77-286f1ebd.webp",
+   "site": "game8",
+   "alt": "精神世界",
+   "url": "https://img.game8.jp/13127860/286f1ebd1b684a24d1ecfff39238e5d9.webp/show",
+   "title": "第 5 章 步骤截图",
+   "page": "https://game8.jp/ffrs/834242"
+  },
+  "step-5-25": {
+   "from": "game8/ch5-67-8408d31f.webp",
+   "site": "game8",
+   "alt": "ミシディアの塔",
+   "url": "https://img.game8.jp/13128193/8408d31f81dc8c02942ea9ff5b2619e5.webp/show",
+   "title": "第 5 章 步骤截图",
+   "page": "https://game8.jp/ffrs/834242"
+  },
+  "step-5-26": {
+   "from": "game8/ch5-67-8408d31f.webp",
+   "site": "game8",
+   "alt": "ミシディアの塔",
+   "url": "https://img.game8.jp/13128193/8408d31f81dc8c02942ea9ff5b2619e5.webp/show",
+   "title": "第 5 章 步骤截图",
+   "page": "https://game8.jp/ffrs/834242"
+  },
+  "step-5-27": {
+   "from": "game8/ch5-77-286f1ebd.webp",
+   "site": "game8",
+   "alt": "精神世界",
+   "url": "https://img.game8.jp/13127860/286f1ebd1b684a24d1ecfff39238e5d9.webp/show",
+   "title": "第 5 章 步骤截图",
+   "page": "https://game8.jp/ffrs/834242"
+  },
+  "step-5-28": {
+   "from": "game8/ch5-77-286f1ebd.webp",
+   "site": "game8",
+   "alt": "精神世界",
+   "url": "https://img.game8.jp/13127860/286f1ebd1b684a24d1ecfff39238e5d9.webp/show",
+   "title": "第 5 章 步骤截图",
+   "page": "https://game8.jp/ffrs/834242"
+  },
+  "step-5-40": {
+   "from": "game8/ch5-77-286f1ebd.webp",
+   "site": "game8",
+   "alt": "精神世界",
+   "url": "https://img.game8.jp/13127860/286f1ebd1b684a24d1ecfff39238e5d9.webp/show",
+   "title": "第 5 章 步骤截图",
+   "page": "https://game8.jp/ffrs/834242"
+  },
+  "step-6-01": {
+   "from": "game8/ch6-01-b5d691fe.webp",
+   "site": "game8",
+   "alt": "ゴロノア",
+   "url": "https://img.game8.jp/13133533/b5d691fed866879d3222f6d375cd1f3e.webp/show",
+   "title": "第 6 章 步骤截图",
+   "page": "https://game8.jp/ffrs/834422"
+  },
+  "step-6-02": {
+   "from": "game8/ch6-36-6e528722.webp",
+   "site": "game8",
+   "alt": "ゴロノア神殿",
+   "url": "https://img.game8.jp/13131159/6e52872216227954626f199356d4d7f7.webp/show",
+   "title": "第 6 章 步骤截图",
+   "page": "https://game8.jp/ffrs/834422"
+  },
+  "step-6-03": {
+   "from": "game8/ch6-09-547032a0.webp",
+   "site": "game8",
+   "alt": "研究所廃墟",
+   "url": "https://img.game8.jp/13128929/547032a0cb0dd3a62db2e7e708659261.webp/show",
+   "title": "第 6 章 步骤截图",
+   "page": "https://game8.jp/ffrs/834422"
+  },
+  "step-6-04": {
+   "from": "game8/ch6-09-547032a0.webp",
+   "site": "game8",
+   "alt": "研究所廃墟",
+   "url": "https://img.game8.jp/13128929/547032a0cb0dd3a62db2e7e708659261.webp/show",
+   "title": "第 6 章 步骤截图",
+   "page": "https://game8.jp/ffrs/834422"
+  },
+  "step-6-08": {
+   "from": "game8/ch6-36-6e528722.webp",
+   "site": "game8",
+   "alt": "ゴロノア神殿",
+   "url": "https://img.game8.jp/13131159/6e52872216227954626f199356d4d7f7.webp/show",
+   "title": "第 6 章 步骤截图",
+   "page": "https://game8.jp/ffrs/834422"
+  },
+  "step-6-09": {
+   "from": "game8/ch6-36-6e528722.webp",
+   "site": "game8",
+   "alt": "ゴロノア神殿",
+   "url": "https://img.game8.jp/13131159/6e52872216227954626f199356d4d7f7.webp/show",
+   "title": "第 6 章 步骤截图",
+   "page": "https://game8.jp/ffrs/834422"
+  },
+  "step-6-10": {
+   "from": "game8/ch6-36-6e528722.webp",
+   "site": "game8",
+   "alt": "ゴロノア神殿",
+   "url": "https://img.game8.jp/13131159/6e52872216227954626f199356d4d7f7.webp/show",
+   "title": "第 6 章 步骤截图",
+   "page": "https://game8.jp/ffrs/834422"
+  },
+  "step-6-11": {
+   "from": "game8/ch6-36-6e528722.webp",
+   "site": "game8",
+   "alt": "ゴロノア神殿",
+   "url": "https://img.game8.jp/13131159/6e52872216227954626f199356d4d7f7.webp/show",
+   "title": "第 6 章 步骤截图",
+   "page": "https://game8.jp/ffrs/834422"
+  },
+  "step-6-12": {
+   "from": "game8/ch6-45-ffc7d8de.webp",
+   "site": "game8",
+   "alt": "至聖殿",
+   "url": "https://img.game8.jp/13131614/ffc7d8de2f190ab6d3289df3ebc5a883.webp/show",
+   "title": "第 6 章 步骤截图",
+   "page": "https://game8.jp/ffrs/834422"
+  },
+  "step-6-13": {
+   "from": "game8/ch6-45-ffc7d8de.webp",
+   "site": "game8",
+   "alt": "至聖殿",
+   "url": "https://img.game8.jp/13131614/ffc7d8de2f190ab6d3289df3ebc5a883.webp/show",
+   "title": "第 6 章 步骤截图",
+   "page": "https://game8.jp/ffrs/834422"
+  },
+  "step-7-01": {
+   "from": "game8/ch7-02-29b185b9.webp",
+   "site": "game8",
+   "alt": "森を抜けてシアンの町へ向かう",
+   "url": "https://img.game8.jp/13125303/29b185b9ff09463752f53f2afa28ea29.webp/show",
+   "title": "第 7 章 步骤截图",
+   "page": "https://game8.jp/ffrs/834861"
+  },
+  "step-7-02": {
+   "from": "game8/ch7-02-29b185b9.webp",
+   "site": "game8",
+   "alt": "森を抜けてシアンの町へ向かう",
+   "url": "https://img.game8.jp/13125303/29b185b9ff09463752f53f2afa28ea29.webp/show",
+   "title": "第 7 章 步骤截图",
+   "page": "https://game8.jp/ffrs/834861"
+  },
+  "step-7-03": {
+   "from": "game8/ch7-10-d98c046e.webp",
+   "site": "game8",
+   "alt": "レイホウ山",
+   "url": "https://img.game8.jp/13132931/d98c046e2ef60f5cc874ecaea7f41539.webp/show",
+   "title": "第 7 章 步骤截图",
+   "page": "https://game8.jp/ffrs/834861"
+  },
+  "step-7-04": {
+   "from": "game8/ch7-10-d98c046e.webp",
+   "site": "game8",
+   "alt": "レイホウ山",
+   "url": "https://img.game8.jp/13132931/d98c046e2ef60f5cc874ecaea7f41539.webp/show",
+   "title": "第 7 章 步骤截图",
+   "page": "https://game8.jp/ffrs/834861"
+  },
+  "step-7-06": {
+   "from": "game8/ch7-27-c600601b.webp",
+   "site": "game8",
+   "alt": "浮遊大陸",
+   "url": "https://img.game8.jp/13133277/c600601b69c200973dd5e751cd2f15e8.webp/show",
+   "title": "第 7 章 步骤截图",
+   "page": "https://game8.jp/ffrs/834861"
+  },
+  "step-7-07": {
+   "from": "game8/ch7-27-c600601b.webp",
+   "site": "game8",
+   "alt": "浮遊大陸",
+   "url": "https://img.game8.jp/13133277/c600601b69c200973dd5e751cd2f15e8.webp/show",
+   "title": "第 7 章 步骤截图",
+   "page": "https://game8.jp/ffrs/834861"
+  },
+  "step-7-08": {
+   "from": "game8/ch7-27-c600601b.webp",
+   "site": "game8",
+   "alt": "浮遊大陸",
+   "url": "https://img.game8.jp/13133277/c600601b69c200973dd5e751cd2f15e8.webp/show",
+   "title": "第 7 章 步骤截图",
+   "page": "https://game8.jp/ffrs/834861"
+  },
+  "step-8-01": {
+   "from": "game8/ch8-11-19e7c317.webp",
+   "site": "game8",
+   "alt": "クリスタルタワー",
+   "url": "https://img.game8.jp/13134137/19e7c3174615ff822135eb6ae5fb4e87.webp/show",
+   "title": "第 8 章 步骤截图",
+   "page": "https://game8.jp/ffrs/835817"
+  },
+  "step-8-02": {
+   "from": "game8/ch8-11-19e7c317.webp",
+   "site": "game8",
+   "alt": "クリスタルタワー",
+   "url": "https://img.game8.jp/13134137/19e7c3174615ff822135eb6ae5fb4e87.webp/show",
+   "title": "第 8 章 步骤截图",
+   "page": "https://game8.jp/ffrs/835817"
+  },
+  "step-8-03": {
+   "from": "game8/ch8-11-19e7c317.webp",
+   "site": "game8",
+   "alt": "クリスタルタワー",
+   "url": "https://img.game8.jp/13134137/19e7c3174615ff822135eb6ae5fb4e87.webp/show",
+   "title": "第 8 章 步骤截图",
+   "page": "https://game8.jp/ffrs/835817"
+  },
+  "step-8-04": {
+   "from": "game8/ch8-11-19e7c317.webp",
+   "site": "game8",
+   "alt": "クリスタルタワー",
+   "url": "https://img.game8.jp/13134137/19e7c3174615ff822135eb6ae5fb4e87.webp/show",
+   "title": "第 8 章 步骤截图",
+   "page": "https://game8.jp/ffrs/835817"
+  },
+  "step-8-05": {
+   "from": "game8/ch8-11-19e7c317.webp",
+   "site": "game8",
+   "alt": "クリスタルタワー",
+   "url": "https://img.game8.jp/13134137/19e7c3174615ff822135eb6ae5fb4e87.webp/show",
+   "title": "第 8 章 步骤截图",
+   "page": "https://game8.jp/ffrs/835817"
+  },
+  "step-8-06": {
+   "from": "game8/ch8-11-19e7c317.webp",
+   "site": "game8",
+   "alt": "クリスタルタワー",
+   "url": "https://img.game8.jp/13134137/19e7c3174615ff822135eb6ae5fb4e87.webp/show",
+   "title": "第 8 章 步骤截图",
+   "page": "https://game8.jp/ffrs/835817"
+  },
+  "vision-ailun": {
+   "from": "game8/vision-ailun.webp",
+   "site": "game8",
+   "alt": "アイリーン画像",
+   "url": "https://img.game8.jp/13119830/47f7cb28db1e75aa3d5667fc9c5c6da0.webp/show",
+   "title": "艾琳 · 幻兵头像（アイリーン）",
+   "page": "https://game8.jp/ffrs/833798"
+  },
+  "vision-ameiliya": {
+   "from": "game8/vision-ameiliya.webp",
+   "site": "game8",
+   "alt": "アメリア画像",
+   "url": "https://img.game8.jp/13120612/7c05d2c4220b3740b486fb64d6478c6d.webp/show",
+   "title": "艾美利亚 · 幻兵头像（アメリア）",
+   "page": "https://game8.jp/ffrs/833809"
+  },
+  "vision-bartz": {
+   "from": "game8/vision-bartz.webp",
+   "site": "game8",
+   "alt": "バッツ画像",
+   "url": "https://img.game8.jp/13119832/0680809542a6f65b421580092c298f33.webp/show",
+   "title": "巴兹 · 幻兵头像（バッツ）",
+   "page": "https://game8.jp/ffrs/833802"
+  },
+  "vision-caihua": {
+   "from": "game8/vision-caihua.webp",
+   "site": "game8",
+   "alt": "アヤカ画像",
+   "url": "https://img.game8.jp/13122085/e179e593c23eec7f63bb75df2cc408e0.webp/show",
+   "title": "彩花 · 幻兵头像（アヤカ）",
+   "page": "https://game8.jp/ffrs/833813"
+  },
+  "vision-cecil": {
+   "from": "game8/vision-cecil.webp",
+   "site": "game8",
+   "alt": "セシル画像",
+   "url": "https://img.game8.jp/13118518/fbb8ac4f6a9d50a1b1b0b508b7b15f48.webp/show",
+   "title": "塞西尔 · 幻兵头像（セシル）",
+   "page": "https://game8.jp/ffrs/833801"
+  },
+  "vision-clive": {
+   "from": "game8/vision-clive.webp",
+   "site": "game8",
+   "alt": "クライヴ画像",
+   "url": "https://img.game8.jp/13119825/1e31e58eb6eb66bea7ff4c8e5206d026.webp/show",
+   "title": "克莱夫 · 幻兵头像（クライヴ）",
+   "page": "https://game8.jp/ffrs/833808"
+  },
+  "vision-cloud": {
+   "from": "game8/vision-cloud.webp",
+   "site": "game8",
+   "alt": "クラウド画像",
+   "url": "https://img.game8.jp/13049348/cbfaa6754f643c71bae78384f0eb8b97.webp/show",
+   "title": "克劳德 · 幻兵头像（クラウド）",
+   "page": "https://game8.jp/ffrs/830063"
+  },
+  "vision-firion": {
+   "from": "game8/vision-firion.webp",
+   "site": "game8",
+   "alt": "フリオニール画像",
+   "url": "https://img.game8.jp/13116779/2147740ca7f6cb7ae9c2f2f9f2ca59c4.webp/show",
+   "title": "弗利奥尼尔 · 幻兵头像（フリオニール）",
+   "page": "https://game8.jp/ffrs/833815"
+  },
+  "vision-kamier": {
+   "from": "game8/vision-kamier.webp",
+   "site": "game8",
+   "alt": "カーミル画像",
+   "url": "https://img.game8.jp/13119829/263f1e7b57c49800b401875c0e65e1e3.webp/show",
+   "title": "卡米尔 · 幻兵头像（カーミル）",
+   "page": "https://game8.jp/ffrs/833810"
+  },
+  "vision-leah": {
+   "from": "game8/vision-leah.webp",
+   "site": "game8",
+   "alt": "リーア画像",
+   "url": "https://img.game8.jp/13049347/152cc1dbf0920b5fc1fa356d97f9b51c.webp/show",
+   "title": "莉亚 · 幻兵头像（リーア）",
+   "page": "https://game8.jp/ffrs/830066"
+  },
+  "vision-lightning": {
+   "from": "game8/vision-lightning.webp",
+   "site": "game8",
+   "alt": "ライトニング画像",
+   "url": "https://img.game8.jp/13119824/e8223246aab4275764caa4e9b18c2ca9.webp/show",
+   "title": "雷光 · 幻兵头像（ライトニング）",
+   "page": "https://game8.jp/ffrs/833806"
+  },
+  "vision-noctis": {
+   "from": "game8/vision-noctis.webp",
+   "site": "game8",
+   "alt": "ノクティス画像",
+   "url": "https://img.game8.jp/13116780/f3bf06ce3b071c3e23a7f970ef2963cd.webp/show",
+   "title": "诺克提斯 · 幻兵头像（ノクティス）",
+   "page": "https://game8.jp/ffrs/833816"
+  },
+  "vision-onion-knight": {
+   "from": "game8/vision-onion-knight.webp",
+   "site": "game8",
+   "alt": "オニオンナイト画像",
+   "url": "https://img.game8.jp/13116778/faa5e351ae7762d3f29d92fc4485b3da.webp/show",
+   "title": "洋葱剑士 · 幻兵头像（オニオンナイト）",
+   "page": "https://game8.jp/ffrs/833817"
+  },
+  "vision-sephiroth": {
+   "from": "game8/vision-sephiroth.webp",
+   "site": "game8",
+   "alt": "セフィロス画像",
+   "url": "https://img.game8.jp/13124548/37d42e3e21ef5979b17e3e338fe27dbc.webp/show",
+   "title": "萨菲罗斯 · 幻兵头像（セフィロス）",
+   "page": "https://game8.jp/ffrs/833800"
+  },
+  "vision-shantotto": {
+   "from": "game8/vision-shantotto.webp",
+   "site": "game8",
+   "alt": "シャントット画像",
+   "url": "https://img.game8.jp/13119828/e5b1f2094d7c8911760dfb2b0ca2954d.webp/show",
+   "title": "香托托 · 幻兵头像（シャントット）",
+   "page": "https://game8.jp/ffrs/833804"
+  },
+  "vision-squall": {
+   "from": "game8/vision-squall.webp",
+   "site": "game8",
+   "alt": "スコール画像",
+   "url": "https://img.game8.jp/13116777/a6aee83ccdef0d0ad2c797f8538bce9e.webp/show",
+   "title": "斯考尔 · 幻兵头像（スコール）",
+   "page": "https://game8.jp/ffrs/833803"
+  },
+  "vision-terra": {
+   "from": "game8/vision-terra.webp",
+   "site": "game8",
+   "alt": "ティナ画像",
+   "url": "https://img.game8.jp/13097067/fcef0278738a4122a51cd693d1b66879.webp/show",
+   "title": "蒂娜 · 幻兵头像（ティナ）",
+   "page": "https://game8.jp/ffrs/830062"
+  },
+  "vision-tidus": {
+   "from": "game8/vision-tidus.webp",
+   "site": "game8",
+   "alt": "ティーダ画像",
+   "url": "https://img.game8.jp/13116776/70cf1704d03033a0e7e7b4ec3757ee0d.webp/show",
+   "title": "提达 · 幻兵头像（ティーダ）",
+   "page": "https://game8.jp/ffrs/833814"
+  },
+  "vision-tronn": {
+   "from": "game8/vision-tronn.webp",
+   "site": "game8",
+   "alt": "トロン画像",
+   "url": "https://img.game8.jp/13049346/da7322e8a50c0def42d19bf08298c14b.webp/show",
+   "title": "特伦 · 幻兵头像（トロン）",
+   "page": "https://game8.jp/ffrs/830065"
+  },
+  "vision-vaan": {
+   "from": "game8/vision-vaan.webp",
+   "site": "game8",
+   "alt": "ヴァン画像",
+   "url": "https://img.game8.jp/13119827/288e91d7c1ff88809a612756c7bfdc61.webp/show",
+   "title": "梵 · 幻兵头像（ヴァン）",
+   "page": "https://game8.jp/ffrs/833805"
+  },
+  "vision-warrior-of-light": {
+   "from": "game8/vision-warrior-of-light.webp",
+   "site": "game8",
+   "alt": "ウォーリアオブライト画像",
+   "url": "https://img.game8.jp/13049349/8a834eceaf434f2dbf184dfcbd2e6c79.webp/show",
+   "title": "光之战士 · 幻兵头像（ウォーリアオブライト）",
+   "page": "https://game8.jp/ffrs/830064"
+  },
+  "vision-weiduoliya": {
+   "from": "game8/vision-weiduoliya.webp",
+   "site": "game8",
+   "alt": "ビクトリア画像",
+   "url": "https://img.game8.jp/13120611/d0ac21216750918606d9cb69960e5981.webp/show",
+   "title": "维多利亚 · 幻兵头像（ビクトリア）",
+   "page": "https://game8.jp/ffrs/833812"
+  },
+  "vision-weiluhelumu": {
+   "from": "game8/vision-weiluhelumu.webp",
+   "site": "game8",
+   "alt": "ヴィルヘルム画像",
+   "url": "https://img.game8.jp/13119826/cbcda884d46e904b9383c6c3990487ae.webp/show",
+   "title": "维鲁赫鲁姆 · 幻兵头像（ヴィルヘルム）",
+   "page": "https://game8.jp/ffrs/833811"
+  },
+  "vision-xialuote": {
+   "from": "game8/vision-xialuote.webp",
+   "site": "game8",
+   "alt": "シャルロット画像",
+   "url": "https://img.game8.jp/13122346/0264a370f409f5b95b130fd1390cc5d9.webp/show",
+   "title": "夏洛特 · 幻兵头像（シャルロット）",
+   "page": "https://game8.jp/ffrs/833799"
+  },
+  "vision-yshtola": {
+   "from": "game8/vision-yshtola.webp",
+   "site": "game8",
+   "alt": "ヤ・シュトラ画像",
+   "url": "https://img.game8.jp/13118517/335c671b5bcad0e83fdb79b4eab9a611.webp/show",
+   "title": "雅·修特拉 · 幻兵头像（ヤ・シュトラ）",
+   "page": "https://game8.jp/ffrs/833807"
+  },
+  "vision-zidane": {
+   "from": "game8/vision-zidane.webp",
+   "site": "game8",
+   "alt": "ジタン画像",
+   "url": "https://img.game8.jp/13116775/e6e72af08f1d674efbd99051947a00c6.webp/show",
+   "title": "吉坦 · 幻兵头像（ジタン）",
+   "page": "https://game8.jp/ffrs/833818"
+  }
+ }
+}
