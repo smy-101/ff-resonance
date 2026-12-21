@@ -10,7 +10,7 @@
 
 官方公开素材在 `images/official/`（清单见其中的 SOURCES.md），对应关系写在 `tools/images.config.js`；页面使用时标注 © SQUARE ENIX，来源页见资料库的「图片来源」。
 
-共 **296** 处图位（296 个不同的 key），其中 **282** 个 key 已有图片。占位框上写的比例与像素尺寸就是压缩版的尺寸。按尺寸汇总：
+共 **296** 处图位（296 个不同的 key），其中 **292** 个 key 已有图片。占位框上写的比例与像素尺寸就是压缩版的尺寸。按尺寸汇总：
 
 | 尺寸 | 数量 |
 | --- | --- |
@@ -40,7 +40,7 @@
 | 10 | 图片 | 640×360 | 八章主线 · 生命之梦的终结 | — | 攻略站图（截图：Fextralife（英文界面）） `images/external/fextralife/chapter-8.jpg` | `chapter-8` |
 | 11 | 图片 | 960×540 | 游戏概览 · 游戏画面截图位 · 16:9 · 960×540 | 游戏画面截图位 · 16:9 · 960×540 | 官方图（© SQUARE ENIX · Steam 商店页） `images/official/steam/steam-11.jpg` | `home-overview` |
 
-## 第 1 章 · 探究的开端（`chapter-1.html`，32 处，27 处已有图）
+## 第 1 章 · 探究的开端（`chapter-1.html`，32 处，31 处已有图）
 
 | # | 图位 | 尺寸 | 位置 / 所属 | 图注 | 现在用的图 | 放图用的文件名 |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -55,10 +55,10 @@
 | 9 | 图片 | 960×540 | 目标时间线 · 第 09 步 前往纳夏特镇 | 第 09 步 · 前往纳夏特镇 | 攻略站图（截图：game8.jp（日文界面）） `images/external/game8/ch1-42-8a0cd13d.webp` | `step-1-09` |
 | 10 | 图片 | 960×540 | 目标时间线 · 第 10 步 前往柯尔村 | 第 10 步 · 前往柯尔村 | 攻略站图（截图：game8.jp（日文界面）） `images/external/game8/ch1-38-51d847d0.webp` | `step-1-10` |
 | 11 | 图片 | 960×540 | 目标时间线 · 第 11 步 在柯尔村的旅店留宿 | 第 11 步 · 在柯尔村的旅店留宿 | 攻略站图（截图：game8.jp（日文界面）） `images/external/game8/ch1-39-09e62a90.webp` | `step-1-11` |
-| 12 | 步骤截图位 | 960×540 | 目标时间线 · 第 12 步 借一只陆行鸟 | 第 12 步 · 借一只陆行鸟 | **待补** | `step-1-12.jpg（.png / .webp 也行）` |
+| 12 | 图片 | 960×540 | 目标时间线 · 第 12 步 借一只陆行鸟 | 第 12 步 · 借一只陆行鸟 | 攻略站图（截图：Game8（英文界面）） `images/external/game8co/step-1-12-chocobo.png` | `step-1-12` |
 | 13 | 图片 | 960×540 | 目标时间线 · 第 13 步 前往纳夏特镇 | 第 13 步 · 前往纳夏特镇 | 攻略站图（截图：game8.jp（日文界面）） `images/external/game8/ch1-42-8a0cd13d.webp` | `step-1-13` |
 | 14 | 图片 | 960×540 | 目标时间线 · 第 14 步 前往克罗伯斯遗迹 | 第 14 步 · 前往克罗伯斯遗迹 | 攻略站图（截图：game8.jp（日文界面）） `images/external/game8/ch1-47-f08c8178.webp` | `step-1-14` |
-| 15 | 步骤截图位 | 960×540 | 目标时间线 · 第 15 步 寻找埃玛的妈妈 | 第 15 步 · 寻找埃玛的妈妈 | **待补** | `step-1-15.jpg（.png / .webp 也行）` |
+| 15 | 图片 | 960×540 | 目标时间线 · 第 15 步 寻找埃玛的妈妈 | 第 15 步 · 寻找埃玛的妈妈 | 攻略站图（截图：Game8（英文界面）） `images/external/game8co/step-1-15-kolobos.png` | `step-1-15` |
 | 16 | 图片 | 960×540 | 目标时间线 · 第 16 步 在格兰珀特找一艘船 | 第 16 步 · 在格兰珀特找一艘船 | 攻略站图（截图：game8.jp（日文界面）） `images/external/game8/ch1-51-75fd10ae.webp` | `step-1-16` |
 | 17 | 图片 | 960×540 | 目标时间线 · 第 17 步 前往塞壬之塔 | 第 17 步 · 前往塞壬之塔 | 攻略站图（截图：game8.jp（日文界面）） `images/external/game8/ch1-53-a57d9057.webp` | `step-1-17` |
 | 18 | 图片 | 960×540 | 目标时间线 · 第 18 步 从格兰珀特乘船前往迪尔纳特大陆1/2 | 第 18 步 · 从格兰珀特乘船前往迪尔纳特大陆（1/2） | 攻略站图（截图：game8.jp（日文界面）） `images/external/game8/ch1-63-d15c6c67.webp` | `step-1-18` |
@@ -66,10 +66,10 @@
 | 20 | 图片 | 800×450 | 本章首领与关键战 · 铁巨人 序章 | — | 攻略站图（截图：game8.jp（日文界面）） `images/external/game8/boss-iron-giant-prologue.webp` | `boss-iron-giant-prologue` |
 | 21 | 图片 | 800×450 | 本章首领与关键战 · 贝尔摩达 | — | 攻略站图（截图：game8.jp（日文界面）） `images/external/game8/boss-belmodar.webp` | `boss-belmodar` |
 | 22 | 图片 | 800×450 | 本章首领与关键战 · 地狱骑士 | — | 攻略站图（截图：game8.jp（日文界面）） `images/external/game8/boss-hell-knight.webp` | `boss-hell-knight` |
-| 23 | 首领头图位 | 800×450 | 本章首领与关键战 · 毒花妖 | — | **待补** | `boss-poison-flower.jpg（.png / .webp 也行）` |
+| 23 | 图片 | 800×450 | 本章首领与关键战 · 毒花妖 | — | 攻略站图（截图：Game8（英文界面）） `images/external/game8co/boss-poison-flora.webp` | `boss-poison-flower` |
 | 24 | 图片 | 800×450 | 本章首领与关键战 · 饿鬼 | — | 攻略站图（截图：game8.jp（日文界面）） `images/external/game8/boss-hungerer.webp` | `boss-hungerer` |
 | 25 | 图片 | 800×450 | 本章首领与关键战 · 饿鬼 Ver2 再战 | — | 攻略站图（截图：game8.jp（日文界面）） `images/external/game8/boss-hungerer-v2.webp` | `boss-hungerer-v2` |
-| 26 | 首领头图位 | 800×450 | 本章首领与关键战 · 假士兵 | — | **待补** | `boss-fake-soldier.jpg（.png / .webp 也行）` |
+| 26 | 图片 | 800×450 | 本章首领与关键战 · 假士兵 | — | 攻略站图（截图：Game8（英文界面）） `images/external/game8co/boss-fake-soldier.webp` | `boss-fake-soldier` |
 | 27 | 图片 | 800×450 | 本章首领与关键战 · 塞壬 | — | 攻略站图（截图：game8.jp（日文界面）） `images/external/game8/boss-siren.webp` | `boss-siren` |
 | 28 | 图片 | 800×450 | 本章首领与关键战 · 劫掠者 | — | 攻略站图（截图：game8.jp（日文界面）） `images/external/game8/boss-raider.webp` | `boss-raider` |
 | 29 | 图片 | 800×450 | 本章首领与关键战 · 常暗之维利亚斯 | — | 攻略站图（截图：game8.jp（日文界面）） `images/external/game8/boss-veritas-dark.webp` | `boss-veritas-dark` |
@@ -77,7 +77,7 @@
 | 31 | 首领头图位 | 800×450 | 本章首领与关键战 · 鲨鱼 | — | **待补** | `boss-shark.jpg（.png / .webp 也行）` |
 | 32 | 图片 | 1200×675 | 本章速查 | 第 1 章 · 章节场景 | 攻略站图（截图：Fextralife（英文界面）） `images/external/fextralife/chapter-1.jpg` | `chapter-1-route` |
 
-## 第 2 章 · 天空永远是如此湛蓝（`chapter-2.html`，24 处，23 处已有图）
+## 第 2 章 · 天空永远是如此湛蓝（`chapter-2.html`，24 处，24 处已有图）
 
 | # | 图位 | 尺寸 | 位置 / 所属 | 图注 | 现在用的图 | 放图用的文件名 |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -103,10 +103,10 @@
 | 20 | 图片 | 800×450 | 本章首领与关键战 · 厄庇墨透斯 | — | 攻略站图（截图：游民星空（英文界面）） `images/external/gamersky/gk-p16-14-52.jpg` | `boss-ch2-4` |
 | 21 | 图片 | 800×450 | 本章首领与关键战 · 天风之维利亚斯 | — | 攻略站图（截图：game8.jp（日文界面）） `images/external/game8/boss-veritas-wind.webp` | `boss-veritas-wind` |
 | 22 | 图片 | 800×450 | 本章首领与关键战 · 拉姆 幻兽试炼 | — | 攻略站图（截图：game8.jp（日文界面）） `images/external/game8/boss-ramuh.webp` | `boss-ramuh` |
-| 23 | 首领头图位 | 800×450 | 本章首领与关键战 · 守护者 | — | **待补** | `boss-ch2-7.jpg（.png / .webp 也行）` |
+| 23 | 图片 | 800×450 | 本章首领与关键战 · 守护者 | — | 攻略站图（截图：Game8（英文界面）） `images/external/game8co/boss-ch2-7-guardian.webp` | `boss-ch2-7` |
 | 24 | 图片 | 1200×675 | 本章速查 | 第 2 章 · 章节场景 | 攻略站图（截图：Fextralife（英文界面）） `images/external/fextralife/chapter-2.jpg` | `chapter-2-route` |
 
-## 第 3 章 · 水都的守护者们（`chapter-3.html`，30 处，29 处已有图）
+## 第 3 章 · 水都的守护者们（`chapter-3.html`，30 处，30 处已有图）
 
 | # | 图位 | 尺寸 | 位置 / 所属 | 图注 | 现在用的图 | 放图用的文件名 |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -126,7 +126,7 @@
 | 14 | 图片 | 960×540 | 目标时间线 · 第 14 步 穿过水之洞窟前往多尔湖1/2 | 第 14 步 · 穿过水之洞窟前往多尔湖（1/2） | 攻略站图（截图：game8.jp（日文界面）） `images/external/game8/ch3-20-127574f2.webp` | `step-3-14` |
 | 15 | 图片 | 960×540 | 目标时间线 · 第 15 步 穿过水之洞窟前往多尔湖2/2 | 第 15 步 · 穿过水之洞窟前往多尔湖（2/2） | 攻略站图（截图：game8.jp（日文界面）） `images/external/game8/ch3-20-127574f2.webp` | `step-3-15` |
 | 16 | 图片 | 960×540 | 目标时间线 · 第 16 步 前往水都奥尔德里昂 | 第 16 步 · 前往水都奥尔德里昂 | 攻略站图（截图：游民星空（英文界面）） `images/external/gamersky/gk-p28-07-68.jpg` | `step-3-16` |
-| 17 | 步骤截图位 | 960×540 | 目标时间线 · 第 17 步 在水都奥尔德里昂的旅店留宿 | 第 17 步 · 在水都奥尔德里昂的旅店留宿 | **待补** | `step-3-17.jpg（.png / .webp 也行）` |
+| 17 | 图片 | 960×540 | 目标时间线 · 第 17 步 在水都奥尔德里昂的旅店留宿 | 第 17 步 · 在水都奥尔德里昂的旅店留宿 | 攻略站图（截图：Game8（英文界面）） `images/external/game8co/step-3-17-inn.webp` | `step-3-17` |
 | 18 | 图片 | 960×540 | 目标时间线 · 第 18 步 前往瀑布回廊 | 第 18 步 · 前往瀑布回廊 | 攻略站图（截图：game8.jp（日文界面）） `images/external/game8/ch3-25-2a21c3a3.webp` | `step-3-18` |
 | 19 | 图片 | 960×540 | 目标时间线 · 第 19 步 前往瀑布回廊的祭坛 | 第 19 步 · 前往瀑布回廊的祭坛 | 攻略站图（截图：game8.jp（日文界面）） `images/external/game8/ch3-26-063318b4.webp` | `step-3-19` |
 | 20 | 图片 | 960×540 | 目标时间线 · 第 20 步 前往守护者海角 | 第 20 步 · 前往守护者海角 | 攻略站图（截图：game8.jp（日文界面）） `images/external/game8/ch3-32-eb627619.webp` | `step-3-20` |
@@ -141,7 +141,7 @@
 | 29 | 图片 | 800×450 | 本章首领与关键战 · 水华之维利亚斯 | — | 攻略站图（截图：game8.jp（日文界面）） `images/external/game8/boss-veritas-water.webp` | `boss-veritas-water` |
 | 30 | 图片 | 1200×675 | 本章速查 | 第 3 章 · 章节场景 | 攻略站图（截图：Fextralife（英文界面）） `images/external/fextralife/chapter-3.jpg` | `chapter-3-route` |
 
-## 第 4 章 · 向这面旗帜起誓（`chapter-4.html`，34 处，33 处已有图）
+## 第 4 章 · 向这面旗帜起誓（`chapter-4.html`，34 处，34 处已有图）
 
 | # | 图位 | 尺寸 | 位置 / 所属 | 图注 | 现在用的图 | 放图用的文件名 |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -176,7 +176,7 @@
 | 29 | 图片 | 800×450 | 本章首领与关键战 · 拉扎罗夫 | — | 攻略站图（截图：game8.jp（日文界面）） `images/external/game8/boss-lazharov.webp` | `boss-lazharov` |
 | 30 | 图片 | 800×450 | 本章首领与关键战 · 佐尔达多皇帝 | — | 攻略站图（截图：game8.jp（日文界面）） `images/external/game8/boss-zoldaad-emperor.webp` | `boss-zoldaad-emperor` |
 | 31 | 图片 | 800×450 | 本章首领与关键战 · 饿鬼 Ver5 再战 | — | 攻略站图（截图：游民星空（英文界面）） `images/external/gamersky/gk-p41-02-116.jpg` | `boss-ch4-5` |
-| 32 | 首领头图位 | 800×450 | 本章首领与关键战 · 实验体 9 号 | — | **待补** | `boss-ch4-6.jpg（.png / .webp 也行）` |
+| 32 | 图片 | 800×450 | 本章首领与关键战 · 实验体 9 号 | — | 攻略站图（截图：Game8（英文界面）） `images/external/game8co/boss-ch4-6-test-subject.webp` | `boss-ch4-6` |
 | 33 | 图片 | 800×450 | 本章首领与关键战 · 999 号 | — | 攻略站图（截图：游民星空（英文界面）） `images/external/gamersky/gk-p41-04-118.jpg` | `boss-ch4-7` |
 | 34 | 图片 | 1200×675 | 本章速查 | 第 4 章 · 章节场景 | 攻略站图（截图：Fextralife（英文界面）） `images/external/fextralife/chapter-4.jpg` | `chapter-4-route` |
 
@@ -238,7 +238,7 @@
 | 52 | 图片 | 800×450 | 本章首领与关键战 · 王土之维利亚斯 | — | 攻略站图（截图：game8.jp（日文界面）） `images/external/game8/boss-veritas-earth.webp` | `boss-veritas-earth` |
 | 53 | 图片 | 1200×675 | 本章速查 | 第 5 章 · 章节场景 | 攻略站图（截图：Fextralife（英文界面）） `images/external/fextralife/chapter-5.jpg` | `chapter-5-route` |
 
-## 第 6 章 · 明镜（`chapter-6.html`，28 处，26 处已有图）
+## 第 6 章 · 明镜（`chapter-6.html`，28 处，27 处已有图）
 
 | # | 图位 | 尺寸 | 位置 / 所属 | 图注 | 现在用的图 | 放图用的文件名 |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -247,7 +247,7 @@
 | 3 | 图片 | 960×540 | 目标时间线 · 第 03 步 取得研究所废墟的白辉石1/2 | 第 03 步 · 取得研究所废墟的白辉石（1/2） | 攻略站图（截图：game8.jp（日文界面）） `images/external/game8/ch6-09-547032a0.webp` | `step-6-03` |
 | 4 | 图片 | 960×540 | 目标时间线 · 第 04 步 取得研究所废墟的白辉石2/2 | 第 04 步 · 取得研究所废墟的白辉石（2/2） | 攻略站图（截图：game8.jp（日文界面）） `images/external/game8/ch6-09-547032a0.webp` | `step-6-04` |
 | 5 | 图片 | 960×540 | 目标时间线 · 第 05 步 将白辉石交给婆婆 | 第 05 步 · 将白辉石交给婆婆 | 攻略站图（截图：game8.jp（日文界面）） `images/external/game8/ch6-ov-6557c64d.webp` | `step-6-05` |
-| 6 | 步骤截图位 | 960×540 | 目标时间线 · 第 06 步 去接菲娜 | 第 06 步 · 去接菲娜 | **待补** | `step-6-06.jpg（.png / .webp 也行）` |
+| 6 | 图片 | 960×540 | 目标时间线 · 第 06 步 去接菲娜 | 第 06 步 · 去接菲娜 | 攻略站图（截图：game8.jp（日文界面）） `images/external/game8/step-6-06-fina-holy.webp` | `step-6-06` |
 | 7 | 步骤截图位 | 960×540 | 目标时间线 · 第 07 步 以神圣之力越过瘴气沼泽 | 第 07 步 · 以神圣之力越过瘴气沼泽 | **待补** | `step-6-07.jpg（.png / .webp 也行）` |
 | 8 | 图片 | 960×540 | 目标时间线 · 第 08 步 前往格罗诺亚神殿1/3 | 第 08 步 · 前往格罗诺亚神殿（1/3） | 攻略站图（截图：game8.jp（日文界面）） `images/external/game8/ch6-36-6e528722.webp` | `step-6-08` |
 | 9 | 图片 | 960×540 | 目标时间线 · 第 09 步 前往格罗诺亚神殿2/3 | 第 09 步 · 前往格罗诺亚神殿（2/3） | 攻略站图（截图：game8.jp（日文界面）） `images/external/game8/ch6-36-6e528722.webp` | `step-6-09` |
@@ -291,7 +291,7 @@
 | 14 | 图片 | 800×450 | 本章首领与关键战 · 常暗之维利亚斯 | — | 攻略站图（截图：game8.jp（日文界面）） `images/external/game8/boss-veritas-dark-2.webp` | `boss-veritas-dark-2` |
 | 15 | 图片 | 1200×675 | 本章速查 | 第 7 章 · 章节场景 | 攻略站图（截图：Fextralife（英文界面）） `images/external/fextralife/chapter-7.jpg` | `chapter-7-route` |
 
-## 第 8 章 · 生命之梦的终结（`chapter-8.html`，15 处，11 处已有图）
+## 第 8 章 · 生命之梦的终结（`chapter-8.html`，15 处，13 处已有图）
 
 | # | 图位 | 尺寸 | 位置 / 所属 | 图注 | 现在用的图 | 放图用的文件名 |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -307,8 +307,8 @@
 | 10 | 图片 | 800×450 | 本章首领与关键战 · 苏尔 | — | 攻略站图（截图：game8.jp（日文界面）） `images/external/game8/boss-sol.webp` | `boss-sol` |
 | 11 | 首领头图位 | 800×450 | 本章首领与关键战 · 愤怒的咆哮 | — | **待补** | `boss-ch8-5.jpg（.png / .webp 也行）` |
 | 12 | 图片 | 800×450 | 本章首领与关键战 · 混沌之暗 | — | 攻略站图（截图：game8.jp（日文界面）） `images/external/game8/boss-ch8-6.webp` | `boss-ch8-6` |
-| 13 | 首领头图位 | 800×450 | 本章首领与关键战 · 右手 | — | **待补** | `boss-ch8-7.jpg（.png / .webp 也行）` |
-| 14 | 首领头图位 | 800×450 | 本章首领与关键战 · 左手 | — | **待补** | `boss-ch8-8.jpg（.png / .webp 也行）` |
+| 13 | 图片 | 800×450 | 本章首领与关键战 · 右手 | — | 攻略站图（截图：Game8（英文界面）） `images/external/game8co/boss-ch8-7-right-hand.webp` | `boss-ch8-7` |
+| 14 | 图片 | 800×450 | 本章首领与关键战 · 左手 | — | 攻略站图（截图：game8.jp（日文界面）） `images/external/game8/boss-ch8-8-left-hand.webp` | `boss-ch8-8` |
 | 15 | 图片 | 1200×675 | 本章速查 | 第 8 章 · 章节场景 | 攻略站图（截图：Fextralife（英文界面）） `images/external/fextralife/chapter-8.jpg` | `chapter-8-route` |
 
 ## 对话选项（`choices.html`，0 处）

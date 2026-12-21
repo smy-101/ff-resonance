@@ -202,6 +202,24 @@
       "title": "游民星空全流程攻略 · 第 16 页「第二章 莫布里兹飞空艇工厂」",
       "license": "游民星空攻略站截图（《最终幻想共鸣》全流程图文攻略，英文界面）；仅私人本地站使用（不进公网、不分发）"
     },
+    "boss-ch2-7": {
+      "src": "images/dist/boss-ch2-7-800x450.jpg",
+      "w": 800,
+      "h": 450,
+      "srcset": [],
+      "fit": "cover",
+      "credit": "截图：Game8（英文界面）",
+      "source": "Game8（英文界面）",
+      "sourceUrl": "https://game8.co/games/Final-Fantasy-Resonance",
+      "alt": "Guardian",
+      "orig": "images/external/game8co/boss-ch2-7-guardian.webp",
+      "origin": "external",
+      "site": "game8co",
+      "page": "https://game8.co/games/Final-Fantasy-Resonance/archives/636926",
+      "imgUrl": "https://img.game8.co/6u2bmr0zeti7z44b8pkbr8h7nq5d",
+      "title": "守护者（Guardian）· game8.co BOSS 页头图（莫布里兹飞空艇工厂的警备机械，队伍与首领对峙）",
+      "license": "Game8（game8.co）攻略站截图（英文界面）；仅私人本地站使用（不进公网、不分发）"
+    },
     "boss-ch3-2": {
       "src": "images/dist/boss-ch3-2-800x450.jpg",
       "w": 800,
@@ -255,6 +273,24 @@
       "imgUrl": "https://img1.gamersky.com/image2026/10/20261031_zyt_753_3/116.jpg",
       "title": "游民星空全流程攻略 · 第 41 页「第四章 BOSS—拉扎罗夫博士」",
       "license": "游民星空攻略站截图（《最终幻想共鸣》全流程图文攻略，英文界面）；仅私人本地站使用（不进公网、不分发）"
+    },
+    "boss-ch4-6": {
+      "src": "images/dist/boss-ch4-6-800x450.jpg",
+      "w": 800,
+      "h": 450,
+      "srcset": [],
+      "fit": "cover",
+      "credit": "截图：Game8（英文界面）",
+      "source": "Game8（英文界面）",
+      "sourceUrl": "https://game8.co/games/Final-Fantasy-Resonance",
+      "alt": "Lazarov - Experiments",
+      "orig": "images/external/game8co/boss-ch4-6-test-subject.webp",
+      "origin": "external",
+      "site": "game8co",
+      "page": "https://game8.co/games/Final-Fantasy-Resonance/archives/634271",
+      "imgUrl": "https://img.game8.co/iih36cqhqtcrytixv523m27avei6",
+      "title": "实验体 9 号 · game8.co 拉扎罗夫 BOSS 页「Kill the Experiments First」配图（拉扎罗夫战中的三具实验体，右侧绿色恶魔形为实验体 9 号）",
+      "license": "Game8（game8.co）攻略站截图（英文界面）；仅私人本地站使用（不进公网、不分发）"
     },
     "boss-ch4-7": {
       "src": "images/dist/boss-ch4-7-800x450.jpg",
@@ -562,6 +598,42 @@
       "title": "混沌之暗（混沌の闇 第1形態）· 首领页",
       "license": "game8.jp 攻略站截图；仅私人本地站使用（不进公网、不分发）"
     },
+    "boss-ch8-7": {
+      "src": "images/dist/boss-ch8-7-800x450.jpg",
+      "w": 800,
+      "h": 450,
+      "srcset": [],
+      "fit": "cover",
+      "credit": "截图：Game8（英文界面）",
+      "source": "Game8（英文界面）",
+      "sourceUrl": "https://game8.co/games/Final-Fantasy-Resonance",
+      "alt": "Hands",
+      "orig": "images/external/game8co/boss-ch8-7-right-hand.webp",
+      "origin": "external",
+      "site": "game8co",
+      "page": "https://game8.co/games/Final-Fantasy-Resonance/archives/636178",
+      "imgUrl": "https://img.game8.co/ynr3em6kv61tfad7adyegc26q3ju",
+      "title": "右手 · game8.co 混沌之暗 BOSS 页「Defeat Left Hand First」配图（第一形态：骷髅本体与双手，再生演出）",
+      "license": "Game8（game8.co）攻略站截图（英文界面）；仅私人本地站使用（不进公网、不分发）"
+    },
+    "boss-ch8-8": {
+      "src": "images/dist/boss-ch8-8-800x450.jpg",
+      "w": 800,
+      "h": 450,
+      "srcset": [],
+      "fit": "cover",
+      "credit": "截图：game8.jp（日文界面）",
+      "source": "game8.jp（日文界面）",
+      "sourceUrl": "https://game8.jp/ffrs",
+      "alt": "本体を集中攻撃",
+      "orig": "images/external/game8/boss-ch8-8-left-hand.webp",
+      "origin": "external",
+      "site": "game8",
+      "page": "https://game8.jp/ffrs/836257",
+      "imgUrl": "https://img.game8.jp/13130204/9d4086cf34f724aac8f50b8e1d648dbe.webp/show",
+      "title": "左手 · game8.jp 混沌の闇（ラスボス）页「両手をブレイクさせた後は本体を集中攻撃する」配图（双手 BREAK 中，左侧为左手）",
+      "license": "game8.jp 攻略站截图；仅私人本地站使用（不进公网、不分发）"
+    },
     "boss-dark-fina": {
       "src": "images/dist/boss-dark-fina-800x450.jpg",
       "w": 800,
@@ -579,6 +651,24 @@
       "imgUrl": "https://img.game8.jp/13131427/bdef2bb3283727d0222a7418ef715e31.webp/show",
       "title": "魔人菲娜（魔人フィーナ）· 首领页",
       "license": "game8.jp 攻略站截图；仅私人本地站使用（不进公网、不分发）"
+    },
+    "boss-fake-soldier": {
+      "src": "images/dist/boss-fake-soldier-800x450.jpg",
+      "w": 800,
+      "h": 450,
+      "srcset": [],
+      "fit": "cover",
+      "credit": "截图：Game8（英文界面）",
+      "source": "Game8（英文界面）",
+      "sourceUrl": "https://game8.co/games/Final-Fantasy-Resonance",
+      "alt": "FF Resonance - Imposter Soldier",
+      "orig": "images/external/game8co/boss-fake-soldier.webp",
+      "origin": "external",
+      "site": "game8co",
+      "page": "https://game8.co/games/Final-Fantasy-Resonance/archives/632644",
+      "imgUrl": "https://img.game8.co/gwziol6owpwecci21hhykgemeg7o",
+      "title": "假士兵（Imposter Soldier）· game8.co BOSS 页头图上半（克罗伯斯遗迹里与假士兵对峙；去掉站方标题条）",
+      "license": "Game8（game8.co）攻略站截图（英文界面）；仅私人本地站使用（不进公网、不分发）"
     },
     "boss-gilgamesh": {
       "src": "images/dist/boss-gilgamesh-800x450.jpg",
@@ -736,6 +826,24 @@
       "imgUrl": "https://img.game8.jp/13133835/4bff17c41dd4f8c62115cc3ca550934b.webp/show",
       "title": "奥丁的幻影（オーディンの幻影）· 首领页",
       "license": "game8.jp 攻略站截图；仅私人本地站使用（不进公网、不分发）"
+    },
+    "boss-poison-flower": {
+      "src": "images/dist/boss-poison-flower-800x450.jpg",
+      "w": 800,
+      "h": 450,
+      "srcset": [],
+      "fit": "cover",
+      "credit": "截图：Game8（英文界面）",
+      "source": "Game8（英文界面）",
+      "sourceUrl": "https://game8.co/games/Final-Fantasy-Resonance",
+      "alt": "FF Resonance - Poison Flora",
+      "orig": "images/external/game8co/boss-poison-flora.webp",
+      "origin": "external",
+      "site": "game8co",
+      "page": "https://game8.co/games/Final-Fantasy-Resonance/archives/632610",
+      "imgUrl": "https://img.game8.co/r0817dzmp22sqxfmlmbqxzo3x8l7",
+      "title": "毒花妖（Poison Flora）· game8.co BOSS 页头图上半（原野上的向日葵形魔物；去掉站方标题条）",
+      "license": "Game8（game8.co）攻略站截图（英文界面）；仅私人本地站使用（不进公网、不分发）"
     },
     "boss-raider": {
       "src": "images/dist/boss-raider-800x450.jpg",
@@ -1996,6 +2104,26 @@
       "title": "第 1 章 步骤截图",
       "license": "game8.jp 攻略站截图；仅私人本地站使用（不进公网、不分发）"
     },
+    "step-1-12": {
+      "src": "images/dist/step-1-12-960x540.jpg",
+      "w": 960,
+      "h": 540,
+      "srcset": [
+        ["images/dist/step-1-12-640x360.jpg", 640]
+      ],
+      "fit": "cover",
+      "credit": "截图：Game8（英文界面）",
+      "source": "Game8（英文界面）",
+      "sourceUrl": "https://game8.co/games/Final-Fantasy-Resonance",
+      "alt": "Kol",
+      "orig": "images/external/game8co/step-1-12-chocobo.png",
+      "origin": "external",
+      "site": "game8co",
+      "page": "https://game8.co/games/Final-Fantasy-Resonance/archives/631990",
+      "imgUrl": "https://img.game8.co/4650661/6b274ceab68365ab4f80b1a3587b7881.png/show",
+      "title": "第 1 章步骤截图 · game8.co 第 1 章攻略「Go to the Village of Kol」配图（柯尔村的陆行鸟）",
+      "license": "Game8（game8.co）攻略站截图（英文界面）；仅私人本地站使用（不进公网、不分发）"
+    },
     "step-1-13": {
       "src": "images/dist/step-1-13-960x540.jpg",
       "w": 960,
@@ -2035,6 +2163,26 @@
       "imgUrl": "https://img.game8.jp/13074211/f08c81785071d0cc82f66b872bea62c3.webp/show",
       "title": "第 1 章 步骤截图（区域地图）",
       "license": "game8.jp 攻略站截图；仅私人本地站使用（不进公网、不分发）"
+    },
+    "step-1-15": {
+      "src": "images/dist/step-1-15-960x540.jpg",
+      "w": 960,
+      "h": 540,
+      "srcset": [
+        ["images/dist/step-1-15-640x360.jpg", 640]
+      ],
+      "fit": "cover",
+      "credit": "截图：Game8（英文界面）",
+      "source": "Game8（英文界面）",
+      "sourceUrl": "https://game8.co/games/Final-Fantasy-Resonance",
+      "alt": "Kolobos Ruins",
+      "orig": "images/external/game8co/step-1-15-kolobos.png",
+      "origin": "external",
+      "site": "game8co",
+      "page": "https://game8.co/games/Final-Fantasy-Resonance/archives/631990",
+      "imgUrl": "https://img.game8.co/4650648/e0cc040c9098fd9906a0efaee15e6672.png/show",
+      "title": "第 1 章步骤截图 · game8.co 第 1 章攻略「Kolobos Ruins」配图（克罗伯斯遗迹深处与假士兵一行的过场，寻找埃玛的妈妈途经）",
+      "license": "Game8（game8.co）攻略站截图（英文界面）；仅私人本地站使用（不进公网、不分发）"
     },
     "step-1-16": {
       "src": "images/dist/step-1-16-960x540.jpg",
@@ -2755,6 +2903,26 @@
       "imgUrl": "https://img1.gamersky.com/image2026/10/20261031_zyt_753_2/68.jpg",
       "title": "游民星空全流程攻略 · 第 28 页「第三章 BOSS—利维亚桑」",
       "license": "游民星空攻略站截图（《最终幻想共鸣》全流程图文攻略，英文界面）；仅私人本地站使用（不进公网、不分发）"
+    },
+    "step-3-17": {
+      "src": "images/dist/step-3-17-960x540.jpg",
+      "w": 960,
+      "h": 540,
+      "srcset": [
+        ["images/dist/step-3-17-640x360.jpg", 640]
+      ],
+      "fit": "cover",
+      "credit": "截图：Game8（英文界面）",
+      "source": "Game8（英文界面）",
+      "sourceUrl": "https://game8.co/games/Final-Fantasy-Resonance",
+      "alt": "Rest at the Inn",
+      "orig": "images/external/game8co/step-3-17-inn.webp",
+      "origin": "external",
+      "site": "game8co",
+      "page": "https://game8.co/games/Final-Fantasy-Resonance/archives/633079",
+      "imgUrl": "https://img.game8.co/w15e337o3eplig9qp35889ixexmb",
+      "title": "第 3 章步骤截图 · game8.co 第 3 章攻略「Rest at the Inn」配图（雷因「先去旅店吧」，水都奥尔德里昂广场）",
+      "license": "Game8（game8.co）攻略站截图（英文界面）；仅私人本地站使用（不进公网、不分发）"
     },
     "step-3-18": {
       "src": "images/dist/step-3-18-960x540.jpg",
@@ -4416,6 +4584,26 @@
       "title": "第 6 章 · game8 章节攻略页截图（おばばに白輝石を渡す）",
       "license": "game8.jp 攻略站截图；仅私人本地站使用（不进公网、不分发）"
     },
+    "step-6-06": {
+      "src": "images/dist/step-6-06-960x540.jpg",
+      "w": 960,
+      "h": 540,
+      "srcset": [
+        ["images/dist/step-6-06-640x360.jpg", 640]
+      ],
+      "fit": "cover",
+      "credit": "截图：game8.jp（日文界面）",
+      "source": "game8.jp（日文界面）",
+      "sourceUrl": "https://game8.jp/ffrs",
+      "alt": "おばばに白輝石を渡す",
+      "orig": "images/external/game8/step-6-06-fina-holy.webp",
+      "origin": "external",
+      "site": "game8",
+      "page": "https://game8.jp/ffrs/834422",
+      "imgUrl": "https://img.game8.jp/13125489/6557c64dfa8c91ecd194c0e11ff1877e.webp/show",
+      "title": "第 6 章步骤截图 · game8.jp 第 6 章攻略「おばばに白輝石を渡す」（伽贝拉达婆婆家，把白辉石交出后菲娜学会神圣）",
+      "license": "game8.jp 攻略站截图；仅私人本地站使用（不进公网、不分发）"
+    },
     "step-6-08": {
       "src": "images/dist/step-6-08-960x540.jpg",
       "w": 960,
@@ -5387,6 +5575,7 @@
     "game8.jp（日文界面）": "https://game8.jp/ffrs",
     "Fextralife（英文界面）": "https://finalfantasyresonance.wiki.fextralife.com/Walkthrough",
     "PS Store HK（官方截图）": "https://www.playstation.com/zh-hans-hk/games/final-fantasy-resonance/",
-    "游民星空（英文界面）": "https://www.gamersky.com/handbook/202610/2234220.shtml"
+    "游民星空（英文界面）": "https://www.gamersky.com/handbook/202610/2234220.shtml",
+    "Game8（英文界面）": "https://game8.co/games/Final-Fantasy-Resonance"
   };
 })();

@@ -13,7 +13,8 @@
 | 官方公开素材 | SE 日本官网 角色页 | 8 | Square Enix 官方公开素材（角色页立绘）；私人本地使用 | <https://www.jp.square-enix.com/FFRS/character/> |
 | 官方公开素材 | Steam 商店页 | 8 | Square Enix 官方公开素材 © SQUARE ENIX；私人本地站使用 | <https://store.steampowered.com/app/3259780/FINAL_FANTASY_RESONANCE/> |
 | 攻略站截图 | Fextralife Walkthrough | 16 | Fextralife 攻略站截图；仅私人本地站使用（不进公网、不分发） | <https://finalfantasyresonance.wiki.fextralife.com/Walkthrough> |
-| 攻略站截图 | game8.jp 攻略站 | 187 | game8.jp 攻略站截图；仅私人本地站使用（不进公网、不分发） | <https://game8.jp/ffrs> |
+| 攻略站截图 | game8.jp 攻略站 | 189 | game8.jp 攻略站截图；仅私人本地站使用（不进公网、不分发） | <https://game8.jp/ffrs> |
+| 攻略站截图 | Game8 英文站 | 8 | Game8（game8.co）攻略站截图（英文界面）；仅私人本地站使用（不进公网、不分发） | <https://game8.co/games/Final-Fantasy-Resonance> |
 | 攻略站截图 | 游民星空全流程图文攻略 | 49 | 游民星空攻略站截图（《最终幻想共鸣》全流程图文攻略，英文界面）；仅私人本地站使用（不进公网、不分发） | <https://www.gamersky.com/handbook/202610/2234220.shtml> |
 
 ## 官方公开素材（© SQUARE ENIX）
@@ -78,7 +79,7 @@
 | `chapter-8` | index.html | 八章主线 · 生命之梦的终结 | `external/fextralife/chapter-8.jpg` | <https://static0.fextralifeimages.com/file/finalfantasyresonance/3/37/Finalfantasyresonance-scene-chapter-8.jpg> | 第 8 章章节缩略图 / 章节页头图 · 第 8 章 · 章节场景（Fextralife Walkthrough） |
 | `chapter-8-route` | chapter-8.html | 本章速查 | `external/fextralife/chapter-8.jpg` | <https://static0.fextralifeimages.com/file/finalfantasyresonance/3/37/Finalfantasyresonance-scene-chapter-8.jpg> | 第 8 章流程页图（1200×675） · 第 8 章 · 章节场景（Fextralife Walkthrough） |
 
-### game8.jp 攻略站（187 个图位）
+### game8.jp 攻略站（189 个图位）
 
 - 来源页：<https://game8.jp/ffrs>
 - 许可 / 使用范围：game8.jp 攻略站截图；仅私人本地站使用（不进公网、不分发）；页面图注「截图：game8.jp（日文界面）」
@@ -107,6 +108,7 @@
 | `boss-ch6-8` | chapter-6.html | 本章首领与关键战 · 巨龙 | `external/game8/boss-ch6-8.webp` | <https://img.game8.jp/13137647/1dc861b80540216e103600044a875fc3.webp/show> 页：<https://game8.jp/ffrs/821514> | 巨龙（ドラゴン）· 首领页 · ドラゴン画像 |
 | `boss-ch8-3` | chapter-8.html | 本章首领与关键战 · 贝希摩斯 | `external/game8/boss-ch8-3.webp` | <https://img.game8.jp/13136772/6e1776f0ab6006f07028daf1cff5e288.webp/show> 页：<https://game8.jp/ffrs/821514> | 贝希摩斯（ベヒーモス）· 首领页 · ベヒーモス画像 |
 | `boss-ch8-6` | chapter-8.html | 本章首领与关键战 · 混沌之暗 | `external/game8/boss-ch8-6.webp` | <https://img.game8.jp/13130225/5e718a2943bd309eb2f247d0bb9857e3.webp/show> 页：<https://game8.jp/ffrs/821514> | 混沌之暗（混沌の闇 第1形態）· 首领页 · 混沌の闇 第1形態画像 |
+| `boss-ch8-8` | chapter-8.html | 本章首领与关键战 · 左手 | `external/game8/boss-ch8-8-left-hand.webp` | <https://img.game8.jp/13130204/9d4086cf34f724aac8f50b8e1d648dbe.webp/show> 页：<https://game8.jp/ffrs/836257> | 左手 · game8.jp 混沌の闇（ラスボス）页「両手をブレイクさせた後は本体を集中攻撃する」配图（双手 BREAK 中，左侧为左手） · 本体を集中攻撃 |
 | `boss-dark-fina` | chapter-5.html | 本章首领与关键战 · 魔人菲娜 | `external/game8/boss-dark-fina.webp` | <https://img.game8.jp/13131427/bdef2bb3283727d0222a7418ef715e31.webp/show> 页：<https://game8.jp/ffrs/821514> | 魔人菲娜（魔人フィーナ）· 首领页 · 魔人フィーナ画像 |
 | `boss-hell-knight` | chapter-1.html | 本章首领与关键战 · 地狱骑士 | `external/game8/boss-hell-knight.webp` | <https://img.game8.jp/13092319/b3b1cc56ba4452bee34e62f77c1f9db8.webp/show> 页：<https://game8.jp/ffrs/821514> | 地狱骑士（ヘルズハーレー）· 首领页 · ヘルズハーレー画像 |
 | `boss-hungerer` | chapter-1.html | 本章首领与关键战 · 饿鬼 | `external/game8/boss-hungerer.webp` | <https://img.game8.jp/13092355/58622c10d26a19d8b0f30f2cba48fa85.webp/show> 页：<https://game8.jp/ffrs/821514> | 饿鬼（ハンガー）· 首领页 · ハンガー画像 |
@@ -225,6 +227,7 @@
 | `step-6-03` | chapter-6.html | 目标时间线 · 第 03 步 取得研究所废墟的白辉石1/2 | `external/game8/ch6-09-547032a0.webp` | <https://img.game8.jp/13128929/547032a0cb0dd3a62db2e7e708659261.webp/show> 页：<https://game8.jp/ffrs/834422> | 第 6 章 步骤截图 · 研究所廃墟 |
 | `step-6-04` | chapter-6.html | 目标时间线 · 第 04 步 取得研究所废墟的白辉石2/2 | `external/game8/ch6-09-547032a0.webp` | <https://img.game8.jp/13128929/547032a0cb0dd3a62db2e7e708659261.webp/show> 页：<https://game8.jp/ffrs/834422> | 第 6 章 步骤截图 · 研究所廃墟 |
 | `step-6-05` | chapter-6.html | 目标时间线 · 第 05 步 将白辉石交给婆婆 | `external/game8/ch6-ov-6557c64d.webp` | <https://img.game8.jp/13125489/6557c64dfa8c91ecd194c0e11ff1877e.webp/show> 页：<https://game8.jp/ffrs/834422> | 第 6 章 · game8 章节攻略页截图（おばばに白輝石を渡す） · おばばに白輝石を渡す |
+| `step-6-06` | chapter-6.html | 目标时间线 · 第 06 步 去接菲娜 | `external/game8/step-6-06-fina-holy.webp` | <https://img.game8.jp/13125489/6557c64dfa8c91ecd194c0e11ff1877e.webp/show> 页：<https://game8.jp/ffrs/834422> | 第 6 章步骤截图 · game8.jp 第 6 章攻略「おばばに白輝石を渡す」（伽贝拉达婆婆家，把白辉石交出后菲娜学会神圣） · おばばに白輝石を渡す |
 | `step-6-08` | chapter-6.html | 目标时间线 · 第 08 步 前往格罗诺亚神殿1/3 | `external/game8/ch6-36-6e528722.webp` | <https://img.game8.jp/13131159/6e52872216227954626f199356d4d7f7.webp/show> 页：<https://game8.jp/ffrs/834422> | 第 6 章 步骤截图 · ゴロノア神殿 |
 | `step-6-09` | chapter-6.html | 目标时间线 · 第 09 步 前往格罗诺亚神殿2/3 | `external/game8/ch6-36-6e528722.webp` | <https://img.game8.jp/13131159/6e52872216227954626f199356d4d7f7.webp/show> 页：<https://game8.jp/ffrs/834422> | 第 6 章 步骤截图 · ゴロノア神殿 |
 | `step-6-10` | chapter-6.html | 目标时间线 · 第 10 步 前往格罗诺亚神殿3/3 | `external/game8/ch6-36-6e528722.webp` | <https://img.game8.jp/13131159/6e52872216227954626f199356d4d7f7.webp/show> 页：<https://game8.jp/ffrs/834422> | 第 6 章 步骤截图 · ゴロノア神殿 |
@@ -331,3 +334,20 @@
 | `step-5-41` | chapter-5.html | 目标时间线 · 第 41 步 前往最终决战之地 | `external/gamersky/gk-p50-15-112.jpg` | <https://img1.gamersky.com/image2026/10/20261031_zyt_753_5/112.jpg> 页：<https://www.gamersky.com/handbook/202610/2234220_50.shtml> | 游民星空全流程攻略 · 第 50 页「第五章 BOSS战—魔界花」 |
 | `step-5-42` | chapter-5.html | 目标时间线 · 第 42 步 与王土之维利亚斯战斗 | `external/gamersky/gk-p52-01-122.jpg` | <https://img1.gamersky.com/image2026/10/20261031_zyt_753_5/122.jpg> 页：<https://www.gamersky.com/handbook/202610/2234220_52.shtml> | 游民星空全流程攻略 · 第 52 页「第五章 BOSS—王土之维利亚斯」 |
 | `step-5-43` | chapter-5.html | 目标时间线 · 第 43 步 前往樱的家 | `external/gamersky/gk-p52-06-127.jpg` | <https://img1.gamersky.com/image2026/10/20261031_zyt_753_5/127.jpg> 页：<https://www.gamersky.com/handbook/202610/2234220_52.shtml> | 游民星空全流程攻略 · 第 52 页「第五章 BOSS—王土之维利亚斯」 |
+
+### Game8 英文站（8 个图位）
+
+- 来源页：<https://game8.co/games/Final-Fantasy-Resonance>
+- 许可 / 使用范围：Game8（game8.co）攻略站截图（英文界面）；仅私人本地站使用（不进公网、不分发）；页面图注「截图：Game8（英文界面）」
+- 原图目录：`images/external/game8co/`
+
+| 图位 | 页面 | 位置 | 原图 | 原始 URL / 来源页 | 备注（alt / 标题） |
+| --- | --- | --- | --- | --- | --- |
+| `boss-ch2-7` | chapter-2.html | 本章首领与关键战 · 守护者 | `external/game8co/boss-ch2-7-guardian.webp` | <https://img.game8.co/6u2bmr0zeti7z44b8pkbr8h7nq5d> 页：<https://game8.co/games/Final-Fantasy-Resonance/archives/636926> | 守护者（Guardian）· game8.co BOSS 页头图（莫布里兹飞空艇工厂的警备机械，队伍与首领对峙） · Guardian |
+| `boss-ch4-6` | chapter-4.html | 本章首领与关键战 · 实验体 9 号 | `external/game8co/boss-ch4-6-test-subject.webp` | <https://img.game8.co/iih36cqhqtcrytixv523m27avei6> 页：<https://game8.co/games/Final-Fantasy-Resonance/archives/634271> | 实验体 9 号 · game8.co 拉扎罗夫 BOSS 页「Kill the Experiments First」配图（拉扎罗夫战中的三具实验体，右侧绿色恶魔形为实验体 9 号） · Lazarov - Experiments |
+| `boss-ch8-7` | chapter-8.html | 本章首领与关键战 · 右手 | `external/game8co/boss-ch8-7-right-hand.webp` | <https://img.game8.co/ynr3em6kv61tfad7adyegc26q3ju> 页：<https://game8.co/games/Final-Fantasy-Resonance/archives/636178> | 右手 · game8.co 混沌之暗 BOSS 页「Defeat Left Hand First」配图（第一形态：骷髅本体与双手，再生演出） · Hands |
+| `boss-fake-soldier` | chapter-1.html | 本章首领与关键战 · 假士兵 | `external/game8co/boss-fake-soldier.webp` | <https://img.game8.co/gwziol6owpwecci21hhykgemeg7o> 页：<https://game8.co/games/Final-Fantasy-Resonance/archives/632644> | 假士兵（Imposter Soldier）· game8.co BOSS 页头图（克罗伯斯遗迹里与假士兵对峙，带站方标题框） · FF Resonance - Imposter Soldier |
+| `boss-poison-flower` | chapter-1.html | 本章首领与关键战 · 毒花妖 | `external/game8co/boss-poison-flora.webp` | <https://img.game8.co/r0817dzmp22sqxfmlmbqxzo3x8l7> 页：<https://game8.co/games/Final-Fantasy-Resonance/archives/632610> | 毒花妖（Poison Flora）· game8.co BOSS 页头图（原野上的向日葵形魔物，带站方标题框） · FF Resonance - Poison Flora |
+| `step-1-12` | chapter-1.html | 目标时间线 · 第 12 步 借一只陆行鸟 | `external/game8co/step-1-12-chocobo.png` | <https://img.game8.co/4650661/6b274ceab68365ab4f80b1a3587b7881.png/show> 页：<https://game8.co/games/Final-Fantasy-Resonance/archives/631990> | 第 1 章步骤截图 · game8.co 第 1 章攻略「Go to the Village of Kol」配图（柯尔村的陆行鸟） · Kol |
+| `step-1-15` | chapter-1.html | 目标时间线 · 第 15 步 寻找埃玛的妈妈 | `external/game8co/step-1-15-kolobos.png` | <https://img.game8.co/4650648/e0cc040c9098fd9906a0efaee15e6672.png/show> 页：<https://game8.co/games/Final-Fantasy-Resonance/archives/631990> | 第 1 章步骤截图 · game8.co 第 1 章攻略「Kolobos Ruins」配图（克罗伯斯遗迹深处与假士兵一行的过场，寻找埃玛的妈妈途经） · Kolobos Ruins |
+| `step-3-17` | chapter-3.html | 目标时间线 · 第 17 步 在水都奥尔德里昂的旅店留宿 | `external/game8co/step-3-17-inn.webp` | <https://img.game8.co/w15e337o3eplig9qp35889ixexmb> 页：<https://game8.co/games/Final-Fantasy-Resonance/archives/633079> | 第 3 章步骤截图 · game8.co 第 3 章攻略「Rest at the Inn」配图（雷因「先去旅店吧」，水都奥尔德里昂广场） · Rest at the Inn |

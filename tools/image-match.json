@@ -1,5 +1,5 @@
 {
-  "_note": "外部配图规则（手写，改完重跑 node tools/fetch-images.js）：places / actions 把 game8 章节攻略页的截图（alt 日文）配到站点步骤（目标文本简中）；bossAlias 补自动对照（names.json 06 的 ja→zh）对不上的 BOSS 日文名；psSlots 是 PS Store 官方截图总览人工分类后的图位映射；gamersky 是游民星空全流程攻略（第 1–5 章）按小节配到步骤 / 首领卡的清单（page=分页号，img=该页第几张图）；game8ExtraBosses / game8StepOverrides / game8ExtraSlots 是从 game8 支线页、章节页补的图（后者用于迷宫谜题页首图：至圣殿区域地图）。匹配只认关键词命中，宁缺勿错。",
+  "_note": "外部配图规则（手写，改完重跑 node tools/fetch-images.js）：places / actions 把 game8 章节攻略页的截图（alt 日文）配到站点步骤（目标文本简中）；bossAlias 补自动对照（names.json 06 的 ja→zh）对不上的 BOSS 日文名；psSlots 是 PS Store 官方截图总览人工分类后的图位映射；gamersky 是游民星空全流程攻略（第 1–5 章）按小节配到步骤 / 首领卡的清单（page=分页号，img=该页第几张图）；game8ExtraBosses / game8StepOverrides / game8ExtraSlots 是从 game8 支线页、章节页补的图（后者用于迷宫谜题页首图：至圣殿区域地图）；round13 是第十三轮人工看图后定的直链清单（game8.co / game8.jp）。匹配只认关键词命中，宁缺勿错。",
   "places": [
     {
       "zh": [
@@ -828,5 +828,112 @@
       "fit": "contain",
       "title": "地图示意 · 第 6 章 至圣殿区域地图（game8 章节攻略页）"
     }
-  ]
+  ],
+  "round13": {
+    "_note": "第十三轮（剩余占位再试）：每条都是人工看过图后定的。src 为原图直链（game8.co 的 data-src；不透明 id 的 /show 与 /original 都 403，只能拿 728×409 的默认尺寸；game8.co 的 .png/show 返回 728×410、/original 返回 800×450）；minW 为允许的最小原图宽；page 为来源页。宁缺勿错：没把握的不要写进来。",
+    "items": [
+      {
+        "slot": "boss-ch2-7",
+        "site": "game8co",
+        "page": "https://game8.co/games/Final-Fantasy-Resonance/archives/636926",
+        "src": "https://img.game8.co/6u2bmr0zeti7z44b8pkbr8h7nq5d",
+        "file": "game8co/boss-ch2-7-guardian.webp",
+        "alt": "Guardian",
+        "title": "守护者（Guardian）· game8.co BOSS 页头图（莫布里兹飞空艇工厂的警备机械，队伍与首领对峙）"
+      },
+      {
+        "slot": "boss-ch4-6",
+        "site": "game8co",
+        "page": "https://game8.co/games/Final-Fantasy-Resonance/archives/634271",
+        "src": "https://img.game8.co/iih36cqhqtcrytixv523m27avei6",
+        "file": "game8co/boss-ch4-6-test-subject.webp",
+        "alt": "Lazarov - Experiments",
+        "title": "实验体 9 号 · game8.co 拉扎罗夫 BOSS 页「Kill the Experiments First」配图（拉扎罗夫战中的三具实验体，右侧绿色恶魔形为实验体 9 号）"
+      },
+      {
+        "slot": "boss-poison-flower",
+        "site": "game8co",
+        "page": "https://game8.co/games/Final-Fantasy-Resonance/archives/632610",
+        "src": "https://img.game8.co/r0817dzmp22sqxfmlmbqxzo3x8l7",
+        "file": "game8co/boss-poison-flora.webp",
+        "alt": "FF Resonance - Poison Flora",
+        "title": "毒花妖（Poison Flora）· game8.co BOSS 页头图上半（原野上的向日葵形魔物；去掉站方标题条）",
+        "crop": [
+          14,
+          56,
+          692,
+          224
+        ]
+      },
+      {
+        "slot": "boss-fake-soldier",
+        "site": "game8co",
+        "page": "https://game8.co/games/Final-Fantasy-Resonance/archives/632644",
+        "src": "https://img.game8.co/gwziol6owpwecci21hhykgemeg7o",
+        "file": "game8co/boss-fake-soldier.webp",
+        "alt": "FF Resonance - Imposter Soldier",
+        "title": "假士兵（Imposter Soldier）· game8.co BOSS 页头图上半（克罗伯斯遗迹里与假士兵对峙；去掉站方标题条）",
+        "crop": [
+          14,
+          56,
+          692,
+          224
+        ]
+      },
+      {
+        "slot": "boss-ch8-7",
+        "site": "game8co",
+        "page": "https://game8.co/games/Final-Fantasy-Resonance/archives/636178",
+        "src": "https://img.game8.co/ynr3em6kv61tfad7adyegc26q3ju",
+        "file": "game8co/boss-ch8-7-right-hand.webp",
+        "alt": "Hands",
+        "title": "右手 · game8.co 混沌之暗 BOSS 页「Defeat Left Hand First」配图（第一形态：骷髅本体与双手，再生演出）"
+      },
+      {
+        "slot": "boss-ch8-8",
+        "site": "game8",
+        "page": "https://game8.jp/ffrs/836257",
+        "src": "https://img.game8.jp/13130204/9d4086cf34f724aac8f50b8e1d648dbe.webp/show",
+        "file": "game8/boss-ch8-8-left-hand.webp",
+        "alt": "本体を集中攻撃",
+        "title": "左手 · game8.jp 混沌の闇（ラスボス）页「両手をブレイクさせた後は本体を集中攻撃する」配图（双手 BREAK 中，左侧为左手）"
+      },
+      {
+        "slot": "step-1-12",
+        "site": "game8co",
+        "page": "https://game8.co/games/Final-Fantasy-Resonance/archives/631990",
+        "src": "https://img.game8.co/4650661/6b274ceab68365ab4f80b1a3587b7881.png/show",
+        "file": "game8co/step-1-12-chocobo.png",
+        "alt": "Kol",
+        "title": "第 1 章步骤截图 · game8.co 第 1 章攻略「Go to the Village of Kol」配图（柯尔村的陆行鸟）"
+      },
+      {
+        "slot": "step-1-15",
+        "site": "game8co",
+        "page": "https://game8.co/games/Final-Fantasy-Resonance/archives/631990",
+        "src": "https://img.game8.co/4650648/e0cc040c9098fd9906a0efaee15e6672.png/show",
+        "file": "game8co/step-1-15-kolobos.png",
+        "alt": "Kolobos Ruins",
+        "title": "第 1 章步骤截图 · game8.co 第 1 章攻略「Kolobos Ruins」配图（克罗伯斯遗迹深处与假士兵一行的过场，寻找埃玛的妈妈途经）"
+      },
+      {
+        "slot": "step-3-17",
+        "site": "game8co",
+        "page": "https://game8.co/games/Final-Fantasy-Resonance/archives/633079",
+        "src": "https://img.game8.co/w15e337o3eplig9qp35889ixexmb",
+        "file": "game8co/step-3-17-inn.webp",
+        "alt": "Rest at the Inn",
+        "title": "第 3 章步骤截图 · game8.co 第 3 章攻略「Rest at the Inn」配图（雷因「先去旅店吧」，水都奥尔德里昂广场）"
+      },
+      {
+        "slot": "step-6-06",
+        "site": "game8",
+        "page": "https://game8.jp/ffrs/834422",
+        "src": "https://img.game8.jp/13125489/6557c64dfa8c91ecd194c0e11ff1877e.webp/show",
+        "file": "game8/step-6-06-fina-holy.webp",
+        "alt": "おばばに白輝石を渡す",
+        "title": "第 6 章步骤截图 · game8.jp 第 6 章攻略「おばばに白輝石を渡す」（伽贝拉达婆婆家，把白辉石交出后菲娜学会神圣）"
+      }
+    ]
+  }
 }

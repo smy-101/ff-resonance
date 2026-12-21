@@ -639,11 +639,40 @@ async function doGame8Extra() {
   }
 }
 
+/* ================= 10. 第十三轮：人工看图后定的直链清单（tools/image-match.json 的 round13） ================= */
+async function doRound13() {
+  if (!want('round13')) return;
+  const list = (MATCH.round13 || {}).items || [];
+  log('\n== 第十三轮直链清单（' + list.length + ' 条） ==');
+  const seenSlot = {};
+  let ok = 0;
+  for (const it of list) {
+    if (seenSlot[it.slot]) { log('  ! ' + it.slot + ' 在清单里出现两次，只用第一条'); continue; }
+    seenSlot[it.slot] = 1;
+    if (!SLOT_KEYS.has(it.slot)) { log('  ✗ ' + it.slot + ' 不是图位 key'); continue; }
+    if (FORBIDDEN.test(it.src || '') || FORBIDDEN.test(it.page || '')) { log('  ✗ ' + it.slot + ' 指向禁用来源'); continue; }
+    delete entries[it.slot];
+    const site = extSitesOf(it.site);
+    let abs;
+    try { abs = saveFile(it.file, it.src, it.page || ''); } catch (e) { log('  ✗ ' + it.slot + '：' + e.message); continue; }
+    const dim = imgDims(abs);
+    if (dim[0] < (it.minW || 300)) { log('  ✗ ' + it.slot + '：原图 ' + dim[0] + '×' + dim[1] + ' 小于 ' + (it.minW || 300)); continue; }
+    const ent = { from: it.file, site: it.site, alt: it.alt || '', url: it.src, title: it.title || '', page: it.page || '' };
+    if (it.inset !== undefined) ent.inset = it.inset;
+    if (it.crop) ent.crop = it.crop;
+    put(it.slot, ent);
+    log('  ✓ ' + it.slot + ' ← ' + it.file + ' ' + dim[0] + '×' + dim[1] + (it.inset !== undefined ? '（inset ' + it.inset + '）' : '') + (it.crop ? '（crop ' + it.crop.join(',') + '）' : ''));
+    ok++;
+  }
+  log('  配入 ' + ok + ' / ' + list.length);
+}
+function extSitesOf(key) { return (require('./images.config').externalSites || {})[key] || null; }
+
 /* ================= 主流程 ================= */
 (async () => {
   const t0 = Date.now();
   if (ARGS.includes('--sheets-only')) { await doPS(); return; }
-  const order = ['chars', 'fextra', 'visions', 'bosses', 'steps', 'espers', 'ps', 'pslots', 'g8extra', 'gamersky'];
+  const order = ['chars', 'fextra', 'visions', 'bosses', 'steps', 'espers', 'ps', 'pslots', 'g8extra', 'gamersky', 'round13'];
   for (const step of order) {
     if (step === 'chars') await doChars();
     else if (step === 'fextra') await doFextra();
@@ -655,6 +684,7 @@ async function doGame8Extra() {
     else if (step === 'pslots') await doPSslots();
     else if (step === 'g8extra') await doGame8Extra();
     else if (step === 'gamersky') await doGamersky();
+    else if (step === 'round13') await doRound13();
   }
   // 落盘：只保留仍是图位的条目，按 key 排序；保留上一轮 _bossDone 以免 --only=steps 时丢 BOSS 配图
   if (EXT_JSON._bossDone) for (const [k, v] of Object.entries(EXT_JSON._bossDone)) if (!entries[k] && SLOT_KEYS.has(k)) entries[k] = v;
