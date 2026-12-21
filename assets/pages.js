@@ -287,7 +287,12 @@
 
   /* 首领卡（章节页） */
   /* 个别首领头图的图注不写死 BOSS 原名（官方截图只是演出画面） */
-  var BOSS_ALT = { 'ch8-2': '官方截图 · 暗色翼兽演出' };
+  var BOSS_ALT = {
+    'ch8-2': '官方截图 · 暗色翼兽演出',
+    'ch8-7': '截图：混沌之暗第一形态（骷髅本体与双手，右手在再生）',
+    'ch8-8': '截图：混沌之暗第一形态（双手 BREAK 中，左手在左侧）',
+    'ch4-6': '截图：拉扎罗夫战中的三具实验体（绿色恶魔形为实验体 9 号）'
+  };
   function bossCard(b) {
     var cid = 'b-' + b.id;
     var card = el('article', { class: 'boss-card corner', id: cid, 'aria-labelledby': cid + '-title' });
