@@ -5,7 +5,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>资料库 · 共鸣攻略手记</title>
-<meta name="description" content="《最终幻想：共鸣》资料库：资料来源（简中 / 英文 / 日文）、术语四语对照表、更新记录与待采集清单。">
+<meta name="description" content="《最终幻想：共鸣》资料库：资料来源（简中 / 英文 / 日文）、IndieTome 数据来源与口径、大数据库自检与待核清单、术语四语对照表、更新记录与待采集清单。">
 <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2014%2013%22%3E%3Cpath%20fill%3D%22%2327437A%22%20d%3D%22M6%200h2v1h-2zM5%201h1v1h-1zM8%201h1v1h-1zM4%202h1v1h-1zM9%202h1v1h-1zM3%203h1v1h-1zM10%203h1v1h-1zM2%204h1v1h-1zM11%204h1v1h-1zM1%205h1v1h-1zM12%205h1v1h-1zM0%206h1v1h-1zM13%206h1v1h-1zM1%207h1v1h-1zM12%207h1v1h-1zM2%208h1v1h-1zM11%208h1v1h-1zM3%209h1v1h-1zM10%209h1v1h-1zM4%2010h1v1h-1zM9%2010h1v1h-1zM5%2011h1v1h-1zM8%2011h1v1h-1zM6%2012h2v1h-2z%22%2F%3E%3Cpath%20fill%3D%22%23D9FFFB%22%20d%3D%22M6%201h1v1h-1zM5%202h1v1h-1zM4%203h1v1h-1zM3%204h1v1h-1zM2%205h1v1h-1z%22%2F%3E%3Cpath%20fill%3D%22%2362E8E0%22%20d%3D%22M6%202h2v1h-2zM5%203h4v1h-4zM4%204h6v1h-6zM3%205h8v1h-8zM1%206h11v1h-11zM2%207h9v1h-9zM3%208h7v1h-7zM4%209h5v1h-5zM5%2010h3v1h-3zM6%2011h1v1h-1z%22%2F%3E%3Cpath%20fill%3D%22%232CB5B5%22%20d%3D%22M7%201h1v1h-1zM8%202h1v1h-1zM9%203h1v1h-1zM10%204h1v1h-1zM11%205h1v1h-1zM12%206h1v1h-1zM11%207h1v1h-1zM10%208h1v1h-1zM9%209h1v1h-1zM8%2010h1v1h-1zM7%2011h1v1h-1z%22%2F%3E%3Cpath%20fill%3D%22%23F3C969%22%20d%3D%22M12%200h1v1h-1zM11%201h3v1h-3zM12%202h1v1h-1z%22%2F%3E%3C%2Fsvg%3E">
 <script>try{var t=localStorage.getItem("ffrs-theme-v1");if(t==="light"||t==="dark"){document.documentElement.setAttribute("data-theme",t)}}catch(e){}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -17,6 +17,7 @@
 <script src="assets/data/gen/arena14.js" defer></script>
 <script src="assets/data/gen/boss-groups.js" defer></script>
 <script src="assets/data/gen/bosses.js" defer></script>
+<script src="assets/data/gen/db-index.js" defer></script>
 <script src="assets/data/gen/endgame15.js" defer></script>
 <script src="assets/data/gen/espers.js" defer></script>
 <script src="assets/data/gen/farming14.js" defer></script>
@@ -40,6 +41,7 @@
 <script src="assets/data/site.js" defer></script>
 <script src="assets/data/steps-meta.js" defer></script>
 <script src="assets/data/visions.js" defer></script>
+<script src="assets/data/gen/db-report.js" defer></script>
 <script src="assets/app.js" defer></script>
 <script src="assets/pages.js" defer></script>
 <!--/ffrs:head-->
@@ -94,8 +96,10 @@
     <div class="nav__h"><button type="button" class="nav__toggle" aria-expanded="true" aria-controls="nav-database">图鉴与资料<svg class="ico nav__chev" aria-hidden="true"><use href="#i-chevron"/></svg></button></div>
     <div class="nav__items" id="nav-database"><ul class="nav__list">
       <li><a class="nav__link" href="visions.html">幻兵图鉴</a></li>
-      <li><a class="nav__link" href="bosses.html">BOSS 与怪物</a></li>
+      <li><a class="nav__link" href="bosses.html">首领弱点表</a></li>
+      <li><a class="nav__link" href="monsters.html">怪物图鉴</a></li>
       <li><a class="nav__link" href="equipment.html">装备与能力</a></li>
+      <li><a class="nav__link" href="abilities.html">能力索引</a></li>
       <li><a class="nav__link" href="quests.html">支线任务</a></li>
       <li><a class="nav__link" href="endgame.html">通关与奖杯</a></li>
       <li><a class="nav__link" href="library.html" aria-current="page">资料库</a></li>
@@ -200,6 +204,39 @@
       <div class="src-groups" id="lib-sources"></div>
     </section>
 
+<section class="section" id="db" aria-labelledby="db-title">
+      <div class="section__head">
+        <h2 id="db-title"><svg class="dia" viewBox="0 0 7 7" aria-hidden="true" focusable="false"><use href="#px-diamond"/></svg>IndieTome 数据：来源与口径</h2>
+        <p class="section__sub">怪物图鉴、能力索引、装备全表三个大数据库用的是 IndieTome 资料库公开加载的结构化数据（抓取日期 2026-12-21），这里记来源、口径与每次生成时的自检 / 交叉校验结果。</p>
+      </div>
+      <div class="db-grid">
+        <article class="panel corner db-card">
+          <h3 class="db-card__t">原始文件</h3>
+          <p class="db-card__p">来自 <code>https://indietome.com/assets/final-fantasy-resonance/</code>，存于仓库 <code>data/raw/indietome/</code>（只读）。站方注明整理自中日文游戏资料，即游戏内配置数据；本站只取名称与数值，说明文字自写或为游戏内原文。</p>
+          <ul class="col-list">
+            <li><b>06.enemies.json</b><span>敌人 596 条：数值、相性、耐性、掉落、偷窃、地点、技能</span></li>
+            <li><b>14.abilities.json</b><span>技能 / 被动 / 指令 / 大师能力 1,652 条</span></li>
+            <li><b>11.aliases.json</b><span>全站条目的日文别名与编号（物品 587 条等）</span></li>
+            <li><b>12 / 13</b><span>装备性能表 714 行、147 件装备的中日名与买卖价</span></li>
+            <li><b>20.boss-resists.json</b><span>首领属性相性 159 行</span></li>
+            <li><b>names.json / terms</b><span>多语言名称、日文 → 简中术语</span></li>
+          </ul>
+        </article>
+        <article class="panel corner db-card">
+          <h3 class="db-card__t">口径</h3>
+          <ul class="col-list">
+            <li><b>数值</b><span>一律是普通难度配置值；率类字段（几率 / 倍率 / 命中 / 暴击）是配置原值，没有换算成百分比或倍数。</span></li>
+            <li><b>名称</b><span>以简中为准；英文来自 names.json，日文来自配置名 / 别名表；对不上的保留原文并标待核。日文配置名可能是开发期内部名。</span></li>
+            <li><b>不可读字段</b><span>effects（效果 ID 与参数）不展示。</span></li>
+            <li><b>玩家可用能力</b><span>幻兵的技能与被动（visions 非空）、大师能力、指令菜单、角色固有技能（id 形如 40h0xx）、幻兽招式；其余归入敌方技能 / 道具效果 / 未归类。</span></li>
+            <li><b>首领打法</b><span>仍以 <a href="bosses.html">首领弱点表</a>（research/06，人工整理）为准；怪物图鉴详情里两边并排，对不上的标「两源不一致」。</span></li>
+            <li><b>更新方法</b><span>整文件替换 <code>data/raw/indietome/</code> 里的数据并改 SOURCES.md 的日期，依次运行 <code>node tools/build-data.js</code> 与 <code>node tools/build-db.js</code>。</span></li>
+          </ul>
+        </article>
+      </div>
+      <div id="db-report"></div>
+    </section>
+
     <section class="section" id="glossary" aria-labelledby="glossary-title">
       <div class="section__head">
         <h2 id="glossary-title"><svg class="dia" viewBox="0 0 7 7" aria-hidden="true" focusable="false"><use href="#px-diamond"/></svg>术语四语对照</h2>
@@ -285,6 +322,7 @@
           <li><a href="https://www.jp.square-enix.com/FFRS/" target="_blank" rel="noopener noreferrer">SE 日本官网（系统、角色、截图最全）<svg class="ico ico--sm" aria-hidden="true"><use href="#i-external"/></svg><span class="sr-only">（新窗口打开）</span></a></li>
           <li><a href="https://ffresonance.wiki/zh-hans/" target="_blank" rel="noopener noreferrer">ffresonance.wiki 简中（最系统）<svg class="ico ico--sm" aria-hidden="true"><use href="#i-external"/></svg><span class="sr-only">（新窗口打开）</span></a></li>
           <li><a href="https://indietome.com/zh-cn/games/final-fantasy-resonance/" target="_blank" rel="noopener noreferrer">IndieTome 简中（八章流程、角色成长、石板清单可勾选）<svg class="ico ico--sm" aria-hidden="true"><use href="#i-external"/></svg><span class="sr-only">（新窗口打开）</span></a></li>
+          <li><a href="https://indietome.com/zh-cn/games/final-fantasy-resonance/section-06/" target="_blank" rel="noopener noreferrer">IndieTome 资料库公开加载的结构化数据（敌人 / 技能 / 装备 / 首领相性，抓取日期 2026-12-21）<svg class="ico ico--sm" aria-hidden="true"><use href="#i-external"/></svg><span class="sr-only">（新窗口打开）</span></a></li>
           <li><a href="https://game8.jp/ffrs" target="_blank" rel="noopener noreferrer">game8.jp（日文最全、更新最勤；最强榜 / 石板 / 魔石 / アダマンタイト / 古びた装備）<svg class="ico ico--sm" aria-hidden="true"><use href="#i-external"/></svg><span class="sr-only">（新窗口打开）</span></a></li>
         </ul>
       </section>

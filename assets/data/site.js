@@ -47,8 +47,10 @@
     ] },
     { key: 'database', label: '图鉴与资料', items: [
       { key: 'visions', label: '幻兵图鉴', href: 'visions.html' },
-      { key: 'bosses', label: 'BOSS 与怪物', href: 'bosses.html' },
+      { key: 'bosses', label: '首领弱点表', href: 'bosses.html' },
+      { key: 'monsters', label: '怪物图鉴', href: 'monsters.html' },
       { key: 'equipment', label: '装备与能力', href: 'equipment.html' },
+      { key: 'abilities', label: '能力索引', href: 'abilities.html' },
       { key: 'quests', label: '支线任务', href: 'quests.html' },
       { key: 'endgame', label: '通关与奖杯', href: 'endgame.html' },
       { key: 'library', label: '资料库', href: 'library.html' }
@@ -120,14 +122,22 @@
       desc: '《最终幻想：共鸣》26 具幻兵完整表：原作、职能、初始属性、共鸣、获取、觉醒 1–3、大师能力 AP；六职能定义与分布、初始属性分布、各职能推荐、每位英雄推荐幻兵、MR 与 AP 要点。',
       sources: ['ffwiki-zh-guides', 'ffwiki-zh-visions', 'questnotes-visions', 'ali213-visions', '3dm-visions', 'gamenowwhat'],
       search: ['Vision', 'ビジョン', '幻影', '图鉴', '26 具', '克劳德', '蒂娜', '觉醒', '初始属性', '共鸣', '大师能力', '推荐幻兵'] },
-    { file: 'bosses.html', title: 'BOSS 与怪物', nav: 'bosses', crumb: ['图鉴与资料', 'BOSS 与怪物'],
+    { file: 'bosses.html', title: '首领弱点表', nav: 'bosses', crumb: ['图鉴与资料', '首领弱点表'],
       desc: '《最终幻想：共鸣》首领弱点总表：主线 8 章、幻兽试炼、竞技场、终盘 BOSS、十二武具守护者、洞窟之主、原野稀有 BOSS 的等级、弱点、耐性 / 吸收 / 无效、破防槽与危险行动。',
       sources: ['ffwiki-zh-guides', 'ffwiki-zh-db', 'juyev', 'indietome-8', 'game8-jp', 'game-tier', 'appmedia', 'kamigame'],
       search: ['BOSS', '首领', '首领弱点', '弱点表', '怪物', '竞技场', '试炼', '强敌', '洞窟之主', '十二武具', '瓮', '状态异常'] },
-    { file: 'equipment.html', title: '装备与能力', nav: 'equipment', crumb: ['图鉴与资料', '装备与能力'],
-      desc: '《最终幻想：共鸣》装备与能力：8 位英雄最强武器与防具、十二武具 12 件、艾琳打造的 8 把武器与 8 个坚钢石位置、可按用途搜索的推荐饰品、极限技 Lv1 / Lv2 全表、素材与能力表。',
-      sources: ['ffwiki-zh-guides', 'ffwiki-zh-db', 'juyev', 'game8-jp', 'kamigame', 'appmedia'],
-      search: ['武器', '防具', '道具', '素材', '魔石', '坚钢石', '能力', '极限技', '卷轴', '装备 & 能力', 'Equipment & Ability', '饰品', '十二武具', '最强武器', '艾琳', '觉醒 1'] },
+    { file: 'monsters.html', title: '怪物图鉴', nav: 'monsters', crumb: ['图鉴与资料', '怪物图鉴'], scripts: ['assets/data/gen/db-enemies.js'],
+      desc: '《最终幻想：共鸣》怪物图鉴：596 条敌人记录按名称合并为 413 种，同名变体按等级 / HP / 地区展开；等级、HP、破防槽、种族、地区→章节、8 属性相性、17 项状态耐性、特性原文、经验 / 金币、掉落与偷窃（配置原值率）、出现地点与技能；可按地区、种族、弱点、首领筛选，中 / 英 / 日名搜索，掉落 / 偷窃反查；与首领弱点表并排对照。',
+      sources: ['indietome-db', 'indietome', 'ffwiki-zh-db', 'juyev', 'h1g', 'game8-jp'],
+      search: ['怪物图鉴', '敌人', '图鉴', '怪物', '配置值', '变体', '种族', '状态耐性', '掉落', '偷窃', '反查', 'Bestiary', 'モンスター', '敌人图鉴'] },
+    { file: 'abilities.html', title: '能力索引', nav: 'abilities', crumb: ['图鉴与资料', '能力索引'], scripts: ['assets/data/gen/db-abilities.js'],
+      desc: '《最终幻想：共鸣》能力索引：1,652 条技能 / 被动 / 指令 / 大师能力记录，玩家可用的 689 条（主动 / 被动 / 指令 / 大师 / 极限技）按种类、属性、习得幻兵筛选，中 / 日 / 英名搜索；列 MP、AP、破防值、倍率、段数、暴击、命中（普通难度配置值）；敌方技能单独一个折叠视图。',
+      sources: ['indietome-db', 'indietome', 'h1g', 'appmedia', 'ffwiki-zh-db'],
+      search: ['能力索引', '技能', '能力', '被动', '主动', '大师能力', '指令', '极限技', '敌方技能', 'MP', 'AP', '破防值', '倍率', 'Ability', 'アビリティ', 'スキル'] },
+    { file: 'equipment.html', title: '装备与能力', nav: 'equipment', crumb: ['图鉴与资料', '装备与能力'], scripts: ['assets/data/gen/db-gear.js'],
+      desc: '《最终幻想：共鸣》装备与能力：全部装备 456 件（武器 250 / 防具 108 / 饰品 96，普通难度配置值与买卖价，可按部位筛选、任一数值排序、中 / 日 / 英名搜索）、8 位英雄最强武器与防具、十二武具 12 件、艾琳打造的 8 把武器与 8 个坚钢石位置、可按用途搜索的推荐饰品、极限技 Lv1 / Lv2 全表、素材与能力表。',
+      sources: ['indietome-db', 'ffwiki-zh-guides', 'ffwiki-zh-db', 'juyev', 'game8-jp', 'kamigame', 'appmedia'],
+      search: ['武器', '防具', '道具', '素材', '魔石', '坚钢石', '能力', '极限技', '卷轴', '装备 & 能力', 'Equipment & Ability', '饰品', '十二武具', '最强武器', '艾琳', '觉醒 1', '全部装备', '装备全表', '买价', '卖价', '物攻', '魔攻', '物防', '魔防'] },
     { file: 'puzzles.html', title: '迷宫谜题与祠堂', nav: 'puzzles', crumb: ['系统与养成', '迷宫谜题与祠堂'],
       desc: '《最终幻想：共鸣》7 座迷宫的谜题 + 2 只幻兽的谜语（地点 / 解法 / 报酬，可展开看步骤）、水晶塔隐形道路 8 步可勾选与 4 条死路、至圣殿 6 块石碑、光之祠堂问答说明。',
       sources: ['ffwiki-zh-guides', 'ffwiki-zh-db', 'indietome', 'vaagame', 'kamigame', 'appmedia'],
@@ -156,9 +166,9 @@
       desc: '《最终幻想：共鸣》通关与奖杯：40 个奖杯的条件与参考页、白金路线要点、可错过要素（没有）、三次无法回头、6 个需特殊回去方法的地点、掉落补救与通关后内容。',
       sources: ['ffwiki-zh-guides', 'ffwiki-zh-db', 'game8-jp', 'kamigame', 'h1g', 'game-tier'],
       search: ['奖杯', '白金', '通关后', '无法回头', '可错过', '掉落补救', 'trophy', '重拾决心', '全面进攻机械鸟'] },
-    { file: 'library.html', title: '资料库', nav: 'library', crumb: ['图鉴与资料', '资料库'],
-      desc: '《最终幻想：共鸣》资料库：资料来源（简中 / 英文 / 日文）、术语四语对照表、更新记录与待采集清单。',
-      sources: ['se-jp', 'ffwiki-zh', 'indietome', 'game8-jp'],
+    { file: 'library.html', title: '资料库', nav: 'library', crumb: ['图鉴与资料', '资料库'], scripts: ['assets/data/gen/db-report.js'],
+      desc: '《最终幻想：共鸣》资料库：资料来源（简中 / 英文 / 日文）、IndieTome 数据来源与口径、大数据库自检与待核清单、术语四语对照表、更新记录与待采集清单。',
+      sources: ['se-jp', 'ffwiki-zh', 'indietome', 'indietome-db', 'game8-jp'],
       search: ['来源', '术语', '术语表', '更新记录', '待采集', '链接', 'glossary'] }
   ];
 
@@ -195,7 +205,13 @@
     { title: '能力值与 Lv1 → Lv99', alias: ['能力值', '生命值', '力量', '体力', '魔力', '精神', '速度', '物理攻击力', '神圣力'], href: 'battle.html#stats', sum: '7 项能力值、5 项战斗数值、8 位英雄 Lv1 → Lv99' },
     { title: '终盘 BOSS 8 场', alias: ['终盘', '萨菲罗斯', '究极神兵', '沉睡狮', '失控魔导兵器', '欧米茄'], href: 'endgame.html#bosses', sum: '等级 / HP / 地点；剧情不强制' },
     { title: '古老武具在哪', alias: ['古老武具', '十二武具', '古老的'], href: 'endgame.html#oldgear', sum: '12 件古老武具的位置' },
-    { title: '商船 5 艘', alias: ['商船', '船上商店', '海上'], href: 'endgame.html#ships', sum: '各卖 1 件、只卖 1 次' }
+    { title: '5 艘商船', alias: ['商船', '船上商店', '海上'], href: 'endgame.html#ships', sum: '各卖 1 件、只卖 1 次' },
+    { title: '怪物图鉴', alias: ['敌人图鉴', '怪物', 'Bestiary', 'モンスター', '敌人', '种族', '变体'], href: 'monsters.html', sum: '413 种敌人：数值、相性、耐性、掉落、地点、技能' },
+    { title: '掉落 / 偷窃反查', alias: ['掉落反查', '偷窃反查', '谁掉落', '从哪偷', '道具来源'], href: 'monsters.html#rev', sum: '输入道具名，列出所有掉落 / 偷窃它的敌人' },
+    { title: '能力索引', alias: ['技能表', '能力表', 'Ability', 'アビリティ', '被动', '主动技能', '指令'], href: 'abilities.html', sum: '玩家可用能力 689 条，可按种类 / 属性 / 幻兵筛选' },
+    { title: '敌方技能', alias: ['敌人技能', '敌方招式', 'てきのわざ'], href: 'abilities.html#enemy', sum: '1,050 条敌方 / 道具 / 未归类技能，默认折叠' },
+    { title: '全部装备', alias: ['装备全表', '武器列表', '防具列表', '饰品列表', '装备数值', '买价', '卖价'], href: 'equipment.html#tab-all', sum: '456 件的配置值与买卖价，可筛选 / 排序 / 搜索' },
+    { title: '数据口径与待核', alias: ['IndieTome', '配置值', '自检', '交叉校验', '两源不一致'], href: 'library.html#db', sum: '大数据库的来源、口径与交叉校验结果' }
   ];
 
   /* ---------------------------------------------------------------------
@@ -312,6 +328,8 @@
     { id: 'indietome-8', group: 'zh', kind: 'wiki', label: 'IndieTome 八章汇总', url: 'https://indietome.com/zh-cn/games/final-fantasy-resonance/section-19/' },
     { id: 'indietome-ch1', group: 'zh', kind: 'wiki', label: 'IndieTome 第 1 章', url: 'https://indietome.com/zh-cn/games/final-fantasy-resonance/chapter-1/' },
     { id: 'indietome-growth', group: 'zh', kind: 'wiki', label: 'IndieTome 角色成长表', url: 'https://indietome.com/zh-cn/games/final-fantasy-resonance/section-03/' },
+    { id: 'indietome-db', group: 'zh', kind: 'wiki', label: 'IndieTome 资料库公开加载的结构化数据（敌人 / 技能 / 装备 / 首领相性，抓取日期 2026-12-21）', url: 'https://indietome.com/zh-cn/games/final-fantasy-resonance/section-06/',
+      note: '原始文件存于 data/raw/indietome/（只读），字段与口径见 research/16；站方注明整理自中日文游戏资料（配置数值），本站只取名称与数值，说明文字自写或用游戏内原文' },
     { id: 'juyev', group: 'zh', kind: 'wiki', label: 'juyev 资料库（BOSS 99、装备 112、怪物 320、幻影 26、召唤兽 9）', url: 'https://juyev.com/zh/games/ffrs/' },
     { id: 'questnotes-chars', group: 'zh', kind: 'wiki', label: 'questnotes 角色页（版本更新勤）', url: 'https://questnotes.app/ff-resonance/characters/' },
     { id: 'questnotes-visions', group: 'zh', kind: 'wiki', label: 'questnotes 幻兵页', url: 'https://questnotes.app/ff-resonance/visions/' },
@@ -402,6 +420,11 @@
     { cat: '系统', zh: '结算奖励', alias: '无伤奖励 / 过量击杀奖励 / 破防终结奖励', tw: null, en: null, ja: null, note: '经验 ×1.2 / 金币 ×1.3 / MRP ×1.3' },
     { cat: '剧情', zh: '十二武具之间', alias: '十二武具の間', tw: null, en: null, ja: '十二武具の間', note: '迪尔纳特，供奉古老武具打守护者的祭坛' },
     { cat: '剧情', zh: '镇压石', alias: '—', tw: null, en: null, ja: null, note: '塞壬之塔东边沙漠，用大地之锤打破后与泰坦战斗' },
+    { cat: '数据', zh: '普通难度配置值', alias: '配置值', tw: null, en: null, ja: null, note: '游戏内配置数据里的数值（IndieTome 整理），按普通难度；与攻略表的人工记录可能略有出入' },
+    { cat: '数据', zh: '配置原值', alias: '原值', tw: null, en: null, ja: null, note: '几率 / 倍率 / 命中 / 暴击等字段在配置里的原始数字，未换算成百分比或倍数' },
+    { cat: '数据', zh: '变体', alias: '同名记录', tw: null, en: null, ja: null, note: '同一名称的多条敌人记录（不同等级 / 地区 / 形态），怪物图鉴里展开显示' },
+    { cat: '数据', zh: '种族', alias: 'Race', tw: null, en: null, ja: null, note: '人类 / 鸟 / 兽 / 死灵 / 水栖 / 植物 / 昆虫 / 恶魔 / 龙 / 妖精 / 石 / 机械（译名待核）' },
+    { cat: '数据', zh: '两源不一致', alias: '—', tw: null, en: null, ja: null, note: '首领弱点表（research/06，人工整理）与配置值对不上的地方，怪物图鉴详情里并排标出' },
     { cat: '剧情', zh: '维利亚斯', alias: '—', tw: null, en: 'Veritas', ja: 'ヴェリアス', note: '敌方铠甲军团，前缀有常暗 / 天风 / 王土 / 冰刃 / 水华 / 劫火' },
     { cat: '剧情', zh: '常暗 / 天风 / 王土 / 冰刃 / 水华 / 劫火', alias: '—', tw: null, en: 'Dark / Wind / Earth / Frost / Water / Flame（待核）', ja: '常闇 / 天風 / 王土 / 氷刃 / 水華 / 劫火', note: '依次对应' },
     { cat: '剧情', zh: '拉比斯', alias: '—', tw: null, en: 'Lapis', ja: null, note: '世界名' },
@@ -458,6 +481,13 @@
 
   /* 更新记录 */
   F.changelog = [
+    { date: '2026-12-21', title: '第五轮：怪物图鉴、装备全表、能力索引（IndieTome 结构化数据，research/16）', items: [
+      '新增「怪物图鉴」页：596 条敌人记录按名称合并为 413 种，同名变体按等级 / HP / 地区展开；列表列等级、HP、破防槽、种族、地区→章节、弱点、是否首领；筛选地区（含待关联）、种族、弱点 8 属性、首领 / 普通、技能名，中 / 英 / 日名与道具名搜索；详情有 8 格属性相性、17 项状态耐性、特性原文、经验 / 金币、掉落与偷窃（配置原值率）、出现地点与类型、技能列表（链到能力索引）；掉落 / 偷窃反查；与首领弱点表并排对照，差异标「两源不一致」。',
+      '新增「能力索引」页：1,652 条技能记录，玩家可用 689 条（主动 351 / 被动 217 / 指令 78 / 大师 27 / 极限技 16；按 research/16 口径为 557 条，接近 ffresonance.wiki 的 561 项），列 MP、AP、破防值、倍率、段数、暴击、命中；说明优先用 research/02 / 07 / 09 / 10 已有的文字，没有的按参数生成一句，被动没有文字的标「效果说明待补」；敌方技能 613 条、道具效果 65 条、未归类 283 条放在默认折叠的视图里。',
+      '装备页新增「全部装备」页签：IndieTome 物品清单里的 454 件装备（武器 250 / 防具 108 / 饰品 96）按中文名并入站内装备（最强装备 / 十二武具 / 艾琳武器 / 饰品 78 / 道具表），共 456 件；351 件有配置值（武器 243 / 防具 108），147 件有买卖价，294 件有英文名；部位 / 类型按物品 ID 与配置名后缀推断，只有站内独有的「深红烈焰皮甲」标类型待核；可按部位筛选、任一数值列排序、中 / 日 / 英名搜索。',
+      '三个大数据文件只在对应页面加载（site.js 的 pages[].scripts），全站搜索另用一份轻量索引；资料库页新增「数据来源与口径」和自检 / 交叉校验结果：首领弱点表 120 条全部对上图鉴，没有一条完全对不上；20 首领相性 159 行对上 157 行，10 行与配置不一致（多为漏写次要弱点 / 耐性）。',
+      '导航「BOSS 与怪物」改名「首领弱点表」，新增「怪物图鉴」「能力索引」；术语表加配置值 / 配置原值 / 变体 / 种族 / 两源不一致。'
+    ] },
     { date: '2026-12-20', title: '第四轮：谜题、竞技场、偷窃、刷资源、终盘与状态异常（research/13–15）', items: [
       '新增「迷宫谜题与祠堂」页：9 个谜题（7 座迷宫 + 卡邦库尔 / 泰坦两只幻兽的谜语）的地点 / 解法 / 报酬总表，每个可展开看步骤；水晶塔隐形道路 8 步可勾选清单与 4 条死路；至圣殿 6 块石碑的谜语与打法；光之祠堂问答只做说明（没有错误答案，部分答案只改最后一句台词）。章节页的「进入前提醒」自动带出该章谜题。',
       '新增「竞技场」页：4 个位阶 20 场战斗表（推荐等级 / 初次通关报酬 / 敌人）、道具交换处与装备柜台做成可勾选的购物清单、群战与单挑两种队伍的要点、超上级报酬效果。',
@@ -501,8 +531,11 @@
     { t: '目标时间线的地点与备注', s: 'part', d: '多数步骤只有目标原文；地点、备注与截图位逐步补。' },
     { t: '全部对话选项与永久属性加成表', s: 'part', d: '目前只有第 1 章两处与 8 个角色支线的结尾奖励；具体选项数值待补。' },
     { t: '每具幻兵的性能值与英雄契合度', s: 'todo', d: '基础能力值、各等级学会能力待采。' },
-    { t: '武器防具数值表、能力 561 项索引、怪物图鉴 409 条', s: 'part', d: '最强武器防具、饰品 78 件、极限技 / 共鸣 / 幻兽招式已入库；全武器数值表、能力索引与怪物图鉴待采。' },
-    { t: 'BOSS 的 HP 与掉落、各首领的出现地点', s: 'part', d: '竞技场 10 场、终盘 BOSS 8 场与幻兽的 HP 已入库；主线首领的 HP、掉落与地点多数待采。' },
+    { t: '武器防具数值表、能力索引、怪物图鉴', s: 'done', d: 'IndieTome 结构化数据已入库（research/16）：装备全表 456 件、能力索引 1,652 条（玩家可用 689）、怪物图鉴 596 条 / 413 种；见对应页面。' },
+    { t: '装备的英文名与买卖价', s: 'part', d: '456 件里 294 件有英文名、147 件有买卖价（IndieTome 13 只列了 147 件）；其余待补。' },
+    { t: '敌人地区的「地点待关联」', s: 'part', d: '怪物图鉴 596 条里 205 条 IndieTome 尚未关联地图（地区为「地点待关联」），出现地点也无法给出；Lanzelt 按出现地图归入第 1 章，待核。' },
+    { t: '被动的效果说明', s: 'part', d: '能力索引里 309 条玩家可用能力没有说明文字（被动为主），标「效果说明待补」；不从 ffresonance.wiki 抓说明。' },
+    { t: 'BOSS 的 HP 与掉落、各首领的出现地点', s: 'part', d: '竞技场 10 场、终盘 BOSS 8 场与幻兽的 HP 已入库；怪物图鉴有全部敌人的配置 HP、掉落与偷窃，首领卡的 HP 仍以首领弱点表为准。' },
     { t: '竞技场逐场详情、偷窃清单、古老武具藏匿地点、迷宫谜题、16 座光之祠堂问答', s: 'done', d: 'research/13–15 已入库：谜题页、竞技场页、偷窃页、装备页十二武具节；祠堂问答按版权与剧透考虑不做全文，只做说明。' },
     { t: '各迷宫谜题的分步截图', s: 'todo', d: '谜题页每个谜题都留了图位，等主人游玩时截图。' },
     { t: '支线幻兵的英 / 日名、特伦与莉亚的日文名、英雄日文名', s: 'todo', d: '7 具支线幻兵与 7 位英雄的别名待补。' },

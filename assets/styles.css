@@ -18,7 +18,7 @@
      14 响应式汇总
      15 动效偏好
      16 正式站 v1.0 新增（弱点心 / 章节卡 / 幻兽 / 角色 / BOSS 总表 / 资料库 / 石板分组 …）
-     17 图片 / 18 第三轮新增组件（幻兵属性、饰品、支线、奖杯）/ 19 第四轮：谜题 · 竞技场 · 偷窃 · 刷资源 · 能力值 · 状态异常标签
+     17 图片 / 18 第三轮新增组件（幻兵属性、饰品、支线、奖杯）/ 19 第四轮：谜题 · 竞技场 · 偷窃 · 刷资源 · 能力值 · 状态异常标签 / 20 第五轮：怪物图鉴 · 能力索引 · 装备全表 · 数据口径
    约定：颜色只用 token；圆角统一 2px；不用大面积阴影与霓虹光晕。
    ===================================================================== */
 
@@ -2896,3 +2896,156 @@ a.tag--hint:hover { border-color: var(--cyan); color: var(--cyan); }
 .table--endboss td:first-child { min-width: 9.5em; white-space: nowrap; }
 .table--endboss td:first-child small { display: block; white-space: nowrap; }
 .table--endboss td:last-child { min-width: 14em; }
+
+/* =====================================================================
+   20. 第五轮：怪物图鉴 / 能力索引 / 装备全表 / 数据口径
+   ===================================================================== */
+/* ---- 怪物图鉴：列表 ---- */
+.table--bestiary { min-width: 960px; }
+.table--bestiary td { vertical-align: middle; }
+.table--bestiary tr[data-m] { cursor: pointer; }
+.table--bestiary tr[data-m]:hover td { background: var(--surface-2); }
+.table--bestiary tr[data-m]:focus-visible { outline: 2px solid var(--focus); outline-offset: -2px; }
+.table--bestiary tr.is-open td { background: var(--surface-2); border-bottom-color: transparent; }
+.m-name b { display: block; font: 700 15px/1.35 var(--font-body); color: var(--text); }
+.m-name small, .m-region small { display: block; font-size: 12px; line-height: 1.4; color: var(--muted); }
+.m-name .tag { margin-left: 6px; vertical-align: middle; }
+.m-weak .attr-chip { height: 22px; margin: 1px 3px 1px 0; }
+.m-region span { display: block; }
+/* 详情行 */
+.m-detail > td { padding: 0; background: var(--surface-2); }
+.m-detail[hidden] { display: none; }
+.m-detail__head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: start; gap: 12px 20px; padding: 18px 16px 0; }
+.m-detail__name { margin: 0; font: 700 22px/1.2 var(--font-display); color: var(--text); display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.m-detail__alias { margin: 4px 0 0; font-size: 13px; color: var(--muted); }
+.m-traits { list-style: none; display: grid; gap: 4px; margin: 0; padding: 0; max-width: 46ch; font-size: 14px; line-height: 1.55; color: var(--text-2); }
+.m-traits li { display: grid; grid-template-columns: 18px minmax(0, 1fr); gap: 6px; }
+.m-variants { display: flex; flex-wrap: wrap; gap: 6px; padding: 12px 16px 0; }
+.m-variant { display: inline-flex; flex-direction: column; align-items: start; padding: 6px 10px; border: 1px solid var(--line-strong); border-radius: var(--r); background: var(--surface); color: var(--text-2); font: 500 13px/1.3 var(--font-body); cursor: pointer; }
+.m-variant small { font-size: 11px; color: var(--muted); }
+.m-variant:hover { border-color: var(--cyan); color: var(--cyan); }
+.m-variant.is-cur { border-color: var(--gold); color: var(--text); background: var(--gold-soft); }
+.m-stats { display: grid; grid-template-columns: repeat(auto-fill, minmax(96px, 1fr)); gap: 8px 12px; margin: 14px 16px 0; padding: 12px 14px; border: 1px solid var(--line); border-radius: var(--r); background: var(--surface); }
+.m-stats div { display: grid; gap: 2px; }
+.m-stats dt { font-size: 12px; color: var(--muted); }
+.m-stats dd { margin: 0; font: 700 16px/1.2 var(--font-body); color: var(--text); font-variant-numeric: tabular-nums; }
+.m-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 8px 16px 0; font-size: 12px; color: var(--muted); }
+.m-sub { display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px; margin: 18px 16px 8px; font: 700 15px/1.3 var(--font-body); color: var(--text); }
+.m-sub small { font: 500 12px/1.3 var(--font-body); color: var(--muted); }
+.rs-grid { display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 6px; margin: 0 16px; }
+.rs-cell { display: grid; gap: 2px; justify-items: center; padding: 8px 4px; border: 1px solid var(--line); border-radius: var(--r); background: var(--surface); font-size: 12px; line-height: 1.3; color: var(--muted); }
+.rs-cell .aico { width: 14px; height: 14px; color: var(--attr-fire); }
+.rs-cell.a-ice .aico { color: var(--attr-ice); } .rs-cell.a-thunder .aico { color: var(--attr-thunder); } .rs-cell.a-water .aico { color: var(--attr-water); }
+.rs-cell.a-wind .aico { color: var(--attr-wind); } .rs-cell.a-earth .aico { color: var(--attr-earth); } .rs-cell.a-light .aico { color: var(--attr-light); } .rs-cell.a-dark .aico { color: var(--attr-dark); }
+.rs-cell__attr { color: var(--text-2); }
+.rs-cell__v { font-weight: 700; }
+.rs--W { border-color: color-mix(in srgb, var(--danger) 55%, transparent); background: var(--danger-soft); } .rs--W .rs-cell__v { color: var(--danger); }
+.rs--H { border-color: var(--line-strong); background: var(--surface-3); } .rs--H .rs-cell__v { color: var(--resist); }
+.rs--I { border-color: var(--line-strong); background: var(--surface-3); } .rs--I .rs-cell__v { color: var(--null); }
+.rs--A { border-color: color-mix(in srgb, var(--absorb) 55%, transparent); background: var(--ok-soft); } .rs--A .rs-cell__v { color: var(--absorb); }
+.m-status__list, .m-drops__list, .m-skills__list, .m-locs__list { display: flex; flex-wrap: wrap; gap: 6px; margin: 0; padding: 0 16px; list-style: none; }
+.st-chip { display: inline-flex; gap: 6px; align-items: center; padding: 3px 8px; border: 1px solid var(--line-strong); border-radius: 999px; background: var(--surface); font-size: 12px; color: var(--text-2); }
+.st-chip.is-immune { border-color: color-mix(in srgb, var(--cyan) 45%, transparent); color: var(--text); }
+.m-drops__list li, .m-skills__list li, .m-locs__list li { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 6px; padding: 6px 10px; border: 1px solid var(--line); border-radius: var(--r); background: var(--surface); font-size: 13px; line-height: 1.4; color: var(--text-2); }
+.m-drops__list li b, .m-locs__list li b { color: var(--text); }
+.m-drops__type { font-size: 12px; color: var(--muted); }
+.m-drops__rate { font-size: 12px; color: var(--gold); font-variant-numeric: tabular-nums; }
+.m-skills__list small, .m-drops__list small, .m-locs__list small { font-size: 11px; color: var(--muted); }
+.m-skills__list .attr-chip { height: 20px; }
+.m-locs__list .ico { color: var(--muted); }
+.m-locs__list .tag { font-size: 11px; }
+.m-cmp { margin: 18px 16px 18px; }
+.m-cmp .tag { margin-left: 8px; }
+.table--cmp { min-width: 720px; }
+.table--cmp td:first-child small { display: block; font-size: 11px; color: var(--muted); }
+.table--cmp tr.is-cfg td { background: var(--cyan-soft); }
+.table--cmp .weak-cell .attr-chip { height: 20px; margin: 1px 3px 1px 0; }
+.m-cmp__diff { margin: 10px 0 0; padding-left: 0; list-style: none; display: grid; gap: 6px; font-size: 13px; color: var(--text-2); }
+.m-cmp__diff .tag { margin-right: 8px; }
+/* 反查 */
+.rev-out { margin-top: 16px; display: grid; gap: 12px; }
+.rev-item { padding: 14px 16px; border: 1px solid var(--line); border-radius: var(--r); background: var(--surface); box-shadow: var(--shadow); }
+.rev-item__name { margin: 0 0 8px; font: 700 17px/1.3 var(--font-body); color: var(--text); display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.rev-item__name small { font-size: 12px; color: var(--muted); font-weight: 400; }
+.rev-item__list { list-style: none; display: flex; flex-wrap: wrap; gap: 6px; margin: 0; padding: 0; }
+.rev-item__list li { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 6px; padding: 5px 9px; border: 1px solid var(--line); border-radius: var(--r); background: var(--surface-2); font-size: 13px; color: var(--text-2); }
+.rev-item__list small { font-size: 11px; color: var(--muted); }
+@media (max-width: 760px) {
+  .rs-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .m-stats { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .m-detail__head, .m-variants, .m-stats, .rs-grid, .m-status__list, .m-drops__list, .m-skills__list, .m-locs__list, .m-cmp, .m-sub, .m-meta { margin-left: 8px; margin-right: 8px; }
+}
+/* ---- 能力索引 ---- */
+.table--ab { min-width: 1180px; }
+.table--ab td { vertical-align: middle; }
+.ab-name b { display: block; font: 700 15px/1.35 var(--font-body); color: var(--text); }
+.ab-name small { display: block; font-size: 12px; line-height: 1.4; color: var(--muted); }
+.ab-name .is-tbd { margin-left: 6px; font-size: 11px; vertical-align: middle; }
+.ab-own { display: flex; flex-wrap: wrap; gap: 4px; max-width: 22em; }
+.ab-own .tag { text-decoration: none; white-space: nowrap; }
+.ab-desc { min-width: 18em; font-size: 14px; line-height: 1.5; color: var(--text-2); }
+.ab-desc .tag { margin-left: 8px; white-space: nowrap; }
+.ab-desc .lnk--sm { margin-left: 8px; white-space: nowrap; }
+.ab-desc small { display: block; font-size: 11px; color: var(--muted); }
+.table--ab .attr-chip { height: 20px; }
+.table--ab tr.is-target td { background: var(--gold-soft); }
+#enemy { margin-top: 24px; }
+#enemy > .fold__sum { min-height: 48px; padding: 10px 16px; font-size: 15px; }
+.fold__t { font-weight: 700; color: var(--text); }
+.fold__chev { margin-left: 8px; color: var(--muted); transition: transform .18s ease-out; }
+.fold[open] > .fold__sum .fold__chev { transform: rotate(180deg); }
+.fold__hint { margin-left: auto; margin-right: 8px; font: 400 12px/1.4 var(--font-body); color: var(--muted); }
+#enemy .fold__n { margin-left: 8px; }
+#enemy .fold__body { gap: 14px; padding: 16px 16px 20px; }
+#enemy .controls { margin-top: 0; }
+.notice__body p { margin: 0; }
+.notice__body p + p { margin-top: 6px; }
+.notice__body b { color: var(--text); }
+@media (max-width: 760px) { .fold__hint { display: none; } }
+/* ---- 装备全表页签 ---- */
+.table--gear { min-width: 1180px; }
+.table--gear td { vertical-align: middle; }
+.table--gear th:first-child, .table--gear td:first-child { min-width: 13em; }
+.table--gear td:nth-child(2), .table--gear td:nth-child(3) { white-space: nowrap; }
+.g-name b { display: block; font: 700 15px/1.35 var(--font-body); color: var(--text); }
+.g-name small { display: block; font-size: 12px; line-height: 1.4; color: var(--muted); }
+.g-name .g-id { font-size: 11px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.g-price { color: var(--gold); }
+.g-fx, .g-ob { font-size: 13px; line-height: 1.45; color: var(--text-2); min-width: 12em; }
+.g-src { display: flex; flex-wrap: wrap; gap: 4px; }
+.g-src .tag { white-space: nowrap; }
+.table--gear td small { display: block; font-size: 11px; color: var(--muted); }
+/* 大表格首列吸附：横向滑动时名称始终可见 */
+.table--ab th:first-child, .table--ab td:first-child, .table--gear th:first-child, .table--gear td:first-child, .table--bestiary th:first-child, .table--bestiary td:first-child { position: sticky; left: 0; z-index: 2; background: var(--surface); }
+.table--ab th:first-child, .table--gear th:first-child, .table--bestiary th:first-child { background: var(--surface-2); z-index: 3; }
+.table--bestiary tr[data-m]:hover td:first-child, .table--bestiary tr.is-open td:first-child { background: var(--surface-2); }
+.table--ab th:first-child, .table--ab td:first-child { min-width: 10em; }
+/* ---- 资料库：数据来源与口径 ---- */
+.db-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 12px; margin-top: 16px; }
+.db-card { padding: 18px 20px; display: grid; gap: 10px; align-content: start; }
+.db-card__t { margin: 0; font: 700 17px/1.3 var(--font-body); color: var(--text); }
+.db-card__p { margin: 0; font-size: 14px; line-height: 1.6; color: var(--text-2); }
+.db-card code { font-size: 12px; padding: 1px 5px; border: 1px solid var(--line); border-radius: var(--r); background: var(--surface-2); color: var(--cyan); word-break: break-all; }
+.db-facts { display: grid; gap: 6px; margin: 0; font-size: 13px; line-height: 1.5; }
+.db-facts div { display: grid; grid-template-columns: 7.5em minmax(0, 1fr); gap: 8px; }
+.db-facts dt { color: var(--muted); }
+.db-facts dd { margin: 0; color: var(--text-2); }
+.table--db { min-width: 720px; }
+.table--db td:first-child { white-space: nowrap; }
+.table--db .tag { margin-right: 6px; }
+.db-xlist { display: grid; gap: 10px; margin-top: 12px; }
+.db-x { padding: 14px 16px; border: 1px solid var(--line); border-radius: var(--r); background: var(--surface); box-shadow: var(--shadow); display: grid; gap: 8px; }
+.db-x__t { margin: 0; font: 700 15px/1.3 var(--font-body); color: var(--text); display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.db-x p { margin: 0; font-size: 14px; line-height: 1.6; color: var(--text-2); }
+.db-x__small { font-size: 12px !important; color: var(--muted) !important; word-break: break-all; }
+.db-x .fold { margin-top: 4px; }
+#db-report .sub-h { margin-top: 22px; }
+@media (max-width: 760px) { .db-facts div { grid-template-columns: 6.5em minmax(0, 1fr); } }
+/* 怪物详情：宽度按表格可见区域算并吸附左侧（需要容器查询单位；旧浏览器退化为随表格滑动） */
+.table-wrap--bestiary { container-type: inline-size; }
+.m-detail > td { position: sticky; left: 0; padding: 0; }
+.m-detail__in { position: sticky; left: 0; width: 100cqw; max-width: 100cqw; box-sizing: border-box; padding: 0 0 4px; background: var(--surface-2); }
+@media (max-width: 760px) {
+  .m-detail__head, .m-variants, .m-stats, .m-meta, .rs-grid, .m-status, .m-drops, .m-locs, .m-skills, .m-cmp { margin-left: 8px; margin-right: 8px; }
+  .m-sub { margin-left: 8px; margin-right: 8px; }
+}

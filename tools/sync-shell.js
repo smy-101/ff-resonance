@@ -8,6 +8,7 @@
      <!--ffrs:head--> … <!--/ffrs:head-->        <head> 里的 title / 字体 / 样式 / 脚本
      <!--ffrs:shell--> … <!--/ffrs:shell-->      skip link、图标精灵、侧栏、topbar、<main> 开始
      <!--ffrs:close--> … <!--/ffrs:close-->      </main>、页脚、收尾标签
+   页面专属的大数据文件在 site.js 的 pages[].scripts 里声明，只写进该页面的 <head>（按需加载）
 
    壳的内容来自：
      assets/data/site.js      nav（侧栏）、pages（标题 / 面包屑 / 当前导航项 / 页脚来源）、sources
@@ -146,7 +147,13 @@ function main() {
   const { data: D, files } = loadData();
   if (!D.nav || !D.pages || !D.sources) { console.error('✗ site.js 里缺少 nav / pages / sources'); process.exit(1); }
   const problems = validate(D);
-  const scripts = files.filter(f => f.startsWith('assets/data/')).concat(['assets/app.js', 'assets/pages.js']);
+  /* 页面专属数据（pages[].scripts，如大数据库的 gen/db-*.js）只在该页面的 <head> 里引入，放在通用数据之后、app.js 之前 */
+  const common = files.filter(f => f.startsWith('assets/data/') && !/\/db-(enemies|abilities|gear|report)\.js$/.test(f));
+  const problems2 = [];
+  D.pages.forEach(page => (page.scripts || []).forEach(f => {
+    if (!fs.existsSync(path.join(ROOT, f))) problems2.push(page.file + '：pages.scripts 指向不存在的文件 ' + f);
+  }));
+  problems.push(...problems2);
   const written = [], unchanged = [];
   D.pages.forEach(page => {
     const file = path.join(ROOT, page.file);
@@ -162,6 +169,7 @@ function main() {
       if (a < 0 || b < 0 || b < a) { problems.push(page.file + '：标记顺序不对，跳过'); return; }
       content = old.slice(a + BLOCK.shell[1].length, b);
     }
+    const scripts = common.concat(page.scripts || [], ['assets/app.js', 'assets/pages.js']);
     const out = buildPage(D, scripts, page, content);
     if (exists && fs.readFileSync(file, 'utf8') === out) { unchanged.push(page.file); return; }
     if (!CHECK_ONLY) fs.writeFileSync(file, out);

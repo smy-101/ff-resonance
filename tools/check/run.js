@@ -34,7 +34,7 @@ const { CDP, sleep } = LIB;
 
 const ROOT = path.resolve(__dirname, '..', '..');
 const OUT = path.join(__dirname, 'out');
-const OPT = { shots: false, slots: false, only: null, widths: null, slices: null, light: false, interact: true };
+const OPT = { shots: false, slots: false, only: null, widths: null, slices: null, light: false, interact: true, loadMax: 6000, taskMax: 300, taskSumMax: 800 };
 process.argv.slice(2).forEach(a => {
   if (a === '--shots') OPT.shots = true;
   else if (a === '--slots') OPT.slots = true;
@@ -59,6 +59,20 @@ function clean(s) {
     .replace(/\n\s+at (?:boot|Object\.run|Array\.forEach) \([^)]*\)\n?/g, '\n')
     .replace(/\n\s+at /g, '\n      at ');
 }
+
+/* 加载性能探针：开页前注入（收集加载期间的长任务），load 后读取导航计时与首次内容绘制 */
+const PERF_INSTALL = `(function () {
+  window.__ffrsPerf = { long: [] };
+  try { new PerformanceObserver(function (l) { l.getEntries().forEach(function (e) { window.__ffrsPerf.long.push(Math.round(e.duration)); }); }).observe({ type: 'longtask', buffered: true }); } catch (e) { /* 不支持 longtask 的旧引擎 */ }
+  window.addEventListener('DOMContentLoaded', function () { window.__ffrsPerf.dcl = Math.round(performance.now()); });
+  window.addEventListener('load', function () { window.__ffrsPerf.load = Math.round(performance.now()); });
+})()`;
+const PERF_READ = `(function () {
+  var p = window.__ffrsPerf || { long: [] }, n = (performance.getEntriesByType('navigation')[0]) || {};
+  var fcp = (performance.getEntriesByType('paint').filter(function (e) { return e.name === 'first-contentful-paint'; })[0] || {}).startTime;
+  var long = p.long.filter(function (d) { return d >= 50; });
+  return { dcl: p.dcl || Math.round(n.domContentLoadedEventEnd || 0), load: p.load || Math.round(n.loadEventEnd || 0), fcp: fcp == null ? null : Math.round(fcp), longN: long.length, longMax: long.length ? Math.max.apply(null, long) : 0, longSum: long.reduce(function (a, b) { return a + b; }, 0) };
+})()`;
 
 /* ---------- 页面里的探针 ---------- */
 const PROBE = `(() => {
@@ -201,6 +215,7 @@ async function main() {
         await cdp.send('Network.enable');
         await cdp.send('Emulation.setDeviceMetricsOverride', { width: w, height: h, deviceScaleFactor: 1, mobile });
         await cdp.send('Emulation.setTouchEmulationEnabled', { enabled: mobile });
+        await cdp.send('Page.addScriptToEvaluateOnNewDocument', { source: PERF_INSTALL });
         let loaded = false;
         const onLoad = m => { if (m.method === 'Page.loadEventFired') loaded = true; };
         cdp.on(onLoad);
@@ -215,6 +230,12 @@ async function main() {
         const imgState = imgResult.result.value || { broken: [], count: 0 };
         const r = await cdp.send('Runtime.evaluate', { expression: PROBE, returnByValue: true });
         const p = r.result.value;
+        /* 首屏加载：load 时长 / 首次内容绘制 / 加载期间的长任务（> 50ms 的主线程任务） */
+        const perfRes = await cdp.send('Runtime.evaluate', { expression: PERF_READ, returnByValue: true });
+        const perf = perfRes.result.value || { dcl: 0, load: 0, fcp: null, longN: 0, longMax: 0, longSum: 0 };
+        const slow = perf.load > OPT.loadMax || perf.longMax > OPT.taskMax || perf.longSum > OPT.taskSumMax;
+        if (slow) { problems.push(file + ' @' + w + '：首屏加载卡顿（load ' + perf.load + ' ms，最长任务 ' + perf.longMax + ' ms，长任务合计 ' + perf.longSum + ' ms）'); }
+        console.log('      加载：load ' + perf.load + ' ms · FCP ' + (perf.fcp == null ? '—' : perf.fcp + ' ms') + ' · 长任务 ' + perf.longN + ' 个（最长 ' + perf.longMax + ' ms，合计 ' + perf.longSum + ' ms）' + (slow ? '  ← 超过阈值' : ''));
         const fontFail = failed.filter(f => /fonts\.g/.test(f.url) && !f.canceled);
         const fileFail = failed.filter(f => /^file:/.test(f.url) && !f.canceled);
         const otherFail = failed.filter(f => !/fonts\.g/.test(f.url) && !/^file:/.test(f.url) && !f.canceled);
@@ -819,6 +840,169 @@ async function interactions(port, site) {
       if (bs.errors.length) throw new Error(bs.errors.join('; '));
       return '终盘 8 / 古老武具 12 / 商船 5 / 标签 / HP';
     } finally { await bs.close(); }
+  });
+
+
+  await test('第五轮 · 怪物图鉴：413 行、118 种首领、种族 / 弱点 / 地区筛选、搜索、展开详情（8 格相性 + 并排对照 + 变体切换）、反查、#m-448 直达', async () => {
+    const p = await open('monsters.html', 1280, 900, false);
+    try {
+      const n = await p.ev("document.querySelectorAll('#m-table tbody tr[data-m]').length");
+      if (n !== 413) throw new Error('图鉴应 413 行，实际 ' + n);
+      const st = await p.ev("({ boss: document.querySelector('[data-m-boss]').textContent, pend: document.querySelector('[data-m-pending]').textContent, regions: document.querySelectorAll('#m-region option').length, races: document.querySelectorAll('#m-race option').length - 1, weak: document.querySelectorAll('#m-weak option').length - 2 })");
+      if (st.boss !== '118' || st.pend !== '205' || st.races !== 12 || st.weak !== 8 || st.regions !== 10) throw new Error('页头统计不对：' + JSON.stringify(st));
+      await p.ev("(function(){ var s = document.getElementById('m-race'); s.value = 'Dragon'; s.dispatchEvent(new Event('change', { bubbles: true })); })()");
+      const dragon = await p.ev("document.querySelectorAll('#m-table tbody tr[data-m]:not([hidden])').length");
+      if (dragon !== 29) throw new Error('种族「龙」应为 29 种，实际 ' + dragon);
+      await p.ev("(function(){ var s = document.getElementById('m-weak'); s.value = 'fire'; s.dispatchEvent(new Event('change', { bubbles: true })); })()");
+      const df = await p.ev("Array.from(document.querySelectorAll('#m-table tbody tr[data-m]:not([hidden]) .m-weak')).filter(function (c) { return c.querySelector('.a-fire'); }).length");
+      const dfAll = await p.ev("document.querySelectorAll('#m-table tbody tr[data-m]:not([hidden])').length");
+      if (df !== dfAll) throw new Error('弱点「火」筛选后仍有 ' + (dfAll - df) + ' 行不带火');
+      await p.ev("document.getElementById('m-clear').click()");
+      await p.ev("(function(){ var s = document.getElementById('m-region'); s.value = '地点待关联'; s.dispatchEvent(new Event('change', { bubbles: true })); })()");
+      const pend = await p.ev("document.querySelectorAll('#m-table tbody tr[data-m]:not([hidden])').length");
+      if (pend !== 96) throw new Error('地区「待关联」应为 96 种（205 条记录），实际 ' + pend);
+      await p.ev("document.getElementById('m-clear').click()");
+      await p.ev("(function(){ var i = document.getElementById('m-q'); i.value = '吉尔伽美什'; i.dispatchEvent(new Event('input', { bubbles: true })); })()");
+      const g1 = await p.ev("document.querySelectorAll('#m-table tbody tr[data-m]:not([hidden])').length");
+      if (g1 !== 1) throw new Error('搜「吉尔伽美什」应 1 行，实际 ' + g1);
+      await p.ev("document.querySelector('#m-table tbody tr[data-m]:not([hidden])').click()");
+      const det = await p.ev("(function(){ var d = document.getElementById('m-58-d') || document.querySelector('tr.m-detail:not([hidden])'); return d ? { rs: d.querySelectorAll('.rs-cell').length, chips: d.querySelectorAll('.m-variant').length, cmp: !!d.querySelector('.m-cmp'), tag: (d.querySelector('.m-cmp .tag') || {}).textContent, skills: d.querySelectorAll('.m-skills__list li').length, exp: document.querySelector('tr[data-m][aria-expanded=\"true\"]') ? 1 : 0 } : null; })()");
+      if (!det || det.rs !== 8 || det.chips !== 3 || !det.cmp || det.exp !== 1) throw new Error('吉尔伽美什详情不对：' + JSON.stringify(det));
+      await p.ev("document.querySelector('tr.m-detail:not([hidden]) .m-variant:nth-child(2)').click()");
+      const v2 = await p.ev("document.querySelector('tr.m-detail:not([hidden]) .m-variant.is-cur').textContent");
+      if (!/Lv40/.test(v2)) throw new Error('切换第 2 个变体后应显示 Lv40，实际 ' + v2);
+      await p.ev("document.getElementById('m-clear').click()");
+      const closed = await p.ev("document.querySelectorAll('tr.m-detail:not([hidden])').length");
+      if (closed !== 1) throw new Error('清除筛选后该行仍可见，详情应保持展开，实际 ' + closed);
+      await p.ev("document.querySelector('tr[data-m][aria-expanded=true]').click()");
+      const closed2 = await p.ev("document.querySelectorAll('tr.m-detail:not([hidden])').length");
+      if (closed2 !== 0) throw new Error('再点一次应收起详情，实际 ' + closed2);
+      /* 反查 */
+      await p.ev("(function(){ var r = document.getElementById('r-q'); r.value = '魔石结晶'; r.dispatchEvent(new Event('input', { bubbles: true })); })()");
+      const rv = await p.ev("({ items: document.querySelectorAll('.rev-item').length, li: document.querySelectorAll('.rev-item li').length, name: (document.querySelector('.rev-item__name') || {}).textContent })");
+      if (rv.items !== 1 || rv.li < 10 || !/魔石结晶/.test(rv.name || '')) throw new Error('反查「魔石结晶」结果不对：' + JSON.stringify(rv));
+      await p.ev("(function(){ var r = document.getElementById('r-q'); r.value = 'Potion'; r.dispatchEvent(new Event('input', { bubbles: true })); })()");
+      const rv2 = await p.ev("({ items: document.querySelectorAll('.rev-item').length, names: Array.from(document.querySelectorAll('.rev-item__name')).map(function (n) { return n.firstChild.textContent; }).join(',') })");
+      if (rv2.items < 2 || rv2.names.split(',').indexOf('恢复药') < 0) throw new Error('反查英文名 Potion 应包含恢复药（以及 Mist Potion 等）：' + JSON.stringify(rv2));
+      await p.ev("document.getElementById('r-clear').click()");
+      if (p.errors.length) throw new Error(p.errors.join('; '));
+    } finally { await p.close(); }
+    const d = await open('monsters.html#m-448', 1280, 900, false);
+    try {
+      await sleep(150);
+      const open = await d.ev("({ hidden: document.getElementById('m-448-d').hidden, exp: document.getElementById('m-448').getAttribute('aria-expanded'), merged: !!document.querySelector('#m-448-d .m-cmp') })");
+      if (open.hidden || open.exp !== 'true') throw new Error('#m-448 直达后应展开详情：' + JSON.stringify(open));
+      if (d.errors.length) throw new Error(d.errors.join('; '));
+      return '413 行 / 118 首领 / 反查';
+    } finally { await d.close(); }
+  });
+
+  await test('第五轮 · 能力索引：玩家可用 689 行、种类 / 属性 / 幻兵筛选、只看说明待补 309、极限技说明来自 research/10、敌方技能折叠视图 963 行、#a-500040 直达', async () => {
+    const p = await open('abilities.html', 1280, 900, false);
+    try {
+      const n = await p.ev("document.querySelectorAll('#ab-table tbody tr').length");
+      if (n !== 689) throw new Error('玩家可用应 689 行，实际 ' + n);
+      await p.ev("(function(){ var s = document.getElementById('ab-kind'); s.value = 'limit'; s.dispatchEvent(new Event('change', { bubbles: true })); })()");
+      const lim = await p.ev("({ n: document.querySelectorAll('#ab-table tbody tr:not([hidden])').length, src: Array.from(document.querySelectorAll('#ab-table tbody tr:not([hidden]) .ab-desc .tag')).map(function (t) { return t.textContent; }).filter(function (t, i, a) { return a.indexOf(t) === i; }).join(',') })");
+      if (lim.n !== 16 || lim.src !== 'research/10 极限技') throw new Error('极限技应 16 条且说明都来自 research/10：' + JSON.stringify(lim));
+      await p.ev("document.getElementById('ab-clear').click()");
+      await p.ev("(function(){ var s = document.getElementById('ab-owner'); s.value = '蒂娜'; s.dispatchEvent(new Event('change', { bubbles: true })); })()");
+      const tn = await p.ev("({ n: document.querySelectorAll('#ab-table tbody tr:not([hidden])').length, all: Array.from(document.querySelectorAll('#ab-table tbody tr:not([hidden]) .ab-own')).every(function (c) { return /蒂娜/.test(c.textContent); }) })");
+      if (!tn.n || !tn.all) throw new Error('按幻兵「蒂娜」筛选不对：' + JSON.stringify(tn));
+      await p.ev("document.getElementById('ab-clear').click()");
+      await p.ev("(function(){ var c = document.getElementById('ab-nodesc'); c.checked = true; c.dispatchEvent(new Event('change', { bubbles: true })); })()");
+      const nd = await p.ev("document.querySelectorAll('#ab-table tbody tr:not([hidden])').length");
+      if (nd !== 309) throw new Error('只看说明待补应 309 条，实际 ' + nd);
+      await p.ev("document.getElementById('ab-clear').click()");
+      await p.ev("(function(){ var i = document.getElementById('ab-q'); i.value = '无尽驱动'; i.dispatchEvent(new Event('input', { bubbles: true })); })()");
+      const inf = await p.ev("({ n: document.querySelectorAll('#ab-table tbody tr:not([hidden])').length, d: (document.querySelector('#ab-table tbody tr:not([hidden]) .ab-desc') || {}).textContent, kind: (document.querySelector('#ab-table tbody tr:not([hidden]) td:nth-child(2)') || {}).textContent })");
+      if (inf.n !== 1 || !/对破防中敌人伤害 \+50%/.test(inf.d || '') || !/极限技/.test(inf.kind || '')) throw new Error('「无尽驱动」应 1 条、极限技、说明来自 research/10：' + JSON.stringify(inf));
+      await p.ev("document.getElementById('ab-clear').click()");
+      const fold0 = await p.ev("({ open: document.getElementById('enemy').open, rows: document.querySelectorAll('#ab-other-table tbody tr').length })");
+      if (fold0.open) throw new Error('敌方技能视图应默认折叠');
+      await p.ev("document.getElementById('enemy').open = true");
+      await sleep(150);
+      const fo = await p.ev("({ rows: document.querySelectorAll('#ab-other-table tbody tr').length, shown: document.querySelector('[data-ab-ocount]').textContent, total: document.querySelector('[data-ab-ototal]').textContent, n: document.querySelector('[data-ab-enemy]').textContent })");
+      if (fo.rows !== 963 || fo.shown !== '963' || fo.n !== '613') throw new Error('折叠视图应 963 行（敌方 613）：' + JSON.stringify(fo));
+      await p.ev("(function(){ var s = document.getElementById('ab-ocat'); s.value = 'item'; s.dispatchEvent(new Event('change', { bubbles: true })); })()");
+      const it = await p.ev("document.querySelectorAll('#ab-other-table tbody tr:not([hidden])').length");
+      if (it !== 65) throw new Error('道具效果应 65 条，实际 ' + it);
+      if (p.errors.length) throw new Error(p.errors.join('; '));
+    } finally { await p.close(); }
+    const e = await open('abilities.html#a-500040', 1280, 900, false);
+    try {
+      await sleep(150);
+      const t = await e.ev("({ open: document.getElementById('enemy').open, id: (document.getElementById('a-500040') || {}).id, hidden: (document.getElementById('a-500040') || {}).hidden, name: (document.querySelector('#a-500040 .ab-name b') || {}).textContent })");
+      if (!t.open || t.hidden || t.name !== '斩击') throw new Error('#a-500040 直达应打开折叠视图并显示斩击：' + JSON.stringify(t));
+      if (e.errors.length) throw new Error(e.errors.join('; '));
+      return '689 行 / 折叠 963 行';
+    } finally { await e.close(); }
+  });
+
+  await test('第五轮 · 装备全表：全部装备页签 456 行、部位筛选、按物攻排序、搜「诸神黄昏」2 行、类型待核 1 行、资料库数据口径 5 块', async () => {
+    const p = await open('equipment.html', 1280, 900, false);
+    try {
+      const n = await p.ev("document.querySelectorAll('#g-table tbody tr').length");
+      if (n !== 456) throw new Error('全部装备应 456 行，实际 ' + n);
+      const hidden0 = await p.ev("document.getElementById('tab-all').hidden");
+      if (!hidden0) throw new Error('「全部装备」页签不应是默认页签');
+      await p.ev("document.querySelector('[role=tab][data-tab=all]').click()");
+      const vis = await p.ev("({ hidden: document.getElementById('tab-all').hidden, hash: location.hash, sel: document.querySelector('[role=tab][data-tab=all]').getAttribute('aria-selected') })");
+      if (vis.hidden || !vis.sel || vis.sel !== 'true') throw new Error('切到全部装备页签失败：' + JSON.stringify(vis));
+      await p.ev("(function(){ var s = document.getElementById('g-slot'); s.value = '防具'; s.dispatchEvent(new Event('change', { bubbles: true })); })()");
+      const ar = await p.ev("document.querySelectorAll('#g-table tbody tr:not([hidden])').length");
+      if (ar !== 108) throw new Error('防具应 108 件，实际 ' + ar);
+      await p.ev("document.getElementById('g-clear').click()");
+      await p.ev("document.querySelector('#g-table th[data-key=atk] .th-sort').click()");
+      await p.ev("document.querySelector('#g-table th[data-key=atk] .th-sort').click()");
+      const top = await p.ev("({ name: document.querySelector('#g-table tbody tr:first-child .g-name b').textContent, atk: document.querySelector('#g-table tbody tr:first-child td:nth-child(4)').textContent, sort: document.querySelector('#g-table th[data-key=atk]').getAttribute('aria-sort') })");
+      if (top.sort !== 'descending' || top.atk !== '288') throw new Error('按物攻降序第一行应是物攻 288 的最高武器，实际 ' + top.name + ' ' + top.atk + ' ' + top.sort);
+      await p.ev("(function(){ var i = document.getElementById('g-q'); i.value = '诸神黄昏'; i.dispatchEvent(new Event('input', { bubbles: true })); })()");
+      const rg = await p.ev("({ n: document.querySelectorAll('#g-table tbody tr:not([hidden])').length, src: Array.from(document.querySelectorAll('#g-table tbody tr:not([hidden]) .g-src')).map(function (c) { return c.textContent; }).join(' | ') })");
+      if (rg.n !== 2 || !/最强装备|十二武具/.test(rg.src)) throw new Error('搜「诸神黄昏」应 2 行且带站内来源标记：' + JSON.stringify(rg));
+      await p.ev("document.getElementById('g-clear').click()");
+      await p.ev("(function(){ var s = document.getElementById('g-type'); s.value = 'none'; s.dispatchEvent(new Event('change', { bubbles: true })); })()");
+      const tk = await p.ev("document.querySelector('#g-table tbody tr:not([hidden]) .g-name b').textContent");
+      if (tk !== '深红烈焰皮甲') throw new Error('类型待核应只有深红烈焰皮甲，实际 ' + tk);
+      await p.ev("document.getElementById('g-clear').click()");
+      const acc = await p.ev("(function(){ var s = document.getElementById('g-src'); s.value = '饰品'; s.dispatchEvent(new Event('change', { bubbles: true })); return document.querySelectorAll('#g-table tbody tr:not([hidden])').length; })()");
+      if (acc !== 78) throw new Error('来源「饰品表」应 78 件，实际 ' + acc);
+      await p.ev("document.getElementById('g-clear').click()");
+      if (p.errors.length) throw new Error(p.errors.join('; '));
+    } finally { await p.close(); }
+    const l = await open('library.html', 1280, 900, false);
+    try {
+      const r = await l.ev("({ cards: document.querySelectorAll('#db-report .db-card').length, x: document.querySelectorAll('#db-report .db-x').length, ok: document.querySelectorAll('#db-report .table--db .tag-cyan').length, txt: document.querySelector('#db-report .db-x p').textContent, rows: document.querySelectorAll('#db-report .table--db tbody tr').length })");
+      if (r.cards !== 3 || r.x !== 5 || r.rows < 12) throw new Error('资料库数据口径区块不对：' + JSON.stringify(r));
+      if (!/完全对不上的名字 0 个/.test(r.txt) || !/完全不一致的 BOSS 0 个/.test(r.txt)) throw new Error('交叉校验结论文字不对：' + r.txt);
+      if (l.errors.length) throw new Error(l.errors.join('; '));
+      return '456 行 / 资料库 5 块';
+    } finally { await l.close(); }
+  });
+
+  await test('第五轮 · 全站搜索新增三类：怪物 / 能力 / 装备都能搜到并指向存在的锚点', async () => {
+    const p = await open('index.html', 1280, 900, false);
+    try {
+      const idx = await p.ev("window.FFRS.searchIndex()");
+      const pick = t => idx.filter(e => e.type === t);
+      const m = pick('怪物'), a = pick('能力'), g = pick('装备');
+      if (m.length !== 413 || a.length !== 689 || g.length !== 456) throw new Error('索引数量不对：怪物 ' + m.length + ' 能力 ' + a.length + ' 装备 ' + g.length);
+      const gil = m.filter(e => e.title === '吉尔伽美什')[0];
+      if (!gil || !/^monsters\.html#m-\d+$/.test(gil.href)) throw new Error('怪物索引里的吉尔伽美什不对：' + JSON.stringify(gil));
+      const en = a.filter(e => e.title === '无尽驱动')[0];
+      if (!en || en.href !== 'abilities.html#a-401040') throw new Error('能力索引里的无尽驱动不对：' + JSON.stringify(en));
+      const rg = g.filter(e => e.title === '诸神黄昏')[0];
+      if (!rg || rg.href !== 'equipment.html#g-10199') throw new Error('装备索引里的诸神黄昏不对：' + JSON.stringify(rg));
+      /* 真的搜一下：输入「吉尔伽美什」应出现怪物条目 */
+      await p.ev("document.dispatchEvent(new KeyboardEvent('keydown', { key: 'k', ctrlKey: true, bubbles: true }))");
+      await sleep(120);
+      const typed = await p.ev("(function(){ var i = document.querySelector('dialog[open] input, #search-input, input[type=search]'); if (!i) return null; i.value = '吉尔伽美什'; i.dispatchEvent(new Event('input', { bubbles: true })); return true; })()");
+      await sleep(120);
+      const shown = await p.ev("Array.from(document.querySelectorAll('dialog[open] [role=option], dialog[open] li, dialog[open] a')).map(function (n) { return n.textContent; }).filter(function (t) { return /吉尔伽美什/.test(t); }).slice(0, 6).join(' | ')");
+      if (!/怪物/.test(shown)) throw new Error('搜索「吉尔伽美什」的结果里应有怪物图鉴条目：' + shown);
+      if (p.errors.length) throw new Error(p.errors.join('; '));
+      return '怪物 413 / 能力 689 / 装备 456';
+    } finally { await p.close(); }
   });
 
   return fails;

@@ -5,7 +5,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>装备与能力 · 共鸣攻略手记</title>
-<meta name="description" content="《最终幻想：共鸣》装备与能力：8 位英雄最强武器与防具、十二武具 12 件、艾琳打造的 8 把武器与 8 个坚钢石位置、可按用途搜索的推荐饰品、极限技 Lv1 / Lv2 全表、素材与能力表。">
+<meta name="description" content="《最终幻想：共鸣》装备与能力：全部装备 456 件（武器 250 / 防具 108 / 饰品 96，普通难度配置值与买卖价，可按部位筛选、任一数值排序、中 / 日 / 英名搜索）、8 位英雄最强武器与防具、十二武具 12 件、艾琳打造的 8 把武器与 8 个坚钢石位置、可按用途搜索的推荐饰品、极限技 Lv1 / Lv2 全表、素材与能力表。">
 <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2014%2013%22%3E%3Cpath%20fill%3D%22%2327437A%22%20d%3D%22M6%200h2v1h-2zM5%201h1v1h-1zM8%201h1v1h-1zM4%202h1v1h-1zM9%202h1v1h-1zM3%203h1v1h-1zM10%203h1v1h-1zM2%204h1v1h-1zM11%204h1v1h-1zM1%205h1v1h-1zM12%205h1v1h-1zM0%206h1v1h-1zM13%206h1v1h-1zM1%207h1v1h-1zM12%207h1v1h-1zM2%208h1v1h-1zM11%208h1v1h-1zM3%209h1v1h-1zM10%209h1v1h-1zM4%2010h1v1h-1zM9%2010h1v1h-1zM5%2011h1v1h-1zM8%2011h1v1h-1zM6%2012h2v1h-2z%22%2F%3E%3Cpath%20fill%3D%22%23D9FFFB%22%20d%3D%22M6%201h1v1h-1zM5%202h1v1h-1zM4%203h1v1h-1zM3%204h1v1h-1zM2%205h1v1h-1z%22%2F%3E%3Cpath%20fill%3D%22%2362E8E0%22%20d%3D%22M6%202h2v1h-2zM5%203h4v1h-4zM4%204h6v1h-6zM3%205h8v1h-8zM1%206h11v1h-11zM2%207h9v1h-9zM3%208h7v1h-7zM4%209h5v1h-5zM5%2010h3v1h-3zM6%2011h1v1h-1z%22%2F%3E%3Cpath%20fill%3D%22%232CB5B5%22%20d%3D%22M7%201h1v1h-1zM8%202h1v1h-1zM9%203h1v1h-1zM10%204h1v1h-1zM11%205h1v1h-1zM12%206h1v1h-1zM11%207h1v1h-1zM10%208h1v1h-1zM9%209h1v1h-1zM8%2010h1v1h-1zM7%2011h1v1h-1z%22%2F%3E%3Cpath%20fill%3D%22%23F3C969%22%20d%3D%22M12%200h1v1h-1zM11%201h3v1h-3zM12%202h1v1h-1z%22%2F%3E%3C%2Fsvg%3E">
 <script>try{var t=localStorage.getItem("ffrs-theme-v1");if(t==="light"||t==="dark"){document.documentElement.setAttribute("data-theme",t)}}catch(e){}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -17,6 +17,7 @@
 <script src="assets/data/gen/arena14.js" defer></script>
 <script src="assets/data/gen/boss-groups.js" defer></script>
 <script src="assets/data/gen/bosses.js" defer></script>
+<script src="assets/data/gen/db-index.js" defer></script>
 <script src="assets/data/gen/endgame15.js" defer></script>
 <script src="assets/data/gen/espers.js" defer></script>
 <script src="assets/data/gen/farming14.js" defer></script>
@@ -40,6 +41,7 @@
 <script src="assets/data/site.js" defer></script>
 <script src="assets/data/steps-meta.js" defer></script>
 <script src="assets/data/visions.js" defer></script>
+<script src="assets/data/gen/db-gear.js" defer></script>
 <script src="assets/app.js" defer></script>
 <script src="assets/pages.js" defer></script>
 <!--/ffrs:head-->
@@ -94,8 +96,10 @@
     <div class="nav__h"><button type="button" class="nav__toggle" aria-expanded="true" aria-controls="nav-database">图鉴与资料<svg class="ico nav__chev" aria-hidden="true"><use href="#i-chevron"/></svg></button></div>
     <div class="nav__items" id="nav-database"><ul class="nav__list">
       <li><a class="nav__link" href="visions.html">幻兵图鉴</a></li>
-      <li><a class="nav__link" href="bosses.html">BOSS 与怪物</a></li>
+      <li><a class="nav__link" href="bosses.html">首领弱点表</a></li>
+      <li><a class="nav__link" href="monsters.html">怪物图鉴</a></li>
       <li><a class="nav__link" href="equipment.html" aria-current="page">装备与能力</a></li>
+      <li><a class="nav__link" href="abilities.html">能力索引</a></li>
       <li><a class="nav__link" href="quests.html">支线任务</a></li>
       <li><a class="nav__link" href="endgame.html">通关与奖杯</a></li>
       <li><a class="nav__link" href="library.html">资料库</a></li>
@@ -150,6 +154,7 @@
 <div class="tabs-wrap">
   <div class="tabs" role="tablist" aria-label="装备与能力分类" data-tabs="items">
     <button type="button" role="tab" id="tabbtn-gear" data-tab="gear" aria-selected="true" aria-controls="tab-gear" tabindex="0">武器与防具</button>
+    <button type="button" role="tab" id="tabbtn-all" data-tab="all" aria-selected="false" aria-controls="tab-all" tabindex="-1">全部装备<span class="tabs__n" data-g-total>456</span></button>
     <button type="button" role="tab" id="tabbtn-acc" data-tab="acc" aria-selected="false" aria-controls="tab-acc" tabindex="-1">饰品<span class="tabs__n" data-acc-total>78</span></button>
     <button type="button" role="tab" id="tabbtn-limit" data-tab="limit" aria-selected="false" aria-controls="tab-limit" tabindex="-1">极限技</button>
     <button type="button" role="tab" id="tabbtn-material" data-tab="material" aria-selected="false" aria-controls="tab-material" tabindex="-1">素材</button>
@@ -210,6 +215,47 @@
         <p class="table-hint">左右滑动查看完整表格</p>
       </div>
     </details>
+  </section>
+
+<section class="tpanel" role="tabpanel" id="tab-all" aria-labelledby="tabbtn-all" hidden>
+    <header class="tpanel__head">
+      <h2 class="tpanel__title">全部装备</h2>
+      <p class="tpanel__count">显示 <b data-g-count>456</b> / <span data-g-total>456</span> 件</p>
+    </header>
+    <p class="tpanel__note" id="g-note">IndieTome 物品清单里的装备按中文名并入站内数据。数值为普通难度配置值；买卖价是基础买价 / 卖价。点表头可按任一数值列排序。</p>
+    <div class="controls controls--wrap" role="search" aria-label="全部装备筛选">
+      <div class="field field--grow">
+        <label class="sr-only" for="g-q">搜索装备</label>
+        <svg class="ico field__ico" aria-hidden="true"><use href="#i-search"/></svg>
+        <input id="g-q" type="search" placeholder="搜索中 / 日 / 英名、效果或获得地点…" autocomplete="off">
+      </div>
+      <div class="select">
+        <label for="g-slot">部位</label>
+        <select id="g-slot"><option value="">全部部位</option><option value="武器">武器</option><option value="防具">防具</option><option value="饰品">饰品</option></select>
+      </div>
+      <div class="select">
+        <label for="g-type">类型</label>
+        <select id="g-type"><option value="">全部类型</option></select>
+      </div>
+      <div class="select">
+        <label for="g-src">来源</label>
+        <select id="g-src"><option value="">全部来源</option></select>
+      </div>
+      <button type="button" class="btn btn-text" id="g-clear" hidden>清除筛选</button>
+    </div>
+    <div class="table-wrap">
+      <table class="table table--gear" id="g-table">
+        <caption class="sr-only">全部装备，可排序</caption>
+        <thead></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+    <p class="table-hint">左右滑动查看完整表格</p>
+    <div class="empty" id="g-empty" hidden>
+      <p class="empty__t">没有匹配的装备</p>
+      <p class="empty__d">换个关键词、部位或类型，或者清除筛选再看全部。</p>
+      <button type="button" class="btn btn-ghost" data-g-clear>清除筛选</button>
+    </div>
   </section>
 
   <section class="tpanel" role="tabpanel" id="tab-acc" aria-labelledby="tabbtn-acc" hidden>
@@ -308,6 +354,7 @@
       <section class="footer__src" aria-labelledby="src-title">
         <h2 class="footer__title" id="src-title">资料来源</h2>
         <ul class="src-list">
+          <li><a href="https://indietome.com/zh-cn/games/final-fantasy-resonance/section-06/" target="_blank" rel="noopener noreferrer">IndieTome 资料库公开加载的结构化数据（敌人 / 技能 / 装备 / 首领相性，抓取日期 2026-12-21）<svg class="ico ico--sm" aria-hidden="true"><use href="#i-external"/></svg><span class="sr-only">（新窗口打开）</span></a></li>
           <li><a href="https://ffresonance.wiki/zh-hans/guides/" target="_blank" rel="noopener noreferrer">ffresonance.wiki 攻略索引<svg class="ico ico--sm" aria-hidden="true"><use href="#i-external"/></svg><span class="sr-only">（新窗口打开）</span></a></li>
           <li><a href="https://ffresonance.wiki/zh-hans/database/" target="_blank" rel="noopener noreferrer">ffresonance.wiki 资料库<svg class="ico ico--sm" aria-hidden="true"><use href="#i-external"/></svg><span class="sr-only">（新窗口打开）</span></a></li>
           <li><a href="https://juyev.com/zh/games/ffrs/" target="_blank" rel="noopener noreferrer">juyev 资料库（BOSS 99、装备 112、怪物 320、幻影 26、召唤兽 9）<svg class="ico ico--sm" aria-hidden="true"><use href="#i-external"/></svg><span class="sr-only">（新窗口打开）</span></a></li>

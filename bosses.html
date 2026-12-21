@@ -4,7 +4,7 @@
 <!--ffrs:head-->
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>BOSS 与怪物 · 共鸣攻略手记</title>
+<title>首领弱点表 · 共鸣攻略手记</title>
 <meta name="description" content="《最终幻想：共鸣》首领弱点总表：主线 8 章、幻兽试炼、竞技场、终盘 BOSS、十二武具守护者、洞窟之主、原野稀有 BOSS 的等级、弱点、耐性 / 吸收 / 无效、破防槽与危险行动。">
 <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2014%2013%22%3E%3Cpath%20fill%3D%22%2327437A%22%20d%3D%22M6%200h2v1h-2zM5%201h1v1h-1zM8%201h1v1h-1zM4%202h1v1h-1zM9%202h1v1h-1zM3%203h1v1h-1zM10%203h1v1h-1zM2%204h1v1h-1zM11%204h1v1h-1zM1%205h1v1h-1zM12%205h1v1h-1zM0%206h1v1h-1zM13%206h1v1h-1zM1%207h1v1h-1zM12%207h1v1h-1zM2%208h1v1h-1zM11%208h1v1h-1zM3%209h1v1h-1zM10%209h1v1h-1zM4%2010h1v1h-1zM9%2010h1v1h-1zM5%2011h1v1h-1zM8%2011h1v1h-1zM6%2012h2v1h-2z%22%2F%3E%3Cpath%20fill%3D%22%23D9FFFB%22%20d%3D%22M6%201h1v1h-1zM5%202h1v1h-1zM4%203h1v1h-1zM3%204h1v1h-1zM2%205h1v1h-1z%22%2F%3E%3Cpath%20fill%3D%22%2362E8E0%22%20d%3D%22M6%202h2v1h-2zM5%203h4v1h-4zM4%204h6v1h-6zM3%205h8v1h-8zM1%206h11v1h-11zM2%207h9v1h-9zM3%208h7v1h-7zM4%209h5v1h-5zM5%2010h3v1h-3zM6%2011h1v1h-1z%22%2F%3E%3Cpath%20fill%3D%22%232CB5B5%22%20d%3D%22M7%201h1v1h-1zM8%202h1v1h-1zM9%203h1v1h-1zM10%204h1v1h-1zM11%205h1v1h-1zM12%206h1v1h-1zM11%207h1v1h-1zM10%208h1v1h-1zM9%209h1v1h-1zM8%2010h1v1h-1zM7%2011h1v1h-1z%22%2F%3E%3Cpath%20fill%3D%22%23F3C969%22%20d%3D%22M12%200h1v1h-1zM11%201h3v1h-3zM12%202h1v1h-1z%22%2F%3E%3C%2Fsvg%3E">
 <script>try{var t=localStorage.getItem("ffrs-theme-v1");if(t==="light"||t==="dark"){document.documentElement.setAttribute("data-theme",t)}}catch(e){}</script>
@@ -17,6 +17,7 @@
 <script src="assets/data/gen/arena14.js" defer></script>
 <script src="assets/data/gen/boss-groups.js" defer></script>
 <script src="assets/data/gen/bosses.js" defer></script>
+<script src="assets/data/gen/db-index.js" defer></script>
 <script src="assets/data/gen/endgame15.js" defer></script>
 <script src="assets/data/gen/espers.js" defer></script>
 <script src="assets/data/gen/farming14.js" defer></script>
@@ -94,8 +95,10 @@
     <div class="nav__h"><button type="button" class="nav__toggle" aria-expanded="true" aria-controls="nav-database">图鉴与资料<svg class="ico nav__chev" aria-hidden="true"><use href="#i-chevron"/></svg></button></div>
     <div class="nav__items" id="nav-database"><ul class="nav__list">
       <li><a class="nav__link" href="visions.html">幻兵图鉴</a></li>
-      <li><a class="nav__link" href="bosses.html" aria-current="page">BOSS 与怪物</a></li>
+      <li><a class="nav__link" href="bosses.html" aria-current="page">首领弱点表</a></li>
+      <li><a class="nav__link" href="monsters.html">怪物图鉴</a></li>
       <li><a class="nav__link" href="equipment.html">装备与能力</a></li>
+      <li><a class="nav__link" href="abilities.html">能力索引</a></li>
       <li><a class="nav__link" href="quests.html">支线任务</a></li>
       <li><a class="nav__link" href="endgame.html">通关与奖杯</a></li>
       <li><a class="nav__link" href="library.html">资料库</a></li>
@@ -117,7 +120,7 @@
   <header class="topbar">
     <button type="button" class="icon-btn topbar__menu" id="nav-open" aria-label="打开导航菜单" aria-controls="sidebar" aria-expanded="false"><svg class="ico" aria-hidden="true"><use href="#i-menu"/></svg></button>
     <p class="topbar__brand">共鸣攻略手记</p>
-    <p class="topbar__crumb">图鉴与资料 › BOSS 与怪物</p>
+    <p class="topbar__crumb">图鉴与资料 › 首领弱点表</p>
     <div class="topbar__actions">
       <button type="button" class="search-trigger" id="search-open" aria-haspopup="dialog"><svg class="ico" aria-hidden="true"><use href="#i-search"/></svg><span class="search-trigger__label">搜索资料</span><kbd class="kbd" id="search-kbd">Ctrl K</kbd></button>
       <button type="button" class="icon-btn" id="theme-toggle" aria-label="切换为浅色主题"><svg class="ico ico-sun" aria-hidden="true"><use href="#i-sun"/></svg><svg class="ico ico-moon" aria-hidden="true"><use href="#i-moon"/></svg></button>
@@ -132,17 +135,17 @@
     <ol>
       <li><a href="index.html">首页</a></li>
       <li>图鉴与资料</li>
-      <li aria-current="page">BOSS 与怪物</li>
+      <li aria-current="page">首领弱点表</li>
     </ol>
   </nav>
   <p class="eyebrow">BOSSES · WEAKNESS TABLE</p>
-  <h1 class="page-head__title">BOSS 与怪物</h1>
-  <p class="page-head__alias">弱点 · 耐性 / 吸收 / 无效 · 破防槽 · 危险行动</p>
-  <p class="page-head__lead">全部首领的弱点总表：主线 8 章、幻兽试炼、竞技场、终盘 BOSS、十二武具的守护者、洞窟之主、原野稀有 BOSS、支线故事 BOSS 与瓮。数值为普通难度。</p>
+  <h1 class="page-head__title">首领弱点表</h1>
+  <p class="page-head__alias">BOSS 与怪物 · 弱点 · 耐性 / 吸收 / 无效 · 破防槽 · 危险行动</p>
+  <p class="page-head__lead">全部首领的弱点总表：主线 8 章、幻兽试炼、竞技场、终盘 BOSS、十二武具的守护者、洞窟之主、原野稀有 BOSS、支线故事 BOSS 与瓮。数值为普通难度。普通敌人、配置 HP、掉落与偷窃见 <a href="monsters.html">怪物图鉴</a>，两边已按名字对照（120 条全部对上，没有相性完全对不上的）。</p>
   <ul class="page-head__meta">
     <li class="chip"><span class="dot" aria-hidden="true"></span><span data-b-total>125</span> 条首领数据</li>
     <li class="chip chip--gold"><span class="dot dot--gold" aria-hidden="true"></span>弱点 / 耐性 / 破防槽已入库</li>
-    <li class="chip chip--planned"><span class="dot" aria-hidden="true"></span>HP 与掉落多数待采</li>
+    <li class="chip"><span class="dot" aria-hidden="true"></span>配置 HP / 掉落 / 偷窃见<a href="monsters.html">怪物图鉴</a></li>
   </ul>
   <nav class="jump-nav" aria-label="按类别跳转">
     <a href="#howto">读法</a>
