@@ -765,6 +765,15 @@
    "title": "泰坦（タイタン）· 幻兽页",
    "page": "https://game8.jp/ffrs/834036"
   },
+  "puzzles-overview": {
+   "from": "game8/map-ch6-seiden.webp",
+   "site": "game8",
+   "alt": "至聖殿",
+   "url": "https://img.game8.jp/13131614/ffc7d8de2f190ab6d3289df3ebc5a883.webp/show",
+   "title": "地图示意 · 第 6 章 至圣殿区域地图（game8 章节攻略页）",
+   "page": "https://game8.jp/ffrs/834422",
+   "fit": "contain"
+  },
   "step-1-01": {
    "from": "game8/ch1-08-6596f287.webp",
    "site": "game8",
@@ -1879,6 +1888,13 @@
    "title": "第 6 章 · game8 章节攻略页截图（氷刃のヴェリアス）",
    "page": "https://game8.jp/ffrs/834422"
   },
+  "step-6-16": {
+   "from": "ps/ps-03.jpg",
+   "site": "ps",
+   "alt": "官方截图 · 世界地图（气氛示意）",
+   "title": "官方截图（简中）· 世界地图：红色飞空艇飞越群岛（气氛示意）",
+   "url": "https://image.api.playstation.com/vulcan/ap/rnd/202604/0603/3a568fad4ed4c1a59c4833a07d9645766e6099182efd764c.jpg"
+  },
   "step-7-01": {
    "from": "game8/ch7-02-29b185b9.webp",
    "site": "game8",
@@ -1942,6 +1958,13 @@
    "url": "https://img.game8.jp/13133277/c600601b69c200973dd5e751cd2f15e8.webp/show",
    "title": "第 7 章 步骤截图",
    "page": "https://game8.jp/ffrs/834861"
+  },
+  "step-7-09": {
+   "from": "ps/ps-03.jpg",
+   "site": "ps",
+   "alt": "官方截图 · 世界地图（气氛示意）",
+   "title": "官方截图（简中）· 世界地图：红色飞空艇飞越群岛（气氛示意）",
+   "url": "https://image.api.playstation.com/vulcan/ap/rnd/202604/0603/3a568fad4ed4c1a59c4833a07d9645766e6099182efd764c.jpg"
   },
   "step-8-01": {
    "from": "game8/ch8-11-19e7c317.webp",

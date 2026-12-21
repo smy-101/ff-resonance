@@ -8,12 +8,12 @@
 
 | 分类 | 来源站 | 图位数 | 许可 / 使用范围 | 来源页 |
 | --- | --- | --- | --- | --- |
-| 官方公开素材 | PS Store HK（官方截图） | 9 | Square Enix 官方公开素材（PS Store 官方截图，3840×2160）；私人本地使用 | <https://www.playstation.com/zh-hans-hk/games/final-fantasy-resonance/> |
+| 官方公开素材 | PS Store HK（官方截图） | 11 | Square Enix 官方公开素材（PS Store 官方截图，3840×2160）；私人本地使用 | <https://www.playstation.com/zh-hans-hk/games/final-fantasy-resonance/> |
 | 官方公开素材 | SE 日本官网 | 3 | Square Enix 官方公开素材 © SQUARE ENIX；私人本地站使用 | <https://www.jp.square-enix.com/FFRS/> |
 | 官方公开素材 | SE 日本官网 角色页 | 8 | Square Enix 官方公开素材（角色页立绘）；私人本地使用 | <https://www.jp.square-enix.com/FFRS/character/> |
 | 官方公开素材 | Steam 商店页 | 8 | Square Enix 官方公开素材 © SQUARE ENIX；私人本地站使用 | <https://store.steampowered.com/app/3259780/FINAL_FANTASY_RESONANCE/> |
 | 攻略站截图 | Fextralife Walkthrough | 16 | Fextralife 攻略站截图；仅私人本地站使用（不进公网、不分发） | <https://finalfantasyresonance.wiki.fextralife.com/Walkthrough> |
-| 攻略站截图 | game8.jp 攻略站 | 186 | game8.jp 攻略站截图；仅私人本地站使用（不进公网、不分发） | <https://game8.jp/ffrs> |
+| 攻略站截图 | game8.jp 攻略站 | 187 | game8.jp 攻略站截图；仅私人本地站使用（不进公网、不分发） | <https://game8.jp/ffrs> |
 | 攻略站截图 | 游民星空全流程图文攻略 | 49 | 游民星空攻略站截图（《最终幻想共鸣》全流程图文攻略，英文界面）；仅私人本地站使用（不进公网、不分发） | <https://www.gamersky.com/handbook/202610/2234220.shtml> |
 
 ## 官方公开素材（© SQUARE ENIX）
@@ -47,6 +47,8 @@
 | `step-3-02` | chapter-3.html | 目标时间线 · 第 02 步 在水都奥尔德里昂收集情报1/2 | `external/ps/ps-02.jpg` | <https://image.api.playstation.com/vulcan/ap/rnd/202604/0603/88652a11ae601f747f7e6f7251ac4afc42bfdeeb8dbf21ed.jpg> | 官方截图（简中）· 城镇探索：雾中广场、蓝色水晶、莫古利 · 城镇探索画面：雾中广场、蓝色水晶、莫古利 |
 | `step-3-03` | chapter-3.html | 目标时间线 · 第 03 步 在水都奥尔德里昂收集情报2/2 | `external/ps/ps-02.jpg` | <https://image.api.playstation.com/vulcan/ap/rnd/202604/0603/88652a11ae601f747f7e6f7251ac4afc42bfdeeb8dbf21ed.jpg> | 官方截图（简中）· 城镇探索：雾中广场、蓝色水晶、莫古利 · 城镇探索画面：雾中广场、蓝色水晶、莫古利 |
 | `step-5-44` | chapter-5.html | 目标时间线 · 第 44 步 搭乘飞空艇前往格罗诺亚大陆 | `external/ps/ps-03.jpg` | <https://image.api.playstation.com/vulcan/ap/rnd/202604/0603/3a568fad4ed4c1a59c4833a07d9645766e6099182efd764c.jpg> | 官方截图（简中）· 世界地图：红色飞空艇飞越群岛 · 世界地图：红色飞空艇飞越群岛 |
+| `step-6-16` | chapter-6.html | 目标时间线 · 第 16 步 搭乘飞空艇寻找与暗之水晶相关的异变线索 | `external/ps/ps-03.jpg` | <https://image.api.playstation.com/vulcan/ap/rnd/202604/0603/3a568fad4ed4c1a59c4833a07d9645766e6099182efd764c.jpg> | 官方截图（简中）· 世界地图：红色飞空艇飞越群岛（气氛示意） · 官方截图 · 世界地图（气氛示意） |
+| `step-7-09` | chapter-7.html | 目标时间线 · 第 09 步 搭乘飞空艇直闯水晶塔 | `external/ps/ps-03.jpg` | <https://image.api.playstation.com/vulcan/ap/rnd/202604/0603/3a568fad4ed4c1a59c4833a07d9645766e6099182efd764c.jpg> | 官方截图（简中）· 世界地图：红色飞空艇飞越群岛（气氛示意） · 官方截图 · 世界地图（气氛示意） |
 | `visions-cloud-scene` | visions.html | 幻兵系统要点 · 历代主角以幻兵登场：克劳德 | `official/steam/steam-08.jpg` | <https://store.steampowered.com/app/3259780/FINAL_FANTASY_RESONANCE/> | 过场：克劳德的特写，身前是带电流的护手 |
 
 ## 攻略站截图（仅私人本地站使用，不进公网、不分发）
@@ -76,7 +78,7 @@
 | `chapter-8` | index.html | 八章主线 · 生命之梦的终结 | `external/fextralife/chapter-8.jpg` | <https://static0.fextralifeimages.com/file/finalfantasyresonance/3/37/Finalfantasyresonance-scene-chapter-8.jpg> | 第 8 章章节缩略图 / 章节页头图 · 第 8 章 · 章节场景（Fextralife Walkthrough） |
 | `chapter-8-route` | chapter-8.html | 本章速查 | `external/fextralife/chapter-8.jpg` | <https://static0.fextralifeimages.com/file/finalfantasyresonance/3/37/Finalfantasyresonance-scene-chapter-8.jpg> | 第 8 章流程页图（1200×675） · 第 8 章 · 章节场景（Fextralife Walkthrough） |
 
-### game8.jp 攻略站（186 个图位）
+### game8.jp 攻略站（187 个图位）
 
 - 来源页：<https://game8.jp/ffrs>
 - 许可 / 使用范围：game8.jp 攻略站截图；仅私人本地站使用（不进公网、不分发）；页面图注「截图：game8.jp（日文界面）」
@@ -141,6 +143,7 @@
 | `esper-shiva` | espers.html | 全部幻兽 · 希瓦 | `external/game8/esper-shiva.webp` | <https://img.game8.jp/13119668/061d8137d8100a7bc7720d0e6ad5ccad.webp/show> 页：<https://game8.jp/ffrs/834034> | 希瓦（シヴァ）· 幻兽页 · シヴァ画像 |
 | `esper-siren` | espers.html | 全部幻兽 · 塞壬 | `external/game8/esper-siren.webp` | <https://img.game8.jp/13115469/fe07808230dee80415af29becbc1c569.webp/show> 页：<https://game8.jp/ffrs/834039> | 塞壬（セイレーン）· 幻兽页 · セイレーン画像 |
 | `esper-titan` | espers.html | 全部幻兽 · 泰坦 | `external/game8/esper-titan.webp` | <https://img.game8.jp/13119562/926d6211e39d3f63c1a0a2265195a721.webp/show> 页：<https://game8.jp/ffrs/834036> | 泰坦（タイタン）· 幻兽页 · タイタン画像 |
+| `puzzles-overview` | puzzles.html | 页面 | `external/game8/map-ch6-seiden.webp` | <https://img.game8.jp/13131614/ffc7d8de2f190ab6d3289df3ebc5a883.webp/show> 页：<https://game8.jp/ffrs/834422> | 地图示意 · 第 6 章 至圣殿区域地图（game8 章节攻略页） · 至聖殿 |
 | `step-1-01` | chapter-1.html | 目标时间线 · 第 01 步 走出格兰谢尔特城 | `external/game8/ch1-08-6596f287.webp` | <https://img.game8.jp/13049364/6596f287aecfec7558263ff257d05349.webp/show> 页：<https://game8.jp/ffrs/821548> | 第 1 章 步骤截图 · グランシェルト城から出る |
 | `step-1-02` | chapter-1.html | 目标时间线 · 第 02 步 调查土之神殿 | `external/game8/ch1-10-970a43c7.webp` | <https://img.game8.jp/13049498/970a43c703bf79033126e282bf102622.webp/show> 页：<https://game8.jp/ffrs/821548> | 第 1 章 步骤截图 · 土の神殿入り口 |
 | `step-1-03` | chapter-1.html | 目标时间线 · 第 03 步 前往米特拉镇 | `external/game8/ch1-21-61f22877.webp` | <https://img.game8.jp/13049850/61f22877d265b383c1cb3c18ce30c782.webp/show> 页：<https://game8.jp/ffrs/821548> | 第 1 章 步骤截图 · ミトラの町に向かう |

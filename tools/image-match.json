@@ -1,5 +1,5 @@
 {
-  "_note": "外部配图规则（手写，改完重跑 node tools/fetch-images.js）：places / actions 把 game8 章节攻略页的截图（alt 日文）配到站点步骤（目标文本简中）；bossAlias 补自动对照（names.json 06 的 ja→zh）对不上的 BOSS 日文名；psSlots 是 PS Store 官方截图总览人工分类后的图位映射；gamersky 是游民星空全流程攻略（第 1–5 章）按小节配到步骤 / 首领卡的清单（page=分页号，img=该页第几张图）；game8ExtraBosses / game8StepOverrides 是第二轮从 game8 支线页、章节页补的图。匹配只认关键词命中，宁缺勿错。",
+  "_note": "外部配图规则（手写，改完重跑 node tools/fetch-images.js）：places / actions 把 game8 章节攻略页的截图（alt 日文）配到站点步骤（目标文本简中）；bossAlias 补自动对照（names.json 06 的 ja→zh）对不上的 BOSS 日文名；psSlots 是 PS Store 官方截图总览人工分类后的图位映射；gamersky 是游民星空全流程攻略（第 1–5 章）按小节配到步骤 / 首领卡的清单（page=分页号，img=该页第几张图）；game8ExtraBosses / game8StepOverrides / game8ExtraSlots 是从 game8 支线页、章节页补的图（后者用于迷宫谜题页首图：至圣殿区域地图）。匹配只认关键词命中，宁缺勿错。",
   "places": [
     {
       "zh": [
@@ -518,6 +518,18 @@
       "file": "ps-01.jpg",
       "title": "官方截图（简中）· 暗色翼兽演出（第 8 章首领卡头图）",
       "alt": "官方截图 · 暗色翼兽演出"
+    },
+    {
+      "slot": "step-6-16",
+      "file": "ps-03.jpg",
+      "title": "官方截图（简中）· 世界地图：红色飞空艇飞越群岛（气氛示意）",
+      "alt": "官方截图 · 世界地图（气氛示意）"
+    },
+    {
+      "slot": "step-7-09",
+      "file": "ps-03.jpg",
+      "title": "官方截图（简中）· 世界地图：红色飞空艇飞越群岛（气氛示意）",
+      "alt": "官方截图 · 世界地图（气氛示意）"
     }
   ],
   "gamersky": {
@@ -805,6 +817,16 @@
       "slot": "step-7-05",
       "chapter": 7,
       "alt": "水華のヴェリアス（2戦目）画像"
+    }
+  ],
+  "game8ExtraSlots": [
+    {
+      "slot": "puzzles-overview",
+      "page": "834422",
+      "alt": "至聖殿",
+      "file": "game8/map-ch6-seiden.webp",
+      "fit": "contain",
+      "title": "地图示意 · 第 6 章 至圣殿区域地图（game8 章节攻略页）"
     }
   ]
 }

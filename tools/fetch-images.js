@@ -603,7 +603,7 @@ async function doGamersky() {
 async function doGame8Extra() {
   if (!want('g8extra')) return;
   log('\n== game8 第二轮补图（支线页首领 / 章节页指定步骤图） ==');
-  for (const it of (MATCH.game8ExtraBosses || [])) {
+  for (const it of (MATCH.game8ExtraBosses || []).concat(MATCH.game8ExtraSlots || [])) {
     delete entries[it.slot];
     const pageUrl = g8url(it.page);
     const items = parseArticle(await getText(pageUrl)).filter(x => x.alt === it.alt || x.alt === it.alt + '画像');
@@ -611,11 +611,13 @@ async function doGame8Extra() {
     const img = items[0];
     if (!img) { log('  ✗ ' + it.slot + '：' + pageUrl + ' 没有「' + it.alt + '」图'); continue; }
     const url = img.src.replace(/^\/\//, 'https://');
-    const rel = 'game8/boss-' + it.slot.replace(/^boss-/, '') + '.webp';
+    const rel = it.file || ('game8/boss-' + it.slot.replace(/^boss-/, '') + '.webp');
     let abs; try { abs = saveFile(rel, url, pageUrl); } catch (e) { log('  ✗ ' + it.slot + '：' + e.message); continue; }
     const dim = imgDims(abs);
     if (dim[0] && dim[0] < 300) { log('  ✗ ' + it.slot + '：原图太小 ' + dim[0] + '×' + dim[1]); continue; }
-    put(it.slot, { from: rel, site: 'game8', alt: img.alt, url, title: it.title || it.alt, page: pageUrl });
+    const ent = { from: rel, site: 'game8', alt: img.alt, url, title: it.title || it.alt, page: pageUrl };
+    if (it.fit) ent.fit = it.fit;
+    put(it.slot, ent);
     log('  ✓ ' + it.slot + ' ← ' + it.page + '「' + img.alt + '」' + dim[0] + '×' + dim[1]);
   }
   for (const it of (MATCH.game8StepOverrides || [])) {

@@ -10,7 +10,7 @@
 
 官方公开素材在 `images/official/`（清单见其中的 SOURCES.md），对应关系写在 `tools/images.config.js`；页面使用时标注 © SQUARE ENIX，来源页见资料库的「图片来源」。
 
-共 **296** 处图位（296 个不同的 key），其中 **279** 个 key 已有图片。占位框上写的比例与像素尺寸就是压缩版的尺寸。按尺寸汇总：
+共 **296** 处图位（296 个不同的 key），其中 **282** 个 key 已有图片。占位框上写的比例与像素尺寸就是压缩版的尺寸。按尺寸汇总：
 
 | 尺寸 | 数量 |
 | --- | --- |
@@ -238,7 +238,7 @@
 | 52 | 图片 | 800×450 | 本章首领与关键战 · 王土之维利亚斯 | — | 攻略站图（截图：game8.jp（日文界面）） `images/external/game8/boss-veritas-earth.webp` | `boss-veritas-earth` |
 | 53 | 图片 | 1200×675 | 本章速查 | 第 5 章 · 章节场景 | 攻略站图（截图：Fextralife（英文界面）） `images/external/fextralife/chapter-5.jpg` | `chapter-5-route` |
 
-## 第 6 章 · 明镜（`chapter-6.html`，28 处，25 处已有图）
+## 第 6 章 · 明镜（`chapter-6.html`，28 处，26 处已有图）
 
 | # | 图位 | 尺寸 | 位置 / 所属 | 图注 | 现在用的图 | 放图用的文件名 |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -257,7 +257,7 @@
 | 13 | 图片 | 960×540 | 目标时间线 · 第 13 步 前往至圣殿最深处 | 第 13 步 · 前往至圣殿最深处 | 攻略站图（截图：game8.jp（日文界面）） `images/external/game8/ch6-45-ffc7d8de.webp` | `step-6-13` |
 | 14 | 图片 | 960×540 | 目标时间线 · 第 14 步 与拉斯韦尔战斗 | 第 14 步 · 与拉斯韦尔战斗 | 攻略站图（截图：game8.jp（日文界面）） `images/external/game8/ch6-ov-ebff38c7.webp` | `step-6-14` |
 | 15 | 图片 | 960×540 | 目标时间线 · 第 15 步 前往冰刃之维利亚斯所在之处 | 第 15 步 · 前往冰刃之维利亚斯所在之处 | 攻略站图（截图：game8.jp（日文界面）） `images/external/game8/ch6-ov-d15c5a7a.webp` | `step-6-15` |
-| 16 | 步骤截图位 | 960×540 | 目标时间线 · 第 16 步 搭乘飞空艇寻找与暗之水晶相关的异变线索 | 第 16 步 · 搭乘飞空艇寻找与暗之水晶相关的异变线索 | **待补** | `step-6-16.jpg（.png / .webp 也行）` |
+| 16 | 图片 | 960×540 | 目标时间线 · 第 16 步 搭乘飞空艇寻找与暗之水晶相关的异变线索 | 第 16 步 · 搭乘飞空艇寻找与暗之水晶相关的异变线索 · 官方截图 · 世界地图（气氛示意） | 官方图（© SQUARE ENIX · PS Store HK（官方截图）） `images/external/ps/ps-03.jpg` | `step-6-16` |
 | 17 | 图片 | 800×450 | 本章首领与关键战 · 方舟石像鬼 | — | 攻略站图（截图：game8.jp（日文界面）） `images/external/game8/boss-ch6-1.webp` | `boss-ch6-1` |
 | 18 | 图片 | 800×450 | 本章首领与关键战 · 锐牙魔石兽 | — | 攻略站图（截图：game8.jp（日文界面）） `images/external/game8/boss-ch6-2.webp` | `boss-ch6-2` |
 | 19 | 图片 | 800×450 | 本章首领与关键战 · 上古壳龙 | — | 攻略站图（截图：game8.jp（日文界面）） `images/external/game8/boss-ch6-3.webp` | `boss-ch6-3` |
@@ -271,7 +271,7 @@
 | 27 | 图片 | 800×450 | 本章首领与关键战 · 奥丁的幻影 | — | 攻略站图（截图：game8.jp（日文界面）） `images/external/game8/boss-odin-phantom.webp` | `boss-odin-phantom` |
 | 28 | 图片 | 1200×675 | 本章速查 | 第 6 章 · 章节场景 | 攻略站图（截图：Fextralife（英文界面）） `images/external/fextralife/chapter-6.jpg` | `chapter-6-route` |
 
-## 第 7 章 · 夙愿的尽头（`chapter-7.html`，15 处，14 处已有图）
+## 第 7 章 · 夙愿的尽头（`chapter-7.html`，15 处，15 处已有图）
 
 | # | 图位 | 尺寸 | 位置 / 所属 | 图注 | 现在用的图 | 放图用的文件名 |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -283,7 +283,7 @@
 | 6 | 图片 | 960×540 | 目标时间线 · 第 06 步 前往漂浮大陆 | 第 06 步 · 前往漂浮大陆 | 攻略站图（截图：game8.jp（日文界面）） `images/external/game8/ch7-27-c600601b.webp` | `step-7-06` |
 | 7 | 图片 | 960×540 | 目标时间线 · 第 07 步 深入漂浮大陆1/2 | 第 07 步 · 深入漂浮大陆（1/2） | 攻略站图（截图：game8.jp（日文界面）） `images/external/game8/ch7-27-c600601b.webp` | `step-7-07` |
 | 8 | 图片 | 960×540 | 目标时间线 · 第 08 步 深入漂浮大陆2/2 | 第 08 步 · 深入漂浮大陆（2/2） | 攻略站图（截图：game8.jp（日文界面）） `images/external/game8/ch7-27-c600601b.webp` | `step-7-08` |
-| 9 | 步骤截图位 | 960×540 | 目标时间线 · 第 09 步 搭乘飞空艇直闯水晶塔 | 第 09 步 · 搭乘飞空艇直闯水晶塔 | **待补** | `step-7-09.jpg（.png / .webp 也行）` |
+| 9 | 图片 | 960×540 | 目标时间线 · 第 09 步 搭乘飞空艇直闯水晶塔 | 第 09 步 · 搭乘飞空艇直闯水晶塔 · 官方截图 · 世界地图（气氛示意） | 官方图（© SQUARE ENIX · PS Store HK（官方截图）） `images/external/ps/ps-03.jpg` | `step-7-09` |
 | 10 | 图片 | 800×450 | 本章首领与关键战 · 天风之维利亚斯 | — | 攻略站图（截图：game8.jp（日文界面）） `images/external/game8/boss-veritas-wind-2.webp` | `boss-veritas-wind-2` |
 | 11 | 图片 | 800×450 | 本章首领与关键战 · 劫火之维利亚斯 | — | 攻略站图（截图：game8.jp（日文界面）） `images/external/game8/boss-veritas-flame-2.webp` | `boss-veritas-flame-2` |
 | 12 | 图片 | 800×450 | 本章首领与关键战 · 水华之维利亚斯 | — | 攻略站图（截图：game8.jp（日文界面）） `images/external/game8/boss-veritas-water-2.webp` | `boss-veritas-water-2` |
@@ -414,11 +414,11 @@
 | --- | --- | --- | --- | --- | --- | --- |
 | 1 | 图片 | 960×540 | 各英雄最强武器与防具武器第 1 条为最强「改」形态（伤害上限 99,999）；装备「改」防具是该种类最强 · 菜单「装备 & 能力」：装备、幻兵、能力列表与可装备列表 | 菜单「装备 & 能力」：装备、幻兵、能力列表与可装备列表 | 官方图（© SQUARE ENIX · Steam 商店页） `images/official/steam/steam-06.jpg` | `equipment-menu` |
 
-## 迷宫谜题与祠堂（`puzzles.html`，1 处）
+## 迷宫谜题与祠堂（`puzzles.html`，1 处，1 处已有图）
 
 | # | 图位 | 尺寸 | 位置 / 所属 | 图注 | 现在用的图 | 放图用的文件名 |
 | --- | --- | --- | --- | --- | --- | --- |
-| 1 | 占位框 | 960×540 | 页面 | 谜题总览图位 | **待补** | `puzzles-overview.jpg（.png / .webp 也行）` |
+| 1 | 图片 | 960×540 | 页面 | 地图示意 · 第 6 章 至圣殿区域地图 | 攻略站图（截图：game8.jp（日文界面）） `images/external/game8/map-ch6-seiden.webp` | `puzzles-overview` |
 
 ## 竞技场（`arena.html`，0 处）
 

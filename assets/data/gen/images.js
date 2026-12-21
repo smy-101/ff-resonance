@@ -1756,6 +1756,26 @@
       "orig": "images/official/steam/steam-11.jpg",
       "origin": "official"
     },
+    "puzzles-overview": {
+      "src": "images/dist/puzzles-overview-960x540.webp",
+      "w": 960,
+      "h": 540,
+      "srcset": [
+        ["images/dist/puzzles-overview-640x360.webp", 640]
+      ],
+      "fit": "contain",
+      "credit": "截图：game8.jp（日文界面）",
+      "source": "game8.jp（日文界面）",
+      "sourceUrl": "https://game8.jp/ffrs",
+      "alt": "至聖殿",
+      "orig": "images/external/game8/map-ch6-seiden.webp",
+      "origin": "external",
+      "site": "game8",
+      "page": "https://game8.jp/ffrs/834422",
+      "imgUrl": "https://img.game8.jp/13131614/ffc7d8de2f190ab6d3289df3ebc5a883.webp/show",
+      "title": "地图示意 · 第 6 章 至圣殿区域地图（game8 章节攻略页）",
+      "license": "game8.jp 攻略站截图；仅私人本地站使用（不进公网、不分发）"
+    },
     "step-1-01": {
       "src": "images/dist/step-1-01-960x540.jpg",
       "w": 960,
@@ -4556,6 +4576,26 @@
       "title": "第 6 章 · game8 章节攻略页截图（氷刃のヴェリアス）",
       "license": "game8.jp 攻略站截图；仅私人本地站使用（不进公网、不分发）"
     },
+    "step-6-16": {
+      "src": "images/dist/step-6-16-960x540.jpg",
+      "w": 960,
+      "h": 540,
+      "srcset": [
+        ["images/dist/step-6-16-640x360.jpg", 640]
+      ],
+      "fit": "cover",
+      "credit": "© SQUARE ENIX",
+      "source": "PS Store HK（官方截图）",
+      "sourceUrl": "https://www.playstation.com/zh-hans-hk/games/final-fantasy-resonance/",
+      "alt": "官方截图 · 世界地图（气氛示意）",
+      "orig": "images/external/ps/ps-03.jpg",
+      "origin": "external",
+      "site": "ps",
+      "page": "",
+      "imgUrl": "https://image.api.playstation.com/vulcan/ap/rnd/202604/0603/3a568fad4ed4c1a59c4833a07d9645766e6099182efd764c.jpg",
+      "title": "官方截图（简中）· 世界地图：红色飞空艇飞越群岛（气氛示意）",
+      "license": "Square Enix 官方公开素材（PS Store 官方截图，3840×2160）；私人本地使用"
+    },
     "step-7-01": {
       "src": "images/dist/step-7-01-960x540.jpg",
       "w": 960,
@@ -4715,6 +4755,26 @@
       "imgUrl": "https://img.game8.jp/13133277/c600601b69c200973dd5e751cd2f15e8.webp/show",
       "title": "第 7 章 步骤截图",
       "license": "game8.jp 攻略站截图；仅私人本地站使用（不进公网、不分发）"
+    },
+    "step-7-09": {
+      "src": "images/dist/step-7-09-960x540.jpg",
+      "w": 960,
+      "h": 540,
+      "srcset": [
+        ["images/dist/step-7-09-640x360.jpg", 640]
+      ],
+      "fit": "cover",
+      "credit": "© SQUARE ENIX",
+      "source": "PS Store HK（官方截图）",
+      "sourceUrl": "https://www.playstation.com/zh-hans-hk/games/final-fantasy-resonance/",
+      "alt": "官方截图 · 世界地图（气氛示意）",
+      "orig": "images/external/ps/ps-03.jpg",
+      "origin": "external",
+      "site": "ps",
+      "page": "",
+      "imgUrl": "https://image.api.playstation.com/vulcan/ap/rnd/202604/0603/3a568fad4ed4c1a59c4833a07d9645766e6099182efd764c.jpg",
+      "title": "官方截图（简中）· 世界地图：红色飞空艇飞越群岛（气氛示意）",
+      "license": "Square Enix 官方公开素材（PS Store 官方截图，3840×2160）；私人本地使用"
     },
     "step-8-01": {
       "src": "images/dist/step-8-01-960x540.jpg",
