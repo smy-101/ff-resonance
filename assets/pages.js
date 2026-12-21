@@ -601,16 +601,22 @@
         detail.appendChild(rowL);
       }
       if (!info.note && !info.extra && !links.length) detail.appendChild(el('p', { class: 'step__note is-muted' }, [info.place ? '这一步暂时只有目标原文，补充记录待补。' : '地点与补充记录待补。']));
+      /* 个别步骤用官方世界地图气氛示意（不是该步骤的实机截图），图注写明 */
+      var stepNote = STEP_SHOT_NOTE[c.n + '-' + num] || '';
       detail.appendChild(A.shotEl({
         key: 'step-' + c.n + '-' + num, type: info.shot || '步骤截图位', size: '16:9 · 960×540',
-        label: '第 ' + (idx + 1) + ' 步「' + bare + '」（步骤截图位，比例 16:9，尺寸 960×540）', alt: '第 ' + c.n + ' 章第 ' + (idx + 1) + ' 步「' + bare + '」的游戏画面截图',
-        cap: '第 ' + num + ' 步 · ' + bare + (s.part ? '（' + s.part + '）' : '')
+        label: '第 ' + (idx + 1) + ' 步「' + bare + '」（步骤截图位，比例 16:9，尺寸 960×540）',
+        alt: stepNote || ('第 ' + c.n + ' 章第 ' + (idx + 1) + ' 步「' + bare + '」的游戏画面截图'),
+        cap: '第 ' + num + ' 步 · ' + bare + (s.part ? '（' + s.part + '）' : '') + (stepNote ? ' · ' + stepNote : '')
       }));
       det.appendChild(detail);
       ol.appendChild(el('li', { class: 'step', id: 'step-' + num }, [det]));
     });
     host.appendChild(ol);
   }
+
+  /* 步骤截图位：用气氛示意图的少数步骤（官方世界地图，不是实机截图）——图注与 alt 写清「官方截图 · 世界地图（气氛示意）」 */
+  var STEP_SHOT_NOTE = { '6-16': '官方截图 · 世界地图（气氛示意）', '7-09': '官方截图 · 世界地图（气氛示意）' };
 
   function renderChapterCollect(host, c) {
     host.textContent = '';
