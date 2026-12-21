@@ -230,6 +230,7 @@
             <li><b>不可读字段</b><span>effects（效果 ID 与参数）不展示。</span></li>
             <li><b>玩家可用能力</b><span>幻兵的技能与被动（visions 非空）、大师能力、指令菜单、角色固有技能（id 形如 40h0xx）、幻兽招式；其余归入敌方技能 / 道具效果 / 未归类。</span></li>
             <li><b>首领打法</b><span>仍以 <a href="bosses.html">首领弱点表</a>（research/06，人工整理）为准；怪物图鉴详情里两边并排，对不上的标「两源不一致」。</span></li>
+            <li><b>章节推断</b><span>地区是「待关联」或无地区的记录，按 首领弱点表的章节 → 同名其他记录的地区 → 首领弱点表的地点 / 类别 → 竞技场名单 推断章节，页面上标「按…推断」。两条口径：竞技场按「第 4 章开放」归第 4 章；十二武具守护者（Lv50 / 75，通关后内容）不按类别推断章节。有地点记录的用 <code>tools/map-chapters.json</code>（地图名 → 章节，可手改）。</span></li>
             <li><b>更新方法</b><span>整文件替换 <code>data/raw/indietome/</code> 里的数据并改 SOURCES.md 的日期，依次运行 <code>node tools/build-data.js</code> 与 <code>node tools/build-db.js</code>。</span></li>
           </ul>
         </article>

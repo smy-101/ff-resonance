@@ -62,7 +62,7 @@ images/
 tools/
   build-data.js               从 research/06–15 的 Markdown 表格生成 assets/data/gen/（带条数 / 小计 / 步数 / 交叉核对校验）
   build-db.js                  从 data/raw/indietome/ 的结构化数据生成三个大数据库（怪物图鉴 / 能力索引 / 装备全表）与搜索索引，带自检与交叉校验；要先跑 build-data.js
-  map-chapters.json            地图名 → 章节（可手改）：给地区是「待关联 / 无地区」但还有地点记录的敌人推断章节用；通用地图不指定章节，没把握的不填
+  map-chapters.json            地图名 → 章节（可手改）：给地区是「待关联 / 无地区」但还有地点记录的敌人推断章节用；通用地图不指定章节，没把握的不填；口径：竞技场 = 第 4 章开放、十二武具守护者不按类别给章节（写在 _note）
 data/raw/indietome/           IndieTome 资料库公开加载的结构化数据（只读；说明见同目录 SOURCES.md 与 research/16）
 data/derived/                 在原始数据之上整理的派生数据：ability-desc-zh / ja（玩家可用能力的中文说明与日文原文，game8.jp）
   build-images.js             把 official / own 里的图按图位 key 接进站点：用无头 Chrome 缩放到 images/dist，写 gen/images.js

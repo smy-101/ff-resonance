@@ -3711,7 +3711,7 @@
           var m = MAP_LIST[l[0]], k = m + '|' + l[1] + '|' + l[2] + '|' + l[3];
           if (seen[k]) return; seen[k] = 1;
           var mi = MAPS[m] || {};
-          var li = el('li', null, [ico('i-pin', 'ico ico--sm'), el('b', null, [mapName(m)]), mi.zh ? el('small', { class: 'is-tbd' }, ['原文 ' + m]) : mi.check ? el('small', { class: 'is-tbd' }, ['译名待核']) : null, mi.en ? el('small', null, [mi.en]) : null,
+          var li = el('li', null, [ico('i-pin', 'ico ico--sm'), el('b', null, [mapName(m)]), mi.zh ? el('small', { class: 'is-tbd' }, ['原文 ' + m]) : mi.check ? el('small', { class: 'is-tbd' }, ['译名与所属待核']) : null, mi.en ? el('small', null, [mi.en]) : null, mi.note ? el('small', { class: 'm-loc-note' }, [mi.note]) : null,
             el('span', { class: 'tag' }, [LCZ[l[2]] || String(l[2])]), el('span', null, [regionZh(REG_LIST[l[1]])]), l[2] === 1 && l[3] != null ? el('small', null, ['权重 ' + l[3] + ' / ' + l[4]]) : null]);
           ll.appendChild(li);
         });
@@ -4295,7 +4295,7 @@
       ]); }
     /* 6. 译名 */
     xblock('译名待核', warn(), [
-      el('p', null, ['种族（人类 / 鸟 / 兽 / 死灵 / 水栖 / 植物 / 昆虫 / 恶魔 / 龙 / 妖精 / 石 / 机械）是 research/16 的暂定译名，待游戏内核对；地区 Lanzelt「兰泽尔特」是内部标签，其 17 条记录全部出现在第 1 章地图，已按出现地图归入第 1 章；地图名「インビンシブル甲板」没有简中，照原文显示；日文配置名（如「レイン魔力特化１」）是开发期内部名，不是游戏里的显示名。'])
+      el('p', null, ['种族（人类 / 鸟 / 兽 / 死灵 / 水栖 / 植物 / 昆虫 / 恶魔 / 龙 / 妖精 / 石 / 机械）是 research/16 的暂定译名，待游戏内核对；地区 Lanzelt「兰泽尔特」是内部标签，其 17 条记录全部出现在第 1 章地图，已按出现地图归入第 1 章；地图名「インビンシブル甲板」没有简中、「グラース雪山」查不到简中名与所属，都照原文显示并标待核；日文配置名（如「レイン魔力特化１」）是开发期内部名，不是游戏里的显示名。'])
     ]);
     host.appendChild(xl);
   });

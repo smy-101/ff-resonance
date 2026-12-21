@@ -3063,3 +3063,4 @@ a.tag--hint:hover { border-color: var(--cyan); color: var(--cyan); }
 .table--ab th:last-child { background: var(--surface-2); z-index: 3; }
 .table--ab tr.is-target td:last-child { background: var(--gold-soft); }
 .table--ab td.ab-desc { min-width: 0; }
+.m-loc-note { color: var(--gold); }

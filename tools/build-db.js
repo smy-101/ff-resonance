@@ -128,13 +128,18 @@ function buildEnemies(D, names, terms, date) {
   out.counts.pendingRegion = E.filter(e => e.region === '地点待关联').length;
   out.counts.noLocation = E.filter(e => !e.locations.length).length;
 
-  /* --- 地图名：names.maps 给英文 / 繁中；日文地图名用 terms 换成简中，换不了的照原文 --- */
+  /* --- 地图名：names.maps 给英文 / 繁中；日文地图名用 terms 换成简中，换不了的照原文 ---
+     tools/map-chapters.json：地图名 → 章节（可手改）；notes 里的地图页面上附说明；asIs 里的查不到简中名与所属，照原文显示并标待核 */
+  const MAPCH = JSON.parse(read(path.join(ROOT, 'tools', 'map-chapters.json')));
+  const MAP2CH = {}; Object.keys(MAPCH.chapters || {}).forEach(k => (MAPCH.chapters[k] || []).forEach(m => { MAP2CH[m] = Number(k); }));
   const mapNames = [...new Set(E.flatMap(e => e.locations.map(l => l.name)))];
   mapNames.forEach(m => {
     const nm = names.maps[m] || null;
-    const tZh = terms[m] && terms[m] !== m ? terms[m] : null;
-    out.maps[m] = { en: nm && nm.en || null, ja: nm && nm.ja || null, zh: tZh, check: !nm && !tZh && /[\u3040-\u30ff]/.test(m) };
+    const asIs = (MAPCH.asIs || []).indexOf(m) >= 0;
+    const tZh = !asIs && terms[m] && terms[m] !== m ? terms[m] : null;
+    out.maps[m] = { en: nm && nm.en || null, ja: nm && nm.ja || null, zh: tZh, check: asIs || (!nm && !tZh && /[\u3040-\u30ff]/.test(m)), note: (MAPCH.notes || {})[m] || null };
   });
+  out.mapNotes = MAPCH.notes || {};
   out.counts.maps = mapNames.length; out.counts.mapsCheck = mapNames.filter(m => out.maps[m].check).length;
 
   /* --- 技能索引：敌人用到的技能 id → 名字（给页面显示，链接到能力索引） --- */
@@ -186,8 +191,6 @@ function buildEnemies(D, names, terms, date) {
   /* --- 章节推断：地区里没有章节的记录（无地区 / 地点待关联）---
      证据从强到弱：① 地图名多数派（tools/map-chapters.json，可手改）② 首领弱点表里主线 BOSS 的章节 ③ 同名其他记录的地区
      ④ 首领弱点表的地点 / 类别（竞技场 = 第 4 章开放）⑤ 竞技场 20 场的敌人名单（research/14）。推不出的保留「待关联」 */
-  const MAPCH = JSON.parse(read(path.join(ROOT, 'tools', 'map-chapters.json')));
-  const MAP2CH = {}; Object.keys(MAPCH.chapters || {}).forEach(k => (MAPCH.chapters[k] || []).forEach(m => { MAP2CH[m] = Number(k); }));
   const PLACE_RULES = [[/(塞壬之塔|格兰|柯尔|米特拉|纳夏特|克罗伯斯|土之神殿|剑之洞窟|劫掠者)/, 1], [/(迪尔纳特|雷鸣山|迪尔马基亚|矮人|风之神殿|莫布里兹)/, 2], [/(奥尔德里昂|多尔湖|水之|瀑布回廊|阿穆尔|鲁克鸟)/, 3], [/(佐尔达多|摩组尔|竞技场|兵器工厂|地下隧道|地牢)/, 4], [/(密西迪亚|无名古城|魔道图书|苏尼乌|恢复药工厂|精神世界)/, 5], [/(格罗诺亚|伽贝拉达|研究所废墟|至圣殿|达古尔|斩雨)/, 6], [/(法尔姆|龙之颚|紫安|灵峰山|漂浮大陆|流星湖|林间道路)/, 7], [/(水晶塔)/, 8]];
   const CAT_CH = { arena: 4 };
   const ARENA_TEXT = (((D.arena14 || {}).battles) || []).map(b => b.enemies || '');
