@@ -139,4 +139,25 @@
     { t: '补充（忘却之宫）', d: '忘却之宫按石板碎片数给：9、24 个时魔石碎片；40 个时魔石；64 个时魔石结晶。' },
     { t: '补充（竞技场 / 商船）', d: '魔石结晶还来自竞技场上级战斗 1、上级战斗 5 首胜与商船 50,000 金币。' }
   ];
+
+  /* 难度倍率（research/22 §一；普通 = ×1）：只改数值，不改招式 / 掉落 / 相性 / 出现地点；经验值与金币不变。
+     app.js 按 mult 换算页面上的 HP / 破防槽 / 速度（四舍五入取整）并标「换算值」；tools/build-db.js 用同一张表校验 bestiary-fill.json 的 30 页逐难度原值。 */
+  F.difficulty = {
+    key: 'ffrs-difficulty',
+    def: 'normal',
+    order: ['easy', 'normal', 'hard'],
+    names: { easy: '轻松', normal: '普通', hard: '专家' },
+    mult: {
+      hp:    { easy: 0.6, normal: 1, hard: 1.6 },
+      br:    { easy: 0.4, normal: 1, hard: 1.6 },
+      spd:   { easy: 0.8, normal: 1, hard: 1.4 },
+      taken: { easy: 0.6, normal: 1, hard: 1.4 },
+      dealt: { easy: 1.1, normal: 1, hard: 0.8 },
+      mrp:   { easy: 1,   normal: 1, hard: 1.5 },
+      exp:   { easy: 1,   normal: 1, hard: 1 },
+      gil:   { easy: 1,   normal: 1, hard: 1 }
+    },
+    source: 'research/22 §一（ffresonance.wiki 难易度指南 + 51 篇首领页难度表交叉核对）',
+    note: '轻松 / 普通 / 专家可随时在「选项 → 游戏设置 → 更改战斗难度」切换；任何难度都能玩到全部内容，没有奖杯要求难度。等效战斗时长：专家 ≈ 普通的 2 倍，轻松 ≈ 一半多一点。'
+  };
 })();

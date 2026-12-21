@@ -210,7 +210,7 @@
 <section class="section" id="db" aria-labelledby="db-title">
       <div class="section__head">
         <h2 id="db-title"><svg class="dia" viewBox="0 0 7 7" aria-hidden="true" focusable="false"><use href="#px-diamond"/></svg>IndieTome 数据：来源与口径</h2>
-        <p class="section__sub">怪物图鉴、能力索引、装备全表三个大数据库用的是 IndieTome 资料库公开加载的结构化数据（抓取日期 2026-12-21），这里记来源、口径与每次生成时的自检 / 交叉校验结果。</p>
+        <p class="section__sub">怪物图鉴、能力索引、装备全表三个大数据库用的是 IndieTome 资料库公开加载的结构化数据（抓取日期 2026-12-21），怪物图鉴另并入了 ffresonance.wiki 怪物图鉴的补录（data/derived/bestiary-fill.json）与 research/07 幻兽地点；这里记来源、口径、难度倍率与每次生成时的自检 / 交叉校验结果。</p>
       </div>
       <div class="db-grid">
         <article class="panel corner db-card">
@@ -232,7 +232,8 @@
         <article class="panel corner db-card">
           <h3 class="db-card__t">口径</h3>
           <ul class="col-list">
-            <li><b>数值</b><span>一律是普通难度配置值；率类字段（几率 / 倍率 / 命中 / 暴击）是配置原值，没有换算成百分比或倍数。</span></li>
+            <li><b>数值</b><span>一律是普通难度配置值；率类字段（几率 / 倍率 / 命中 / 暴击）是配置原值，没有换算成百分比或倍数。顶栏的「难度」切换（默认普通，记在本机）会按 research/22 §一的倍率换算 HP / 破防槽 / 速度并标「换算值」：轻松 ×0.6 / ×0.4 / ×0.8、专家 ×1.6 / ×1.6 / ×1.4；我方受伤 ×0.6 / ×1 / ×1.4、我方输出 ×1.1 / ×1 / ×0.8、MRP ×1 / ×1 / ×1.5；经验值 / 金币不变。</span></li>
+            <li><b>补录来源</b><span>怪物图鉴另并入 <code>data/derived/bestiary-fill.json</code>（ffresonance.wiki 怪物图鉴 120 页抽取，只取事实）：缺地点的补出现地点、缺掉落的补「无掉落 / 无偷窃」、首领 MRP 用变体值补；希瓦的地点按 research/07 补。详情里逐项标「配置值 / 图鉴补录 / 攻略补录」，两源不一致时并列显示（HP / 破防槽以配置为准，经验金币以攻略为准）。</span></li>
             <li><b>名称</b><span>以简中为准；英文来自 names.json，日文来自配置名 / 别名表；对不上的保留原文并标待核。日文配置名可能是开发期内部名。</span></li>
             <li><b>不可读字段</b><span>effects（效果 ID 与参数）不展示。</span></li>
             <li><b>玩家可用能力</b><span>幻兵的技能与被动（visions 非空）、大师能力、指令菜单、角色固有技能（id 形如 40h0xx）、幻兽招式；其余归入敌方技能 / 道具效果 / 未归类。</span></li>
@@ -244,6 +245,7 @@
         </article>
       </div>
       <div id="db-report"></div>
+      <span id="db-diff" class="anchor"></span>
     </section>
 
     <section class="section" id="tw-entities" aria-labelledby="tw-entities-title">

@@ -14,6 +14,43 @@
   var $ = A.$, $$ = A.$$, el = A.el, svg = A.svg, ico = A.ico, byId = A.byId, pad2 = A.pad2, fmt = A.fmt;
   var collator = A.collator;
 
+  /* ---------- 难度换算（research/22 §一；倍率表在 core.js 的 F.difficulty，app.js 提供 A.diff*） ----------
+     普通 = 基准；轻松 / 专家按倍率换算 HP / 破防槽 / 速度并四舍五入，非普通难度标「换算值」。
+     单元格用 drawOnDiff 包一层，切换难度时就地重画，不刷新页面。 */
+  function diffNormal() { return A.diffIsNormal ? A.diffIsNormal() : true; }
+  function dconv(kind, n) {
+    if (n == null || n === '') return n;
+    var x = typeof n === 'number' ? n : Number(String(n).replace(/,/g, ''));
+    if (isNaN(x)) return n;
+    return A.diffConv ? A.diffConv(kind, x) : x;
+  }
+  function diffFrag(kind, n) {
+    var frag = document.createDocumentFragment();
+    var v = dconv(kind, n);
+    frag.appendChild(document.createTextNode(typeof v === 'number' ? fmt(v) : String(v)));
+    if (!diffNormal()) { var t = A.diffTag(); if (t) frag.appendChild(t); }
+    return frag;
+  }
+  function drawOnDiff(node, build) {
+    function go() {
+      var c = build();
+      node.textContent = '';
+      if (c == null) return;
+      if (typeof c === 'string' || typeof c === 'number') node.textContent = String(c);
+      else if (Array.isArray(c)) c.forEach(function (x) { if (x == null) return; node.appendChild(typeof x === 'string' ? document.createTextNode(x) : x); });
+      else node.appendChild(c);
+    }
+    go();
+    if (A.diffOn) A.diffOn(go);
+    return node;
+  }
+  /* 列表里的范围文本（多形态取最小–最大），按难度换算 */
+  function diffRange(kind, list) {
+    var a = list.map(function (x) { return dconv(kind, x); });
+    var mn = Math.min.apply(null, a), mx = Math.max.apply(null, a);
+    return (mn === mx ? fmt(mn) : fmt(mn) + '–' + fmt(mx)) + (diffNormal() ? '' : '（换算值）');
+  }
+
   /* =====================================================================
      0. 数据整理：把手写补充（meta.js）并入自动生成的首领 / 幻兽
      ===================================================================== */
@@ -241,7 +278,10 @@
     tr.appendChild(el('td', { class: 'tn' }, [b.noData ? tbd() : b.lv]));
     var w = el('td'); w.appendChild(weakCell(b)); tr.appendChild(w);
     var o = el('td'); o.appendChild(otherCell(b)); tr.appendChild(o);
-    tr.appendChild(el('td', { class: 'tn' }, [b.noData || !b.gauge ? tbd() : b.gauge]));
+    tr.appendChild(drawOnDiff(el('td', { class: 'tn' }), function () {
+      if (b.noData || !b.gauge) return tbd();
+      return b.gaugeNum != null ? diffFrag('br', b.gaugeNum) : b.gauge;
+    }));
     var dgr = el('td', null, [b.noData ? tbd() : (b.danger.length ? b.danger.join('、') : mute())]);
     /* 危险行动列下面附「会施加的异常」（research/15 §七），方便进洞窟前换饰品 */
     var stsTr = statusesOfBoss(b);
@@ -253,7 +293,13 @@
     }
     tr.appendChild(dgr);
     if (opts.place) tr.appendChild(el('td', null, [b.place ? el('span', null, [b.place]) : tbd('地点待采')]));
-    if (opts.hp) tr.appendChild(el('td', { class: 'tn' }, [b.hp ? fmt(b.hp) : tbd()]));
+    if (opts.hp) tr.appendChild(drawOnDiff(el('td', { class: 'tn' }), function () {
+      if (b.noData || !b.hp) return tbd();
+      var f = document.createDocumentFragment();
+      f.appendChild(diffFrag('hp', b.hp));
+      if (b.hp2) { f.appendChild(document.createTextNode(' → ')); f.appendChild(diffFrag('hp', b.hp2)); }
+      return f;
+    }));
     if (opts.reward) tr.appendChild(el('td', null, [b.reward ? el('span', { class: 'tag tag-cyan' }, [b.reward]) : mute()]));
     if (opts.extra) tr.appendChild(el('td', null, [opts.extra(b)]));
     return tr;
@@ -310,17 +356,18 @@
     var lv = el('dd');
     if (b.noData) lv.appendChild(tbd());
     else { lv.appendChild(el('span', null, [b.lv])); lv.appendChild(el('small', null, ['普通难度'])); }
-    var hp = el('dd');
-    if (b.noData) hp.appendChild(tbd());
-    else if (b.hp && b.hp2) hp.appendChild(el('span', null, [fmt(b.hp), el('small', null, [' → ' + fmt(b.hp2)])]));
-    else if (b.hp) hp.appendChild(el('span', null, [fmt(b.hp)]));
-    else hp.appendChild(tbd('HP 待采集'));
+    var hp = drawOnDiff(el('dd'), function () {
+      if (b.noData) return tbd();
+      if (b.hp && b.hp2) { var f = document.createDocumentFragment(); f.appendChild(diffFrag('hp', b.hp)); f.appendChild(el('small', null, [' → '])); f.appendChild(diffFrag('hp', b.hp2)); return f; }
+      if (b.hp) return diffFrag('hp', b.hp);
+      return tbd('HP 待采集');
+    });
     body.appendChild(el('dl', { class: 'boss-card__stats' }, [
       el('div', { class: 'boss-card__stat' }, [el('dt', null, ['等级']), lv]),
       el('div', { class: 'boss-card__stat' }, [el('dt', null, ['HP']), hp]),
       el('div', { class: 'boss-card__stat boss-card__stat--wide' }, [el('dt', null, ['弱点']), weakCell(b)]),
       el('div', { class: 'boss-card__stat boss-card__stat--wide' }, [el('dt', null, ['耐性 / 吸收 / 无效']), otherCell(b)]),
-      el('div', { class: 'boss-card__stat' }, [el('dt', null, ['破防槽']), b.noData || !b.gauge ? tbd() : el('dd', null, [b.gauge])]),
+      el('div', { class: 'boss-card__stat' }, [el('dt', null, ['破防槽']), drawOnDiff(el('dd'), function () { return b.noData || !b.gauge ? tbd() : (b.gaugeNum != null ? diffFrag('br', b.gaugeNum) : b.gauge); })]),
       el('div', { class: 'boss-card__stat' }, [el('dt', null, ['危险行动']), el('dd', { class: 'boss-card__danger' }, [b.noData ? tbd() : (b.danger.length ? b.danger.join('、') : '—')])])
     ]));
     var tips = (b.tips || []).slice();
@@ -1411,12 +1458,21 @@
       return attrChip('weak', e.attr);
     }
     function battleText(e) {
-      if (!e.battle) {
-        var ob = e.boss && BOSS[e.boss];
-        return ob ? el('span', { class: 'tn' }, ['试炼战斗「' + ob.name + '」Lv' + ob.lv + (ob.hp ? ' · HP ' + fmt(ob.hp) : '')]) : tbd();
-      }
-      if (e.battle.note === '无战斗') return el('span', null, ['无战斗']);
-      return el('span', { class: 'tn' }, ['Lv' + e.battle.lv + ' · HP ' + fmt(e.battle.hp)]);
+      return drawOnDiff(el('span', { class: 'tn' }), function () {
+        if (!e.battle) {
+          var ob = e.boss && BOSS[e.boss];
+          if (!ob) return tbd();
+          var f = document.createDocumentFragment();
+          f.appendChild(document.createTextNode('试炼战斗「' + ob.name + '」Lv' + ob.lv));
+          if (ob.hp) { f.appendChild(document.createTextNode(' · HP ')); f.appendChild(diffFrag('hp', ob.hp)); }
+          return f;
+        }
+        if (e.battle.note === '无战斗') return '无战斗';
+        var g = document.createDocumentFragment();
+        g.appendChild(document.createTextNode('Lv' + e.battle.lv + ' · HP '));
+        g.appendChild(diffFrag('hp', e.battle.hp));
+        return g;
+      });
     }
     function haystack(e) {
       return [e.name, e.en, e.region, e.place, e.how, e.movesText, e.short].filter(Boolean).join(' ').toLowerCase();
@@ -1456,7 +1512,11 @@
         tr.appendChild(el('td', null, [[e.region, e.place].filter(Boolean).join(' · ') || e.placeText]));
         tr.appendChild(el('td', null, [e.how]));
         tr.appendChild(el('td', { class: 'tn' }, [e.battle && e.battle.lv != null ? 'Lv' + e.battle.lv : (e.battle ? '—' : tbd())]));
-        tr.appendChild(el('td', { class: 'tn' }, [e.battle && e.battle.hp ? fmt(e.battle.hp) : (e.battle ? '—' : tbd())]));
+        tr.appendChild(drawOnDiff(el('td', { class: 'tn' }), function () {
+          if (!e.battle) return tbd();
+          if (e.battle.note === '无战斗' || e.battle.hp == null) return '—';
+          return diffFrag('hp', e.battle.hp);
+        }));
         tr.appendChild(el('td', null, [e.movesText]));
         body.appendChild(tr);
       }
@@ -1693,7 +1753,7 @@
           tr.appendChild(el('td', null, [u.name]));
           tr.appendChild(el('td', { class: 'tn' }, ['Lv' + u.lv]));
           tr.appendChild(el('td', null, [el('span', { class: 'tag tag--none' }, ['无弱点'])]));
-          tr.appendChild(el('td', { class: 'tn' }, ['9,999']));
+          tr.appendChild(drawOnDiff(el('td', { class: 'tn' }), function () { return diffFrag('br', 9999); }));
           ub.appendChild(tr);
           allRows.push({ el: tr, data: { name: u.name, varies: false } });
         });
@@ -2230,7 +2290,7 @@
         el('span', { class: 'ck__meta' }, [
           el('span', { class: 'tag ' + (e.attr ? 'tag-cyan' : '') }, [e.attr ? attrName(e.attr) : '属性待采']),
           el('span', null, ['第 ' + e.since + ' 章起 · ' + (e.short || e.how)]),
-          e.battle && e.battle.lv != null ? el('span', null, ['Lv' + e.battle.lv + ' · HP ' + fmt(e.battle.hp)]) : null,
+          e.battle && e.battle.lv != null ? drawOnDiff(el('span'), function () { var f = document.createDocumentFragment(); f.appendChild(document.createTextNode('Lv' + e.battle.lv + ' · HP ')); f.appendChild(diffFrag('hp', e.battle.hp)); return f; }) : null,
           el('a', { href: 'espers.html#e-' + e.slug }, ['详情'])
         ])
       ]));
@@ -2265,7 +2325,7 @@
         var b = BOSSES.filter(function (x) { return x.name === c.name || x.base === c.name; })[0];
         var meta = el('span', { class: 'ck__meta' }, [
           el('span', { class: 'tag' + (c.ch === 1 ? '' : ' tag-cyan') }, [c.cave + ' · 第 ' + c.ch + ' 章']),
-          el('span', null, ['Lv' + c.lv + ' · HP ' + fmt(c.hp) + ' · 魔石' + c.magicite])
+          drawOnDiff(el('span'), function () { var f = document.createDocumentFragment(); f.appendChild(document.createTextNode('Lv' + c.lv + ' · HP ')); f.appendChild(diffFrag('hp', c.hp)); f.appendChild(document.createTextNode(' · 魔石' + c.magicite)); return f; })
         ]);
         var nm = el('span', { class: 'ck__name' }, [c.name]);
         if (b) nm.appendChild(el('a', { class: 'lnk lnk--sm', href: 'bosses.html#b-' + b.id }, ['首领卡']));
@@ -3596,7 +3656,12 @@
       else td.appendChild(nm);
       tr.appendChild(td);
       tr.appendChild(el('td', { class: 'tn' }, [r.lv2 ? 'Lv' + r.lv + ' → Lv' + r.lv2 : 'Lv' + r.lv]));
-      tr.appendChild(el('td', { class: 'tn' }, [r.hp2 ? fmt(r.hp) + ' → ' + fmt(r.hp2) : fmt(r.hp)]));
+      tr.appendChild(drawOnDiff(el('td', { class: 'tn' }), function () {
+        var f = document.createDocumentFragment();
+        f.appendChild(diffFrag('hp', r.hp));
+        if (r.hp2) { f.appendChild(document.createTextNode(' → ')); f.appendChild(diffFrag('hp', r.hp2)); }
+        return f;
+      }));
       tr.appendChild(el('td', null, [r.place]));
       tr.appendChild(el('td', null, [r.note]));
       tb.appendChild(tr);
@@ -3718,13 +3783,19 @@
 
     /* ---------- 表头 ---------- */
     var hr = el('tr');
-    [A.sortTh('名称', 'name'), A.sortTh('等级', 'lv', true), A.sortTh('HP', 'hp', true), A.sortTh('破防槽', 'br', true), A.sortTh('种族', 'race'), A.sortTh('地区（章节）', 'region'), A.sortTh('弱点', 'weak'), el('th', { scope: 'col' }, ['类型'])].forEach(function (h) { hr.appendChild(h); });
+    var thHp = A.sortTh('HP', 'hp', true), thBr = A.sortTh('破防槽', 'br', true);
+    [A.sortTh('名称', 'name'), A.sortTh('等级', 'lv', true), thHp, thBr, A.sortTh('种族', 'race'), A.sortTh('地区（章节）', 'region'), A.sortTh('弱点', 'weak'), el('th', { scope: 'col' }, ['类型'])].forEach(function (h) { hr.appendChild(h); });
+    function labelTh(th, base) { var b = $('.th-sort', th); if (b && b.firstChild) b.firstChild.nodeValue = base + (diffNormal() ? '' : '（换算值）'); }
+    function applyDiffLabels() { labelTh(thHp, 'HP'); labelTh(thBr, '破防槽'); }
     table.tHead.appendChild(hr);
     var tbody = table.tBodies[0];
 
     /* ---------- 行 ---------- */
     var rows = [];
     var detailOf = {};
+    var diffCells = [];
+    function cellDiff(node, fn) { function go() { node.textContent = fn(); } go(); diffCells.push(go); return node; }
+    A.diffOn(function () { applyDiffLabels(); diffCells.forEach(function (f) { f(); }); Object.keys(detailOf).forEach(function (k) { var d = detailOf[k]; if (d && !d.hidden && d._draw) d._draw(); }); });
     groups.forEach(function (g) {
       var tr = el('tr', { id: g.k, 'data-m': g.k, tabindex: '0', role: 'button', 'aria-expanded': 'false', 'aria-controls': g.k + '-d' });
       var nameTd = el('td', { class: 'm-name' }, [el('b', null, [g.n])]);
@@ -3732,8 +3803,8 @@
       if (g.vs.length > 1) nameTd.appendChild(el('span', { class: 'tag tag-cyan' }, [g.vs.length + ' 个变体']));
       tr.appendChild(nameTd);
       tr.appendChild(el('td', { class: 'tn' }, [range(g, function (v) { return v.lv; })]));
-      tr.appendChild(el('td', { class: 'tn' }, [range(g, function (v) { return v.hp; })]));
-      tr.appendChild(el('td', { class: 'tn' }, [range(g, function (v) { return v.br; })]));
+      tr.appendChild(cellDiff(el('td', { class: 'tn' }), function () { return diffRange('hp', g.vs.map(function (v) { return v.hp; })); }));
+      tr.appendChild(cellDiff(el('td', { class: 'tn' }), function () { return diffRange('br', g.vs.map(function (v) { return v.br; })); }));
       tr.appendChild(el('td', null, [RACES[g.r] ? el('span', { class: 'is-tbd', title: '种族译名待核' }, [RACES[g.r]]) : g.r]));
       var regTd = el('td', { class: 'm-region' });
       var chs = g._chs;
@@ -3797,8 +3868,12 @@
         }
         /* 数值 */
         inner.appendChild(el('dl', { class: 'm-stats' }, [
-          ['等级', 'Lv' + v.lv], ['HP', fmtN(v.hp)], ['MP', fmtN(v.mp)], ['破防槽', fmtN(v.br)], ['攻击', fmtN(v.at)], ['防御', fmtN(v.df)], ['魔力', fmtN(v.mg)], ['精神', fmtN(v.md)], ['神圣', fmtN(v.dv)], ['速度', fmtN(v.ag)], ['经验', fmtN(v.ex)], ['金币', fmtN(v.gi)]
+          ['等级', 'Lv' + v.lv], ['HP', diffFrag('hp', v.hp)], ['MP', fmtN(v.mp)], ['破防槽', diffFrag('br', v.br)], ['攻击', fmtN(v.at)], ['防御', fmtN(v.df)], ['魔力', fmtN(v.mg)], ['精神', fmtN(v.md)], ['神圣', fmtN(v.dv)], ['速度', diffFrag('spd', v.ag)], ['经验', fmtN(v.ex)], ['金币', fmtN(v.gi)],
+          ['精通点数 MRP', (function () { if (v.mrp == null) return '—'; var f = document.createDocumentFragment(); f.appendChild(document.createTextNode(fmtN(v.mrp))); f.appendChild(el('small', { class: 'diff-tag', title: '图鉴补录（bestiary-fill.json 变体值）；专家难度下场内获得的 MRP ×1.5' }, ['图鉴补录'])); return f; })()]
         ].map(function (p) { return el('div', null, [el('dt', null, [p[0]]), el('dd', null, [p[1]])]); })));
+        /* 两源不一致（配置 vs 图鉴补录 / 攻略补录） */
+        var xds = (g.xd || []).concat(v.xd || []);
+        if (xds.length) inner.appendChild(el('ul', { class: 'm-cmp__diff' }, xds.map(function (x) { return el('li', null, [el('span', { class: 'tag tag-spoil' }, ['两源不一致']), x]); })));
         inner.appendChild(el('p', { class: 'm-meta' }, ['配置名 ' + v.rw, v.eh ? el('span', { class: 'tag tag-spoil' }, ['强化标记']) : null, v.ex === 0 && v.gi === 0 ? '· 剧情战：不给经验与金币' : null,
           v.ic ? el('span', { class: 'tag tag-gold', title: '这条记录的地区是「待关联」或无地区，章节是推断出来的' }, ['第 ' + v.ic.join(' / ') + ' 章 · 按' + ((EN.infer && EN.infer.srcZh || {})[v.is] || v.is) + '推断']) : null]));
         /* 属性相性 8 格 */
@@ -3821,7 +3896,11 @@
         var dr = el('div', { class: 'm-drops' });
         dr.appendChild(el('h4', { class: 'm-sub' }, ['掉落与偷窃', el('small', null, ['括号里是配置原值的几率'])]));
         var dl = el('ul', { class: 'm-drops__list' });
-        if (!v.dr.length) dl.appendChild(el('li', { class: 'mute' }, ['没有掉落与偷窃']));
+        if (!v.dr.length) {
+          if (v.fd === 'none') dl.appendChild(el('li', null, [el('span', { class: 'tag tag-cyan' }, ['图鉴补录']), el('span', null, ['没有可掉落的道具，也没有可偷窃的道具'])]));
+          else if (Array.isArray(v.fd) && v.fd.length) v.fd.forEach(function (d) { dl.appendChild(el('li', null, [el('span', { class: 'm-drops__type' }, [DRZ[d[0]]]), el('b', null, [d[1]]), el('span', { class: 'tag tag-cyan' }, ['图鉴补录'])])); });
+          else dl.appendChild(el('li', { class: 'mute' }, ['没有掉落与偷窃记录（待补）']));
+        }
         v.dr.forEach(function (d) {
           var it = EN.items[EN.dropList[d[1]]] || {};
           var li = el('li', null, [el('span', { class: 'm-drops__type' }, [DRZ[d[0]]]), el('b', null, [EN.dropList[d[1]]]), it.en ? el('small', null, [it.en]) : null, el('span', { class: 'm-drops__rate' }, ['率 ' + d[2]])]);
@@ -3834,7 +3913,8 @@
         lc.appendChild(el('h4', { class: 'm-sub' }, ['出现地点与类型']));
         var ll = el('ul', { class: 'm-locs__list' });
         var seen = {};
-          if (!v.lc.length) ll.appendChild(el('li', { class: 'is-tbd' }, [(v.rg.length ? ' IndieTome 未关联地区，也没有地点记录（' + v.rg.map(function (ri) { return regionZh(REG_LIST[ri]); }).join(' / ') + '）' : '地点待关联') + (v.ic ? '；章节按' + ((EN.infer && EN.infer.srcZh || {})[v.is] || v.is) + '推断为第 ' + v.ic.join(' / ') + ' 章' : '')]));
+          if (!v.lc.length && v.fl) ll.appendChild(el('li', null, [ico('i-pin', 'ico ico--sm'), el('b', null, [v.fl.t]), el('span', { class: 'tag tag-cyan' }, [v.fl.s === 'research' ? '攻略补录' : '图鉴补录']), v.fl.d ? el('small', null, [v.fl.d]) : null]));
+          else if (!v.lc.length) ll.appendChild(el('li', { class: 'is-tbd' }, [(v.rg.length ? ' IndieTome 未关联地区，也没有地点记录（' + v.rg.map(function (ri) { return regionZh(REG_LIST[ri]); }).join(' / ') + '）' : '地点待关联') + (v.lcr ? '；待补（' + v.lcr + '）' : '') + (v.ic ? '；章节按' + ((EN.infer && EN.infer.srcZh || {})[v.is] || v.is) + '推断' : '')]));
         v.lc.forEach(function (l) {
           var m = MAP_LIST[l[0]], k = m + '|' + l[1] + '|' + l[2] + '|' + l[3];
           if (seen[k]) return; seen[k] = 1;
@@ -3895,8 +3975,14 @@
         var tr2 = el('tr', null, [
           src,
           el('td', { class: 'tn' }, [r.noData ? '—' : r.lv]),
-          el('td', { class: 'tn' }, [r.noData ? '—' : r.gauge]),
-          el('td', { class: 'tn' }, [r.hp ? fmtN(r.hp) + (r.hp2 ? ' → ' + fmtN(r.hp2) : '') : '—']),
+          el('td', { class: 'tn' }, [r.noData || !r.gauge ? '—' : diffFrag('br', r.gauge)]),
+          el('td', { class: 'tn' }, [(function () {
+            if (!r.hp) return '—';
+            var f = document.createDocumentFragment();
+            f.appendChild(diffFrag('hp', r.hp));
+            if (r.hp2) { f.appendChild(document.createTextNode(' → ')); f.appendChild(diffFrag('hp', r.hp2)); }
+            return f;
+          })()]),
           weakTd,
           el('td', null, [r.otherText || '—'])
         ]);
@@ -3907,7 +3993,7 @@
       v.rs.split('').forEach(function (c, i) { if (sets[c]) sets[c].push(i); });
       var cfgWeak = el('td'); if (sets.W.length) sets.W.forEach(function (i) { cfgWeak.appendChild(attrChip('weak', akey(RES[i]))); }); else cfgWeak.appendChild(el('span', { class: 'tag tag--none' }, ['无弱点']));
       var cfgOther = el('td'); ['H', 'A', 'I'].forEach(function (c) { sets[c].forEach(function (i) { cfgOther.appendChild(attrChip(c === 'H' ? 'resist' : c === 'A' ? 'absorb' : 'null', akey(RES[i]))); }); }); if (!sets.H.length && !sets.A.length && !sets.I.length) cfgOther.appendChild(mute());
-      tb.appendChild(el('tr', { class: 'is-cfg' }, [el('td', null, [el('b', null, [v.rw]), el('small', null, ['配置值（本变体）'])]), el('td', { class: 'tn' }, ['Lv' + v.lv]), el('td', { class: 'tn' }, [fmtN(v.br)]), el('td', { class: 'tn' }, [fmtN(v.hp)]), cfgWeak, cfgOther]));
+      tb.appendChild(el('tr', { class: 'is-cfg' }, [el('td', null, [el('b', null, [v.rw]), el('small', null, ['配置值（本变体）'])]), el('td', { class: 'tn' }, ['Lv' + v.lv]), el('td', { class: 'tn' }, [diffFrag('br', v.br)]), el('td', { class: 'tn' }, [diffFrag('hp', v.hp)]), cfgWeak, cfgOther]));
       t.appendChild(tb);
       box.appendChild(t);
       if (d.length) { var ul = el('ul', { class: 'm-cmp__diff' }); d.forEach(function (x) { ul.appendChild(el('li', null, [el('span', { class: 'tag ' + (merged ? 'tag-gold' : 'tag-spoil') }, [merged ? '本形态与合并行的差异' : '两源不一致']), x])); }); box.appendChild(ul); }
@@ -4512,6 +4598,48 @@
     xblock('译名待核', warn(), [
       el('p', null, ['种族（人类 / 鸟 / 兽 / 死灵 / 水栖 / 植物 / 昆虫 / 恶魔 / 龙 / 妖精 / 石 / 机械）是 research/16 的暂定译名，待游戏内核对；地区 Lanzelt「兰泽尔特」是内部标签，其 17 条记录全部出现在第 1 章地图，已按出现地图归入第 1 章；地图名「インビンシブル甲板」没有简中、「グラース雪山」查不到简中名与所属，都照原文显示并标待核；日文配置名（如「レイン魔力特化１」）是开发期内部名，不是游戏里的显示名。'])
     ]);
+    /* 7. 难度倍率（research/22 §一） */
+    (function () {
+      var DF = D.difficulty || {};
+      var M = DF.mult || {};
+      var names = DF.names || { easy: '轻松', normal: '普通', hard: '专家' };
+      var rows = [
+        ['敌人生命值 HP', 'hp'], ['敌人破防槽', 'br'], ['敌人速度', 'spd'],
+        ['我方受到的伤害', 'taken'], ['我方造成的伤害', 'dealt'], ['精通点数 MRP', 'mrp'], ['经验值 / 金币', 'exp']
+      ];
+      var t = el('table', { class: 'table table--mini' });
+      var hr = el('tr'); ['项目', '轻松', '普通', '专家'].forEach(function (h) { hr.appendChild(el('th', { scope: 'col' }, [h])); });
+      t.appendChild(el('thead', null, [hr]));
+      var tb = el('tbody');
+      rows.forEach(function (r) {
+        var m = M[r[1]] || {};
+        tb.appendChild(el('tr', null, [el('td', null, [r[0]])].concat(['easy', 'normal', 'hard'].map(function (k) { return el('td', { class: 'tn' }, ['×' + (m[k] != null ? m[k] : 1)]); }))));
+      });
+      t.appendChild(tb);
+      var DC = E.diffCheck || {};
+      var bad = [].concat(((DC.hp || {}).bad || []), ((DC.br || {}).bad || []), ((DC.spd || {}).bad || []));
+      xblock('难度倍率（research/22 §一）', bad.length ? warn() : ok(), [
+        el('div', { class: 'table-wrap db-diff-table' }, [t]),
+        el('p', null, ['普通 = ×1 为基准；三种难度可随时在游戏「选项 → 游戏设置 → 更改战斗难度」切换，任何难度都能玩到全部内容、没有奖杯要求难度。只改数值，不改招式 / 掉落 / 属性相性 / 出现地点。等效战斗时长：专家 ≈ 普通的 2 倍（敌人 1.6 倍 HP × 我方 0.8 倍输出），轻松 ≈ 一半多一点。']),
+        el('p', { class: 'db-x__small' }, ['站内做法：顶栏的「难度」切换（默认普通，选择记在本机 localStorage）：怪物图鉴（列表 + 详情）、首领弱点表、首领卡、幻兽 / 终盘 / 洞窟之主 / 竞技场首领表里的 HP / 破防槽 / 速度按上表换算并四舍五入取整，非普通难度时标「换算值」；页面顶部提示条显示当前的我方受伤 / 输出 / MRP 倍率（经验值 / 金币不变）。换算前的原值仍是普通难度配置值，排序不变。']),
+        el('p', { class: 'db-x__small' }, ['核对：bestiary-fill.json 里 ' + (DC.pages || 0) + ' 页的 diff 字段有逐难度原值（' + (DC.lvs || 0) + ' 个等级）：HP 一致 ' + ((DC.hp || {}).ok || 0) + '/' + ((DC.hp || {}).n || 0) + '（图鉴缺 ' + ((DC.missing || {}).hp || 0) + ' 格）、破防槽一致 ' + ((DC.br || {}).ok || 0) + '/' + ((DC.br || {}).n || 0) + '（缺 ' + ((DC.missing || {}).br || 0) + ' 格）、速度一致 ' + ((DC.spd || {}).ok || 0) + '/' + ((DC.spd || {}).n || 0) + '（缺 ' + ((DC.missing || {}).spd || 0) + ' 格，逐难度原值可反推普通速度）；轻松 ×0.6/0.4/0.8、专家 ×1.6/1.6/1.4 全部落在 ±1 取整误差内' + (bad.length ? '；不一致：' + bad.join('；') : '，不一致 0 格') + '。']),
+        el('p', { class: 'db-x__small' }, ['核对例：塞壬 普通 20,000 / 550 → 轻松 12,000 / 220 → 专家 32,000 / 880；贝尔摩达 2,000 / 145 → 1,200 / 58 → 3,200 / 232；地狱骑士 4,000 / 200 → 2,400 / 80 → 6,400 / 320。'])
+      ]);
+    })();
+    /* 8. 图鉴补录（data/derived/bestiary-fill.json） */
+    (function () {
+      var F = E.fill || {};
+      var NL = F.noLocation || {}, ND = F.noDrop || {}, EX = F.exp0 || {};
+      var RA = F.rewardAudit || [];
+      xblock('图鉴补录（data/derived/bestiary-fill.json）', (F.diffs || []).length || (NL.missing || []).length ? warn() : ok(), [
+        el('p', null, [(F.src || 'bestiary-fill.json') + '：共 ' + (F.pages || 0) + ' 页、可用 ' + (F.usable || 0) + ' 页' + ((F.errorPages || []).length ? '（' + F.errorPages.join('、') + '）' : '') + '；按「名称 + 等级」并入 ' + (F.speciesMatched || 0) + ' 种' + ((F.alias || []).length ? '（别名：' + F.alias.join('、') + '）' : '') + '。每个补录字段在怪物详情里标来源：配置值（IndieTome 06.enemies.json）/ 图鉴补录（bestiary-fill）/ 攻略补录（research）']),
+        el('p', null, ['出现地点：缺地点的种 ' + NL.before + ' → ' + NL.after + '（图鉴补 ' + NL.fillRecords + ' 条记录 / ' + NL.fillSpecies + ' 种' + ((NL.researchFilled || []).length ? '，另有攻略补录 ' + NL.researchFilled.join('、') + '（research/07 幻兽试炼地点）' : '') + '）。仍缺 ' + (NL.missing || []).length + ' 种：' + (NL.missing || []).join('、') + '（图鉴无同名条目，保持待补）。']),
+        el('p', null, ['掉落与偷窃：无掉落的种 ' + ND.before + ' → ' + ND.after + '（图鉴写明「没有可掉落的道具，也没有可偷窃的道具」' + ND.noneFilled + ' 种；另 ' + (ND.partialNone || []).length + ' 个变体单独标无掉落；图鉴没有新增掉落道具）。']),
+        el('p', null, ['首领 MRP（精通点数）：图鉴变体值补 ' + (F.mrpSpecies || 0) + ' 种 / ' + (F.mrpRecords || 0) + ' 条（配置里没有此字段；专家难度下场内获得的 MRP ×1.5）。']),
+        el('p', null, ['首领报酬：首领经验为 0 的种数 ' + EX.before + ' → ' + EX.after + '，全部属于本来就不给（十二武具含部件 ' + ((EX.byCat || {}).twelve || 0) + ' / 竞技场 ' + ((EX.byCat || {}).arena || 0) + ' / 剧情战事件用 ' + ((EX.byCat || {}).event || 0) + ' / 剧情战增援 ' + ((EX.byCat || {}).story || 0) + '）；十二武具只给最后形态（试炼 30,000 / 18,000、极致 200,000 / 100,000）、竞技场首胜给道具、剧情战 / 增援不给。核对 research/19 的 ' + RA.length + ' 条「胜利后获得 … 经验 / 金币」与 research/15 的试炼报酬：' + (RA.every(function (x) { return x.ok; }) ? '全部与配置一致（0 条需补）' : RA.filter(function (x) { return !x.ok; }).map(function (x) { return x.name + '：' + x.note; }).join('；')) + '。']),
+        el('p', null, ['两源不一致（配置 vs 图鉴，并列显示，HP / 破防槽以配置为准、经验金币以攻略为准）：' + ((F.diffs || []).length ? (F.diffs || []).join('；') : '无') + '。'])
+      ]);
+    })();
     host.appendChild(xl);
   });
 
@@ -4708,13 +4836,15 @@
       var nameTd = el('td', { class: 'cv-name' });
       var nm = el('b', null, [c.n + '. ' + c.name]);
       nameTd.appendChild(b ? el('a', { class: 'lnk', href: '#b-' + b.id }, [nm]) : nm);
-      nameTd.appendChild(el('small', null, ['Lv' + c.lv + ' · 破防槽 ' + fmt(c.gauge)]));
+      var cSm = el('small', null, ['Lv' + c.lv + ' · 破防槽 ']);
+      cSm.appendChild(drawOnDiff(el('span'), function () { return diffFrag('br', c.gauge); }));
+      nameTd.appendChild(cSm);
       tb.appendChild(el('tr', { id: 'cave' + c.n }, [
         nameTd,
         el('td', null, [c.cave, el('small', null, [c.region + '（第 ' + c.ch + ' 章）'])]),
         el('td', { class: 'tn' }, [String(c.lv)]),
-        el('td', { class: 'tn' }, [fmt(c.hp)]),
-        el('td', { class: 'tn' }, [fmt(c.gauge)]),
+        drawOnDiff(el('td', { class: 'tn' }), function () { return diffFrag('hp', c.hp); }),
+        drawOnDiff(el('td', { class: 'tn' }), function () { return diffFrag('br', c.gauge); }),
         el('td', null, [c.weak]),
         el('td', null, [c.danger]),
         el('td', null, [el('b', null, [c.magicite])]),

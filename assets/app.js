@@ -815,6 +815,96 @@
   }
 
   /* ---------------------------------------------------------------------
+     7c. 难度切换（全站通用；倍率表在 assets/data/core.js 的 F.difficulty，
+         research/22 §一）：默认普通，选择记在 localStorage；切换时
+         HP / 破防槽 / 速度按倍率换算（页面自己注册 diffOn 刷新），
+         页面顶部提示条显示我方受伤 / 输出 / MRP 倍率。
+     --------------------------------------------------------------------- */
+  var DIFF_LISTENERS = [];
+  var DIFF_CUR = 'normal';
+  function diffCfg() { return D.difficulty || null; }
+  function diffKey() { return DIFF_CUR; }
+  function diffDef() { var c = diffCfg(); return (c && c.def) || 'normal'; }
+  function diffName(k) { var c = diffCfg(); return ((c && c.names) || {})[k || DIFF_CUR] || (k || DIFF_CUR); }
+  function diffMult(kind, k) {
+    var c = diffCfg();
+    var m = c && c.mult && c.mult[kind];
+    if (!m) return 1;
+    var v = m[k || DIFF_CUR];
+    return typeof v === 'number' ? v : 1;
+  }
+  function diffConv(kind, n, k) {
+    if (n == null || isNaN(n)) return n;
+    return Math.round(Number(n) * diffMult(kind, k));
+  }
+  function diffIsNormal(k) { return (k || DIFF_CUR) === diffDef(); }
+  function diffOn(fn) { if (typeof fn === 'function') DIFF_LISTENERS.push(fn); }
+  function diffTag(k) {
+    if (diffIsNormal(k)) return null;
+    return el('small', { class: 'diff-tag', title: '按当前难度（' + diffName(k) + '）换算：普通难度的基准值 ×倍率，四舍五入取整' }, ['换算值']);
+  }
+  function initDifficulty() {
+    var cfg = diffCfg();
+    if (!cfg) return;
+    var keys = cfg.order || ['easy', 'normal', 'hard'];
+    var key = cfg.key || 'ffrs-difficulty';
+    var saved = store.read(key);
+    DIFF_CUR = keys.indexOf(saved) >= 0 ? saved : diffDef();
+    var root = document.documentElement;
+    root.setAttribute('data-diff', DIFF_CUR);
+
+    /* 顶栏切换（三个按钮） */
+    var actions = $('.topbar__actions');
+    var btns = {};
+    if (actions) {
+      var box = el('div', { class: 'diff-switch', role: 'group', 'aria-label': '难度切换（换算值随难度更新）' });
+      box.appendChild(el('span', { class: 'diff-switch__lbl', 'aria-hidden': 'true' }, ['难度']));
+      keys.forEach(function (k) {
+        var b = el('button', { type: 'button', class: 'diff-switch__btn', 'data-diff': k, 'aria-pressed': 'false', title: (cfg.names || {})[k] || k }, [diffName(k)]);
+        b.addEventListener('click', function () { setDifficulty(k); });
+        btns[k] = b; box.appendChild(b);
+      });
+      actions.insertBefore(box, actions.firstChild);
+    }
+
+    /* 页面顶部提示条 */
+    var main = byId('main');
+    var bar = null;
+    if (main) {
+      bar = el('div', { class: 'diff-bar', id: 'diff-bar', role: 'status', 'aria-live': 'polite', 'aria-label': '当前难度与倍率' });
+      main.insertBefore(bar, main.firstChild);
+    }
+    function nm(x) { return String(x); }
+    function paintBar(flash) {
+      Object.keys(btns).forEach(function (k) {
+        btns[k].setAttribute('aria-pressed', String(k === DIFF_CUR));
+        btns[k].classList.toggle('is-cur', k === DIFF_CUR);
+      });
+      if (!bar) return;
+      var m = cfg.mult || {};
+      function mm(kind) { return m[kind] ? m[kind][DIFF_CUR] : 1; }
+      bar.textContent = '';
+      bar.appendChild(el('b', { class: 'diff-bar__name' }, ['难度：' + diffName()]));
+      bar.appendChild(el('span', { class: 'diff-bar__grp' }, ['敌人 HP ×' + nm(mm('hp')) + ' · 破防槽 ×' + nm(mm('br')) + ' · 速度 ×' + nm(mm('spd'))]));
+      bar.appendChild(el('span', { class: 'diff-bar__grp' }, ['我方受伤 ×' + nm(mm('taken')) + ' · 我方输出 ×' + nm(mm('dealt')) + ' · MRP ×' + nm(mm('mrp'))]));
+      bar.appendChild(el('span', { class: 'diff-bar__note' }, [diffIsNormal() ? '普通难度是基准（×1），经验值 / 金币不变。切换难度后表里的 HP / 破防槽 / 速度会换算并标「换算值」。' : '已按倍率换算表格里的 HP / 破防槽 / 速度并标「换算值」（四舍五入取整）；不改招式 / 掉落 / 相性 / 地点；经验值 / 金币不变。']));
+      bar.classList.toggle('is-active', !diffIsNormal());
+      if (flash && !reducedMotion()) { bar.classList.remove('is-flash'); void bar.offsetWidth; bar.classList.add('is-flash'); }
+    }
+    function setDifficulty(k) {
+      if (keys.indexOf(k) < 0) return;
+      if (k === DIFF_CUR) { paintBar(false); return; }
+      DIFF_CUR = k;
+      store.write(key, k);
+      root.setAttribute('data-diff', k);
+      paintBar(true);
+      DIFF_LISTENERS.forEach(function (fn) { try { fn(k); } catch (e) { if (window.console && console.error) console.error('[ffrs] diff refresh failed:', e); } });
+    }
+    paintBar(false);
+    window.__ffrsSetDifficulty = setDifficulty;
+  }
+
+  /* ---------------------------------------------------------------------
      8. 启动：逐个模块检测元素后初始化，单个模块出错不影响其它
      --------------------------------------------------------------------- */
   /* 只跑一次。由 pages.js（最后一个脚本）在登记完页面模块后调用 FFRS.run()；
@@ -823,7 +913,7 @@
   function boot() {
     if (booted) return;
     booted = true;
-    [initTheme, initNav, initSearch].concat(BOOTS).forEach(function (fn) {
+    [initTheme, initNav, initSearch, initDifficulty].concat(BOOTS).forEach(function (fn) {
       try { fn(); }
       catch (e) { if (window.console && console.error) console.error('[ffrs] init failed:', fn.name || '(anonymous)', e && e.stack ? e.stack : e); }
     });
@@ -847,6 +937,7 @@
     getCurrentChapter: getCurrentChapter, setCurrentChapter: setCurrentChapter, onCurrentChange: onCurrentChange,
     sortableTable: sortableTable, sortTh: sortTh, syncFilterUI: syncFilterUI, tableWrap: tableWrap,
     initTabs: initTabs, reducedMotion: reducedMotion, run: run,
+    diffKey: diffKey, diffName: diffName, diffMult: diffMult, diffConv: diffConv, diffIsNormal: diffIsNormal, diffOn: diffOn, diffTag: diffTag, diffDef: diffDef,
     /* 全局搜索的完整索引（自检脚本用来核对每个 href 指向的页面与锚点都存在） */
     searchIndex: function () { ensureDialog(); return SEARCH.index.map(function (e) { return { type: e.type, title: e.title, href: e.href }; }); }
   };

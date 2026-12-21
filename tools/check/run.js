@@ -1019,7 +1019,7 @@ async function interactions(port, site) {
     const l = await open('library.html', 1280, 900, false);
     try {
       const r = await l.ev("({ cards: document.querySelectorAll('#db-report .db-card').length, x: document.querySelectorAll('#db-report .db-x').length, ok: document.querySelectorAll('#db-report .table--db .tag-cyan').length, txt: document.querySelector('#db-report .db-x p').textContent, rows: document.querySelectorAll('#db-report .table--db tbody tr').length })");
-      if (r.cards !== 3 || r.x !== 11 || r.rows < 25) throw new Error('资料库数据口径区块不对：' + JSON.stringify(r));
+      if (r.cards !== 3 || r.x !== 13 || r.rows < 25) throw new Error('资料库数据口径区块不对：' + JSON.stringify(r));
       if (!/完全对不上的名字 0 个/.test(r.txt) || !/完全不一致的 BOSS 0 个/.test(r.txt)) throw new Error('交叉校验结论文字不对：' + r.txt);
       if (l.errors.length) throw new Error(l.errors.join('; '));
       return '456 行 / 资料库 5 块';
@@ -1189,6 +1189,86 @@ async function interactions(port, site) {
       if (s.errors.length) throw new Error(s.errors.join('; '));
       return '456 + 道具 107、商店 105';
     } finally { await s.close(); }
+  });
+
+  await test('第十二轮 · 难度切换（默认普通、记住选择）与怪物图鉴补录：倍率换算、换算值标注、图鉴补录与来源', async () => {
+    const p = await open('monsters.html', 1280, 900, false);
+    try {
+      const d0 = await p.ev("({ cur: document.querySelector('.diff-switch__btn.is-cur').textContent, bar: document.getElementById('diff-bar').textContent, hpHead: document.querySelector('#m-table th[data-key=hp]').textContent })");
+      if (d0.cur !== '普通' || !/难度：普通/.test(d0.bar) || !/我方受伤 ×1 · 我方输出 ×1 · MRP ×1/.test(d0.bar) || /换算值/.test(d0.hpHead)) throw new Error('默认应是普通难度且不标换算值：' + JSON.stringify(d0));
+      const bm = await p.ev("(function(){ var q=document.getElementById('m-q'); q.value='贝尔摩达'; q.dispatchEvent(new Event('input',{bubbles:true})); var tr=document.querySelector('#m-table tbody tr[data-m]:not([hidden])'); return { hp: tr.children[2].textContent, br: tr.children[3].textContent, n: document.querySelectorAll('#m-table tbody tr[data-m]:not([hidden])').length }; })()");
+      if (bm.n !== 1 || bm.hp !== '2,000' || bm.br !== '145') throw new Error('普通难度贝尔摩达应 HP 2,000 / 破防槽 145：' + JSON.stringify(bm));
+      await p.ev("document.querySelector('.diff-switch__btn[data-diff=hard]').click()");
+      const d1 = await p.ev("(function(){ var tr=document.querySelector('#m-table tbody tr[data-m]:not([hidden])'); var bar=document.getElementById('diff-bar').textContent; return { hp: tr.children[2].textContent, br: tr.children[3].textContent, bar: bar, cur: document.querySelector('.diff-switch__btn.is-cur').textContent, ls: localStorage.getItem('ffrs-difficulty'), head: document.querySelector('#m-table th[data-key=hp]').textContent, dataDiff: document.documentElement.getAttribute('data-diff') }; })()");
+      if (d1.cur !== '专家' || d1.ls !== 'hard' || d1.dataDiff !== 'hard') throw new Error('切专家后选择没写本机：' + JSON.stringify(d1));
+      if (d1.hp !== '3,200（换算值）' || d1.br !== '232（换算值）' || d1.head !== 'HP（换算值）') throw new Error('专家难度换算应 3,200 / 232 并标换算值：' + JSON.stringify(d1));
+      if (!/难度：专家/.test(d1.bar) || !/HP ×1.6 · 破防槽 ×1.6 · 速度 ×1.4/.test(d1.bar) || !/我方受伤 ×1.4 · 我方输出 ×0.8 · MRP ×1.5/.test(d1.bar)) throw new Error('专家倍率提示不对：' + d1.bar);
+      await p.ev("document.querySelector('#m-table tbody tr[data-m]:not([hidden])').click()");
+      const dt = await p.ev("(function(){ var d=document.querySelector('tr.m-detail:not([hidden])'); var dd=Array.from(d.querySelectorAll('.m-stats div')).map(function(x){return x.textContent;}); return { stats: dd.join(' | '), xd: d.textContent.indexOf('两源不一致')>=0 }; })()");
+      if (!/HP3,200换算值/.test(dt.stats.replace(/\s+/g,'')) || !/破防槽232换算值/.test(dt.stats.replace(/\s+/g,'')) || !/速度\d+换算值/.test(dt.stats.replace(/\s+/g,''))) throw new Error('详情数值没换算：' + dt.stats.slice(0, 260));
+      await p.ev("document.querySelector('.diff-switch__btn[data-diff=easy]').click()");
+      const d2 = await p.ev("(function(){ var tr=document.querySelector('#m-table tbody tr[data-m]:not([hidden])'); return { hp: tr.children[2].textContent, br: tr.children[3].textContent, bar: document.getElementById('diff-bar').textContent }; })()");
+      if (d2.hp !== '1,200（换算值）' || d2.br !== '58（换算值）' || !/我方受伤 ×0.6 · 我方输出 ×1.1 · MRP ×1/.test(d2.bar)) throw new Error('轻松难度换算应 1,200 / 58：' + JSON.stringify(d2));
+      await p.ev("document.querySelector('.diff-switch__btn[data-diff=normal]').click()");
+      const d3 = await p.ev("(function(){ var tr=document.querySelector('#m-table tbody tr[data-m]:not([hidden])'); return { hp: tr.children[2].textContent, br: tr.children[3].textContent, bar: document.getElementById('diff-bar').textContent }; })()");
+      if (d3.hp !== '2,000' || d3.br !== '145' || /换算值/.test(d3.hp) || !/难度：普通/.test(d3.bar)) throw new Error('切回普通应恢复原值：' + JSON.stringify(d3));
+      /* 图鉴补录：希瓦地点（攻略补录）、赫斯精锐士兵待补（图鉴无同名条目）、萨菲罗斯两源不一致、无掉落补「无」 */
+      const openDetail = name => p.ev("(function(){ var q=document.getElementById('m-q'); q.value=" + JSON.stringify(name) + "; q.dispatchEvent(new Event('input',{bubbles:true})); var r=document.querySelector('#m-table tbody tr[data-m]:not([hidden])'); r.click(); var d=r.nextElementSibling && r.nextElementSibling.classList.contains('m-detail') ? r.nextElementSibling : document.getElementById(r.getAttribute('data-m')+'-d'); return d ? d.textContent : ''; })()");
+      const fx = await openDetail('希瓦');
+      if (!/密西迪亚（西南方冰封小岛）/.test(fx) || !/攻略补录/.test(fx) || !/幻兽试炼/.test(fx)) throw new Error('希瓦地点（攻略补录）显示不对：' + fx.slice(-300));
+      const sd = await openDetail('士兵');
+      if (!/没有可掉落的道具，也没有可偷窃的道具/.test(sd) || !/图鉴补录/.test(sd)) throw new Error('士兵无掉落补录显示不对：' + sd.slice(-400));
+      const hs = await openDetail('赫斯精锐士兵');
+      if (!/图鉴无同名条目/.test(hs)) throw new Error('赫斯精锐士兵应显示待补原因：' + hs.slice(-300));
+      const nu = await openDetail('努奇');
+      if (!/两源不一致/.test(nu) || !/掉落 \/ 偷窃：配置 魔雾特级以太、圣灵药 \/ 图鉴 魔雾特级以太/.test(nu)) throw new Error('努奇应显示掉落两源不一致：' + nu.slice(-400));
+      await openDetail('萨菲罗斯');
+      const sf = await p.ev("(function(){ var d=document.querySelector('tr.m-detail:not([hidden])'); var all=d.textContent; d.querySelectorAll('.m-variant').forEach(function(b){ b.click(); all += d.textContent; }); return all; })()");
+      if (!/两源不一致/.test(sf) || !/破防槽：配置 1,350 \/ 图鉴 3,500/.test(sf)) throw new Error('萨菲罗斯某个变体应显示破防槽两源不一致');
+      if (p.errors.length) throw new Error(p.errors.join('; '));
+    } finally { await p.close(); }
+    /* 记住选择：设专家后新开页面仍是专家；首领表 / 首领卡 / 幻兽 / 终盘 / 洞窟之主都换算 */
+    const p2 = await open('bosses.html', 1280, 900, false);
+    try {
+      const b0 = await p2.ev("({ cur: document.querySelector('.diff-switch__btn.is-cur').textContent, diff: document.documentElement.getAttribute('data-diff') })");
+      if (b0.diff !== 'normal') throw new Error('上一页已切回普通，本页默认应普通：' + JSON.stringify(b0));
+      await p2.ev("localStorage.setItem('ffrs-difficulty','hard')");
+    } finally { await p2.close(); }
+    const p3 = await open('bosses.html', 1280, 900, false);
+    try {
+      const r = await p3.ev("(function(){ var tr=document.getElementById('b-siren'); var cv=document.getElementById('cave1'); return { cur: document.querySelector('.diff-switch__btn.is-cur').textContent, gauge: tr ? tr.children[4].textContent : '', hp: tr ? tr.children[6].textContent : '', caveHp: cv ? cv.children[3].textContent : '', caveGauge: cv ? cv.children[4].textContent : '' }; })()");
+      if (r.cur !== '专家' || r.gauge !== '880换算值' || r.hp !== '32,000换算值') throw new Error('开页读到专家且首领表应换算（塞壬 20,000 / 550 → 32,000 / 880）：' + JSON.stringify(r));
+      if (r.caveHp !== '48,000换算值' || r.caveGauge !== '960换算值') throw new Error('洞窟之主表应换算：' + JSON.stringify(r));
+      if (p3.errors.length) throw new Error(p3.errors.join('; '));
+    } finally { await p3.close(); }
+    const p4 = await open('chapter-1.html', 1280, 900, false);
+    try {
+      const c = await p4.ev("(function(){ var s=document.querySelector('#b-siren .boss-card__stats'); return s ? s.textContent : ''; })()");
+      if (!/HP32,000换算值/.test(c.replace(/\s+/g, '')) || !/破防槽880换算值/.test(c.replace(/\s+/g, ''))) throw new Error('首领卡应换算（塞壬 20,000 / 550 → 32,000 / 880）：' + c.slice(0, 200));
+      if (p4.errors.length) throw new Error(p4.errors.join('; '));
+    } finally { await p4.close(); }
+    const p5 = await open('espers.html', 1280, 900, false);
+    try {
+      const e = await p5.ev("(function(){ var c=document.getElementById('e-siren'); var b=c ? c.querySelector('.esper-card__battle').textContent : ''; var trs=Array.from(document.querySelectorAll('#esper-trials tr')).map(function(x){return x.textContent;}); return { b: b, trials: trs.join(' | ').slice(0, 200) }; })()");
+      if (!/32,000/.test(e.b) || !/换算值/.test(e.b)) throw new Error('幻兽塞壬 HP 应换算为 32,000：' + JSON.stringify(e));
+      if (p5.errors.length) throw new Error(p5.errors.join('; '));
+    } finally { await p5.close(); }
+    const p6 = await open('endgame.html', 1280, 900, false);
+    try {
+      const e = await p6.ev("(function(){ var tr=Array.from(document.querySelectorAll('#eb-table tbody tr')).filter(function(x){return /欧米茄/.test(x.textContent);})[0]; return tr ? tr.children[2].textContent : ''; })()");
+      if (!/15,999,998/.test(e) || !/换算值/.test(e)) throw new Error('终盘 BOSS 表 HP 应换算：' + e);
+      if (p6.errors.length) throw new Error(p6.errors.join('; '));
+    } finally { await p6.close(); }
+    const p7 = await open('library.html', 1280, 900, false);
+    try {
+      const l = await p7.ev("({ anchor: !!document.getElementById('db-diff'), txt: document.getElementById('db-report').textContent })");
+      if (!l.anchor || !/难度倍率（research\/22 §一）/.test(l.txt) || !/HP 一致 57\/57/.test(l.txt) || !/缺地点的种 54 → 6/.test(l.txt) || !/图鉴补录（data\/derived\/bestiary-fill\.json）/.test(l.txt) || !/首领 MRP（精通点数）：图鉴变体值补 65 种 \/ 95 条/.test(l.txt)) throw new Error('资料库难度倍率 / 补录区块文字不对：' + l.txt.slice(-400));
+      if (p7.errors.length) throw new Error(p7.errors.join('; '));
+    } finally { await p7.close(); }
+    /* 复位本机选择，别影响后面的测试 */
+    const pr = await open('index.html', 1280, 900, false);
+    try { await pr.ev("localStorage.setItem('ffrs-difficulty','normal')"); } finally { await pr.close(); }
+    return '普通→专家 3,200/232→轻松 1,200/58；首领表 / 首领卡 / 幻兽 / 终盘 / 洞窟之主换算；补录与两源不一致显示';
   });
 
   return fails;
