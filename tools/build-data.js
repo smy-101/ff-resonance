@@ -1184,7 +1184,7 @@ function buildMr18() {
     byName[name] = t.rows.map(r => {
       const mr = Number(r[0]), mrp = Number(r[1].replace(/,/g, '')), g = stripBold(r[2]);
       let m;
-      if (/^AP\+8$/.test(g)) return { mr, mrp, t: 'ap' };
+      if (/^AP\+8$/.test(g) || (mr === 4 && !g)) return { mr, mrp, t: 'ap' };
       if ((m = /^(生命值|法力值|力量|体力|魔力|精神|速度)\+(\d+)$/.exec(g))) return { mr, mrp, t: 'stat', stat: m[1], n: Number(m[2]) };
       if ((m = /^(.+?)\s+(\d+)AP\s*(.*)$/.exec(g))) {
         let rest = m[3].trim(); let brk = null;
@@ -1204,10 +1204,13 @@ function buildMr18() {
   if (rowsTotal !== 26 * 9) fail('research/18 行数应为 234，实际 ' + rowsTotal);
   /* 自检：MR1 = 10、MR2 = 35、MR4 = 195 对所有幻兵相同 */
   const mr4 = {};
-  names.forEach(n => { const r = byName[n]; if (r[0].mrp !== 10 || r[1].mrp !== 35) fail('「' + n + '」的 MR1 / MR2 门槛不是 10 / 35'); if (r[3].t !== 'ap') fail('「' + n + '」MR4 应是 AP+8'); mr4[r[3].mrp] = (mr4[r[3].mrp] || 0) + 1; if (r[8].t !== 'master' && r[8].t !== 'ability') fail('「' + n + '」MR9 既不是大师能力也不是能力'); });
+  names.forEach(n => { const r = byName[n]; if (r[0].mrp !== 10 || r[1].mrp !== 35) fail('「' + n + '」的 MR1 / MR2 门槛不是 10 / 35'); if (r[3].t !== 'ap') fail('「' + n + '」MR4 应是 AP+8'); mr4[r[3].mrp] = (mr4[r[3].mrp] || 0) + 1; if (r[8].t !== 'ability') fail('「' + n + '」MR9 应是能力（名称 + N AP + 说明），实际 ' + JSON.stringify(r[8]).slice(0, 80)); });
   const trunc = []; names.forEach(n => byName[n].forEach(r => { if (r.trunc) trunc.push(n + ' MR' + r.mr + '「' + r.name + '」'); }));
-  console.log('  MR4 门槛分布：' + Object.keys(mr4).map(k => k + ' ×' + mr4[k]).join('、') + '；MR9 是能力的：' + names.filter(n => byName[n][8].t === 'ability').join('、') + '；原文截断待补：' + (trunc.join('、') || '无'));
-  return { date, byName, mr4, trunc };
+  const mr9ap = {}; names.forEach(n => { const r = byName[n][8]; if (r.ap != null) mr9ap[r.ap] = (mr9ap[r.ap] || 0) + 1; });
+  const mr9noap = names.filter(n => byName[n][8].ap == null);
+  if (mr9noap.length) fail('MR9 能力缺 AP 的幻兵：' + mr9noap.join('、'));
+  console.log('  MR4 门槛分布：' + Object.keys(mr4).map(k => k + ' ×' + mr4[k]).join('、') + '；MR9 能力 AP 分布：' + Object.keys(mr9ap).map(k => Number(k)).sort((a, b) => a - b).map(k => k + ' ×' + mr9ap[k]).join('、') + '；原文截断待补：' + (trunc.join('、') || '无'));
+  return { date, byName, mr4, trunc, mr9ap };
 }
 
 function buildTips19(B) {
@@ -1592,8 +1595,9 @@ const main = () => {
   ]);
   emit('mr18.js', 'mr18', { date: MR18.date, byName: MR18.byName }, [
     '自动生成，请勿手改 —— node tools/build-data.js',
-    '来源：research/18-幻兵精通等级表.md（整理日期 ' + MR18.date + '）',
-    'byName[幻兵名] = [{mr, mrp, t: ability / stat / ap / master, name, ap, brk, desc, stat, n}] 9 级'
+    '来源：research/18-幻兵精通等级表.md（整理日期 ' + MR18.date + '；2026-12-21 修订补全截断）',
+    'byName[幻兵名] = [{mr, mrp, t: ability / stat / ap / master, name, ap, brk, desc, stat, n}] 9 级；MR4 是 ap（AP+8）；MR9 一律是 ability（名称 + N AP + 说明，AP 与 09 §七 的 MASTER 行一致）',
+    'MR9 能力 AP 分布：' + Object.keys(MR18.mr9ap).map(k => Number(k)).sort((a, b) => a - b).map(k => k + ' ×' + MR18.mr9ap[k]).join('、')
   ]);
   emit('tips19.js', 'tips19', { date: T19.date, difficulty: T19.difficulty, groups: T19.groups, byBoss: T19.byBoss, unresolved: T19.unresolved, noTips: T19.noTips }, [
     '自动生成，请勿手改 —— node tools/build-data.js',

@@ -1057,7 +1057,10 @@ async function interactions(port, site) {
     try {
       await p.ev("document.querySelector('#vision-grid details.fold summary').click()");
       const r = await p.ev("(function(){ var d = document.querySelector('#vision-grid details.fold[open] .table--mr9'); if (!d) return null; return { rows: d.querySelectorAll('tbody tr').length, ap: d.querySelectorAll('tr.mr9--ap').length, master: d.querySelectorAll('tr.mr9--master').length, first: d.querySelector('tbody tr td:last-child').textContent.slice(0, 30) }; })()");
-      if (!r || r.rows !== 9 || r.ap !== 1 || r.master !== 1) throw new Error('MR 表结构不对：' + JSON.stringify(r));
+      if (!r || r.rows !== 9 || r.ap !== 1 || r.master !== 0) throw new Error('MR 表结构不对（MR4 是 AP+8、MR9 是带 AP 的能力）：' + JSON.stringify(r));
+      const mrTxt = await p.ev("(function(){ var d=document.querySelector('#vision-grid details.fold[open] .table--mr9'); var last=d.querySelector('tbody tr:last-child'); return { cut: d.textContent.indexOf('截断') >= 0, lastAp: (last.querySelector('.tag') || {}).textContent || '', lastDesc: ((last.querySelector('small') || {}).textContent || '').length }; })()");
+      if (mrTxt.cut) throw new Error('MR 表里还有「截断」字样');
+      if (!/AP$/.test(mrTxt.lastAp) || mrTxt.lastDesc < 3) throw new Error('MR9 行应显示能力 AP 与说明：' + JSON.stringify(mrTxt));
       await p.ev("(function(){ var s = document.getElementById('v-sort'); s.value = 'mr4'; s.dispatchEvent(new Event('change', { bubbles: true })); })()");
       await sleep(80);
       const last = await p.ev("Array.from(document.querySelectorAll('#vision-grid .vision-card:not([hidden])')).slice(-2).map(function (c) { return c.querySelector('.vision-card__name').textContent; }).sort().join(',')");

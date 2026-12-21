@@ -1,7 +1,8 @@
 /* ---------------------------------------------------------------------
    自动生成，请勿手改 —— node tools/build-data.js
-   来源：research/18-幻兵精通等级表.md（整理日期 2026-12-21）
-   byName[幻兵名] = [{mr, mrp, t: ability / stat / ap / master, name, ap, brk, desc, stat, n}] 9 级
+   来源：research/18-幻兵精通等级表.md（整理日期 2026-12-21；2026-12-21 修订补全截断）
+   byName[幻兵名] = [{mr, mrp, t: ability / stat / ap / master, name, ap, brk, desc, stat, n}] 9 级；MR4 是 ap（AP+8）；MR9 一律是 ability（名称 + N AP + 说明，AP 与 09 §七 的 MASTER 行一致）
+   MR9 能力 AP 分布：20 ×2、30 ×4、35 ×1、40 ×9、50 ×9、60 ×1
    --------------------------------------------------------------------- */
 (function () {
   'use strict';
@@ -79,8 +80,12 @@ window.FFRS_DATA.mr18 = {
       {
         "mr": 9,
         "mrp": 4195,
-        "t": "master",
-        "name": "冲击桩"
+        "t": "ability",
+        "name": "冲击桩",
+        "ap": 40,
+        "brk": null,
+        "desc": "极限技槽全满时，提升除极限技外的单体物理攻击的破防伤害",
+        "trunc": null
       }
     ],
     "艾美利亚": [
@@ -153,8 +158,12 @@ window.FFRS_DATA.mr18 = {
       {
         "mr": 9,
         "mrp": 4195,
-        "t": "master",
-        "name": "多才多艺"
+        "t": "ability",
+        "name": "多才多艺",
+        "ap": 40,
+        "brk": null,
+        "desc": "招式随追加的能力数提升伤害",
+        "trunc": null
       }
     ],
     "彩花": [
@@ -214,7 +223,7 @@ window.FFRS_DATA.mr18 = {
         "name": "医者本心",
         "ap": 35,
         "brk": null,
-        "desc": "每次在战斗中恢复我方，都会提升伤害与破防伤害",
+        "desc": "每次在战斗中恢复我方，都会提升伤害与破防伤害 提升上限为1.5倍",
         "trunc": null
       },
       {
@@ -227,8 +236,12 @@ window.FFRS_DATA.mr18 = {
       {
         "mr": 9,
         "mrp": 4945,
-        "t": "master",
-        "name": "恢复时极限技蓄力"
+        "t": "ability",
+        "name": "恢复时极限技蓄力",
+        "ap": 20,
+        "brk": null,
+        "desc": "恢复我方生命值时，极限技槽增加25%",
+        "trunc": null
       }
     ],
     "巴兹": [
@@ -239,7 +252,7 @@ window.FFRS_DATA.mr18 = {
         "name": "待机",
         "ap": 10,
         "brk": null,
-        "desc": "将自身的行动顺序更改为下一位队友行动之后",
+        "desc": "将自身的行动顺序更改为下一位队友行动之后 若自身之后没有队友行动则无法发动",
         "trunc": null
       },
       {
@@ -288,8 +301,8 @@ window.FFRS_DATA.mr18 = {
         "name": "魔法剑二刀流",
         "ap": 40,
         "brk": null,
-        "desc": "武器附魔技将会发动2次，",
-        "trunc": true
+        "desc": "武器附魔技将会发动2次， 法力值也会消耗2次",
+        "trunc": null
       },
       {
         "mr": 8,
@@ -301,8 +314,12 @@ window.FFRS_DATA.mr18 = {
       {
         "mr": 9,
         "mrp": 5245,
-        "t": "master",
-        "name": "模仿"
+        "t": "ability",
+        "name": "模仿",
+        "ap": 40,
+        "brk": 25,
+        "desc": "模仿前一名队友刚才的行动",
+        "trunc": null
       }
     ],
     "卡米尔": [
@@ -375,8 +392,12 @@ window.FFRS_DATA.mr18 = {
       {
         "mr": 9,
         "mrp": 4195,
-        "t": "master",
-        "name": "打带跑"
+        "t": "ability",
+        "name": "打带跑",
+        "ap": 40,
+        "brk": null,
+        "desc": "若该回合进行过攻击，则有35%的几率将受到的物理攻击伤害无效化",
+        "trunc": null
       }
     ],
     "塞西尔": [
@@ -449,8 +470,12 @@ window.FFRS_DATA.mr18 = {
       {
         "mr": 9,
         "mrp": 5195,
-        "t": "master",
-        "name": "暗无效"
+        "t": "ability",
+        "name": "暗无效",
+        "ap": 30,
+        "brk": null,
+        "desc": "将受到的暗属性伤害无效化",
+        "trunc": null
       }
     ],
     "夏洛特": [
@@ -523,8 +548,12 @@ window.FFRS_DATA.mr18 = {
       {
         "mr": 9,
         "mrp": 4195,
-        "t": "master",
-        "name": "冰吸收"
+        "t": "ability",
+        "name": "冰吸收",
+        "ap": 50,
+        "brk": null,
+        "desc": "吸收受到的冰属性伤害并恢复生命值",
+        "trunc": null
       }
     ],
     "克莱夫": [
@@ -597,8 +626,12 @@ window.FFRS_DATA.mr18 = {
       {
         "mr": 9,
         "mrp": 5195,
-        "t": "master",
-        "name": "火吸收"
+        "t": "ability",
+        "name": "火吸收",
+        "ap": 50,
+        "brk": null,
+        "desc": "吸收受到的火属性伤害并恢复生命值",
+        "trunc": null
       }
     ],
     "克劳德": [
@@ -626,7 +659,7 @@ window.FFRS_DATA.mr18 = {
         "name": "必杀",
         "ap": 15,
         "brk": 25,
-        "desc": "必定触发暴击的特技",
+        "desc": "必定触发暴击的特技 命中率较低",
         "trunc": null
       },
       {
@@ -671,8 +704,12 @@ window.FFRS_DATA.mr18 = {
       {
         "mr": 9,
         "mrp": 4195,
-        "t": "master",
-        "name": "暴击增幅"
+        "t": "ability",
+        "name": "暴击增幅",
+        "ap": 40,
+        "brk": null,
+        "desc": "以物理攻击造成暴击时，伤害提升40%",
+        "trunc": null
       }
     ],
     "弗利奥尼尔": [
@@ -715,8 +752,8 @@ window.FFRS_DATA.mr18 = {
         "name": "扫荡攻击",
         "ap": 20,
         "brk": null,
-        "desc": "攻击敌方全体时，敌人越多伤害越高，",
-        "trunc": true
+        "desc": "攻击敌方全体时，敌人越多伤害越高， 每名敌人提升10%",
+        "trunc": null
       },
       {
         "mr": 6,
@@ -745,8 +782,12 @@ window.FFRS_DATA.mr18 = {
       {
         "mr": 9,
         "mrp": 4975,
-        "t": "master",
-        "name": "W臂腕"
+        "t": "ability",
+        "name": "W臂腕",
+        "ap": 60,
+        "brk": null,
+        "desc": "1次行动中可使用2个指令",
+        "trunc": null
       }
     ],
     "莉亚": [
@@ -819,8 +860,12 @@ window.FFRS_DATA.mr18 = {
       {
         "mr": 9,
         "mrp": 4195,
-        "t": "master",
-        "name": "自动状态恢复"
+        "t": "ability",
+        "name": "自动状态恢复",
+        "ap": 40,
+        "brk": null,
+        "desc": "自身陷入状态异常时，自动使用“复原”或万能药进行治疗",
+        "trunc": null
       }
     ],
     "雷光": [
@@ -893,8 +938,12 @@ window.FFRS_DATA.mr18 = {
       {
         "mr": 9,
         "mrp": 5195,
-        "t": "master",
-        "name": "雷吸收"
+        "t": "ability",
+        "name": "雷吸收",
+        "ap": 50,
+        "brk": null,
+        "desc": "吸收受到的雷属性伤害并恢复生命值",
+        "trunc": null
       }
     ],
     "诺克提斯": [
@@ -971,7 +1020,7 @@ window.FFRS_DATA.mr18 = {
         "name": "乱击",
         "ap": 20,
         "brk": 35,
-        "desc": "对随机敌人进行4次攻击的特技",
+        "desc": "对随机敌人进行4次攻击的特技 必定命中",
         "trunc": null
       }
     ],
@@ -1045,8 +1094,12 @@ window.FFRS_DATA.mr18 = {
       {
         "mr": 9,
         "mrp": 4945,
-        "t": "master",
-        "name": "极限技槽三重蓄力"
+        "t": "ability",
+        "name": "极限技槽三重蓄力",
+        "ap": 50,
+        "brk": null,
+        "desc": "极限技槽增加量变成3倍",
+        "trunc": null
       }
     ],
     "萨菲罗斯": [
@@ -1119,8 +1172,12 @@ window.FFRS_DATA.mr18 = {
       {
         "mr": 9,
         "mrp": 4785,
-        "t": "master",
-        "name": "暗吸收"
+        "t": "ability",
+        "name": "暗吸收",
+        "ap": 50,
+        "brk": null,
+        "desc": "吸收受到的暗属性伤害并恢复生命值",
+        "trunc": null
       }
     ],
     "香托托": [
@@ -1197,8 +1254,8 @@ window.FFRS_DATA.mr18 = {
         "name": "连续咏唱",
         "ap": 50,
         "brk": null,
-        "desc": "1次行动中",
-        "trunc": true
+        "desc": "1次行动中 可连续使用2次黑魔法、白魔法",
+        "trunc": null
       }
     ],
     "斯考尔": [
@@ -1209,7 +1266,7 @@ window.FFRS_DATA.mr18 = {
         "name": "越战越勇",
         "ap": 20,
         "brk": null,
-        "desc": "战斗时使用“战斗”或特技的次数越多，伤害与破防伤害就越高",
+        "desc": "战斗时使用“战斗”或特技的次数越多，伤害与破防伤害就越高 提升上限为1.5倍",
         "trunc": null
       },
       {
@@ -1271,8 +1328,12 @@ window.FFRS_DATA.mr18 = {
       {
         "mr": 9,
         "mrp": 4945,
-        "t": "master",
-        "name": "W行动"
+        "t": "ability",
+        "name": "W行动",
+        "ap": 50,
+        "brk": null,
+        "desc": "1次行动中可连续使用2次非黑魔法、白魔法的攻击技能",
+        "trunc": null
       }
     ],
     "蒂娜": [
@@ -1345,8 +1406,12 @@ window.FFRS_DATA.mr18 = {
       {
         "mr": 9,
         "mrp": 5095,
-        "t": "master",
-        "name": "突破极限"
+        "t": "ability",
+        "name": "突破极限",
+        "ap": 30,
+        "brk": null,
+        "desc": "伤害上限提升至99999",
+        "trunc": null
       }
     ],
     "提达": [
@@ -1419,8 +1484,12 @@ window.FFRS_DATA.mr18 = {
       {
         "mr": 9,
         "mrp": 5195,
-        "t": "master",
-        "name": "水吸收"
+        "t": "ability",
+        "name": "水吸收",
+        "ap": 50,
+        "brk": null,
+        "desc": "吸收受到的水属性伤害并恢复生命值",
+        "trunc": null
       }
     ],
     "特伦": [
@@ -1493,8 +1562,12 @@ window.FFRS_DATA.mr18 = {
       {
         "mr": 9,
         "mrp": 4695,
-        "t": "master",
-        "name": "法力值消耗减半"
+        "t": "ability",
+        "name": "法力值消耗减半",
+        "ap": 50,
+        "brk": null,
+        "desc": "消耗的法力值减半",
+        "trunc": null
       }
     ],
     "梵": [
@@ -1567,8 +1640,12 @@ window.FFRS_DATA.mr18 = {
       {
         "mr": 9,
         "mrp": 4195,
-        "t": "master",
-        "name": "金币2倍"
+        "t": "ability",
+        "name": "金币2倍",
+        "ap": 30,
+        "brk": null,
+        "desc": "战斗后获得的金币变成2倍",
+        "trunc": null
       }
     ],
     "维多利亚": [
@@ -1611,7 +1688,7 @@ window.FFRS_DATA.mr18 = {
         "name": "魔法吸收",
         "ap": 15,
         "brk": null,
-        "desc": "将已发动的黑魔法、白魔法无效化，仅限1次，并吸收法力值",
+        "desc": "将已发动的黑魔法、白魔法无效化，仅限1次，并吸收法力值 无法吸收陨石、熔毁",
         "trunc": null
       },
       {
@@ -1641,8 +1718,12 @@ window.FFRS_DATA.mr18 = {
       {
         "mr": 9,
         "mrp": 4945,
-        "t": "master",
-        "name": "提升掉落率"
+        "t": "ability",
+        "name": "提升掉落率",
+        "ap": 35,
+        "brk": null,
+        "desc": "道具掉落率提升25%",
+        "trunc": null
       }
     ],
     "光之战士": [
@@ -1719,8 +1800,8 @@ window.FFRS_DATA.mr18 = {
         "name": "咬紧牙关",
         "ap": 40,
         "brk": null,
-        "desc": "即使受到超出生命值的伤害，",
-        "trunc": true
+        "desc": "即使受到超出生命值的伤害， 也有1次机会能保留1生命值",
+        "trunc": null
       }
     ],
     "维鲁赫鲁姆": [
@@ -1763,7 +1844,7 @@ window.FFRS_DATA.mr18 = {
         "name": "守护",
         "ap": 15,
         "brk": null,
-        "desc": "直到下次行动前，所受伤害降低75%",
+        "desc": "直到下次行动前，所受伤害降低75% 发动期间不会增加极限技槽",
         "trunc": null
       },
       {
@@ -1793,8 +1874,12 @@ window.FFRS_DATA.mr18 = {
       {
         "mr": 9,
         "mrp": 4195,
-        "t": "master",
-        "name": "虎视眈眈"
+        "t": "ability",
+        "name": "虎视眈眈",
+        "ap": 40,
+        "brk": null,
+        "desc": "受到物理伤害时，有50%的几率对攻击者施加弱化效果",
+        "trunc": null
       }
     ],
     "雅·修特拉": [
@@ -1805,7 +1890,7 @@ window.FFRS_DATA.mr18 = {
         "name": "技能满溢",
         "ap": 20,
         "brk": null,
-        "desc": "在最近5回合使用的招式种类越多，伤害与破防伤害越高",
+        "desc": "在最近5回合使用的招式种类越多，伤害与破防伤害越高 提升上限为1.5倍",
         "trunc": null
       },
       {
@@ -1871,8 +1956,8 @@ window.FFRS_DATA.mr18 = {
         "name": "魔法乱击",
         "ap": 40,
         "brk": 6,
-        "desc": "对随机对象",
-        "trunc": true
+        "desc": "对随机对象 施放4次黑魔法、白魔法 每次造成的效果量降低50%",
+        "trunc": null
       }
     ],
     "吉坦": [
@@ -1932,7 +2017,7 @@ window.FFRS_DATA.mr18 = {
         "name": "雪上加霜",
         "ap": 25,
         "brk": null,
-        "desc": "攻击目标身上的状态异常及弱化效果数量越高，造成的伤害越高",
+        "desc": "攻击目标身上的状态异常及弱化效果数量越高，造成的伤害越高 提升上限为1.6倍",
         "trunc": null
       },
       {
@@ -1945,8 +2030,12 @@ window.FFRS_DATA.mr18 = {
       {
         "mr": 9,
         "mrp": 4195,
-        "t": "master",
-        "name": "小厄灾"
+        "t": "ability",
+        "name": "小厄灾",
+        "ap": 30,
+        "brk": null,
+        "desc": "施加中毒、睡眠、失明、沉默、混乱中的任意1种效果",
+        "trunc": null
       }
     ]
   }

@@ -1025,8 +1025,7 @@
           gain.appendChild(el('b', null, [r.name]));
           if (r.ap != null) gain.appendChild(el('span', { class: 'tag' }, [r.ap + ' AP']));
           if (r.brk != null) gain.appendChild(el('span', { class: 'tag' }, [r.brk + ' 破防伤害']));
-          if (r.desc) gain.appendChild(el('small', null, [r.desc + (r.trunc ? '…（原文截断，待补）' : '')]));
-          else if (r.trunc) gain.appendChild(el('small', { class: 'is-tbd' }, ['效果原文截断，待补']));
+          if (r.desc) gain.appendChild(el('small', null, [r.desc]));
         }
         mb.appendChild(el('tr', { class: 'mr9-row mr9--' + r.t }, [el('td', { class: 'tn' }, [el('b', null, ['MR' + r.mr])]), el('td', { class: 'tn' }, [fmt(r.mrp)]), gain]));
       });
@@ -4481,8 +4480,10 @@
         el('p', null, ['角色 ' + ((TW.characters || []).filter(function (x) { return x[1]; }).length) + ' / 幻兵 ' + ((TW.visions || []).filter(function (x) { return x[1]; }).length) + ' / 幻兽 ' + ((TW.espers || []).filter(function (x) { return x[1]; }).length) + ((TW.missing || []).length ? '；缺：' + TW.missing.join('、') : '；全部有繁中名，列在下面的「繁中实体名」表。')])
       ]);
       var MR = R.extras && R.extras.mr18trunc;
-      xblock('MR 表原文截断（research/18）', (MR || []).length ? warn() : ok(), [
-        el('p', null, ['research/18 有 ' + ((MR || []).length) + ' 处获得栏原文截断，幻兵页按原文显示并在后面加「…（原文截断，待补）」：' + ((MR || []).join('、') || '无') + '。MR4 门槛：195 ×24、275 ×2（诺克提斯、萨菲罗斯）；MR9 是能力（不是大师能力名）的 4 具：诺克提斯、香托托、光之战士、雅·修特拉。'])
+      var MRe = (R.extras || {});
+      xblock('research/18 幻兵精通等级表（26 具 × 9 级）', (MRe.mr18trunc || []).length ? warn() : ok(), [
+        el('p', null, ['26 具 × 9 级共 234 行全部解析；2026-12-21 修订后 5 处截断已补全（巴兹 MR7 魔法剑二刀流、弗利奥尼尔 MR5 扫荡攻击、香托托 MR9 连续咏唱、光之战士 MR9 咬紧牙关、雅·修特拉 MR9 魔法乱击），幻兵页不再有「原文截断」标注' + (((MRe.mr18trunc || []).length) ? '，仍有截断：' + MRe.mr18trunc.join('、') : '') + '。MR4 门槛 195 ×24、275 ×2（诺克提斯、萨菲罗斯），MR4 行一律按表头「MR4 与 MR9 各 +8 AP」记 AP+8；MR9 现在一律是带 AP 的能力（20 ×2、30 ×4、35 ×1、40 ×9、50 ×9、60 ×1）、每具 1 条说明。']),
+        el('p', { class: 'db-x__small' }, ['09 §七 的「大师能力 AP 表」（AP90–AP130，按幻兵）与 04.visions.json 的 master.cost 26 具逐一对上（见上面「04 幻兵概要」一块）。注意 MR9 能力的 AP 是能力自身的消耗（20–60 AP），与「大师能力」（MASTER 行）的 AP 是两回事：research/18 里没有「（大师能力 N AP）」字样，页面上 MR9 显示的是能力名 + 自身 AP + 说明，幻兵卡的「大师 AP」与 MR 要点显示的是 09 §七 的大师能力 AP。'])
       ]);
     })();
     /* 6. 译名 */
