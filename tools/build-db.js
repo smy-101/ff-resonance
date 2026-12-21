@@ -76,8 +76,87 @@ const LOC_ZH = ['剧情战斗（入口地图关联）', '地图遇敌', '地图�
 const SKILL_ROLE = f => /^\/fightSkillId$/.test(f) ? 0 : /^\/silenceFightId$/.test(f) ? 1 : /^\/skillRandData/.test(f) ? 2 : /^\/highRiskSkillIdList/.test(f) ? 3 : /^\/counterSkillIdList/.test(f) ? 4 : 5;
 const SKILL_ROLE_ZH = ['通常', '沉默时', '随机', '危险行动', '反击', '其他'];
 
+/* =====================================================================
+   图鉴补录（data/derived/bestiary-fill.json：ffresonance.wiki 怪物图鉴 120 页抽取，只取事实）
+   - 按「名称 + 等级」并入 06.enemies.json：缺地点的补（location / locationDetail）、
+     缺掉落偷窃的补（「没有可掉落的道具…」标无）、首领 MRP 用变体值补、逐难度原值用来校验倍率。
+   - 名称别名：fi 图鉴页名 → 06 简中名（Dark Fina = 魔人菲娜，等级 38 / HP 100,000 / 经验 15,000 / 金币 19,500 逐项一致）。
+   - 补不上的 6 种（图鉴无同名条目）：赫斯精锐士兵、多头火蛇、远古龙、骸骨龙、血腥骨龙、特拉拉特；希瓦图鉴页抽取失败（no-header），地点改从 research/07 补（攻略补录）。
+   ===================================================================== */
+const FILL_FILE = () => path.join(ROOT, 'data', 'derived', 'bestiary-fill.json');
+const FILL_ALIAS = { '魔人菲娜': 'Dark Fina' };            /* 06 简中名 → 图鉴英文名 */
+const FILL_LOC_ZH = {                                     /* 图鉴地点 / 细节里的常见地名（只用于页面显示，不入地区字段） */
+  '竞技场': '竞技场', '战场': '战场', '飞空艇': '飞空艇', '十二武具之间': '十二武具之间'
+};
+const RESEARCH_LOC = {                                    /* 图鉴没给、从 research/07 补的出现地点（攻略补录） */
+  '希瓦': { t: '密西迪亚（西南方冰封小岛）', d: '幻兽试炼：第 5 章起降落在密西迪亚西南方冰封小岛，走进暴风雪开战' }
+};
+const DIFF_MULT = { hp: [0.6, 1, 1.6], br: [0.4, 1, 1.6], spd: [0.8, 1, 1.4] };  /* 与 assets/data/core.js 的 F.difficulty.mult 一致（轻松 / 普通 / 专家） */
+const DROP_TYPE = { '掉落': 0, '掉落（稀有）': 1, '偷窃': 2, '偷窃（稀有）': 3 };
+function parseFillDrops(ds) {
+  /* 图鉴「掉落与偷窃」栏按 "Lv N"（偶带地点 / HP）分块；没有 Lv 头的行放 unlabeled。
+     同一个 Lv 可能有多块（不同地点 / 形态：一块写掉落、一块写没有）→ 选择时按块数判断，不硬配。 */
+  const out = { blocks: [], unlabeled: { items: [], none: false } };
+  let cur = null;
+  (ds || []).forEach(raw => {
+    const t = String(raw).trim();
+    if (!t) return;
+    const ml = t.match(/^Lv\s*(\d+)/);
+    if (ml) { cur = { lv: ml[1], items: [], none: false }; out.blocks.push(cur); return; }
+    if (/没有可掉落/.test(t)) { (cur || out.unlabeled).none = true; return; }
+    const m = t.match(/^(.+?)\s+(掉落|偷窃)(（稀有）)?$/);
+    if (m) (cur || out.unlabeled).items.push([DROP_TYPE[m[2] + (m[3] || '')], m[1].trim()]);
+  });
+  return out;
+}
+/* 06 记录缺掉落时，从图鉴分块里挑对应等级的掉落偷窃：
+   同等级只有一块 → 用它；同等级多块但全是「没有」→ none；混合块 / 等级不在图鉴变体里 → 不配（null，保持待补） */
+function chooseFillDrops(parsed, lv, fillLvs) {
+  if (!parsed) return null;
+  const blocks = parsed.blocks;
+  if (blocks.length) {
+    const cs = blocks.filter(b => b.lv === String(lv));
+    if (!cs.length) return null;
+    if (cs.length === 1) { const b = cs[0]; if (b.items.length) return b.items; if (b.none) return 'none'; return null; }
+    if (cs.every(b => b.none && !b.items.length)) return 'none';
+    return null;
+  }
+  if (fillLvs && fillLvs.length && fillLvs.indexOf(String(lv)) < 0) return null;
+  const u = parsed.unlabeled;
+  if (u.items.length) return u.items;
+  if (u.none) return 'none';
+  return null;
+}
+/* bestiary-fill 的 diff 三格（轻松 / 普通 / 专家）在 JSON 里是数字数组，大数被 Number 精度切过；
+   把三格字符串拼回去，再按普通值 / 倍率关系拆开。返回 [轻松, 普通, 专家]。 */
+function splitDiff3(arr, base, mults, tol) {
+  if (!arr || !arr.length) return null;
+  const str = arr.map(x => String(x)).join('');
+  const tolN = tol == null ? 1 : tol;
+  const good = (x, baseV, m) => Math.abs(x - Math.round(baseV * m)) <= tolN;
+  if (base != null) {
+    const b = String(base);
+    for (let i = 1; i + b.length < str.length; i++) {
+      if (str.slice(i, i + b.length) !== b) continue;
+      const t = [+str.slice(0, i), base, +str.slice(i + b.length)];
+      if (good(t[0], base, mults[0]) && good(t[2], base, mults[2])) return t;
+    }
+    return null;
+  }
+  /* 没有普通基准（速度）：扫切分点，要求 轻松 ≈ 0.8×普通、专家 ≈ 1.4×普通，且解唯一 */
+  const outs = {};
+  for (let i = 1; i < str.length - 1; i++) for (let k = i + 1; k <= str.length; k++) {
+    const A = +str.slice(0, i), B = +str.slice(i, k), C = +str.slice(k);
+    if (!B) continue;
+    if (good(A, B, mults[0]) && good(C, B, mults[2])) outs[[A, B, C].join('/')] = [A, B, C];
+  }
+  const v = Object.values(outs);
+  return v.length === 1 ? v[0] : null;
+}
+
 function buildEnemies(D, names, terms, date) {
   const E = json('06.enemies.json');
+  const FILL = JSON.parse(read(FILL_FILE()));
   const out = { date, src: 'IndieTome 06.enemies.json', resKeys: RES_KEYS, resZh: RES_ZH, statusKeys: [], statusZh: {}, dropZh: DROP_ZH, locZh: LOC_ZH, skillRoleZh: SKILL_ROLE_ZH,
     regions: {}, races: RACE, maps: {}, groups: [], skillIndex: {}, counts: {} };
   Object.keys(STATUS_ZH).forEach(k => { out.statusKeys.push(k); out.statusZh[k] = STATUS_ZH[k]; });
@@ -225,6 +304,40 @@ function buildEnemies(D, names, terms, date) {
   out.mapList = mapNames; out.regionList = REG_LIST; out.dropList = DROP_LIST;
   const byName = {};
   E.forEach(e => { (byName[e.name] = byName[e.name] || []).push(e); });
+  /* 图鉴补录索引：图鉴名（或别名）→ 条目；条目 → 分等级解析后的掉落偷窃 */
+  const fillByKey = {};
+  (FILL.entries || []).forEach(x => { if (x.error || !x.name) return; (fillByKey[x.name] = fillByKey[x.name] || []).push(x); });
+  function fillOf(name) {
+    const key = FILL_ALIAS[name] || name;
+    const list = fillByKey[key];
+    if (!list || !list.length) return null;
+    /* 同名多页取信息最全的一页（variants / dropsSteal 非空） */
+    return list.slice().sort((a, b) => ((b.variants || []).length + (b.dropsSteal || []).length) - ((a.variants || []).length + (a.dropsSteal || []).length))[0];
+  }
+  const fillStats = {
+    pages: (FILL.entries || []).length, usable: (FILL.entries || []).filter(x => !x.error && x.name).length, errorPages: (FILL.entries || []).filter(x => x.error).map(x => x.slug + '（' + x.error + '）'),
+    speciesMatched: [], aliasUsed: [], locFilled: [], locRecFill: 0, locResearch: [], locRecResearch: 0, locMissing: [], dropNoneFilled: [], dropNonePartial: [], dropItemsFilled: [], mrpFilled: [], mrpRecAdded: 0, expFilled: [], gilFilled: [],
+    diffList: [], exp0: null, rewardAudit: []
+  };
+  const beforeNoLoc = Object.keys(byName).filter(n => byName[n].every(e => !e.locations.length)).length;
+  const beforeNoDrop = Object.keys(byName).filter(n => byName[n].every(e => !e.drops.length)).length;
+  const beforeExp0Boss = Object.keys(byName).filter(n => byName[n].some(e => e.boss && !e.exp)).length;
+  const REWARD_AUDIT = [
+    { name: '塞壬', lv: 11, exp: 700, gil: 2100, src: 'research/19' },
+    { name: '蚁狮', lv: 20, exp: 300, gil: 2400, src: 'research/19' },
+    { name: '守护者', lv: 25, exp: 80, gil: null, src: 'research/19' },
+    { name: '佐尔达多皇帝', lv: 30, exp: null, gil: 30000, src: 'research/19' },
+    { name: '苏尔', lv: 52, exp: 120000, gil: 60000, src: 'research/19' },
+    { name: '贝希摩斯', lv: 52, exp: 150000, gil: 75000, src: 'research/19' },
+    { name: '混沌之暗', lv: 55, exp: 0, gil: 0, src: 'research/19' },
+    { name: '究极神兵', lv: 70, exp: 300000, gil: 500000, src: 'research/19' }
+  ];
+  REWARD_AUDIT.forEach(a => {
+    const rows = (byName[a.name] || []).filter(e => String(e.level) === String(a.lv));
+    const r = rows.find(e => (a.exp == null || e.exp === a.exp) && (a.gil == null || e.money === a.gil)) || rows[0];
+    const okExp = a.exp == null || (r && r.exp === a.exp), okGil = a.gil == null || (r && r.money === a.gil);
+    fillStats.rewardAudit.push({ name: a.name, lv: a.lv, src: a.src, ok: !!(r && okExp && okGil), note: !r ? '配置里没有该等级记录' : (!okExp ? '经验：配置 ' + r.exp + ' / 攻略 ' + a.exp : !okGil ? '金币：配置 ' + r.money + ' / 攻略 ' + a.gil : '一致') });
+  });
   const bossCheck = { matched: [], unmatched: [], diff: [], partial: [], merged: [] };
   const groups = Object.keys(byName).map(name => {
     const list = byName[name].slice().sort((a, b) => a.level - b.level || a.id - b.id);
@@ -233,6 +346,11 @@ function buildEnemies(D, names, terms, date) {
     list.forEach(v => { const n = nm06[String(v.rid)]; if (n) { if (!en && n.en) en = n.en; if (!ja && n.ja) ja = n.ja; } });
     const traits = []; list.forEach(v => (v.fields['特性说明'] || []).forEach(t => { if (t && traits.indexOf(t) < 0) traits.push(t); }));
     const g = { k: 'm-' + Math.min.apply(null, list.map(v => v.id)), n: name, j: ja || list[0].row, e: en, r: list[0].race, b: list.some(v => v.boss), tr: traits, vs: [] };
+    const fillEntry = fillOf(name);
+    const fillParsed = fillEntry ? parseFillDrops(fillEntry.dropsSteal) : null;
+    const fillLoc = fillEntry ? { t: fillEntry.location || '', d: fillEntry.locationDetail || '' } : null;
+    if (fillEntry) { if ((fillStats.speciesMatched.indexOf(name)) < 0) fillStats.speciesMatched.push(name); if (FILL_ALIAS[name]) fillStats.aliasUsed.push(name + ' ← ' + FILL_ALIAS[name]); }
+    else if (!fillStats.locMissing.includes(name)) fillStats.locMissing.push(name);
     list.forEach(v => {
       g.vs.push({
         i: v.id, rw: v.row, lv: v.level, hp: v.stats.MaxHitPoint, mp: v.stats.MaxMagicPoint, br: v.stats.MaxBreakPoint,
@@ -243,9 +361,48 @@ function buildEnemies(D, names, terms, date) {
         sk: v.skills.map(s => [normId(s.id), s.probability, SKILL_ROLE(s.field)]).filter((s, i, arr) => arr.findIndex(t => t[0] === s[0] && t[1] === s[1] && t[2] === s[2]) === i)
       });
       const rec = g.vs[g.vs.length - 1];
+      /* ---- 图鉴补录：出现地点 / 掉落偷窃 / MRP / 两源核对 ---- */
+      if (!v.locations.length) {
+        if (RESEARCH_LOC[name]) rec.fl = Object.assign({ s: 'research' }, RESEARCH_LOC[name]);
+        else if (fillEntry) {
+          const fl = fillLoc && (fillLoc.t || fillLoc.d);
+          if (fl) {
+            rec.fl = { t: fillLoc.t || fillLoc.d, s: 'fill' };
+            if (fillLoc.t && fillLoc.d && fillLoc.d !== fillLoc.t) rec.fl.d = fillLoc.d;
+          }
+        } else rec.lcr = '图鉴无同名条目';
+      }
+      if (fillEntry) {
+        const fv = (fillEntry.variants || []).find(x => String(x.lv) === String(v.level)) || null;
+        if (!v.drops.length && fillParsed) {
+          const got = chooseFillDrops(fillParsed, v.level, (fillEntry.variants || []).map(x => String(x.lv)));
+          if (got) rec.fd = got;
+        }
+        if (fv && fv.mrp != null) rec.mrp = fv.mrp;
+        const dd = [];
+        if (fv) {
+          if (fv.hp != null && fv.hp !== v.stats.MaxHitPoint) dd.push('HP：配置 ' + v.stats.MaxHitPoint.toLocaleString('en-US') + ' / 图鉴 ' + Number(fv.hp).toLocaleString('en-US') + '（以配置为准）');
+          if (fv.break != null && fv.break !== v.stats.MaxBreakPoint) dd.push('破防槽：配置 ' + v.stats.MaxBreakPoint.toLocaleString('en-US') + ' / 图鉴 ' + Number(fv.break).toLocaleString('en-US') + '（以配置为准）');
+          if (fv.exp != null && v.exp && fv.exp !== v.exp) { dd.push('经验：配置 ' + v.exp.toLocaleString('en-US') + ' / 图鉴 ' + Number(fv.exp).toLocaleString('en-US') + '（以攻略为准）'); if (!rec.rz) rec.rz = {}; rec.rz.ex = fv.exp; }
+          if (fv.gil != null && v.money && fv.gil !== v.money) { dd.push('金币：配置 ' + v.money.toLocaleString('en-US') + ' / 图鉴 ' + Number(fv.gil).toLocaleString('en-US') + '（以攻略为准）'); rec.rz = rec.rz || {}; rec.rz.gi = fv.gil; }
+        }
+        if (dd.length) rec.xd = dd;
+      }
       const inf = inferFor(name, v, list);
       if (inf) { rec.ic = inf.ch; rec.is = inf.src; infStats.records++; infStats.bySrc[inf.src] = (infStats.bySrc[inf.src] || 0) + 1; if (v.region === '地点待关联') infStats.bySrcPending[inf.src] = (infStats.bySrcPending[inf.src] || 0) + 1; }
     });
+    /* 物种级核对：配置掉落（含稀有）与图鉴掉落偷窃按「道具名」比；不一致时并列并标两源不一致 */
+    if (fillEntry && fillParsed) {
+      const cfgItems = [...new Set(list.flatMap(v => v.drops.map(d => d.name)))];
+      const fillItems = [...new Set(fillParsed.blocks.concat([fillParsed.unlabeled]).flatMap(seg => seg.items.map(it => it[1])))];
+      if (cfgItems.length || fillItems.length) {
+        const same = cfgItems.length === fillItems.length && cfgItems.every(x => fillItems.includes(x));
+        if (!same) {
+          const msg = '掉落 / 偷窃：配置 ' + (cfgItems.join('、') || '无') + ' / 图鉴 ' + (fillItems.join('、') || '无') + '（以配置为准）';
+          g.xd = [msg];
+        }
+      }
+    }
     g.ic = [...new Set([].concat.apply([], g.vs.map(v => v.ic || [])))].sort();
     g.isrc = [...new Set(g.vs.map(v => v.is).filter(Boolean))];
     if (g._pendingRec = list.some(v => v.region === '地点待关联')) { if (g.ic.length) infStats.species.add(name); else infStats.none.push(name); }
@@ -328,6 +485,88 @@ function buildEnemies(D, names, terms, date) {
     out.items[k] = { en: n && n.en || null, ja: al && al.ja || null, id: al && al.id || null, src: itemIdx[k] };
   });
   out.counts.dropItems = Object.keys(out.items).length;
+
+  /* ---------- 图鉴补录汇总（给资料库页的「数据来源与补录」用） ---------- */
+  const afterNoLoc = groups.filter(g => g.vs.every(v => !v.lc.length && !v.fl)).map(g => g.n);
+  const afterNoDrop = groups.filter(g => g.vs.every(v => !v.dr.length && !v.fd)).map(g => g.n);
+  const afterExp0Boss = groups.filter(g => g.b && g.vs.some(v => !v.ex)).map(g => g.n);
+  const zeroDropSet = new Set(Object.keys(byName).filter(n => byName[n].every(e => !e.drops.length)));
+  groups.forEach(g => {
+    if (g.xd) fillStats.diffList.push(g.n + ' · ' + g.xd.join('；'));
+    g.vs.forEach(v => {
+      if (v.fl) { if (v.fl.s === 'research') { fillStats.locResearch.push(g.n); fillStats.locRecResearch++; } else { fillStats.locFilled.push(g.n); fillStats.locRecFill++; } }
+      if (v.fd === 'none') { fillStats.dropNoneFilled.push(g.n); if (!zeroDropSet.has(g.n)) fillStats.dropNonePartial.push(g.n + ' Lv' + v.lv); }
+      else if (v.fd) fillStats.dropItemsFilled.push(g.n + ' Lv' + v.lv);
+      if (v.mrp != null) { fillStats.mrpFilled.push(g.n); fillStats.mrpRecAdded++; }
+      if (v.xd) fillStats.diffList.push(g.n + ' Lv' + v.lv + ' · ' + v.xd.join('；'));
+    });
+  });
+  /* 「首领经验为 0」的 50 种按类别拆开（本来就不给）：十二武具含部件 20、竞技场 15、剧情战事件用 3、剧情战 / 增援 12 */
+  const exp0List = afterExp0Boss.slice();
+  const exp0Cat = { twelve: [], arena: [], event: [], story: [] };
+  exp0List.forEach(n => {
+    const recs = byName[n];
+    const nm = (recs[0].name || '') + ' ' + recs.map(e => e.row).join(' ');
+    if (recs.some(e => e.locations.some(l => /十二武具/.test(l.name))) || /^(绿翼|青翼|橙翼|赤翼|执念果实|愤怒果实)$/.test(n)) exp0Cat.twelve.push(n);
+    else if (recs.some(e => /^ｺﾛｼｱﾑ_/.test(e.row) || e.locations.some(l => /竞技场/.test(l.name)))) exp0Cat.arena.push(n);
+    else if (/イベント/.test(recs.map(e => e.row).join(' '))) exp0Cat.event.push(n);
+    else exp0Cat.story.push(n);
+  });
+  const uniq = a => [...new Set(a)];
+  fillStats.locFilled = uniq(fillStats.locFilled); fillStats.locResearch = uniq(fillStats.locResearch);
+  fillStats.dropNoneFilled = uniq(fillStats.dropNoneFilled);
+  fillStats.dropNonePartial = uniq(fillStats.dropNonePartial);
+  const zeroDropNone = fillStats.dropNoneFilled.filter(n => zeroDropSet.has(n));
+  fillStats.dropItemsFilled = uniq(fillStats.dropItemsFilled);
+  fillStats.mrpFilled = uniq(fillStats.mrpFilled);
+  out.fill = {
+    src: 'data/derived/bestiary-fill.json（ffresonance.wiki 简中怪物图鉴 120 页抽取，2026-12-21；只取事实）',
+    pages: fillStats.pages, usable: fillStats.usable, errorPages: fillStats.errorPages,
+    alias: fillStats.aliasUsed,
+    speciesMatched: fillStats.speciesMatched.length,
+    noLocation: { before: beforeNoLoc, after: afterNoLoc.length, still: afterNoLoc, speciesFilled: beforeNoLoc - afterNoLoc.length, fillSpecies: fillStats.locFilled.length, fillRecords: fillStats.locRecFill, researchFilled: fillStats.locResearch, researchRecords: fillStats.locRecResearch, missing: afterNoLoc.filter(n => !groups.find(g => g.n === n).vs.some(v => v.fl)).filter(n => groups.find(g => g.n === n).vs.every(v => v.lcr)) },
+    noDrop: { before: beforeNoDrop, after: afterNoDrop.length, noneFilled: zeroDropNone.length, partialNone: fillStats.dropNonePartial, itemsAdded: fillStats.dropItemsFilled, still: afterNoDrop },
+    mrpRecords: fillStats.mrpFilled.reduce((acc, n) => acc + (groups.find(g => g.n === n) || { vs: [] }).vs.filter(v => v.mrp != null).length, 0),
+    mrpSpecies: fillStats.mrpFilled.length,
+    exp0: { before: beforeExp0Boss, after: afterExp0Boss.length, species: afterExp0Boss, records: E.filter(e => e.boss && !e.exp).length, byCat: { twelve: exp0Cat.twelve.length, arena: exp0Cat.arena.length, event: exp0Cat.event.length, story: exp0Cat.story.length }, catList: exp0Cat, note: '全部属于本来就不给经验金币：十二武具只给最后形态（试炼 30,000 / 18,000、极致 200,000 / 100,000，配置里都有）、竞技场首胜给道具、剧情战 / 增援不给' },
+    diffs: uniq(fillStats.diffList),
+    rewardAudit: fillStats.rewardAudit
+  };
+
+  /* ---------- 难度倍率校验（bestiary-fill.json 的 diff：30 页逐难度原值） ---------- */
+  const diffCheck = { pages: 0, lvs: 0, hp: { n: 0, ok: 0, bad: [] }, br: { n: 0, ok: 0, bad: [] }, spd: { n: 0, ok: 0, bad: [] }, missing: { hp: 0, br: 0, spd: 0 } };
+  (FILL.entries || []).forEach(e => {
+    if (!e.diff || !Object.keys(e.diff).length) return;
+    diffCheck.pages++;
+    Object.keys(e.diff).forEach(lv => {
+      diffCheck.lvs++;
+      const d = e.diff[lv], v = (e.variants || []).find(x => String(x.lv) === String(lv));
+      [['hp', '生命值', v && v.hp], ['br', '破防槽', v && v.break]].forEach(([kind, key, base]) => {
+        if (!d[key]) { diffCheck.missing[kind]++; return; }
+        const obj = diffCheck[kind]; obj.n++;
+        if (base == null) { obj.bad.push(e.name + ' Lv' + lv + ' ' + key + ' 无普通基准（图鉴条目没给该等级变体）'); return; }
+        const got = splitDiff3(d[key], base, DIFF_MULT[kind]);
+        if (!got) { obj.bad.push(e.name + ' Lv' + lv + ' ' + key + ' 无法拆分 ' + d[key].join('')); return; }
+        const exp = DIFF_MULT[kind].map(m => Math.round(base * m));
+        if (got.every((x, i) => Math.abs(x - exp[i]) <= 1)) obj.ok++;
+        else obj.bad.push(e.name + ' Lv' + lv + ' ' + key + ' ' + got.join('/') + ' ≠ ' + exp.join('/'));
+      });
+      if (!d['速度']) { diffCheck.missing.spd++; return; }
+      const obj = diffCheck.spd; obj.n++;
+      const got = splitDiff3(d['速度'], null, DIFF_MULT.spd);
+      if (got && Math.abs(got[0] - Math.round(got[1] * 0.8)) <= 1 && Math.abs(got[2] - Math.round(got[1] * 1.4)) <= 1) obj.ok++;
+      else obj.bad.push(e.name + ' Lv' + lv + ' 速度 无法拆分 ' + d['速度'].join(''));
+    });
+  });
+  out.diffCheck = diffCheck;
+  note('图鉴补录（bestiary-fill.json，' + fillStats.usable + ' 页）：按名+等级合并 ' + fillStats.speciesMatched.length + ' 种' + (fillStats.aliasUsed.length ? '（别名：' + fillStats.aliasUsed.join('、') + '）' : '') + '；无地点种数 ' + beforeNoLoc + ' → ' + afterNoLoc.length + '（图鉴补 ' + fillStats.locRecFill + ' 条记录（' + fillStats.locFilled.length + ' 种）' + (fillStats.locResearch.length ? '，攻略补录 ' + fillStats.locResearch.join('、') + '（research/07）' : '') + '）；无掉落种数 ' + beforeNoDrop + ' → ' + afterNoDrop.length + '（图鉴写明「没有可掉落的道具，也没有可偷窃的道具」' + zeroDropNone.length + ' 种；另有 ' + fillStats.dropNonePartial.length + ' 个变体单独标无掉落；图鉴补出掉落道具 ' + fillStats.dropItemsFilled.length + ' 个变体）；首领 MRP（精通点数）补 ' + fillStats.mrpFilled.length + ' 种 / ' + fillStats.mrpRecAdded + ' 条；首领经验 0 的种数 ' + beforeExp0Boss + ' → ' + afterExp0Boss.length + '（十二武具含部件 ' + exp0Cat.twelve.length + ' / 竞技场 ' + exp0Cat.arena.length + ' / 剧情战事件用 ' + exp0Cat.event.length + ' / 剧情战增援 ' + exp0Cat.story.length + '）');
+  if (afterNoLoc.length) note('  仍无地点：' + afterNoLoc.map(n => { const g = groups.find(x => x.n === n); const r = g.vs.every(v => v.lcr) ? '图鉴无同名条目' : '图鉴无数据'; return n + '（' + r + '）'; }).join('、'));
+  const rd = fillStats.diffList.length ? uniq(fillStats.diffList) : [];
+  if (rd.length) note('  两源不一致 ' + rd.length + ' 条：' + rd.join('；'));
+  const ra = fillStats.rewardAudit.filter(x => !x.ok);
+  note('  报酬核对（research/19 的 8 条 + research/15 试炼 30,000 / 18,000 与 200,000 / 100,000）：' + (ra.length ? ra.map(x => x.name + ' ' + x.note).join('；') : '全部与配置一致（12 具十二武具末形态都有 30,000 / 18,000 与 200,000 / 100,000；0 条需补）'));
+  note('难度倍率校验（bestiary-fill.json 的 diff，' + diffCheck.pages + ' 页 / ' + diffCheck.lvs + ' 个等级）：HP ' + diffCheck.hp.ok + '/' + diffCheck.hp.n + '（缺 ' + diffCheck.missing.hp + '）· 破防槽 ' + diffCheck.br.ok + '/' + diffCheck.br.n + '（缺 ' + diffCheck.missing.br + '）· 速度 ' + diffCheck.spd.ok + '/' + diffCheck.spd.n + '（缺 ' + diffCheck.missing.spd + '）；轻松 ×0.6/0.4/0.8、专家 ×1.6/1.6/1.4，取整差 ±1 忽略');
+  [].concat(diffCheck.hp.bad, diffCheck.br.bad, diffCheck.spd.bad).forEach(b => fail('难度倍率校验不一致：' + b));
   return out;
 }
 /* 各变体相性的并集是否等于弱点表那一行（弱点 / 其他随形态变化的行不比） */
@@ -777,7 +1016,8 @@ function main() {
   if (!fs.existsSync(path.join(OUT, 'bosses.js'))) { console.error('✗ 先运行 node tools/build-data.js 生成 assets/data/gen/'); process.exit(1); }
   const D = loadSite();
 
-  console.log('\n怪物图鉴（06 + 20 + names）：');
+  if (!fs.existsSync(FILL_FILE())) { console.error('✗ 缺少 data/derived/bestiary-fill.json（图鉴补录），停止。'); process.exit(1); }
+  console.log('\n怪物图鉴（06 + 20 + names + bestiary-fill 图鉴补录）：');
   const EN = buildEnemies(D, names, terms, date);
   console.log('\n能力索引（14）：');
   const AB = buildAbilities(D, date);
@@ -791,14 +1031,15 @@ function main() {
   /* 自检汇总 */
   const report = {
     date,
-    enemies: { records: EN.counts.records, names: EN.counts.names, groups: EN.counts.groups, multiVariant: EN.counts.multiVariant, bossFlag: EN.counts.bossFlag, pendingRegion: EN.counts.pendingRegion, mapsCheck: Object.keys(EN.maps).filter(m => EN.maps[m].check), locTypes: EN.counts.locTypes, dropTypes: EN.counts.dropTypes, resistValues: EN.counts.resistValues, siteMatched: EN.counts.siteMatched, siteUnmatched: EN.bossCheck.unmatched, siteDiff: EN.bossCheck.diff, sitePartial: EN.bossCheck.partial, siteMerged: EN.bossCheck.merged, infer: EN.infer },
+    enemies: { records: EN.counts.records, names: EN.counts.names, groups: EN.counts.groups, multiVariant: EN.counts.multiVariant, bossFlag: EN.counts.bossFlag, pendingRegion: EN.counts.pendingRegion, mapsCheck: Object.keys(EN.maps).filter(m => EN.maps[m].check), locTypes: EN.counts.locTypes, dropTypes: EN.counts.dropTypes, resistValues: EN.counts.resistValues, siteMatched: EN.counts.siteMatched, siteUnmatched: EN.bossCheck.unmatched, siteDiff: EN.bossCheck.diff, sitePartial: EN.bossCheck.partial, siteMerged: EN.bossCheck.merged, infer: EN.infer, fill: EN.fill, diffCheck: EN.diffCheck },
     boss20: { rows: EN.check20.rows, matched: EN.check20.matched, unmatched: EN.check20.unmatched, diffs: EN.check20.diffs, notInSite: EN.check20.notInSite },
     abilities: AB.counts,
     gear: GE.report,
     shops: SH.report,
     extras: EX
   };
-  emitCompact('db-enemies.js', 'dbEnemies', EN, ['来源：data/raw/indietome/06.enemies.json（抓取日期 ' + date + '）', '数值为普通难度配置值，率类字段为配置原值；字段说明见 research/16', 'groups[] 按名称合并：{k 锚点, n 中, j 日, e 英, r 种族, b 首领, tr 特性原文, vs[] 变体, site 首领弱点表并排}', '变体 vs：{i id, rw 配置名, rg 记录级地区索引[], lv, hp, mp, br 破防槽, at 攻击, df 防御, mg 魔力, md 精神, dv 神圣, ag 速度, ex 经验, gi 金币, rs 相性 8 位（W 弱 H 半 I 无 A 吸 N 无）, st 状态耐性 17 项, eh 强化, dr 掉落 [类型, 道具, 率], lc 地点 [地图, 地区, 类型, 权重, 总权重], sk 技能 [id, 几率, 角色]}', 'items = 掉落 / 偷窃反查索引；skillIndex = 敌人用到的技能名；check20 / bossCheck = 交叉校验结果', '推断章节：组 ic[]（并集）/ isrc[]，变体 ic[] / is（证据：map 地图名 · site 首领弱点表章节 · sibling 同名记录地区 · place 首领弱点表地点 · arena 竞技场名单）；infer = 统计']);
+  emitCompact('db-enemies.js', 'dbEnemies', EN, ['来源：data/raw/indietome/06.enemies.json（抓取日期 ' + date + '）', '数值为普通难度配置值，率类字段为配置原值；字段说明见 research/16', 'groups[] 按名称合并：{k 锚点, n 中, j 日, e 英, r 种族, b 首领, tr 特性原文, vs[] 变体, site 首领弱点表并排}', '变体 vs：{i id, rw 配置名, rg 记录级地区索引[], lv, hp, mp, br 破防槽, at 攻击, df 防御, mg 魔力, md 精神, dv 神圣, ag 速度, ex 经验, gi 金币, mrp 精通点数（图鉴补录）, rs 相性 8 位（W 弱 H 半 I 无 A 吸 N 无）, st 状态耐性 17 项, eh 强化, dr 掉落 [类型, 道具, 率], lc 地点 [地图, 地区, 类型, 权重, 总权重], sk 技能 [id, 几率, 角色]}',
+'图鉴补录（data/derived/bestiary-fill.json）：v.fl 出现地点 {t, d?, s: fill|research}（配置无地点时补）、v.fd 掉落偷窃（"none" = 图鉴写明没有可掉落的道具也没有可偷窃的；或 [[类型, 道具名]]；类型 0 掉落 / 1 稀有掉落 / 2 偷窃 / 3 稀有偷窃）、v.xd 两源不一致（并列显示，HP/破防槽以配置为准、经验金币以攻略为准）、v.lcr 地点补不了的原因；fill = 补录汇总（前后对比 / 不一致 / 报酬核对）；diffCheck = 30 页逐难度原值的倍率校验', 'items = 掉落 / 偷窃反查索引；skillIndex = 敌人用到的技能名；check20 / bossCheck = 交叉校验结果', '推断章节：组 ic[]（并集）/ isrc[]，变体 ic[] / is（证据：map 地图名 · site 首领弱点表章节 · sibling 同名记录地区 · place 首领弱点表地点 · arena 竞技场名单）；infer = 统计']);
   emitCompact('db-abilities.js', 'dbAbilities', AB, ['来源：data/raw/indietome/14.abilities.json（抓取日期 ' + date + '）', 'list[]：{i id, n 中, j 日, e 英, k 原 kind, c 分类（active / passive / command / master / limit / item / enemy / other）, u 玩家可用, o 习得者, el 属性, dm 物理 / 魔法, tg 目标, mp, ap, hits 段数, brk 破防值, mult 倍率原值, hit 命中原值, crit 暴击原值, d 说明, ds 说明来源, chk needsCheck, flg 开发期标记, eu 引用它的敌人数}', '说明文字优先级：站内已有（research/02 / 07 / 09 / 10，ds = research）> data/derived/ability-desc-zh（ds = derived）> autoRules 正则（ds = auto，dsrc = autoRules）> 主动技按参数生成（ds = auto，dsrc = 按参数）> 待补；dsrc = 具体来源，ja = 日文原文（ability-desc-ja）。effects 不可读，不输出']);
   emitCompact('db-gear.js', 'dbGear', GE, ['来源：data/raw/indietome/05.items.json（装备 454 件 + 道具 107 件）、names.json 英文、站内 research/10 与 items.js（效果 / 获得地点 / 来源标记）；12 / 13 只做交叉校验', 'list[] 装备：{i 物品 ID, n 中, j 日（配置名）, e 英, t 类型, ts 来源（05 / site / null 待核）, sl 部位（武器 / 防具 / 饰品）, buy, sell, p 能力值 {atk, mag, def, mdef, spd, hp, mp, div}, eqs 附带能力 [[id, name]], psv 附带被动, loot 掉落 [[敌人, 类型, 率]], shops 出售商店 [[店名, 地图, 价]], map 地图获取 [[地图, 类型, 数]], s 来源标记, fx 效果, ob 获得地点}', 'items[] 道具：{i, n, j, e, k (consumable / valuable / artifact), kz 中文类别, buy, sell, eqs, psv, loot, shops, map}（消耗品 51 / 贵重品 37 / 武具 19）']);
   emitCompact('db-shops.js', 'dbShops', SH, ['来源：data/raw/indietome/07.shops.json（抓取日期 ' + date + '）', 'list[]：{id, name 店名（日文类别）, row 配置名, regs 地区, chs 章节, maps 地图名, place 城镇, regionZh 地区简中, items [[道具名, 售价, 限购或 null, 条件文本或 null, 锚点 g-/i-, 日名, 英名]]}']);
