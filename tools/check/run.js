@@ -137,7 +137,7 @@ const SLOTS = `((FILE) => {
     const art = n.closest('article, .ch-card, .role-card');
     if (art) {
       const bn = art.querySelector('.boss-name');
-      const name = bn ? txt(bn.childNodes[0]) + (bn.querySelector('.boss-form') ? ' ' + txt(bn.querySelector('.boss-form')) : '') : txt(art.querySelector('.vision-card__name, .esper-card__name, .char-card__name, .ch-card__title'));
+      const name = bn ? txt(bn.childNodes[0]) + (bn.querySelector('.boss-form') ? ' ' + txt(bn.querySelector('.boss-form')) : '') : (txt(art.querySelector('.vision-card__name, .esper-card__name, .char-card__name, .ch-card__title')) || txt(art.querySelector('.mech-card__title')));
       const sec = n.closest('section:not(.hero)');
       const h = sec ? txt(sec.querySelector(':scope > .section__head h2, :scope > h2, :scope > .sub-h, :scope > h3')) : '';
       return (h ? h + ' · ' : '') + name;
@@ -1261,8 +1261,9 @@ function renderCredits(keys) {
   const sites = cfg.externalSites || {};
   const list = Object.keys(keys).map(k => ({ k, slot: keys[k], im: man[k] })).filter(x => x.im);
   const byCat = { official: [], external: [], own: [] };
-  /* SE 日本官网角色页立绘（site: se-char）算官方公开素材，其余 external 是攻略站截图 */
-  list.forEach(x => { const o = x.im.origin === 'own' ? 'own' : x.im.origin === 'external' && x.im.site !== 'se-char' ? 'external' : 'official'; (byCat[o] = byCat[o] || []).push(x); });
+  /* 攻略站截图 = external 且 credit 为「截图：…」；credit 以 © 开头的（SE 角色页立绘、PS 官方截图）都算官方公开素材 */
+  const isGuide = im => (im.credit || '').indexOf('©') !== 0;
+  list.forEach(x => { const o = x.im.origin === 'own' ? 'own' : x.im.origin === 'external' && isGuide(x.im) ? 'external' : 'official'; (byCat[o] = byCat[o] || []).push(x); });
   const L = [];
   L.push('# 图片来源与许可（image-credits）');
   L.push('');
@@ -1275,7 +1276,7 @@ function renderCredits(keys) {
   L.push('| 分类 | 来源站 | 图位数 | 许可 / 使用范围 | 来源页 |');
   L.push('| --- | --- | --- | --- | --- |');
   const groups = {};
-  list.forEach(x => { const cat = x.im.origin === 'own' ? '自己截的图' : x.im.origin === 'external' && x.im.site !== 'se-char' ? '攻略站截图' : '官方公开素材'; const gk = cat + '|' + (cat === '攻略站截图' ? x.im.site : cat === '自己截的图' ? 'own' : (x.im.source || '')); (groups[gk] = groups[gk] || []).push(x); });
+  list.forEach(x => { const cat = x.im.origin === 'own' ? '自己截的图' : x.im.origin === 'external' && isGuide(x.im) ? '攻略站截图' : '官方公开素材'; const gk = cat + '|' + (cat === '攻略站截图' ? x.im.site : cat === '自己截的图' ? 'own' : (x.im.source || '')); (groups[gk] = groups[gk] || []).push(x); });
   Object.keys(groups).sort().forEach(gk => {
     const [cat, site] = gk.split('|');
     const one = groups[gk][0].im;

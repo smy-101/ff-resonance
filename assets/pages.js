@@ -286,11 +286,13 @@
   }
 
   /* 首领卡（章节页） */
+  /* 个别首领头图的图注不写死 BOSS 原名（官方截图只是演出画面） */
+  var BOSS_ALT = { 'ch8-2': '官方截图 · 暗色翼兽演出' };
   function bossCard(b) {
     var cid = 'b-' + b.id;
     var card = el('article', { class: 'boss-card corner', id: cid, 'aria-labelledby': cid + '-title' });
     card.appendChild(el('figure', { class: 'boss-card__fig' }, [
-      A.phEl({ key: 'boss-' + b.id, type: '首领头图位', size: '16:9 · 800×450', label: b.name + '（首领头图位，比例 16:9，尺寸 800×450）', alt: b.name })
+      A.phEl({ key: 'boss-' + b.id, type: '首领头图位', size: '16:9 · 800×450', label: BOSS_ALT[b.id] || (b.name + '（首领头图位，比例 16:9，尺寸 800×450）'), alt: BOSS_ALT[b.id] || b.name })
     ]));
     var body = el('div', { class: 'boss-card__body' });
     var h3 = el('h3', { class: 'boss-card__name', id: cid + '-title' });
@@ -2549,7 +2551,7 @@
         if (url) h.appendChild(el('a', { class: 'src-group__link', href: url, target: '_blank', rel: 'noopener noreferrer' }, ['来源页', ico('i-external', 'ico ico--sm'), el('span', { class: 'sr-only' }, ['（新窗口打开）'])]));
         sec.appendChild(h);
         var firstIm = list[0] ? list[0].im : null;
-        var isExt = firstIm && firstIm.origin === 'external' && firstIm.site !== 'se-char'; // SE 角色页立绘算官方素材
+        var isExt = firstIm && firstIm.origin === 'external' && (firstIm.credit || '').indexOf('©') !== 0; // credit「截图：…」才是攻略站截图；◉ SQUARE ENIX 的（含 SE 角色页、PS 官方截图）算官方素材
         sec.appendChild(el('p', { class: 'src-group__d' }, [g === '自己截的图'
           ? '主人自己截的图放在 images/own/，文件名用图位 key（见 docs/image-slots.md）。'
           : isExt

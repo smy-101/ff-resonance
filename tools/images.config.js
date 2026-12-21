@@ -24,7 +24,9 @@ module.exports = {
     'SE 日本官网': 'https://www.jp.square-enix.com/FFRS/',
     'SE 日本官网 角色页': 'https://www.jp.square-enix.com/FFRS/character/',
     'game8.jp（日文界面）': 'https://game8.jp/ffrs',
-    'Fextralife（英文界面）': 'https://finalfantasyresonance.wiki.fextralife.com/Walkthrough'
+    'Fextralife（英文界面）': 'https://finalfantasyresonance.wiki.fextralife.com/Walkthrough',
+    'PS Store HK（官方截图）': 'https://www.playstation.com/zh-hans-hk/games/final-fantasy-resonance/',
+    '游民星空（英文界面）': 'https://www.gamersky.com/handbook/202610/2234220.shtml'
   },
 
   /* 外部攻略站截图（第十轮）：原图在 images/external/<目录>/，映射由 tools/fetch-images.js 生成到
@@ -37,7 +39,11 @@ module.exports = {
     'fextralife': { source: 'Fextralife（英文界面）', credit: '截图：Fextralife（英文界面）', license: 'Fextralife 攻略站截图；仅私人本地站使用（不进公网、不分发）',
       url: 'https://finalfantasyresonance.wiki.fextralife.com/Walkthrough', label: 'Fextralife Walkthrough' },
     'game8': { source: 'game8.jp（日文界面）', credit: '截图：game8.jp（日文界面）', license: 'game8.jp 攻略站截图；仅私人本地站使用（不进公网、不分发）',
-      url: 'https://game8.jp/ffrs', label: 'game8.jp 攻略站' }
+      url: 'https://game8.jp/ffrs', label: 'game8.jp 攻略站' },
+    'ps': { source: 'PS Store HK（官方截图）', credit: '© SQUARE ENIX', license: 'Square Enix 官方公开素材（PS Store 官方截图，3840×2160）；私人本地使用',
+      url: 'https://www.playstation.com/zh-hans-hk/games/final-fantasy-resonance/', label: 'PS Store HK 官方截图' },
+    'gamersky': { source: '游民星空（英文界面）', credit: '截图：游民星空（英文界面）', license: '游民星空攻略站截图（《最终幻想共鸣》全流程图文攻略，英文界面）；仅私人本地站使用（不进公网、不分发）',
+      url: 'https://www.gamersky.com/handbook/202610/2234220.shtml', label: '游民星空全流程图文攻略' }
   },
   external: require('./images.external.json').entries,
 
