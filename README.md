@@ -3,14 +3,14 @@
 主人自用的《最终幻想：共鸣 / FINAL FANTASY RESONANCE》个人攻略资料站：查流程、查首领弱点、配队、勾收集进度。
 **纯静态、无构建、无依赖**——双击 `index.html` 就能用，`file://` 下全功能可用；桌面为主，手机也能看。
 
-> 多游戏仓库：本目录（`ff-resonance/`）是一个自包含的游戏站点（页面、assets、data、images、tools、research、docs、design、`README.md`、`.gitignore` 都在这里面）；仓库根的 `index.html` 是游戏入口列表（数据在根的 `games.js`）。下面所有路径与命令都相对 `ff-resonance/`，命令请先 `cd ff-resonance` 再运行。
+> 本目录（`ff-resonance/`）是完全自包含的游戏站点：页面、assets、data、images、tools、research、docs、design、`README.md`、`.gitignore` 都在这里面，用自己的 `index.html` 打开，不引用上级目录的任何文件。下面所有路径与命令都相对 `ff-resonance/`，命令请先 `cd ff-resonance` 再运行。
 
 资料由「游戏助手」收集整理（`research/`），页面设计稿由「美化助手」产出（`design/`），官方图片素材与说明在 `images/official/`，正式站点由 worker 实现。`research/`、`design/`、`images/official/` 都是只读目录，站点不引用它们。
 
 ## 打开方式
 
-- **直接打开**：双击仓库根的 `index.html`（多游戏入口）→ 点「最终幻想：共鸣」；或直接双击本目录的 `index.html`。所有页面都是普通 HTML，CSS / JS / 数据 / 图片全是相对路径，不需要服务器。
-- 本地服务器（可选）：在仓库根执行 `python3 -m http.server 8080` 访问 `http://localhost:8080/`（入口），或在 `ff-resonance/` 内执行 `python3 -m http.server 8080` 直接看子站。
+- **直接打开**：双击本目录的 `index.html`。所有页面都是普通 HTML，CSS / JS / 数据 / 图片全是相对路径，不需要服务器。
+- 本地服务器（可选）：在本目录执行 `python3 -m http.server 8080`，访问 `http://localhost:8080/`。
 - 联网时会加载 Google Fonts（Noto Serif SC / Noto Sans SC / Silkscreen）；断网自动降级到系统字体，版面不塌。
 - 收集进度、支线完成、主题、侧栏折叠、首页「当前章节」都存在浏览器 localStorage，换浏览器或清缓存会丢。
 
