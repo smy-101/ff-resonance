@@ -1,0 +1,4730 @@
+{
+ "_note": "ffresonance.wiki 简中怪物图鉴页抽取（2026-12-21），只取数值与名称等事实，用于补 IndieTome 06.enemies.json 的缺口（出现地点 / 经验金币 / 掉落偷窃 / 各难度 HP·破防槽·速度）。",
+ "count": 120,
+ "entries": [
+  {
+   "slug": "adamandelion",
+   "name": "坚钢狮龟",
+   "summary": "Lv48的敌人。弱点：冰。出现地点：奥尔德里昂（世界地图）。掉落：魔雾特级恢复药。",
+   "boss": false,
+   "lvRange": "48",
+   "weak": "冰",
+   "location": "奥尔德里昂（世界地图）",
+   "dropsSummary": "魔雾特级恢复药",
+   "stealSummary": null,
+   "variants": [
+    {
+     "race": "水生系",
+     "lv": "48",
+     "hp": 67500,
+     "break": 600,
+     "exp": 17000,
+     "gil": 9500,
+     "mrp": 60,
+     "weak": "冰"
+    }
+   ],
+   "diff": {},
+   "dropsSteal": [
+    "魔雾特级恢复药 掉落"
+   ],
+   "traits": [],
+   "locationDetail": "奥尔德里昂 · 世界地图"
+  },
+  {
+   "slug": "aethers-guardian",
+   "name": "天风的守护者",
+   "summary": "Lv18～45的敌人。弱点：冰。出现地点：风之神殿。",
+   "boss": false,
+   "lvRange": "18～45",
+   "weak": "冰",
+   "location": "风之神殿",
+   "dropsSummary": null,
+   "stealSummary": null,
+   "variants": [
+    {
+     "race": "精灵系",
+     "lv": "18",
+     "hp": 3000,
+     "break": 160,
+     "exp": 78,
+     "gil": 120,
+     "weak": "冰",
+     "resist": "风"
+    },
+    {
+     "race": "精灵系",
+     "lv": "45",
+     "hp": 18000,
+     "break": 240,
+     "exp": 0,
+     "gil": 0,
+     "weak": "冰",
+     "resist": "风"
+    }
+   ],
+   "diff": {
+    "18": {
+     "生命值": [
+      1800300048,
+      0,
+      0
+     ],
+     "破防槽": [
+      641602,
+      5,
+      6
+     ],
+     "速度": [
+      72901,
+      2,
+      6
+     ]
+    },
+    "45": {
+     "生命值": [
+      1080018000288,
+      0,
+      0
+     ],
+     "破防槽": [
+      962403,
+      8,
+      4
+     ],
+     "速度": [
+      1602002,
+      8,
+      0
+     ]
+    }
+   },
+   "dropsSteal": [
+    "没有可掉落的道具，也没有可偷窃的道具。"
+   ],
+   "traits": [],
+   "locationDetail": "风之神殿 仅在战斗中由天风之维利亚斯呼叫增援时登场。"
+  },
+  {
+   "slug": "aethers-minion",
+   "name": "天风的手下",
+   "summary": "Lv18～45的敌人。弱点：冰。出现地点：风之神殿。",
+   "boss": false,
+   "lvRange": "18～45",
+   "weak": "冰",
+   "location": "风之神殿",
+   "dropsSummary": null,
+   "stealSummary": null,
+   "variants": [
+    {
+     "race": "精灵系",
+     "lv": "18",
+     "hp": 2750,
+     "break": 150,
+     "exp": 102,
+     "gil": 80,
+     "weak": "冰",
+     "resist": "风"
+    },
+    {
+     "race": "精灵系",
+     "lv": "45",
+     "hp": 15000,
+     "break": 200,
+     "exp": 0,
+     "gil": 0,
+     "weak": "冰",
+     "resist": "风"
+    }
+   ],
+   "diff": {
+    "18": {
+     "生命值": [
+      1650275044,
+      0,
+      0
+     ],
+     "破防槽": [
+      601502,
+      4,
+      0
+     ],
+     "速度": [
+      72901,
+      2,
+      6
+     ]
+    },
+    "45": {
+     "生命值": [
+      900015000240,
+      0,
+      0
+     ],
+     "破防槽": [
+      802003,
+      2,
+      0
+     ],
+     "速度": [
+      1602002,
+      8,
+      0
+     ]
+    }
+   },
+   "dropsSteal": [
+    "没有可掉落的道具，也没有可偷窃的道具。"
+   ],
+   "traits": [],
+   "locationDetail": "风之神殿 仅在战斗中由天风之维利亚斯呼叫增援时登场。"
+  },
+  {
+   "slug": "ahriman",
+   "name": "冥鬼之眼",
+   "summary": "由@FFRS_JP的官方实机影像（8月7日）确认：长着翅膀的独眼魔物漂浮在战场上，施放“死亡宣告”。这是倒数归零便会陷入无法战斗的经典状态，影像显示它在Resonance中同样有效。",
+   "boss": false,
+   "lvRange": null,
+   "weak": null,
+   "location": null,
+   "dropsSummary": null,
+   "stealSummary": null,
+   "variants": [
+    {
+     "race": "恶魔系",
+     "lv": "37",
+     "hp": 31300,
+     "break": 540,
+     "exp": 3150,
+     "gil": 2600,
+     "weak": "冰光"
+    }
+   ],
+   "diff": {},
+   "dropsSteal": [
+    "特级恢复药 掉落",
+    "不死鸟羽毛 掉落（稀有）",
+    "强击长杖 偷窃"
+   ],
+   "traits": [],
+   "locationDetail": "竞技场"
+  },
+  {
+   "slug": "aldhafera",
+   "name": "阿达非拉",
+   "summary": "Lv50～75的BOSS。弱点：风、土、雷。出现地点：十二武具之间。掉落：魔雾特级以太、圣灵药。",
+   "boss": true,
+   "lvRange": "50～75",
+   "weak": "风、土、雷",
+   "location": "十二武具之间",
+   "dropsSummary": "魔雾特级以太、圣灵药",
+   "stealSummary": null,
+   "variants": [],
+   "diff": {},
+   "dropsSteal": [
+    "Lv 50 · 200,000 生命值",
+    "魔雾特级以太 掉落",
+    "Lv 50 · 240,000 生命值",
+    "魔雾特级以太 掉落",
+    "Lv 75 · 950,000 生命值",
+    "圣灵药 掉落",
+    "Lv 75 · 1,050,000 生命值",
+    "圣灵药 掉落"
+   ],
+   "traits": [],
+   "locationDetail": "十二武具之间"
+  },
+  {
+   "slug": "alhena",
+   "name": "阿尔赫那",
+   "summary": "Lv50～75的BOSS。弱点：水、暗。出现地点：十二武具之间。掉落：魔雾特级以太、圣灵药。",
+   "boss": true,
+   "lvRange": "50～75",
+   "weak": "水、暗",
+   "location": "十二武具之间",
+   "dropsSummary": "魔雾特级以太、圣灵药",
+   "stealSummary": null,
+   "variants": [],
+   "diff": {},
+   "dropsSteal": [
+    "Lv 50 · 240,000 生命值",
+    "魔雾特级以太 掉落",
+    "Lv 50 · 280,000 生命值",
+    "魔雾特级以太 掉落",
+    "Lv 75 · 880,000 生命值",
+    "圣灵药 掉落",
+    "Lv 75 · 1,120,000 生命值",
+    "圣灵药 掉落"
+   ],
+   "traits": [],
+   "locationDetail": "十二武具之间"
+  },
+  {
+   "slug": "allosaur",
+   "name": "异龙",
+   "summary": "Lv37的敌人。弱点：冰。出现地点：竞技场。掉落：解毒草、毒匕首。",
+   "boss": false,
+   "lvRange": "37",
+   "weak": "冰",
+   "location": "竞技场",
+   "dropsSummary": "解毒草、毒匕首",
+   "stealSummary": null,
+   "variants": [
+    {
+     "race": "龙系",
+     "lv": "37",
+     "hp": 11000,
+     "break": 190,
+     "exp": 630,
+     "gil": 1300,
+     "weak": "冰",
+     "resist": "土"
+    }
+   ],
+   "diff": {},
+   "dropsSteal": [
+    "解毒草 掉落",
+    "毒匕首 掉落（稀有）"
+   ],
+   "traits": [],
+   "locationDetail": "竞技场"
+  },
+  {
+   "slug": "alpherg",
+   "name": "阿尔菲戈",
+   "summary": "Lv50～75的BOSS。弱点：冰、风、雷。出现地点：十二武具之间。掉落：魔雾特级以太、圣灵药。",
+   "boss": true,
+   "lvRange": "50～75",
+   "weak": "冰、风、雷",
+   "location": "十二武具之间",
+   "dropsSummary": "魔雾特级以太、圣灵药",
+   "stealSummary": null,
+   "variants": [],
+   "diff": {},
+   "dropsSteal": [
+    "Lv 50 · 200,000 生命值",
+    "魔雾特级以太 掉落",
+    "Lv 50 · 360,000 生命值",
+    "魔雾特级以太 掉落",
+    "Lv 50 · 360,000 生命值",
+    "魔雾特级以太 掉落",
+    "Lv 75 · 980,000 生命值",
+    "圣灵药 掉落",
+    "Lv 75 · 1,050,000 生命值",
+    "圣灵药 掉落",
+    "Lv 75 · 1,050,000 生命值"
+   ],
+   "traits": [],
+   "locationDetail": "十二武具之间"
+  },
+  {
+   "slug": "aqua-elemental",
+   "name": "碧水元素",
+   "summary": "Lv10～48的敌人。弱点：雷。出现地点：格兰珀特（世界地图）、塞壬之塔、竞技场。掉落：以太、水遁卷轴·壹。",
+   "boss": false,
+   "lvRange": "10～48",
+   "weak": "雷",
+   "location": "格兰珀特（世界地图）、塞壬之塔、竞技场",
+   "dropsSummary": "以太、水遁卷轴·壹",
+   "stealSummary": null,
+   "variants": [
+    {
+     "race": "精灵系",
+     "lv": "10",
+     "hp": 1000,
+     "break": 110,
+     "exp": 50,
+     "gil": 90,
+     "mrp": 8,
+     "weak": "雷",
+     "invalid": "水"
+    },
+    {
+     "race": "精灵系",
+     "lv": "48",
+     "hp": 43500,
+     "break": 400,
+     "exp": 0,
+     "gil": 0,
+     "weak": "雷",
+     "invalid": "水"
+    }
+   ],
+   "diff": {
+    "10": {
+     "生命值": [
+      600100016,
+      0,
+      0
+     ],
+     "破防槽": [
+      441101,
+      7,
+      6
+     ]
+    },
+    "48": {
+     "生命值": [
+      2610043500696,
+      0,
+      0
+     ],
+     "破防槽": [
+      1604006,
+      4,
+      0
+     ],
+     "速度": [
+      2883605,
+      0,
+      4
+     ]
+    }
+   },
+   "dropsSteal": [
+    "Lv 10",
+    "以太 掉落",
+    "水遁卷轴·壹 掉落（稀有）",
+    "Lv 48",
+    "没有可掉落的道具，也没有可偷窃的道具。"
+   ],
+   "traits": [],
+   "locationDetail": "格兰珀特 · 世界地图、塞壬之塔、竞技场"
+  },
+  {
+   "slug": "arch-gargoyle",
+   "name": "方舟石像鬼",
+   "summary": "Lv40的BOSS。弱点：风、光。出现地点：至圣殿。",
+   "boss": true,
+   "lvRange": "40",
+   "weak": "风、光",
+   "location": "至圣殿",
+   "dropsSummary": null,
+   "stealSummary": null,
+   "variants": [
+    {
+     "race": "岩石系",
+     "lv": "40",
+     "hp": 55000,
+     "break": 600,
+     "exp": 8500,
+     "gil": 6500,
+     "mrp": 200,
+     "weak": "风光"
+    }
+   ],
+   "diff": {},
+   "dropsSteal": [
+    "没有可掉落的道具，也没有可偷窃的道具。"
+   ],
+   "traits": [],
+   "locationDetail": "至圣殿"
+  },
+  {
+   "slug": "archaeoaevis",
+   "name": "上古壳龙",
+   "summary": "Lv40的BOSS。弱点：风。使用护罩转换后，弱点会随机变为某一属性。出现地点：至圣殿。",
+   "boss": true,
+   "lvRange": null,
+   "weak": null,
+   "location": null,
+   "dropsSummary": null,
+   "stealSummary": null,
+   "variants": [
+    {
+     "race": "鸟系",
+     "lv": "40",
+     "hp": 130000,
+     "break": 1300,
+     "exp": 14500,
+     "gil": 12000,
+     "mrp": 200,
+     "weak": "风"
+    }
+   ],
+   "diff": {},
+   "dropsSteal": [
+    "没有可掉落的道具，也没有可偷窃的道具。"
+   ],
+   "traits": [],
+   "locationDetail": "至圣殿"
+  },
+  {
+   "slug": "azure-snapper",
+   "name": "蓝色尖齿鱼",
+   "summary": "Lv20的敌人。弱点：雷。出现地点：水之洞窟。",
+   "boss": false,
+   "lvRange": "20",
+   "weak": "雷",
+   "location": "水之洞窟",
+   "dropsSummary": null,
+   "stealSummary": null,
+   "variants": [
+    {
+     "race": "水生系",
+     "lv": "20",
+     "hp": 2100,
+     "break": 180,
+     "exp": 200,
+     "gil": 200,
+     "mrp": 60,
+     "weak": "雷"
+    }
+   ],
+   "diff": {},
+   "dropsSteal": [
+    "没有可掉落的道具，也没有可偷窃的道具。"
+   ],
+   "traits": [],
+   "locationDetail": "水之洞窟"
+  },
+  {
+   "slug": "bahamut",
+   "name": "巴哈姆特",
+   "summary": "Lv50的BOSS。没有弱点属性。出现地点：飞空艇。掉落：魔石结晶。",
+   "boss": true,
+   "lvRange": null,
+   "weak": null,
+   "location": null,
+   "dropsSummary": null,
+   "stealSummary": null,
+   "variants": [
+    {
+     "race": "龙系",
+     "lv": "50",
+     "hp": 200000,
+     "break": 1500,
+     "exp": 50000,
+     "gil": 18750,
+     "mrp": 168
+    }
+   ],
+   "diff": {},
+   "dropsSteal": [
+    "魔石结晶 掉落"
+   ],
+   "traits": [],
+   "locationDetail": "飞空艇"
+  },
+  {
+   "slug": "beast-of-ruin",
+   "name": "终焉魔兽",
+   "summary": "Lv90的BOSS。弱点：火。出现地点：竞技场。",
+   "boss": true,
+   "lvRange": "90",
+   "weak": "火",
+   "location": "竞技场",
+   "dropsSummary": null,
+   "stealSummary": null,
+   "variants": [
+    {
+     "race": "兽系",
+     "lv": "90",
+     "hp": 4500000,
+     "break": 7500,
+     "exp": 0,
+     "gil": 0,
+     "weak": "火",
+     "absorb": "冰"
+    }
+   ],
+   "diff": {},
+   "dropsSteal": [
+    "没有可掉落的道具，也没有可偷窃的道具。"
+   ],
+   "traits": [],
+   "locationDetail": "竞技场"
+  },
+  {
+   "slug": "behemoth",
+   "name": "贝希摩斯",
+   "summary": "Lv52的BOSS。弱点：风、光。出现地点：水晶塔。",
+   "boss": true,
+   "lvRange": "52",
+   "weak": "风、光",
+   "location": "水晶塔",
+   "dropsSummary": null,
+   "stealSummary": null,
+   "variants": [
+    {
+     "race": "兽系",
+     "lv": "52",
+     "hp": 320000,
+     "break": 1400,
+     "exp": 150000,
+     "gil": 75000,
+     "mrp": 400,
+     "weak": "风光",
+     "resist": "土"
+    }
+   ],
+   "diff": {},
+   "dropsSteal": [
+    "没有可掉落的道具，也没有可偷窃的道具。"
+   ],
+   "traits": [],
+   "locationDetail": "水晶塔"
+  },
+  {
+   "slug": "black-lizard",
+   "name": "黑蜥蜴",
+   "summary": "Lv35的敌人。弱点：冰。出现地点：法尔姆（世界地图）。",
+   "boss": false,
+   "lvRange": "35",
+   "weak": "冰",
+   "location": "法尔姆（世界地图）",
+   "dropsSummary": null,
+   "stealSummary": null,
+   "variants": [
+    {
+     "race": "恶魔系",
+     "lv": "35",
+     "hp": 13500,
+     "break": 525,
+     "exp": 750,
+     "gil": 1200,
+     "mrp": 90,
+     "weak": "冰",
+     "invalid": "暗"
+    }
+   ],
+   "diff": {},
+   "dropsSteal": [
+    "没有可掉落的道具，也没有可偷窃的道具。"
+   ],
+   "traits": [],
+   "locationDetail": "法尔姆 · 世界地图"
+  },
+  {
+   "slug": "blue-elemental",
+   "name": "冰蓝元素",
+   "summary": "Lv32～48的敌人。弱点：火。出现地点：无名古城、竞技场。掉落：冰遁卷轴·壹。",
+   "boss": false,
+   "lvRange": "32～48",
+   "weak": "火",
+   "location": "无名古城、竞技场",
+   "dropsSummary": "冰遁卷轴·壹",
+   "stealSummary": null,
+   "variants": [
+    {
+     "race": "精灵系",
+     "lv": "32",
+     "hp": 9000,
+     "break": 190,
+     "exp": 263,
+     "gil": 390,
+     "mrp": 48,
+     "weak": "火",
+     "invalid": "冰"
+    },
+    {
+     "race": "精灵系",
+     "lv": "48",
+     "hp": 42000,
+     "break": 400,
+     "exp": 0,
+     "gil": 0,
+     "weak": "火",
+     "invalid": "冰"
+    }
+   ],
+   "diff": {
+    "32": {
+     "生命值": [
+      54009000144,
+      0,
+      0
+     ],
+     "破防槽": [
+      761903,
+      0,
+      4
+     ],
+     "速度": [
+      1401752,
+      4,
+      5
+     ]
+    },
+    "48": {
+     "生命值": [
+      2520042000672,
+      0,
+      0
+     ],
+     "破防槽": [
+      1604006,
+      4,
+      0
+     ],
+     "速度": [
+      2963705,
+      1,
+      8
+     ]
+    }
+   },
+   "dropsSteal": [
+    "Lv 32",
+    "冰遁卷轴·壹 掉落",
+    "Lv 48",
+    "没有可掉落的道具，也没有可偷窃的道具。"
+   ],
+   "traits": [],
+   "locationDetail": "无名古城、竞技场"
+  },
+  {
+   "slug": "blue-wing",
+   "name": "青翼",
+   "summary": "Lv50～75的BOSS。弱点：火。出现地点：十二武具之间。掉落：魔雾特级以太、圣灵药。",
+   "boss": true,
+   "lvRange": "50～75",
+   "weak": "火",
+   "location": "十二武具之间",
+   "dropsSummary": "魔雾特级以太、圣灵药",
+   "stealSummary": null,
+   "variants": [
+    {
+     "race": "鸟系",
+     "lv": "50",
+     "hp": 65000,
+     "break": 1150,
+     "exp": 0,
+     "gil": 0,
+     "mrp": 210,
+     "weak": "火",
+     "absorb": "冰"
+    },
+    {
+     "race": "鸟系",
+     "lv": "75",
+     "hp": 260000,
+     "break": 3600,
+     "exp": 0,
+     "gil": 0,
+     "mrp": 210,
+     "weak": "火",
+     "absorb": "冰"
+    }
+   ],
+   "diff": {
+    "50": {
+     "生命值": [
+      39000650001040,
+      0,
+      0
+     ],
+     "破防槽": [
+      460115018,
+      4,
+      0
+     ],
+     "速度": [
+      2082603,
+      6,
+      4
+     ]
+    },
+    "75": {
+     "生命值": [
+      1560002600004160,
+      0,
+      0
+     ],
+     "破防槽": [
+      1440360057,
+      6,
+      0
+     ],
+     "速度": [
+      2803504,
+      9,
+      0
+     ]
+    }
+   },
+   "dropsSteal": [
+    "Lv 50",
+    "魔雾特级以太 掉落",
+    "Lv 75",
+    "圣灵药 掉落"
+   ],
+   "traits": [],
+   "locationDetail": "十二武具之间"
+  },
+  {
+   "slug": "bomb",
+   "name": "炸弹",
+   "summary": "Lv12～13的敌人。弱点：水。出现地点：迪尔纳特（世界地图）、雷鸣山、甲板。掉落：火遁卷轴·壹。",
+   "boss": false,
+   "lvRange": "12～13",
+   "weak": "水",
+   "location": "迪尔纳特（世界地图）、雷鸣山、甲板",
+   "dropsSummary": "火遁卷轴·壹",
+   "stealSummary": null,
+   "variants": [
+    {
+     "race": "恶魔系",
+     "lv": "12",
+     "hp": 1000,
+     "break": 110,
+     "exp": 41,
+     "gil": 110,
+     "mrp": 15,
+     "weak": "水",
+     "resist": "火"
+    },
+    {
+     "race": "恶魔系",
+     "lv": "13",
+     "hp": 26500,
+     "break": 600,
+     "exp": 0,
+     "gil": 0,
+     "weak": "水",
+     "resist": "火"
+    }
+   ],
+   "diff": {
+    "12": {
+     "生命值": [
+      600100016,
+      0,
+      0
+     ],
+     "破防槽": [
+      441101,
+      7,
+      6
+     ]
+    },
+    "13": {
+     "生命值": [
+      1590026500424,
+      0,
+      0
+     ],
+     "破防槽": [
+      2406009,
+      6,
+      0
+     ],
+     "速度": [
+      2082603,
+      6,
+      4
+     ]
+    }
+   },
+   "dropsSteal": [
+    "Lv 12",
+    "火遁卷轴·壹 掉落",
+    "Lv 13",
+    "没有可掉落的道具，也没有可偷窃的道具。"
+   ],
+   "traits": [],
+   "locationDetail": "迪尔纳特 · 世界地图、雷鸣山、甲板"
+  },
+  {
+   "slug": "brachium",
+   "name": "布拉奇乌姆",
+   "summary": "Lv50～75的BOSS。弱点：光。出现地点：十二武具之间。掉落：魔雾特级以太、圣灵药。",
+   "boss": true,
+   "lvRange": "50～75",
+   "weak": "光",
+   "location": "十二武具之间",
+   "dropsSummary": "魔雾特级以太、圣灵药",
+   "stealSummary": null,
+   "variants": [],
+   "diff": {},
+   "dropsSteal": [
+    "Lv 50 · 200,000 生命值",
+    "魔雾特级以太 掉落",
+    "Lv 50 · 200,000 生命值",
+    "魔雾特级以太 掉落",
+    "Lv 50 · 280,000 生命值",
+    "魔雾特级以太 掉落",
+    "Lv 75 · 950,000 生命值",
+    "圣灵药 掉落",
+    "Lv 75 · 950,000 生命值",
+    "圣灵药 掉落",
+    "Lv 75 · 1,050,000 生命值"
+   ],
+   "traits": [],
+   "locationDetail": "十二武具之间"
+  },
+  {
+   "slug": "bronze-armored-giant",
+   "name": "铁巨人",
+   "summary": "已确认。8月20日@FFRS_JP的官方影像揭晓，这个铠甲巨人正是铁巨人。它是系列中的常见BOSS，会先用“勇气”强化自身，再发动猛烈的物理攻击。它最早出现在6月IGN的试玩影像中，当时以无名状态现身于迪尔马基亚的街头，其剪影也与公布预告片中坐在燃烧王座上的巨人一致。",
+   "boss": true,
+   "lvRange": null,
+   "weak": null,
+   "location": null,
+   "dropsSummary": null,
+   "stealSummary": null,
+   "variants": [
+    {
+     "race": "机械系",
+     "lv": "34",
+     "hp": 85000,
+     "break": 700,
+     "exp": 10000,
+     "gil": 13000,
+     "mrp": 50,
+     "weak": "雷"
+    },
+    {
+     "race": "机械系",
+     "lv": "40",
+     "hp": 89999,
+     "break": 1000,
+     "exp": 0,
+     "gil": 1500,
+     "weak": "雷水"
+    }
+   ],
+   "diff": {
+    "34": {
+     "生命值": [
+      51000850001360,
+      0,
+      0
+     ],
+     "破防槽": [
+      28070011,
+      2,
+      0
+     ],
+     "速度": [
+      1281602,
+      2,
+      4
+     ]
+    },
+    "40": {
+     "破防槽": [
+      400100016,
+      0,
+      0
+     ]
+    }
+   },
+   "dropsSteal": [
+    "Lv 34",
+    "菜刀 掉落",
+    "Lv 40",
+    "恢复药 偷窃",
+    "不死鸟之尾 偷窃（稀有）"
+   ],
+   "traits": [],
+   "locationDetail": "无名古城、战场"
+  },
+  {
+   "slug": "cactuar",
+   "name": "仙人掌怪",
+   "summary": "由@FFRS_JP的官方实机影像（7月9日）确认：系列中深受喜爱的奔跑仙人掌登场于Resonance的HD-2D战斗。官方贴文提醒，别看它外表可爱，招牌技“千针刺”可不容小觑。这是系列传统的固定伤害攻击。",
+   "boss": false,
+   "lvRange": null,
+   "weak": null,
+   "location": null,
+   "dropsSummary": null,
+   "stealSummary": null,
+   "variants": [],
+   "diff": {},
+   "dropsSteal": [
+    "Lv 30 · 迪尔纳特 · 世界地图",
+    "恢复之泉 掉落",
+    "魔雾以太 偷窃",
+    "魔石碎片 偷窃（稀有）",
+    "Lv 30 · 甲板",
+    "魔雾以太 偷窃",
+    "魔石碎片 偷窃（稀有）"
+   ],
+   "traits": [],
+   "locationDetail": "迪尔纳特 · 世界地图、格罗诺亚 · 世界地图、佐尔达多 · 世界地图、甲板"
+  },
+  {
+   "slug": "chaos-dragon",
+   "name": "混沌龙",
+   "summary": "Lv41～48的BOSS。弱点：冰、雷、光。出现地点：竞技场、法尔姆（世界地图）。掉落：以太、万能药。",
+   "boss": true,
+   "lvRange": "41～48",
+   "weak": "冰、雷、光",
+   "location": "竞技场、法尔姆（世界地图）",
+   "dropsSummary": "以太、万能药",
+   "stealSummary": null,
+   "variants": [
+    {
+     "race": "龙系",
+     "lv": "41",
+     "hp": 150000,
+     "break": 750,
+     "exp": 0,
+     "gil": 0,
+     "weak": "雷光",
+     "absorb": "暗"
+    },
+    {
+     "race": "龙系",
+     "lv": "48",
+     "hp": 19500,
+     "break": 270,
+     "exp": 3400,
+     "gil": 1700,
+     "mrp": 109,
+     "weak": "冰",
+     "resist": "土"
+    }
+   ],
+   "diff": {
+    "41": {
+     "生命值": [
+      900001500002400,
+      0,
+      0
+     ],
+     "破防槽": [
+      30075012,
+      0,
+      0
+     ],
+     "速度": [
+      2403004,
+      2,
+      0
+     ]
+    },
+    "48": {
+     "生命值": [
+      1170019500312,
+      0,
+      0
+     ],
+     "破防槽": [
+      1082704,
+      3,
+      2
+     ],
+     "速度": [
+      1441802,
+      5,
+      2
+     ]
+    }
+   },
+   "dropsSteal": [
+    "Lv 41",
+    "没有可掉落的道具，也没有可偷窃的道具。",
+    "Lv 48",
+    "以太 掉落",
+    "万能药 掉落（稀有）"
+   ],
+   "traits": [],
+   "locationDetail": "竞技场、法尔姆 · 世界地图"
+  },
+  {
+   "slug": "chaotic-darkness",
+   "name": "混沌之暗",
+   "summary": "Lv55的BOSS。弱点：光。出现地点：水晶塔。",
+   "boss": true,
+   "lvRange": "55",
+   "weak": "光",
+   "location": "水晶塔",
+   "dropsSummary": null,
+   "stealSummary": null,
+   "variants": [],
+   "diff": {},
+   "dropsSteal": [
+    "没有可掉落的道具，也没有可偷窃的道具。"
+   ],
+   "traits": [],
+   "locationDetail": "水晶塔"
+  },
+  {
+   "slug": "crimson-pot",
+   "name": "红瓮",
+   "summary": "Lv30的敌人。没有弱点属性。出现地点：兵器工厂、地下隧道。",
+   "boss": false,
+   "lvRange": null,
+   "weak": null,
+   "location": null,
+   "dropsSummary": null,
+   "stealSummary": null,
+   "variants": [
+    {
+     "race": "精灵系",
+     "lv": "30",
+     "hp": 99999,
+     "break": 9999,
+     "exp": 400,
+     "gil": 500,
+     "mrp": 350
+    }
+   ],
+   "diff": {},
+   "dropsSteal": [
+    "没有可掉落的道具，也没有可偷窃的道具。"
+   ],
+   "traits": [],
+   "locationDetail": "兵器工厂、地下隧道"
+  },
+  {
+   "slug": "cutting-edge-magitek-weapon",
+   "name": "新型魔导兵器",
+   "summary": "Lv35的BOSS。弱点：雷、水。出现地点：战场。",
+   "boss": true,
+   "lvRange": "35",
+   "weak": "雷、水",
+   "location": "战场",
+   "dropsSummary": null,
+   "stealSummary": null,
+   "variants": [
+    {
+     "race": "机械系",
+     "lv": "35",
+     "hp": 1200,
+     "break": 1000,
+     "exp": 0,
+     "gil": 750,
+     "weak": "雷水"
+    }
+   ],
+   "diff": {},
+   "dropsSteal": [
+    "恢复药 偷窃"
+   ],
+   "traits": [],
+   "locationDetail": "战场"
+  },
+  {
+   "slug": "dabih-cultist",
+   "name": "崇拜达比的邪教徒",
+   "summary": "Lv50～75的BOSS。弱点：火、风、光。出现地点：十二武具之间。掉落：魔雾特级以太、圣灵药。",
+   "boss": true,
+   "lvRange": "50～75",
+   "weak": "火、风、光",
+   "location": "十二武具之间",
+   "dropsSummary": "魔雾特级以太、圣灵药",
+   "stealSummary": null,
+   "variants": [],
+   "diff": {},
+   "dropsSteal": [
+    "Lv 50 · 70,000 生命值",
+    "魔雾特级以太 掉落",
+    "Lv 50 · 85,000 生命值",
+    "魔雾特级以太 掉落",
+    "Lv 75 · 230,000 生命值",
+    "圣灵药 掉落",
+    "Lv 75 · 260,000 生命值",
+    "圣灵药 掉落"
+   ],
+   "traits": [],
+   "locationDetail": "十二武具之间"
+  },
+  {
+   "slug": "dabih-warlock",
+   "name": "崇拜达比的咒术师",
+   "summary": "Lv50～75的BOSS。弱点：雷、水、光。出现地点：十二武具之间。掉落：魔雾特级以太、圣灵药。",
+   "boss": true,
+   "lvRange": "50～75",
+   "weak": "雷、水、光",
+   "location": "十二武具之间",
+   "dropsSummary": "魔雾特级以太、圣灵药",
+   "stealSummary": null,
+   "variants": [],
+   "diff": {},
+   "dropsSteal": [
+    "Lv 50 · 65,000 生命值",
+    "魔雾特级以太 掉落",
+    "Lv 50 · 76,000 生命值",
+    "魔雾特级以太 掉落",
+    "Lv 75 · 200,000 生命值",
+    "圣灵药 掉落",
+    "Lv 75 · 240,000 生命值",
+    "圣灵药 掉落"
+   ],
+   "traits": [],
+   "locationDetail": "十二武具之间"
+  },
+  {
+   "slug": "dabih",
+   "name": "达比",
+   "summary": "Lv50～75的BOSS。弱点：冰、光。出现地点：十二武具之间。掉落：魔雾特级以太、圣灵药。",
+   "boss": true,
+   "lvRange": "50～75",
+   "weak": "冰、光",
+   "location": "十二武具之间",
+   "dropsSummary": "魔雾特级以太、圣灵药",
+   "stealSummary": null,
+   "variants": [],
+   "diff": {},
+   "dropsSteal": [
+    "Lv 50 · 125,000 生命值",
+    "魔雾特级以太 掉落",
+    "Lv 50 · 170,000 生命值",
+    "魔雾特级以太 掉落",
+    "Lv 75 · 500,000 生命值",
+    "圣灵药 掉落",
+    "Lv 75 · 650,000 生命值",
+    "圣灵药 掉落"
+   ],
+   "traits": [],
+   "locationDetail": "十二武具之间"
+  },
+  {
+   "slug": "dad-bomb",
+   "name": "炸弹之父",
+   "summary": "Lv40的BOSS。弱点：火。出现地点：至圣殿。",
+   "boss": true,
+   "lvRange": "40",
+   "weak": "火",
+   "location": "至圣殿",
+   "dropsSummary": null,
+   "stealSummary": null,
+   "variants": [
+    {
+     "race": "恶魔系",
+     "lv": "40",
+     "hp": 140000,
+     "break": 1300,
+     "exp": 15500,
+     "gil": 11000,
+     "mrp": 200,
+     "weak": "火",
+     "resist": "冰"
+    }
+   ],
+   "diff": {},
+   "dropsSteal": [
+    "没有可掉落的道具，也没有可偷窃的道具。"
+   ],
+   "traits": [],
+   "locationDetail": "至圣殿"
+  },
+  {
+   "slug": "dark-bahamut",
+   "name": "暗黑巴哈姆特",
+   "summary": "Lv52的BOSS。弱点：光。出现地点：水晶塔。掉落：魔石结晶。",
+   "boss": true,
+   "lvRange": "52",
+   "weak": "光",
+   "location": "水晶塔",
+   "dropsSummary": "魔石结晶",
+   "stealSummary": null,
+   "variants": [
+    {
+     "race": "龙系",
+     "lv": "52",
+     "hp": 200000,
+     "break": 1200,
+     "exp": 0,
+     "gil": 0,
+     "weak": "光"
+    }
+   ],
+   "diff": {},
+   "dropsSteal": [
+    "魔石结晶 掉落"
+   ],
+   "traits": [],
+   "locationDetail": "水晶塔 仅在战斗中由苏尔呼叫增援时登场。"
+  },
+  {
+   "slug": "dark-elemental",
+   "name": "暗黑元素",
+   "summary": "Lv48的敌人。弱点：光。出现地点：漂浮大陆、竞技场。掉落：魔雾高级以太、特级以太。",
+   "boss": false,
+   "lvRange": "48",
+   "weak": "光",
+   "location": "漂浮大陆、竞技场",
+   "dropsSummary": "魔雾高级以太、特级以太",
+   "stealSummary": null,
+   "variants": [],
+   "diff": {},
+   "dropsSteal": [
+    "Lv 48 · 漂浮大陆",
+    "魔雾高级以太 掉落",
+    "特级以太 掉落（稀有）",
+    "Lv 48 · 竞技场",
+    "没有可掉落的道具，也没有可偷窃的道具。"
+   ],
+   "traits": [],
+   "locationDetail": "漂浮大陆、竞技场"
+  },
+  {
+   "slug": "dark-fang",
+   "name": "黑牙",
+   "summary": "Lv38～40的BOSS。弱点：风、水、光。出现地点：格罗诺亚神殿、竞技场。掉落：高级恢复药、魔雾高级恢复药。",
+   "boss": true,
+   "lvRange": "38～40",
+   "weak": "风、水、光",
+   "location": "格罗诺亚神殿、竞技场",
+   "dropsSummary": "高级恢复药、魔雾高级恢复药",
+   "stealSummary": null,
+   "variants": [
+    {
+     "race": "虫系",
+     "lv": "38",
+     "hp": 13400,
+     "break": 210,
+     "exp": 1000,
+     "gil": 1600,
+     "mrp": 60,
+     "weak": "水光",
+     "resist": "暗"
+    },
+    {
+     "race": "虫系",
+     "lv": "40",
+     "hp": 135000,
+     "break": 750,
+     "exp": 0,
+     "gil": 0,
+     "weak": "风"
+    }
+   ],
+   "diff": {
+    "38": {
+     "生命值": [
+      804013400214,
+      4,
+      0
+     ],
+     "破防槽": [
+      842103,
+      3,
+      6
+     ],
+     "速度": [
+      1201502,
+      1,
+      0
+     ]
+    },
+    "40": {
+     "生命值": [
+      810001350002160,
+      0,
+      0
+     ],
+     "破防槽": [
+      30075012,
+      0,
+      0
+     ],
+     "速度": [
+      1602002,
+      8,
+      0
+     ]
+    }
+   },
+   "dropsSteal": [
+    "Lv 38",
+    "高级恢复药 掉落",
+    "魔雾高级恢复药 掉落（稀有）",
+    "Lv 40",
+    "没有可掉落的道具，也没有可偷窃的道具。"
+   ],
+   "traits": [],
+   "locationDetail": "格罗诺亚神殿、竞技场"
+  },
+  {
+   "slug": "dark-fina",
+   "name": "Dark Fina",
+   "summary": "Lv38的BOSS。弱点：水、光。出现地点：战场。掉落：缎带。",
+   "boss": true,
+   "lvRange": "38",
+   "weak": "水、光",
+   "location": "战场",
+   "dropsSummary": "缎带",
+   "stealSummary": null,
+   "variants": [
+    {
+     "race": "人系",
+     "lv": "38",
+     "hp": 100000,
+     "break": 800,
+     "exp": 15000,
+     "gil": 19500,
+     "mrp": 132,
+     "weak": "水光",
+     "resist": "暗"
+    }
+   ],
+   "diff": {},
+   "dropsSteal": [
+    "缎带 掉落"
+   ],
+   "traits": [],
+   "locationDetail": "战场"
+  },
+  {
+   "slug": "death-machine",
+   "name": "死亡机器",
+   "summary": "Lv66的BOSS。没有弱点属性。出现地点：竞技场。",
+   "boss": true,
+   "lvRange": null,
+   "weak": null,
+   "location": null,
+   "dropsSummary": null,
+   "stealSummary": null,
+   "variants": [
+    {
+     "race": "机械系",
+     "lv": "66",
+     "hp": 682500,
+     "break": 1620,
+     "exp": 0,
+     "gil": 0
+    }
+   ],
+   "diff": {},
+   "dropsSteal": [
+    "没有可掉落的道具，也没有可偷窃的道具。"
+   ],
+   "traits": [],
+   "locationDetail": "竞技场"
+  },
+  {
+   "slug": "dire-lizard",
+   "name": "大蜥蜴",
+   "summary": "Lv44的敌人。弱点：冰。出现地点：法尔姆（世界地图）、水晶塔。",
+   "boss": false,
+   "lvRange": "44",
+   "weak": "冰",
+   "location": "法尔姆（世界地图）、水晶塔",
+   "dropsSummary": null,
+   "stealSummary": null,
+   "variants": [
+    {
+     "race": "恶魔系",
+     "lv": "44",
+     "hp": 18000,
+     "break": 270,
+     "exp": 3400,
+     "gil": 1700,
+     "mrp": 67,
+     "weak": "冰"
+    }
+   ],
+   "diff": {},
+   "dropsSteal": [
+    "没有可掉落的道具，也没有可偷窃的道具。"
+   ],
+   "traits": [],
+   "locationDetail": "法尔姆 · 世界地图、水晶塔"
+  },
+  {
+   "slug": "donchu",
+   "name": "堂大口花",
+   "summary": "Lv62的BOSS。弱点：土。出现地点：竞技场。",
+   "boss": true,
+   "lvRange": "62",
+   "weak": "土",
+   "location": "竞技场",
+   "dropsSummary": null,
+   "stealSummary": null,
+   "variants": [
+    {
+     "race": "植物系",
+     "lv": "62",
+     "hp": 910000,
+     "break": 4000,
+     "exp": 0,
+     "gil": 0,
+     "weak": "土",
+     "resist": "火冰风雷",
+     "absorb": "水"
+    }
+   ],
+   "diff": {},
+   "dropsSteal": [
+    "没有可掉落的道具，也没有可偷窃的道具。"
+   ],
+   "traits": [],
+   "locationDetail": "竞技场"
+  },
+  {
+   "slug": "earth-elemental",
+   "name": "大地元素",
+   "summary": "Lv28～48的敌人。弱点：风。出现地点：佐尔达多（世界地图）、竞技场。掉落：土遁卷轴·壹、土遁卷轴·贰。",
+   "boss": false,
+   "lvRange": "28～48",
+   "weak": "风",
+   "location": "佐尔达多（世界地图）、竞技场",
+   "dropsSummary": "土遁卷轴·壹、土遁卷轴·贰",
+   "stealSummary": null,
+   "variants": [
+    {
+     "race": "精灵系",
+     "lv": "28",
+     "hp": 4750,
+     "break": 140,
+     "exp": 400,
+     "gil": 500,
+     "mrp": 28,
+     "weak": "风",
+     "invalid": "土"
+    },
+    {
+     "race": "精灵系",
+     "lv": "48",
+     "hp": 48000,
+     "break": 400,
+     "exp": 0,
+     "gil": 0,
+     "weak": "风",
+     "invalid": "土"
+    }
+   ],
+   "diff": {
+    "28": {
+     "生命值": [
+      2850475076,
+      0,
+      0
+     ],
+     "破防槽": [
+      561402,
+      2,
+      4
+     ]
+    },
+    "48": {
+     "生命值": [
+      2880048000768,
+      0,
+      0
+     ],
+     "破防槽": [
+      1604006,
+      4,
+      0
+     ],
+     "速度": [
+      2563204,
+      4,
+      8
+     ]
+    }
+   },
+   "dropsSteal": [
+    "Lv 28",
+    "土遁卷轴·壹 掉落",
+    "土遁卷轴·贰 掉落（稀有）",
+    "Lv 48",
+    "没有可掉落的道具，也没有可偷窃的道具。"
+   ],
+   "traits": [],
+   "locationDetail": "佐尔达多 · 世界地图、竞技场"
+  },
+  {
+   "slug": "elfdrit",
+   "name": "艾达利特",
+   "summary": "Lv42的BOSS。弱点：火、光。出现地点：格罗诺亚神殿。",
+   "boss": true,
+   "lvRange": "42",
+   "weak": "火、光",
+   "location": "格罗诺亚神殿",
+   "dropsSummary": null,
+   "stealSummary": null,
+   "variants": [
+    {
+     "race": "人系",
+     "lv": "42",
+     "hp": 120000,
+     "break": 1400,
+     "exp": 17000,
+     "gil": 13500,
+     "mrp": 200,
+     "weak": "火光",
+     "resist": "暗"
+    }
+   ],
+   "diff": {},
+   "dropsSteal": [
+    "没有可掉落的道具，也没有可偷窃的道具。"
+   ],
+   "traits": [],
+   "locationDetail": "格罗诺亚神殿"
+  },
+  {
+   "slug": "elnath",
+   "name": "艾鲁那特",
+   "summary": "Lv50～75的BOSS。弱点：雷。出现地点：十二武具之间。掉落：魔雾特级以太、圣灵药。",
+   "boss": true,
+   "lvRange": "50～75",
+   "weak": "雷",
+   "location": "十二武具之间",
+   "dropsSummary": "魔雾特级以太、圣灵药",
+   "stealSummary": null,
+   "variants": [],
+   "diff": {},
+   "dropsSteal": [
+    "Lv 50 · 100,000 生命值",
+    "魔雾特级以太 掉落",
+    "Lv 50 · 120,000 生命值",
+    "魔雾特级以太 掉落",
+    "Lv 50 · 120,000 生命值",
+    "魔雾特级以太 掉落",
+    "Lv 75 · 500,000 生命值",
+    "圣灵药 掉落",
+    "Lv 75 · 500,000 生命值",
+    "圣灵药 掉落",
+    "Lv 75 · 500,000 生命值"
+   ],
+   "traits": [],
+   "locationDetail": "十二武具之间"
+  },
+  {
+   "slug": "evan",
+   "name": "埃文",
+   "summary": "Lv30的BOSS。没有弱点属性。出现地点：佐尔达多城。",
+   "boss": true,
+   "lvRange": null,
+   "weak": null,
+   "location": null,
+   "dropsSummary": null,
+   "stealSummary": null,
+   "variants": [
+    {
+     "race": "人系",
+     "lv": "30",
+     "hp": 4000,
+     "break": 1500,
+     "exp": 0,
+     "gil": 0
+    }
+   ],
+   "diff": {},
+   "dropsSteal": [
+    "没有可掉落的道具，也没有可偷窃的道具。"
+   ],
+   "traits": [],
+   "locationDetail": "佐尔达多城"
+  },
+  {
+   "slug": "flan-princess",
+   "name": "布丁公主",
+   "summary": "Lv45～48的敌人。弱点：暗。出现地点：竞技场、法尔姆（世界地图）。掉落：高级恢复药。",
+   "boss": false,
+   "lvRange": "45～48",
+   "weak": "暗",
+   "location": "竞技场、法尔姆（世界地图）",
+   "dropsSummary": "高级恢复药",
+   "stealSummary": null,
+   "variants": [
+    {
+     "race": "水生系",
+     "lv": "45",
+     "hp": 15000,
+     "break": 200,
+     "exp": 0,
+     "gil": 0,
+     "absorb": "火冰风土雷水光暗"
+    },
+    {
+     "race": "水生系",
+     "lv": "48",
+     "hp": 19500,
+     "break": 270,
+     "exp": 3400,
+     "gil": 1700,
+     "mrp": 109,
+     "weak": "暗",
+     "resist": "光"
+    }
+   ],
+   "diff": {
+    "45": {
+     "生命值": [
+      900015000240,
+      0,
+      0
+     ],
+     "破防槽": [
+      802003,
+      2,
+      0
+     ],
+     "速度": [
+      2883605,
+      0,
+      4
+     ]
+    },
+    "48": {
+     "生命值": [
+      1170019500312,
+      0,
+      0
+     ],
+     "破防槽": [
+      1082704,
+      3,
+      2
+     ]
+    }
+   },
+   "dropsSteal": [
+    "Lv 45",
+    "没有可掉落的道具，也没有可偷窃的道具。",
+    "Lv 48",
+    "高级恢复药 掉落",
+    "清醒药 偷窃",
+    "破防者 偷窃（稀有）"
+   ],
+   "traits": [],
+   "locationDetail": "竞技场、法尔姆 · 世界地图"
+  },
+  {
+   "slug": "former-knight",
+   "name": "原骑士",
+   "summary": "Lv40的敌人。弱点：火、光。出现地点：克罗伯斯遗迹。",
+   "boss": false,
+   "lvRange": "40",
+   "weak": "火、光",
+   "location": "克罗伯斯遗迹",
+   "dropsSummary": null,
+   "stealSummary": null,
+   "variants": [
+    {
+     "race": "人系",
+     "lv": "40",
+     "hp": 16500,
+     "break": 262,
+     "exp": 2400,
+     "gil": 500,
+     "mrp": 90,
+     "weak": "火光",
+     "resist": "暗"
+    }
+   ],
+   "diff": {},
+   "dropsSteal": [
+    "没有可掉落的道具，也没有可偷窃的道具。"
+   ],
+   "traits": [],
+   "locationDetail": "克罗伯斯遗迹"
+  },
+  {
+   "slug": "fruit-of-fury",
+   "name": "愤怒果实",
+   "summary": "Lv50～75的BOSS。弱点：土。出现地点：十二武具之间。掉落：魔雾特级以太、圣灵药。",
+   "boss": true,
+   "lvRange": "50～75",
+   "weak": "土",
+   "location": "十二武具之间",
+   "dropsSummary": "魔雾特级以太、圣灵药",
+   "stealSummary": null,
+   "variants": [
+    {
+     "race": "植物系",
+     "lv": "50",
+     "hp": 76000,
+     "break": 1100,
+     "exp": 0,
+     "gil": 0,
+     "mrp": 210,
+     "weak": "土"
+    },
+    {
+     "race": "植物系",
+     "lv": "75",
+     "hp": 120000,
+     "break": 3100,
+     "exp": 0,
+     "gil": 0,
+     "mrp": 210,
+     "weak": "土"
+    }
+   ],
+   "diff": {
+    "50": {
+     "生命值": [
+      45600760001216,
+      0,
+      0
+     ],
+     "破防槽": [
+      440110017,
+      6,
+      0
+     ],
+     "速度": [
+      2242803,
+      9,
+      2
+     ]
+    },
+    "75": {
+     "生命值": [
+      720001200001920,
+      0,
+      0
+     ],
+     "破防槽": [
+      1240310049,
+      6,
+      0
+     ],
+     "速度": [
+      2643304,
+      6,
+      2
+     ]
+    }
+   },
+   "dropsSteal": [
+    "Lv 50",
+    "魔雾特级以太 掉落",
+    "Lv 75",
+    "圣灵药 掉落"
+   ],
+   "traits": [],
+   "locationDetail": "十二武具之间"
+  },
+  {
+   "slug": "fruit-of-obsession",
+   "name": "执念果实",
+   "summary": "Lv50～75的BOSS。弱点：风。出现地点：十二武具之间。掉落：魔雾特级以太、圣灵药。",
+   "boss": true,
+   "lvRange": "50～75",
+   "weak": "风",
+   "location": "十二武具之间",
+   "dropsSummary": "魔雾特级以太、圣灵药",
+   "stealSummary": null,
+   "variants": [
+    {
+     "race": "植物系",
+     "lv": "50",
+     "hp": 70000,
+     "break": 1250,
+     "exp": 0,
+     "gil": 0,
+     "mrp": 210,
+     "weak": "风"
+    },
+    {
+     "race": "植物系",
+     "lv": "75",
+     "hp": 140000,
+     "break": 2800,
+     "exp": 0,
+     "gil": 0,
+     "mrp": 210,
+     "weak": "风"
+    }
+   ],
+   "diff": {
+    "50": {
+     "生命值": [
+      42000700001120,
+      0,
+      0
+     ],
+     "破防槽": [
+      500125020,
+      0,
+      0
+     ],
+     "速度": [
+      2803504,
+      9,
+      0
+     ]
+    },
+    "75": {
+     "生命值": [
+      840001400002240,
+      0,
+      0
+     ],
+     "破防槽": [
+      1120280044,
+      8,
+      0
+     ],
+     "速度": [
+      2963705,
+      1,
+      8
+     ]
+    }
+   },
+   "dropsSteal": [
+    "Lv 50",
+    "魔雾特级以太 掉落",
+    "Lv 75",
+    "圣灵药 掉落"
+   ],
+   "traits": [],
+   "locationDetail": "十二武具之间"
+  },
+  {
+   "slug": "gargantuan-gigantuar",
+   "name": "巨无霸仙人掌巨怪",
+   "summary": "Lv70的BOSS。没有弱点属性。出现地点：竞技场。",
+   "boss": true,
+   "lvRange": null,
+   "weak": null,
+   "location": null,
+   "dropsSummary": null,
+   "stealSummary": null,
+   "variants": [
+    {
+     "race": "植物系",
+     "lv": "70",
+     "hp": 540000,
+     "break": 1620,
+     "exp": 0,
+     "gil": 0,
+     "invalid": "火",
+     "absorb": "水"
+    }
+   ],
+   "diff": {},
+   "dropsSteal": [
+    "魔雾特级以太 偷窃",
+    "魔石结晶 偷窃（稀有）"
+   ],
+   "traits": [],
+   "locationDetail": "竞技场"
+  },
+  {
+   "slug": "ghoul",
+   "name": "尸鬼",
+   "summary": "Lv7的敌人。弱点：火、光。出现地点：克罗伯斯（世界地图）、克罗伯斯遗迹。",
+   "boss": false,
+   "lvRange": "7",
+   "weak": "火、光",
+   "location": "克罗伯斯（世界地图）、克罗伯斯遗迹",
+   "dropsSummary": null,
+   "stealSummary": null,
+   "variants": [
+    {
+     "race": "死灵系",
+     "lv": "7",
+     "hp": 300,
+     "break": 50,
+     "exp": 20,
+     "gil": 45,
+     "mrp": 6,
+     "weak": "火光",
+     "resist": "暗"
+    }
+   ],
+   "diff": {},
+   "dropsSteal": [
+    "没有可掉落的道具，也没有可偷窃的道具。"
+   ],
+   "traits": [],
+   "locationDetail": "克罗伯斯 · 世界地图、克罗伯斯遗迹"
+  },
+  {
+   "slug": "gilgamesh",
+   "name": "吉尔伽美什",
+   "summary": "Lv11～45的BOSS。没有弱点属性。出现地点：塞壬之塔、甲板、格兰珀特（世界地图）。",
+   "boss": true,
+   "lvRange": null,
+   "weak": null,
+   "location": null,
+   "dropsSummary": null,
+   "stealSummary": null,
+   "variants": [
+    {
+     "race": "人系",
+     "lv": "11",
+     "hp": 6000,
+     "break": 1000,
+     "exp": 300,
+     "gil": 2000
+    },
+    {
+     "race": "人系",
+     "lv": "40",
+     "hp": 90000,
+     "break": 1500,
+     "exp": 10000,
+     "gil": 12000,
+     "mrp": 100
+    },
+    {
+     "race": "人系",
+     "lv": "45",
+     "hp": 180000,
+     "break": 1500,
+     "exp": 22000,
+     "gil": 20000,
+     "mrp": 100
+    }
+   ],
+   "diff": {
+    "11": {
+     "生命值": [
+      3600600096,
+      0,
+      0
+     ],
+     "破防槽": [
+      400100016,
+      0,
+      0
+     ],
+     "速度": [
+      3240,
+      5,
+      6
+     ]
+    },
+    "40": {
+     "生命值": [
+      54000900001440,
+      0,
+      0
+     ],
+     "破防槽": [
+      600150024,
+      0,
+      0
+     ],
+     "速度": [
+      1762203,
+      0,
+      8
+     ]
+    },
+    "45": {
+     "生命值": [
+      1080001800002880,
+      0,
+      0
+     ],
+     "破防槽": [
+      600150024,
+      0,
+      0
+     ],
+     "速度": [
+      1842303,
+      2,
+      2
+     ]
+    }
+   },
+   "dropsSteal": [
+    "Lv 11",
+    "以太 偷窃",
+    "Lv 40",
+    "手里剑 偷窃",
+    "风魔手里剑 偷窃（稀有）",
+    "Lv 45",
+    "魔雾高级以太 偷窃",
+    "圣灵药 偷窃（稀有）"
+   ],
+   "traits": [],
+   "locationDetail": "塞壬之塔、甲板、格兰珀特 · 世界地图"
+  },
+  {
+   "slug": "great-bomb",
+   "name": "大炸弹",
+   "summary": "Lv13的敌人。弱点：水。出现地点：矮人的工坊。掉落：火遁卷轴·壹。",
+   "boss": false,
+   "lvRange": "13",
+   "weak": "水",
+   "location": "矮人的工坊",
+   "dropsSummary": "火遁卷轴·壹",
+   "stealSummary": null,
+   "variants": [
+    {
+     "race": "恶魔系",
+     "lv": "13",
+     "hp": 1000,
+     "break": 120,
+     "exp": 200,
+     "gil": 150,
+     "mrp": 21,
+     "weak": "水",
+     "resist": "火"
+    }
+   ],
+   "diff": {},
+   "dropsSteal": [
+    "火遁卷轴·壹 掉落"
+   ],
+   "traits": [],
+   "locationDetail": "矮人的工坊 仅在战斗中由炸弹之母呼叫增援时登场。"
+  },
+  {
+   "slug": "greater-mantis",
+   "name": "大螳螂",
+   "summary": "Lv47的敌人。弱点：火、风。出现地点：法尔姆（世界地图）、林间道路。",
+   "boss": false,
+   "lvRange": "47",
+   "weak": "火、风",
+   "location": "法尔姆（世界地图）、林间道路",
+   "dropsSummary": null,
+   "stealSummary": null,
+   "variants": [
+    {
+     "race": "虫系",
+     "lv": "47",
+     "hp": 19500,
+     "break": 270,
+     "exp": 3400,
+     "gil": 1700,
+     "mrp": 72,
+     "weak": "火风"
+    }
+   ],
+   "diff": {},
+   "dropsSteal": [
+    "没有可掉落的道具，也没有可偷窃的道具。"
+   ],
+   "traits": [],
+   "locationDetail": "法尔姆 · 世界地图、林间道路"
+  },
+  {
+   "slug": "green-elemental",
+   "name": "翠风元素",
+   "summary": "Lv17～48的敌人。弱点：冰。出现地点：风之神殿、竞技场。掉落：风遁卷轴·壹、高级恢复药。",
+   "boss": false,
+   "lvRange": "17～48",
+   "weak": "冰",
+   "location": "风之神殿、竞技场",
+   "dropsSummary": "风遁卷轴·壹、高级恢复药",
+   "stealSummary": null,
+   "variants": [
+    {
+     "race": "精灵系",
+     "lv": "17",
+     "hp": 1400,
+     "break": 110,
+     "exp": 58,
+     "gil": 90,
+     "mrp": 24,
+     "weak": "冰",
+     "invalid": "风"
+    },
+    {
+     "race": "精灵系",
+     "lv": "48",
+     "hp": 39000,
+     "break": 400,
+     "exp": 0,
+     "gil": 0,
+     "weak": "冰",
+     "invalid": "风"
+    }
+   ],
+   "diff": {
+    "17": {
+     "生命值": [
+      840140022,
+      4,
+      0
+     ],
+     "破防槽": [
+      441101,
+      7,
+      6
+     ]
+    },
+    "48": {
+     "生命值": [
+      2340039000624,
+      0,
+      0
+     ],
+     "破防槽": [
+      1604006,
+      4,
+      0
+     ],
+     "速度": [
+      3204005,
+      6,
+      0
+     ]
+    }
+   },
+   "dropsSteal": [
+    "Lv 17",
+    "风遁卷轴·壹 掉落",
+    "高级恢复药 掉落（稀有）",
+    "Lv 48",
+    "没有可掉落的道具，也没有可偷窃的道具。"
+   ],
+   "traits": [],
+   "locationDetail": "风之神殿、竞技场"
+  },
+  {
+   "slug": "green-wing",
+   "name": "绿翼",
+   "summary": "Lv50～75的BOSS。弱点：冰。出现地点：十二武具之间。掉落：魔雾特级以太、圣灵药。",
+   "boss": true,
+   "lvRange": "50～75",
+   "weak": "冰",
+   "location": "十二武具之间",
+   "dropsSummary": "魔雾特级以太、圣灵药",
+   "stealSummary": null,
+   "variants": [
+    {
+     "race": "鸟系",
+     "lv": "50",
+     "hp": 70000,
+     "break": 1100,
+     "exp": 0,
+     "gil": 0,
+     "mrp": 210,
+     "weak": "冰",
+     "absorb": "风"
+    },
+    {
+     "race": "鸟系",
+     "lv": "75",
+     "hp": 300000,
+     "break": 3500,
+     "exp": 0,
+     "gil": 0,
+     "mrp": 210,
+     "weak": "冰",
+     "absorb": "风"
+    }
+   ],
+   "diff": {
+    "50": {
+     "生命值": [
+      42000700001120,
+      0,
+      0
+     ],
+     "破防槽": [
+      440110017,
+      6,
+      0
+     ],
+     "速度": [
+      2643304,
+      6,
+      2
+     ]
+    },
+    "75": {
+     "生命值": [
+      1800003000004800,
+      0,
+      0
+     ],
+     "破防槽": [
+      1400350056,
+      0,
+      0
+     ],
+     "速度": [
+      3604506,
+      3,
+      0
+     ]
+    }
+   },
+   "dropsSteal": [
+    "Lv 50",
+    "魔雾特级以太 掉落",
+    "Lv 75",
+    "圣灵药 掉落"
+   ],
+   "traits": [],
+   "locationDetail": "十二武具之间"
+  },
+  {
+   "slug": "gusion",
+   "name": "古辛",
+   "summary": "Lv32的敌人。弱点：水。出现地点：密西迪亚（世界地图）。",
+   "boss": false,
+   "lvRange": "32",
+   "weak": "水",
+   "location": "密西迪亚（世界地图）",
+   "dropsSummary": null,
+   "stealSummary": null,
+   "variants": [
+    {
+     "race": "兽系",
+     "lv": "32",
+     "hp": 3000,
+     "break": 90,
+     "exp": 263,
+     "gil": 390,
+     "mrp": 40,
+     "weak": "水",
+     "resist": "火"
+    }
+   ],
+   "diff": {},
+   "dropsSteal": [
+    "没有可掉落的道具，也没有可偷窃的道具。"
+   ],
+   "traits": [],
+   "locationDetail": "密西迪亚 · 世界地图"
+  },
+  {
+   "slug": "hexadragon",
+   "name": "熔龙",
+   "summary": "Lv41～52的BOSS。弱点：冰、土、光。出现地点：竞技场、水晶塔。掉落：特级恢复药。",
+   "boss": true,
+   "lvRange": "41～52",
+   "weak": "冰、土、光",
+   "location": "竞技场、水晶塔",
+   "dropsSummary": "特级恢复药",
+   "stealSummary": null,
+   "variants": [
+    {
+     "race": "龙系",
+     "lv": "41",
+     "hp": 150000,
+     "break": 750,
+     "exp": 0,
+     "gil": 0,
+     "weak": "土光",
+     "absorb": "火"
+    },
+    {
+     "race": "龙系",
+     "lv": "52",
+     "hp": 56700,
+     "break": 750,
+     "exp": 21000,
+     "gil": 13500,
+     "mrp": 225,
+     "weak": "冰",
+     "resist": "土"
+    }
+   ],
+   "diff": {
+    "41": {
+     "生命值": [
+      900001500002400,
+      0,
+      0
+     ],
+     "破防槽": [
+      30075012,
+      0,
+      0
+     ],
+     "速度": [
+      2403004,
+      2,
+      0
+     ]
+    },
+    "52": {
+     "生命值": [
+      3402056700907,
+      2,
+      0
+     ],
+     "破防槽": [
+      30075012,
+      0,
+      0
+     ],
+     "速度": [
+      2403004,
+      2,
+      0
+     ]
+    }
+   },
+   "dropsSteal": [
+    "Lv 41",
+    "没有可掉落的道具，也没有可偷窃的道具。",
+    "Lv 52",
+    "特级恢复药 掉落",
+    "特级恢复药 偷窃",
+    "烈火骑士甲 偷窃（稀有）"
+   ],
+   "traits": [],
+   "locationDetail": "竞技场、水晶塔"
+  },
+  {
+   "slug": "hidon",
+   "name": "希登",
+   "summary": "Lv58的BOSS。弱点：火、光。出现地点：竞技场。",
+   "boss": true,
+   "lvRange": "58",
+   "weak": "火、光",
+   "location": "竞技场",
+   "dropsSummary": null,
+   "stealSummary": null,
+   "variants": [
+    {
+     "race": "死灵系",
+     "lv": "58",
+     "hp": 550000,
+     "break": 3000,
+     "exp": 0,
+     "gil": 0,
+     "weak": "火光",
+     "invalid": "土暗"
+    }
+   ],
+   "diff": {},
+   "dropsSteal": [
+    "没有可掉落的道具，也没有可偷窃的道具。"
+   ],
+   "traits": [],
+   "locationDetail": "竞技场"
+  },
+  {
+   "slug": "holy-dragon",
+   "name": "圣龙",
+   "summary": "Lv80的BOSS。没有弱点属性。出现地点：竞技场。",
+   "boss": true,
+   "lvRange": null,
+   "weak": null,
+   "location": null,
+   "dropsSummary": null,
+   "stealSummary": null,
+   "variants": [
+    {
+     "race": "龙系",
+     "lv": "80",
+     "hp": 1950000,
+     "break": 5000,
+     "exp": 0,
+     "gil": 0,
+     "absorb": "光"
+    }
+   ],
+   "diff": {},
+   "dropsSteal": [
+    "没有可掉落的道具，也没有可偷窃的道具。"
+   ],
+   "traits": [],
+   "locationDetail": "竞技场"
+  },
+  {
+   "slug": "ice-lizard",
+   "name": "寒冰蜥蜴",
+   "summary": "Lv34的敌人。弱点：火。出现地点：密西迪亚（世界地图）、竞技场。",
+   "boss": false,
+   "lvRange": "34",
+   "weak": "火",
+   "location": "密西迪亚（世界地图）、竞技场",
+   "dropsSummary": null,
+   "stealSummary": null,
+   "variants": [
+    {
+     "race": "恶魔系",
+     "lv": "34",
+     "hp": 9900,
+     "break": 190,
+     "exp": 578,
+     "gil": 1190,
+     "mrp": 38,
+     "weak": "火",
+     "invalid": "冰"
+    }
+   ],
+   "diff": {},
+   "dropsSteal": [
+    "没有可掉落的道具，也没有可偷窃的道具。"
+   ],
+   "traits": [],
+   "locationDetail": "密西迪亚 · 世界地图、竞技场"
+  },
+  {
+   "slug": "ifrit",
+   "name": "伊弗利特",
+   "summary": "Lv33的BOSS。弱点：水。出现地点：佐尔达多（世界地图）。掉落：魔石。",
+   "boss": true,
+   "lvRange": "33",
+   "weak": "水",
+   "location": "佐尔达多（世界地图）",
+   "dropsSummary": "魔石",
+   "stealSummary": null,
+   "variants": [
+    {
+     "race": "兽系",
+     "lv": "33",
+     "hp": 96000,
+     "break": 1200,
+     "exp": 10800,
+     "gil": 8000,
+     "mrp": 132,
+     "weak": "水",
+     "invalid": "火"
+    }
+   ],
+   "diff": {},
+   "dropsSteal": [
+    "魔石 掉落"
+   ],
+   "traits": [],
+   "locationDetail": "佐尔达多 · 世界地图"
+  },
+  {
+   "slug": "ignis",
+   "name": "劫火之维利亚斯",
+   "summary": "Lv27～47的BOSS。弱点：水。出现地点：兵器工厂、灵峰山。掉落：太阳坠饰、火遁卷轴·贰。",
+   "boss": true,
+   "lvRange": "27～47",
+   "weak": "水",
+   "location": "兵器工厂、灵峰山",
+   "dropsSummary": "太阳坠饰、火遁卷轴·贰",
+   "stealSummary": null,
+   "variants": [
+    {
+     "race": "人系",
+     "lv": "47",
+     "hp": 205000,
+     "break": 1500,
+     "exp": 35000,
+     "gil": 14000,
+     "mrp": 300,
+     "weak": "水",
+     "resist": "火"
+    }
+   ],
+   "diff": {
+    "47": {
+     "生命值": [
+      1230002050003280,
+      0,
+      0
+     ],
+     "破防槽": [
+      600150024,
+      0,
+      0
+     ],
+     "速度": [
+      1922403,
+      3,
+      6
+     ]
+    }
+   },
+   "dropsSteal": [
+    "Lv 27 · 56,000 生命值",
+    "太阳坠饰 掉落",
+    "Lv 27 · 999,999 生命值",
+    "没有可掉落的道具，也没有可偷窃的道具。",
+    "Lv 47",
+    "火遁卷轴·贰 掉落"
+   ],
+   "traits": [],
+   "locationDetail": "兵器工厂、灵峰山"
+  },
+  {
+   "slug": "iron-bat",
+   "name": "机械蝙蝠",
+   "summary": "Lv14的敌人。弱点：冰、风。出现地点：迪尔纳特（世界地图）、莫布里兹飞空艇工厂。",
+   "boss": false,
+   "lvRange": "14",
+   "weak": "冰、风",
+   "location": "迪尔纳特（世界地图）、莫布里兹飞空艇工厂",
+   "dropsSummary": null,
+   "stealSummary": null,
+   "variants": [
+    {
+     "race": "鸟系",
+     "lv": "14",
+     "hp": 280,
+     "break": 50,
+     "exp": 18,
+     "gil": 45,
+     "mrp": 11,
+     "weak": "冰风"
+    }
+   ],
+   "diff": {},
+   "dropsSteal": [
+    "没有可掉落的道具，也没有可偷窃的道具。"
+   ],
+   "traits": [],
+   "locationDetail": "迪尔纳特 · 世界地图、莫布里兹飞空艇工厂"
+  },
+  {
+   "slug": "land-snapper",
+   "name": "陆栖尖齿鱼",
+   "summary": "Lv20的敌人。弱点：风。出现地点：水之洞窟。",
+   "boss": false,
+   "lvRange": "20",
+   "weak": "风",
+   "location": "水之洞窟",
+   "dropsSummary": null,
+   "stealSummary": null,
+   "variants": [
+    {
+     "race": "水生系",
+     "lv": "20",
+     "hp": 1920,
+     "break": 180,
+     "exp": 250,
+     "gil": 200,
+     "mrp": 60,
+     "weak": "风"
+    }
+   ],
+   "diff": {},
+   "dropsSteal": [
+    "没有可掉落的道具，也没有可偷窃的道具。"
+   ],
+   "traits": [],
+   "locationDetail": "水之洞窟"
+  },
+  {
+   "slug": "lasswell",
+   "name": "拉斯韦尔",
+   "summary": "Lv43的BOSS。没有弱点属性。出现地点：至圣殿。",
+   "boss": true,
+   "lvRange": null,
+   "weak": null,
+   "location": null,
+   "dropsSummary": null,
+   "stealSummary": null,
+   "variants": [],
+   "diff": {},
+   "dropsSteal": [
+    "没有可掉落的道具，也没有可偷窃的道具。"
+   ],
+   "traits": [],
+   "locationDetail": "至圣殿"
+  },
+  {
+   "slug": "lazarov",
+   "name": "拉扎罗夫",
+   "summary": "Lv30的BOSS。弱点：土。出现地点：佐尔达多城。",
+   "boss": true,
+   "lvRange": "30",
+   "weak": "土",
+   "location": "佐尔达多城",
+   "dropsSummary": null,
+   "stealSummary": null,
+   "variants": [
+    {
+     "race": "人系",
+     "lv": "30",
+     "hp": 45000,
+     "break": 700,
+     "exp": 9000,
+     "gil": 10000,
+     "mrp": 145,
+     "weak": "土"
+    }
+   ],
+   "diff": {},
+   "dropsSteal": [
+    "没有可掉落的道具，也没有可偷窃的道具。"
+   ],
+   "traits": [],
+   "locationDetail": "佐尔达多城"
+  },
+  {
+   "slug": "left-arm",
+   "name": "左手",
+   "summary": "Lv50～75的BOSS。弱点：雷。出现地点：十二武具之间。掉落：魔雾特级以太、圣灵药。",
+   "boss": true,
+   "lvRange": "50～75",
+   "weak": "雷",
+   "location": "十二武具之间",
+   "dropsSummary": "魔雾特级以太、圣灵药",
+   "stealSummary": null,
+   "variants": [
+    {
+     "race": "机械系",
+     "lv": "50",
+     "hp": 85000,
+     "break": 1200,
+     "exp": 0,
+     "gil": 0,
+     "mrp": 210,
+     "weak": "雷"
+    },
+    {
+     "race": "机械系",
+     "lv": "75",
+     "hp": 220000,
+     "break": 3200,
+     "exp": 0,
+     "gil": 0,
+     "mrp": 210,
+     "weak": "雷"
+    }
+   ],
+   "diff": {
+    "50": {
+     "生命值": [
+      51000850001360,
+      0,
+      0
+     ],
+     "破防槽": [
+      480120019,
+      2,
+      0
+     ],
+     "速度": [
+      2162703,
+      7,
+      8
+     ]
+    },
+    "75": {
+     "生命值": [
+      1320002200003520,
+      0,
+      0
+     ],
+     "破防槽": [
+      1280320051,
+      2,
+      0
+     ],
+     "速度": [
+      2803504,
+      9,
+      0
+     ]
+    }
+   },
+   "dropsSteal": [
+    "Lv 50",
+    "魔雾特级以太 掉落",
+    "Lv 75",
+    "圣灵药 掉落"
+   ],
+   "traits": [],
+   "locationDetail": "十二武具之间"
+  },
+  {
+   "slug": "lux",
+   "name": "光辉之维利亚斯",
+   "summary": "Lv41的BOSS。弱点：暗。出现地点：荒废的山路。掉落：光环指环。",
+   "boss": true,
+   "lvRange": "41",
+   "weak": "暗",
+   "location": "荒废的山路",
+   "dropsSummary": "光环指环",
+   "stealSummary": null,
+   "variants": [
+    {
+     "race": "人系",
+     "lv": "41",
+     "hp": 125000,
+     "break": 850,
+     "exp": 17000,
+     "gil": 13500,
+     "mrp": 200,
+     "weak": "暗",
+     "resist": "光"
+    }
+   ],
+   "diff": {},
+   "dropsSteal": [
+    "光环指环 掉落"
+   ],
+   "traits": [],
+   "locationDetail": "荒废的山路"
+  },
+  {
+   "slug": "magitek-weapon",
+   "name": "魔导兵器",
+   "summary": "Lv41～45的敌人。弱点：雷、水。出现地点：克罗伯斯遗迹、剑之洞窟。",
+   "boss": false,
+   "lvRange": "41～45",
+   "weak": "雷、水",
+   "location": "克罗伯斯遗迹、剑之洞窟",
+   "dropsSummary": null,
+   "stealSummary": null,
+   "variants": [
+    {
+     "race": "机械系",
+     "lv": "41",
+     "hp": 18700,
+     "break": 300,
+     "exp": 2400,
+     "gil": 500,
+     "mrp": 90,
+     "weak": "雷"
+    },
+    {
+     "race": "机械系",
+     "lv": "45",
+     "hp": 60000,
+     "break": 900,
+     "exp": 15000,
+     "gil": 3500,
+     "mrp": 90,
+     "weak": "雷水"
+    }
+   ],
+   "diff": {
+    "41": {
+     "生命值": [
+      1122018700299,
+      2,
+      0
+     ],
+     "破防槽": [
+      1203004,
+      8,
+      0
+     ],
+     "速度": [
+      961201,
+      6,
+      8
+     ]
+    },
+    "45": {
+     "生命值": [
+      3600060000960,
+      0,
+      0
+     ],
+     "破防槽": [
+      36090014,
+      4,
+      0
+     ],
+     "速度": [
+      1682102,
+      9,
+      4
+     ]
+    }
+   },
+   "dropsSteal": [
+    "没有可掉落的道具，也没有可偷窃的道具。"
+   ],
+   "traits": [],
+   "locationDetail": "克罗伯斯遗迹、剑之洞窟"
+  },
+  {
+   "slug": "malboro-queen",
+   "name": "魔界花皇后",
+   "summary": "Lv75的BOSS。弱点：火。出现地点：竞技场。",
+   "boss": true,
+   "lvRange": "75",
+   "weak": "火",
+   "location": "竞技场",
+   "dropsSummary": null,
+   "stealSummary": null,
+   "variants": [
+    {
+     "race": "植物系",
+     "lv": "75",
+     "hp": 2100000,
+     "break": 7000,
+     "exp": 0,
+     "gil": 0,
+     "weak": "火",
+     "resist": "冰光暗"
+    }
+   ],
+   "diff": {},
+   "dropsSteal": [
+    "没有可掉落的道具，也没有可偷窃的道具。"
+   ],
+   "traits": [],
+   "locationDetail": "竞技场"
+  },
+  {
+   "slug": "metal-minituar",
+   "name": "金属小仙人掌",
+   "summary": "Lv18的敌人。没有弱点属性。出现地点：迪尔纳特（世界地图）。",
+   "boss": false,
+   "lvRange": null,
+   "weak": null,
+   "location": null,
+   "dropsSummary": null,
+   "stealSummary": null,
+   "variants": [
+    {
+     "race": "植物系",
+     "lv": "18",
+     "hp": 6,
+     "break": 550,
+     "exp": 2500,
+     "gil": 90,
+     "mrp": 30,
+     "resist": "火冰风土雷水光暗"
+    }
+   ],
+   "diff": {},
+   "dropsSteal": [
+    "没有可掉落的道具，也没有可偷窃的道具。"
+   ],
+   "traits": [],
+   "locationDetail": "迪尔纳特 · 世界地图"
+  },
+  {
+   "slug": "microchu",
+   "name": "小口花",
+   "summary": "Lv43的敌人。弱点：土。出现地点：竞技场。",
+   "boss": false,
+   "lvRange": "43",
+   "weak": "土",
+   "location": "竞技场",
+   "dropsSummary": null,
+   "stealSummary": null,
+   "variants": [
+    {
+     "race": "植物系",
+     "lv": "43",
+     "hp": 13500,
+     "break": 300,
+     "exp": 0,
+     "gil": 0,
+     "weak": "土"
+    }
+   ],
+   "diff": {},
+   "dropsSteal": [
+    "没有可掉落的道具，也没有可偷窃的道具。"
+   ],
+   "traits": [],
+   "locationDetail": "竞技场"
+  },
+  {
+   "slug": "mind-elemental",
+   "name": "心灵元素",
+   "summary": "Lv27的敌人。弱点：火。出现地点：夺心魔之洞窟。",
+   "boss": false,
+   "lvRange": "27",
+   "weak": "火",
+   "location": "夺心魔之洞窟",
+   "dropsSummary": null,
+   "stealSummary": null,
+   "variants": [
+    {
+     "race": "精灵系",
+     "lv": "27",
+     "hp": 1800,
+     "break": 60,
+     "exp": 0,
+     "gil": 0,
+     "mrp": 85,
+     "weak": "火",
+     "invalid": "冰"
+    }
+   ],
+   "diff": {},
+   "dropsSteal": [
+    "没有可掉落的道具，也没有可偷窃的道具。"
+   ],
+   "traits": [],
+   "locationDetail": "夺心魔之洞窟"
+  },
+  {
+   "slug": "minituar",
+   "name": "小仙人掌",
+   "summary": "Lv16的敌人。弱点：冰、水。出现地点：格兰珀特（世界地图）。",
+   "boss": false,
+   "lvRange": "16",
+   "weak": "冰、水",
+   "location": "格兰珀特（世界地图）",
+   "dropsSummary": null,
+   "stealSummary": null,
+   "variants": [
+    {
+     "race": "植物系",
+     "lv": "16",
+     "hp": 111,
+     "break": 50,
+     "exp": 38,
+     "gil": 360,
+     "mrp": 40,
+     "weak": "冰水",
+     "invalid": "土"
+    }
+   ],
+   "diff": {},
+   "dropsSteal": [
+    "没有可掉落的道具，也没有可偷窃的道具。"
+   ],
+   "traits": [],
+   "locationDetail": "格兰珀特 · 世界地图"
+  },
+  {
+   "slug": "mobliz-shipyard-train-boss",
+   "name": "阿德剌斯特亚",
+   "summary": "莫布里兹飞空艇工厂的剧情BOSS，名字终于揭晓：IGN的BOSS战影像中，1080p画面上的名字显示为阿德剌斯特亚，Lv.16，属性相性栏中并列着水与雷的图标。这是一台以锯齿状车轮行进的巨大装甲兵器，其危险行动波动炮是一招蓄力攻击，莉德在战斗中警告：“要在能源填充完毕前打倒它！”长达6分钟的战斗可以无剪辑完整观看，Battle Result画面中列出的战利品有雷遁卷轴·贰。",
+   "boss": true,
+   "lvRange": null,
+   "weak": null,
+   "location": null,
+   "dropsSummary": null,
+   "stealSummary": null,
+   "variants": [
+    {
+     "race": "机械系",
+     "lv": "16",
+     "hp": 25000,
+     "break": 800,
+     "exp": 2250,
+     "gil": 3000,
+     "mrp": 50,
+     "weak": "雷水"
+    }
+   ],
+   "diff": {},
+   "dropsSteal": [
+    "雷遁卷轴·贰 掉落"
+   ],
+   "traits": [],
+   "locationDetail": "莫布里兹飞空艇工厂"
+  },
+  {
+   "slug": "no-999",
+   "name": "999号",
+   "summary": "Lv32的BOSS。弱点：风。出现地点：佐尔达多城。",
+   "boss": true,
+   "lvRange": "32",
+   "weak": "风",
+   "location": "佐尔达多城",
+   "dropsSummary": null,
+   "stealSummary": null,
+   "variants": [
+    {
+     "race": "人系",
+     "lv": "32",
+     "hp": 24000,
+     "break": 600,
+     "exp": 0,
+     "gil": 0,
+     "weak": "风"
+    }
+   ],
+   "diff": {},
+   "dropsSteal": [
+    "冷静手镯 偷窃"
+   ],
+   "traits": [],
+   "locationDetail": "佐尔达多城 仅在战斗中由拉扎罗夫呼叫增援时登场。"
+  },
+  {
+   "slug": "nunki",
+   "name": "努奇",
+   "summary": "Lv50～75的BOSS。弱点：火、冰、风、土、水。出现地点：十二武具之间。掉落：魔雾特级以太、圣灵药。",
+   "boss": true,
+   "lvRange": "50～75",
+   "weak": "火、冰、风、土、水",
+   "location": "十二武具之间",
+   "dropsSummary": "魔雾特级以太、圣灵药",
+   "stealSummary": null,
+   "variants": [],
+   "diff": {},
+   "dropsSteal": [
+    "Lv 50 · 300,000 生命值",
+    "魔雾特级以太 掉落",
+    "Lv 50 · 300,000 生命值",
+    "魔雾特级以太 掉落",
+    "Lv 50 · 300,000 生命值",
+    "魔雾特级以太 掉落",
+    "Lv 50 · 300,000 生命值",
+    "魔雾特级以太 掉落",
+    "Lv 50 · 300,000 生命值",
+    "魔雾特级以太 掉落",
+    "Lv 50 · 280,000 生命值"
+   ],
+   "traits": [],
+   "locationDetail": "十二武具之间"
+  },
+  {
+   "slug": "ochu",
+   "name": "大口花",
+   "summary": "Lv43的BOSS。弱点：土。出现地点：竞技场。",
+   "boss": true,
+   "lvRange": "43",
+   "weak": "土",
+   "location": "竞技场",
+   "dropsSummary": null,
+   "stealSummary": null,
+   "variants": [
+    {
+     "race": "植物系",
+     "lv": "43",
+     "hp": 510000,
+     "break": 1800,
+     "exp": 0,
+     "gil": 0,
+     "weak": "土",
+     "resist": "火冰风雷",
+     "absorb": "水"
+    }
+   ],
+   "diff": {},
+   "dropsSteal": [
+    "没有可掉落的道具，也没有可偷窃的道具。"
+   ],
+   "traits": [],
+   "locationDetail": "竞技场"
+  },
+  {
+   "slug": "omega",
+   "name": "欧米茄",
+   "summary": "Lv99的BOSS。弱点：雷。出现地点：竞技场。",
+   "boss": true,
+   "lvRange": "99",
+   "weak": "雷",
+   "location": "竞技场",
+   "dropsSummary": null,
+   "stealSummary": null,
+   "variants": [
+    {
+     "race": "机械系",
+     "lv": "99",
+     "hp": 9999999,
+     "break": 15000,
+     "exp": 0,
+     "gil": 0,
+     "weak": "雷"
+    }
+   ],
+   "diff": {},
+   "dropsSteal": [
+    "没有可掉落的道具，也没有可偷窃的道具。"
+   ],
+   "traits": [],
+   "locationDetail": "竞技场"
+  },
+  {
+   "slug": "orange-wing",
+   "name": "橙翼",
+   "summary": "Lv50～75的BOSS。弱点：风。出现地点：十二武具之间。掉落：魔雾特级以太、圣灵药。",
+   "boss": true,
+   "lvRange": "50～75",
+   "weak": "风",
+   "location": "十二武具之间",
+   "dropsSummary": "魔雾特级以太、圣灵药",
+   "stealSummary": null,
+   "variants": [
+    {
+     "race": "鸟系",
+     "lv": "50",
+     "hp": 60000,
+     "break": 1000,
+     "exp": 0,
+     "gil": 0,
+     "mrp": 210,
+     "weak": "风",
+     "absorb": "土"
+    },
+    {
+     "race": "鸟系",
+     "lv": "75",
+     "hp": 240000,
+     "break": 3000,
+     "exp": 0,
+     "gil": 0,
+     "mrp": 210,
+     "weak": "风",
+     "absorb": "土"
+    }
+   ],
+   "diff": {
+    "50": {
+     "生命值": [
+      3600060000960,
+      0,
+      0
+     ],
+     "破防槽": [
+      400100016,
+      0,
+      0
+     ],
+     "速度": [
+      1762203,
+      0,
+      8
+     ]
+    },
+    "75": {
+     "生命值": [
+      1440002400003840,
+      0,
+      0
+     ],
+     "破防槽": [
+      1200300048,
+      0,
+      0
+     ],
+     "速度": [
+      2563204,
+      4,
+      8
+     ]
+    }
+   },
+   "dropsSteal": [
+    "Lv 50",
+    "魔雾特级以太 掉落",
+    "Lv 75",
+    "圣灵药 掉落"
+   ],
+   "traits": [],
+   "locationDetail": "十二武具之间"
+  },
+  {
+   "slug": "orbs-of-light",
+   "name": "光之石",
+   "summary": "Lv23的敌人。弱点：火、土、水。出现地点：水之洞窟。",
+   "boss": false,
+   "lvRange": "23",
+   "weak": "火、土、水",
+   "location": "水之洞窟",
+   "dropsSummary": null,
+   "stealSummary": null,
+   "variants": [],
+   "diff": {},
+   "dropsSteal": [
+    "没有可掉落的道具，也没有可偷窃的道具。"
+   ],
+   "traits": [],
+   "locationDetail": "水之洞窟"
+  },
+  {
+   "slug": "prism-core",
+   "name": "水晶核",
+   "summary": "Lv26～46的敌人。弱点：雷。出现地点：水之神殿、流星湖。",
+   "boss": false,
+   "lvRange": "26～46",
+   "weak": "雷",
+   "location": "水之神殿、流星湖",
+   "dropsSummary": null,
+   "stealSummary": null,
+   "variants": [
+    {
+     "race": "精灵系",
+     "lv": "26",
+     "hp": 4000,
+     "break": 200,
+     "exp": 55,
+     "gil": 120,
+     "weak": "雷"
+    },
+    {
+     "race": "精灵系",
+     "lv": "46",
+     "hp": 13000,
+     "break": 220,
+     "exp": 0,
+     "gil": 0,
+     "weak": "雷"
+    }
+   ],
+   "diff": {
+    "26": {
+     "生命值": [
+      2400400064,
+      0,
+      0
+     ],
+     "破防槽": [
+      802003,
+      2,
+      0
+     ]
+    },
+    "46": {
+     "生命值": [
+      780013000208,
+      0,
+      0
+     ],
+     "破防槽": [
+      882203,
+      5,
+      2
+     ]
+    }
+   },
+   "dropsSteal": [
+    "没有可掉落的道具，也没有可偷窃的道具。"
+   ],
+   "traits": [],
+   "locationDetail": "水之神殿、流星湖 仅在战斗中由水华之维利亚斯呼叫增援时登场。"
+  },
+  {
+   "slug": "red-elemental",
+   "name": "火红元素",
+   "summary": "Lv28～48的敌人。弱点：水。出现地点：佐尔达多（世界地图）、兵器工厂、佐尔达多城、竞技场。掉落：火遁卷轴·壹、魔雾高级以太。",
+   "boss": false,
+   "lvRange": "28～48",
+   "weak": "水",
+   "location": "佐尔达多（世界地图）、兵器工厂、佐尔达多城、竞技场",
+   "dropsSummary": "火遁卷轴·壹、魔雾高级以太",
+   "stealSummary": null,
+   "variants": [
+    {
+     "race": "精灵系",
+     "lv": "28",
+     "hp": 4750,
+     "break": 140,
+     "exp": 400,
+     "gil": 500,
+     "mrp": 42,
+     "weak": "水",
+     "invalid": "火"
+    },
+    {
+     "race": "精灵系",
+     "lv": "48",
+     "hp": 42000,
+     "break": 400,
+     "exp": 0,
+     "gil": 0,
+     "weak": "水",
+     "invalid": "火"
+    }
+   ],
+   "diff": {
+    "28": {
+     "生命值": [
+      2850475076,
+      0,
+      0
+     ],
+     "破防槽": [
+      561402,
+      2,
+      4
+     ],
+     "速度": [
+      801001,
+      4,
+      0
+     ]
+    },
+    "48": {
+     "生命值": [
+      2520042000672,
+      0,
+      0
+     ],
+     "破防槽": [
+      1604006,
+      4,
+      0
+     ],
+     "速度": [
+      3043805,
+      3,
+      2
+     ]
+    }
+   },
+   "dropsSteal": [
+    "Lv 28",
+    "火遁卷轴·壹 掉落",
+    "魔雾高级以太 掉落（稀有）",
+    "Lv 48",
+    "没有可掉落的道具，也没有可偷窃的道具。"
+   ],
+   "traits": [],
+   "locationDetail": "佐尔达多 · 世界地图、兵器工厂、佐尔达多城、竞技场"
+  },
+  {
+   "slug": "red-wing",
+   "name": "赤翼",
+   "summary": "Lv50～75的BOSS。弱点：水。出现地点：十二武具之间。掉落：魔雾特级以太、圣灵药。",
+   "boss": true,
+   "lvRange": "50～75",
+   "weak": "水",
+   "location": "十二武具之间",
+   "dropsSummary": "魔雾特级以太、圣灵药",
+   "stealSummary": null,
+   "variants": [
+    {
+     "race": "鸟系",
+     "lv": "50",
+     "hp": 62000,
+     "break": 1250,
+     "exp": 0,
+     "gil": 0,
+     "mrp": 210,
+     "weak": "水",
+     "absorb": "火"
+    },
+    {
+     "race": "鸟系",
+     "lv": "75",
+     "hp": 250000,
+     "break": 3800,
+     "exp": 0,
+     "gil": 0,
+     "mrp": 210,
+     "weak": "水",
+     "absorb": "火"
+    }
+   ],
+   "diff": {
+    "50": {
+     "生命值": [
+      3720062000992,
+      0,
+      0
+     ],
+     "破防槽": [
+      500125020,
+      0,
+      0
+     ],
+     "速度": [
+      2242803,
+      9,
+      2
+     ]
+    },
+    "75": {
+     "生命值": [
+      1500002500004000,
+      0,
+      0
+     ],
+     "破防槽": [
+      1520380060,
+      8,
+      0
+     ],
+     "速度": [
+      3043805,
+      3,
+      2
+     ]
+    }
+   },
+   "dropsSteal": [
+    "Lv 50",
+    "魔雾特级以太 掉落",
+    "Lv 75",
+    "圣灵药 掉落"
+   ],
+   "traits": [],
+   "locationDetail": "十二武具之间"
+  },
+  {
+   "slug": "right-arm",
+   "name": "右手",
+   "summary": "Lv50～75的BOSS。弱点：雷。出现地点：十二武具之间。掉落：魔雾特级以太、圣灵药。",
+   "boss": true,
+   "lvRange": "50～75",
+   "weak": "雷",
+   "location": "十二武具之间",
+   "dropsSummary": "魔雾特级以太、圣灵药",
+   "stealSummary": null,
+   "variants": [
+    {
+     "race": "机械系",
+     "lv": "50",
+     "hp": 80000,
+     "break": 1300,
+     "exp": 0,
+     "gil": 0,
+     "mrp": 210,
+     "weak": "雷"
+    },
+    {
+     "race": "机械系",
+     "lv": "75",
+     "hp": 250000,
+     "break": 2900,
+     "exp": 0,
+     "gil": 0,
+     "mrp": 210,
+     "weak": "雷"
+    }
+   ],
+   "diff": {
+    "50": {
+     "生命值": [
+      48000800001280,
+      0,
+      0
+     ],
+     "破防槽": [
+      520130020,
+      8,
+      0
+     ],
+     "速度": [
+      2643304,
+      6,
+      2
+     ]
+    },
+    "75": {
+     "生命值": [
+      1500002500004000,
+      0,
+      0
+     ],
+     "破防槽": [
+      1160290046,
+      4,
+      0
+     ],
+     "速度": [
+      3524406,
+      1,
+      6
+     ]
+    }
+   },
+   "dropsSteal": [
+    "Lv 50",
+    "魔雾特级以太 掉落",
+    "Lv 75",
+    "圣灵药 掉落"
+   ],
+   "traits": [],
+   "locationDetail": "十二武具之间"
+  },
+  {
+   "slug": "sadalsuud",
+   "name": "萨达鲁丝德",
+   "summary": "Lv50～75的BOSS。没有弱点属性。出现地点：十二武具之间。掉落：魔雾特级以太、圣灵药。",
+   "boss": true,
+   "lvRange": null,
+   "weak": null,
+   "location": null,
+   "dropsSummary": null,
+   "stealSummary": null,
+   "variants": [],
+   "diff": {},
+   "dropsSteal": [
+    "Lv 50 · 130,000 生命值",
+    "魔雾特级以太 掉落",
+    "Lv 50 · 130,000 生命值",
+    "魔雾特级以太 掉落",
+    "Lv 50 · 180,000 生命值",
+    "魔雾特级以太 掉落",
+    "Lv 75 · 420,000 生命值",
+    "圣灵药 掉落",
+    "Lv 75 · 420,000 生命值",
+    "圣灵药 掉落",
+    "Lv 75 · 540,000 生命值"
+   ],
+   "traits": [],
+   "locationDetail": "十二武具之间"
+  },
+  {
+   "slug": "sahagin",
+   "name": "鱼人",
+   "summary": "Lv9～40的敌人。弱点：雷。出现地点：格兰珀特（世界地图）、塞壬之塔、奥尔德里昂（世界地图）。掉落：恢复药、水遁卷轴·贰。",
+   "boss": false,
+   "lvRange": "9～40",
+   "weak": "雷",
+   "location": "格兰珀特（世界地图）、塞壬之塔、奥尔德里昂（世界地图）",
+   "dropsSummary": "恢复药、水遁卷轴·贰",
+   "stealSummary": null,
+   "variants": [
+    {
+     "race": "水生系",
+     "lv": "9",
+     "hp": 850,
+     "break": 110,
+     "exp": 50,
+     "gil": 60,
+     "mrp": 12,
+     "weak": "雷",
+     "resist": "水"
+    },
+    {
+     "race": "水生系",
+     "lv": "40",
+     "hp": 9000,
+     "break": 300,
+     "exp": 630,
+     "gil": 1300,
+     "mrp": 20,
+     "weak": "雷",
+     "absorb": "水"
+    }
+   ],
+   "diff": {
+    "9": {
+     "生命值": [
+      51085013,
+      6,
+      0
+     ],
+     "破防槽": [
+      441101,
+      7,
+      6
+     ],
+     "速度": [
+      3645,
+      6,
+      3
+     ]
+    },
+    "40": {
+     "生命值": [
+      54009000144,
+      0,
+      0
+     ],
+     "破防槽": [
+      1203004,
+      8,
+      0
+     ]
+    }
+   },
+   "dropsSteal": [
+    "Lv 9",
+    "恢复药 掉落",
+    "山彦草 偷窃",
+    "Lv 40",
+    "水遁卷轴·贰 掉落"
+   ],
+   "traits": [],
+   "locationDetail": "格兰珀特 · 世界地图、塞壬之塔、奥尔德里昂 · 世界地图"
+  },
+  {
+   "slug": "sephiroth",
+   "name": "萨菲罗斯",
+   "summary": "9月3日游戏实机预告片的压轴：萨菲罗斯以全3D过场动画登场Resonance，伴随台词“给予你们绝望吧。”从火墙中走出，随后又挑衅道：“让我听听你的惨叫。”接着在HD-2D的BOSS战中与他交手，招式名显示可读作“灭刃”（以预览缩略图的低分辨率读取）。最后以单翼的剪影收尾。这场战斗如何融入故事、发生在何处，目前尚未公布。",
+   "boss": true,
+   "lvRange": null,
+   "weak": null,
+   "location": null,
+   "dropsSummary": null,
+   "stealSummary": null,
+   "variants": [
+    {
+     "race": "人系",
+     "lv": "45",
+     "hp": 250000,
+     "break": 3500,
+     "exp": 14500,
+     "gil": 12000,
+     "mrp": 180
+    }
+   ],
+   "diff": {},
+   "dropsSteal": [
+    "魔石结晶 掉落"
+   ],
+   "traits": [],
+   "locationDetail": "漩涡洞窟"
+  },
+  {
+   "slug": "shaula",
+   "name": "夏乌拉",
+   "summary": "Lv50～75的BOSS。弱点：风。出现地点：十二武具之间。掉落：魔雾特级以太、圣灵药。",
+   "boss": true,
+   "lvRange": "50～75",
+   "weak": "风",
+   "location": "十二武具之间",
+   "dropsSummary": "魔雾特级以太、圣灵药",
+   "stealSummary": null,
+   "variants": [],
+   "diff": {},
+   "dropsSteal": [
+    "Lv 50 · 240,000 生命值",
+    "魔雾特级以太 掉落",
+    "Lv 50 · 280,000 生命值",
+    "魔雾特级以太 掉落",
+    "Lv 75 · 900,000 生命值",
+    "圣灵药 掉落",
+    "Lv 75 · 1,100,000 生命值",
+    "圣灵药 掉落"
+   ],
+   "traits": [],
+   "locationDetail": "十二武具之间"
+  },
+  {
+   "slug": "sheratan",
+   "name": "榭拉坦",
+   "summary": "Lv50～75的BOSS。弱点：火。出现地点：十二武具之间。掉落：魔雾特级以太、圣灵药。",
+   "boss": true,
+   "lvRange": "50～75",
+   "weak": "火",
+   "location": "十二武具之间",
+   "dropsSummary": "魔雾特级以太、圣灵药",
+   "stealSummary": null,
+   "variants": [],
+   "diff": {},
+   "dropsSteal": [
+    "Lv 50 · 240,000 生命值",
+    "魔雾特级以太 掉落",
+    "Lv 50 · 240,000 生命值",
+    "魔雾特级以太 掉落",
+    "Lv 75 · 830,000 生命值",
+    "圣灵药 掉落",
+    "Lv 75 · 930,000 生命值",
+    "圣灵药 掉落"
+   ],
+   "traits": [],
+   "locationDetail": "十二武具之间"
+  },
+  {
+   "slug": "shinryu",
+   "name": "神龙",
+   "summary": "Lv95的BOSS。没有弱点属性。出现地点：竞技场。",
+   "boss": true,
+   "lvRange": null,
+   "weak": null,
+   "location": null,
+   "dropsSummary": null,
+   "stealSummary": null,
+   "variants": [
+    {
+     "race": "龙系",
+     "lv": "95",
+     "hp": 4000000,
+     "break": 6000,
+     "exp": 0,
+     "gil": 0,
+     "resist": "光",
+     "absorb": "水"
+    }
+   ],
+   "diff": {},
+   "dropsSteal": [
+    "没有可掉落的道具，也没有可偷窃的道具。"
+   ],
+   "traits": [],
+   "locationDetail": "竞技场"
+  },
+  {
+   "slug": "shiva-trial",
+   "error": "no-header"
+  },
+  {
+   "slug": "shivas-elemental",
+   "name": "希瓦的元素",
+   "summary": "Lv32的敌人。弱点：火。出现地点：密西迪亚（世界地图）。",
+   "boss": false,
+   "lvRange": "32",
+   "weak": "火",
+   "location": "密西迪亚（世界地图）",
+   "dropsSummary": null,
+   "stealSummary": null,
+   "variants": [
+    {
+     "race": "精灵系",
+     "lv": "32",
+     "hp": 4800,
+     "break": 120,
+     "exp": 0,
+     "gil": 0,
+     "weak": "火",
+     "invalid": "冰"
+    }
+   ],
+   "diff": {},
+   "dropsSteal": [
+    "没有可掉落的道具，也没有可偷窃的道具。"
+   ],
+   "traits": [],
+   "locationDetail": "密西迪亚 · 世界地图"
+  },
+  {
+   "slug": "sol",
+   "name": "苏尔",
+   "summary": "Lv52～55的BOSS。弱点：暗。出现地点：水晶塔。",
+   "boss": true,
+   "lvRange": "52～55",
+   "weak": "暗",
+   "location": "水晶塔",
+   "dropsSummary": null,
+   "stealSummary": null,
+   "variants": [
+    {
+     "race": "人系",
+     "lv": "52",
+     "hp": 210000,
+     "break": 1400,
+     "exp": 120000,
+     "gil": 60000,
+     "mrp": 400,
+     "weak": "暗"
+    },
+    {
+     "race": "人系",
+     "lv": "55",
+     "hp": 13500,
+     "break": 3000,
+     "exp": 0,
+     "gil": 0,
+     "weak": "暗"
+    }
+   ],
+   "diff": {
+    "52": {
+     "生命值": [
+      1260002100003360,
+      0,
+      0
+     ],
+     "破防槽": [
+      560140022,
+      4,
+      0
+     ],
+     "速度": [
+      1802253,
+      1,
+      5
+     ]
+    },
+    "55": {
+     "生命值": [
+      810013500216,
+      0,
+      0
+     ],
+     "破防槽": [
+      1200300048,
+      0,
+      0
+     ],
+     "速度": [
+      2403004,
+      2,
+      0
+     ]
+    }
+   },
+   "dropsSteal": [
+    "没有可掉落的道具，也没有可偷窃的道具。"
+   ],
+   "traits": [],
+   "locationDetail": "水晶塔"
+  },
+  {
+   "slug": "soldier",
+   "name": "士兵",
+   "summary": "Lv30的敌人。弱点：土。出现地点：战场。",
+   "boss": false,
+   "lvRange": "30",
+   "weak": "土",
+   "location": "战场",
+   "dropsSummary": null,
+   "stealSummary": null,
+   "variants": [
+    {
+     "race": "人系",
+     "lv": "30",
+     "hp": 1000,
+     "break": 100,
+     "exp": 30,
+     "gil": 150,
+     "weak": "土"
+    }
+   ],
+   "diff": {},
+   "dropsSteal": [
+    "没有可掉落的道具，也没有可偷窃的道具。"
+   ],
+   "traits": [],
+   "locationDetail": "战场"
+  },
+  {
+   "slug": "specter",
+   "name": "鬼怪",
+   "summary": "Lv50的敌人。弱点：冰、光。出现地点：水晶塔。",
+   "boss": false,
+   "lvRange": "50",
+   "weak": "冰、光",
+   "location": "水晶塔",
+   "dropsSummary": null,
+   "stealSummary": null,
+   "variants": [
+    {
+     "race": "人系",
+     "lv": "50",
+     "hp": 4800,
+     "break": 112,
+     "exp": 2800,
+     "gil": 1500,
+     "mrp": 90,
+     "weak": "冰光"
+    }
+   ],
+   "diff": {},
+   "dropsSteal": [
+    "没有可掉落的道具，也没有可偷窃的道具。"
+   ],
+   "traits": [],
+   "locationDetail": "水晶塔"
+  },
+  {
+   "slug": "tegmine",
+   "name": "特古明",
+   "summary": "Lv50～75的BOSS。弱点：土、暗。出现地点：十二武具之间。掉落：魔雾特级以太、圣灵药。",
+   "boss": true,
+   "lvRange": "50～75",
+   "weak": "土、暗",
+   "location": "十二武具之间",
+   "dropsSummary": "魔雾特级以太、圣灵药",
+   "stealSummary": null,
+   "variants": [],
+   "diff": {},
+   "dropsSteal": [
+    "Lv 50 · 200,000 生命值",
+    "魔雾特级以太 掉落",
+    "Lv 50 · 240,000 生命值",
+    "魔雾特级以太 掉落",
+    "Lv 50 · 240,000 生命值",
+    "魔雾特级以太 掉落",
+    "Lv 75 · 800,000 生命值",
+    "圣灵药 掉落",
+    "Lv 75 · 1,200,000 生命值",
+    "圣灵药 掉落",
+    "Lv 75 · 1,200,000 生命值"
+   ],
+   "traits": [],
+   "locationDetail": "十二武具之间"
+  },
+  {
+   "slug": "tellus",
+   "name": "王土之维利亚斯",
+   "summary": "Lv39～49的BOSS。弱点：风。出现地点：密西迪亚塔、无名古城、漂浮大陆、林间道路。掉落：巨像兵核心、土遁卷轴·贰。",
+   "boss": true,
+   "lvRange": "39～49",
+   "weak": "风",
+   "location": "密西迪亚塔、无名古城、漂浮大陆、林间道路",
+   "dropsSummary": "巨像兵核心、土遁卷轴·贰",
+   "stealSummary": null,
+   "variants": [
+    {
+     "race": "人系",
+     "lv": "49",
+     "hp": 220000,
+     "break": 1500,
+     "exp": 45000,
+     "gil": 17000,
+     "mrp": 300,
+     "weak": "风",
+     "resist": "土"
+    }
+   ],
+   "diff": {
+    "49": {
+     "生命值": [
+      1320002200003520,
+      0,
+      0
+     ],
+     "破防槽": [
+      600150024,
+      0,
+      0
+     ],
+     "速度": [
+      2042553,
+      5,
+      7
+     ]
+    }
+   },
+   "dropsSteal": [
+    "Lv 39 · 密西迪亚塔",
+    "巨像兵核心 掉落",
+    "Lv 39 · 无名古城",
+    "没有可掉落的道具，也没有可偷窃的道具。",
+    "Lv 49",
+    "土遁卷轴·贰 掉落"
+   ],
+   "traits": [],
+   "locationDetail": "密西迪亚塔、无名古城、漂浮大陆、林间道路"
+  },
+  {
+   "slug": "test-rider",
+   "name": "试炼骑士",
+   "summary": "Lv40的BOSS。弱点：土、光。出现地点：至圣殿。",
+   "boss": true,
+   "lvRange": "40",
+   "weak": "土、光",
+   "location": "至圣殿",
+   "dropsSummary": null,
+   "stealSummary": null,
+   "variants": [
+    {
+     "race": "恶魔系",
+     "lv": "40",
+     "hp": 150000,
+     "break": 720,
+     "exp": 20000,
+     "gil": 20000,
+     "mrp": 200,
+     "weak": "土光"
+    }
+   ],
+   "diff": {},
+   "dropsSteal": [
+    "没有可掉落的道具，也没有可偷窃的道具。"
+   ],
+   "traits": [],
+   "locationDetail": "至圣殿"
+  },
+  {
+   "slug": "test-subject-no-9",
+   "name": "实验体9号",
+   "summary": "Lv31的BOSS。弱点：水。出现地点：佐尔达多城。",
+   "boss": true,
+   "lvRange": "31",
+   "weak": "水",
+   "location": "佐尔达多城",
+   "dropsSummary": null,
+   "stealSummary": null,
+   "variants": [
+    {
+     "race": "恶魔系",
+     "lv": "31",
+     "hp": 18000,
+     "break": 600,
+     "exp": 0,
+     "gil": 0,
+     "weak": "水",
+     "resist": "火"
+    }
+   ],
+   "diff": {},
+   "dropsSteal": [
+    "魔法师的碎片 偷窃"
+   ],
+   "traits": [],
+   "locationDetail": "佐尔达多城 仅在战斗中由拉扎罗夫呼叫增援时登场。"
+  },
+  {
+   "slug": "the-hollow-intimacy",
+   "name": "虚伪之爱",
+   "summary": "Lv55的敌人。弱点：土。出现地点：水晶塔。",
+   "boss": false,
+   "lvRange": "55",
+   "weak": "土",
+   "location": "水晶塔",
+   "dropsSummary": null,
+   "stealSummary": null,
+   "variants": [
+    {
+     "race": "恶魔系",
+     "lv": "55",
+     "hp": 88000,
+     "break": 830,
+     "exp": 0,
+     "gil": 0,
+     "weak": "土"
+    }
+   ],
+   "diff": {},
+   "dropsSteal": [
+    "没有可掉落的道具，也没有可偷窃的道具。"
+   ],
+   "traits": [],
+   "locationDetail": "水晶塔"
+  },
+  {
+   "slug": "the-hunger-v2",
+   "name": "饿鬼Ver2",
+   "summary": "Lv10的BOSS。弱点：光。出现地点：克罗伯斯遗迹。掉落：恢复药。",
+   "boss": true,
+   "lvRange": "10",
+   "weak": "光",
+   "location": "克罗伯斯遗迹",
+   "dropsSummary": "恢复药",
+   "stealSummary": null,
+   "variants": [
+    {
+     "race": "恶魔系",
+     "lv": "10",
+     "hp": 7000,
+     "break": 450,
+     "exp": 500,
+     "gil": 40,
+     "mrp": 70,
+     "weak": "光"
+    }
+   ],
+   "diff": {},
+   "dropsSteal": [
+    "恢复药 掉落"
+   ],
+   "traits": [],
+   "locationDetail": "克罗伯斯遗迹"
+  },
+  {
+   "slug": "the-hunger-v5",
+   "name": "饿鬼Ver5",
+   "summary": "Lv31的BOSS。弱点：火、光。出现地点：佐尔达多城。",
+   "boss": true,
+   "lvRange": "31",
+   "weak": "火、光",
+   "location": "佐尔达多城",
+   "dropsSummary": null,
+   "stealSummary": null,
+   "variants": [
+    {
+     "race": "恶魔系",
+     "lv": "31",
+     "hp": 12000,
+     "break": 600,
+     "exp": 0,
+     "gil": 0,
+     "weak": "火光"
+    }
+   ],
+   "diff": {},
+   "dropsSteal": [
+    "耳环 偷窃"
+   ],
+   "traits": [],
+   "locationDetail": "佐尔达多城 仅在战斗中由拉扎罗夫呼叫增援时登场。"
+  },
+  {
+   "slug": "the-hunger",
+   "name": "饿鬼",
+   "summary": "Lv9的BOSS。弱点：冰。出现地点：克罗伯斯遗迹。掉落：恢复药。",
+   "boss": true,
+   "lvRange": "9",
+   "weak": "冰",
+   "location": "克罗伯斯遗迹",
+   "dropsSummary": "恢复药",
+   "stealSummary": null,
+   "variants": [
+    {
+     "race": "恶魔系",
+     "lv": "9",
+     "hp": 2500,
+     "break": 450,
+     "exp": 0,
+     "gil": 90,
+     "mrp": 30,
+     "weak": "冰"
+    }
+   ],
+   "diff": {},
+   "dropsSteal": [
+    "恢复药 掉落"
+   ],
+   "traits": [],
+   "locationDetail": "克罗伯斯遗迹"
+  },
+  {
+   "slug": "the-keen-of-fury",
+   "name": "愤怒的咆哮",
+   "summary": "Lv53的BOSS。弱点：土。出现地点：水晶塔。",
+   "boss": true,
+   "lvRange": "53",
+   "weak": "土",
+   "location": "水晶塔",
+   "dropsSummary": null,
+   "stealSummary": null,
+   "variants": [
+    {
+     "race": "兽系",
+     "lv": "53",
+     "hp": 180000,
+     "break": 1100,
+     "exp": 0,
+     "gil": 0,
+     "weak": "土"
+    }
+   ],
+   "diff": {},
+   "dropsSteal": [
+    "没有可掉落的道具，也没有可偷窃的道具。"
+   ],
+   "traits": [],
+   "locationDetail": "水晶塔"
+  },
+  {
+   "slug": "the-leer-of-envy",
+   "name": "嫉妒的凝视",
+   "summary": "Lv53的敌人。弱点：冰、光。出现地点：水晶塔。",
+   "boss": false,
+   "lvRange": "53",
+   "weak": "冰、光",
+   "location": "水晶塔",
+   "dropsSummary": null,
+   "stealSummary": null,
+   "variants": [
+    {
+     "race": "恶魔系",
+     "lv": "53",
+     "hp": 85000,
+     "break": 990,
+     "exp": 0,
+     "gil": 0,
+     "weak": "冰光"
+    }
+   ],
+   "diff": {},
+   "dropsSteal": [
+    "没有可掉落的道具，也没有可偷窃的道具。"
+   ],
+   "traits": [],
+   "locationDetail": "水晶塔"
+  },
+  {
+   "slug": "the-patronizing-pride",
+   "name": "傲慢的自负",
+   "summary": "Lv52的敌人。弱点：火、暗。出现地点：水晶塔。",
+   "boss": false,
+   "lvRange": "52",
+   "weak": "火、暗",
+   "location": "水晶塔",
+   "dropsSummary": null,
+   "stealSummary": null,
+   "variants": [
+    {
+     "race": "龙系",
+     "lv": "52",
+     "hp": 95000,
+     "break": 1000,
+     "exp": 0,
+     "gil": 0,
+     "weak": "火暗",
+     "resist": "冰"
+    }
+   ],
+   "diff": {},
+   "dropsSteal": [
+    "没有可掉落的道具，也没有可偷窃的道具。"
+   ],
+   "traits": [],
+   "locationDetail": "水晶塔"
+  },
+  {
+   "slug": "the-stagnant-sloth",
+   "name": "不变的怠惰",
+   "summary": "Lv54的敌人。弱点：雷。出现地点：水晶塔。",
+   "boss": false,
+   "lvRange": "54",
+   "weak": "雷",
+   "location": "水晶塔",
+   "dropsSummary": null,
+   "stealSummary": null,
+   "variants": [
+    {
+     "race": "水生系",
+     "lv": "54",
+     "hp": 70000,
+     "break": 880,
+     "exp": 0,
+     "gil": 0,
+     "weak": "雷",
+     "resist": "水"
+    }
+   ],
+   "diff": {},
+   "dropsSteal": [
+    "没有可掉落的道具，也没有可偷窃的道具。"
+   ],
+   "traits": [],
+   "locationDetail": "水晶塔"
+  },
+  {
+   "slug": "the-swooping-greed",
+   "name": "贪婪的振翼",
+   "summary": "Lv53的敌人。弱点：风。出现地点：水晶塔。",
+   "boss": false,
+   "lvRange": "53",
+   "weak": "风",
+   "location": "水晶塔",
+   "dropsSummary": null,
+   "stealSummary": null,
+   "variants": [
+    {
+     "race": "鸟系",
+     "lv": "53",
+     "hp": 80000,
+     "break": 950,
+     "exp": 0,
+     "gil": 0,
+     "weak": "风",
+     "resist": "土"
+    }
+   ],
+   "diff": {},
+   "dropsSteal": [
+    "没有可掉落的道具，也没有可偷窃的道具。"
+   ],
+   "traits": [],
+   "locationDetail": "水晶塔"
+  },
+  {
+   "slug": "the-unsatiable-gluttony",
+   "name": "饥饿之颚",
+   "summary": "Lv54的敌人。弱点：水。出现地点：水晶塔。",
+   "boss": false,
+   "lvRange": "54",
+   "weak": "水",
+   "location": "水晶塔",
+   "dropsSummary": null,
+   "stealSummary": null,
+   "variants": [
+    {
+     "race": "虫系",
+     "lv": "54",
+     "hp": 75000,
+     "break": 880,
+     "exp": 0,
+     "gil": 0,
+     "weak": "水",
+     "resist": "土"
+    }
+   ],
+   "diff": {},
+   "dropsSteal": [
+    "没有可掉落的道具，也没有可偷窃的道具。"
+   ],
+   "traits": [],
+   "locationDetail": "水晶塔"
+  },
+  {
+   "slug": "thug",
+   "name": "路匪",
+   "summary": "Lv24的敌人。弱点：土。出现地点：奥尔德里昂（世界地图）。掉落：烟雾弹。",
+   "boss": false,
+   "lvRange": "24",
+   "weak": "土",
+   "location": "奥尔德里昂（世界地图）",
+   "dropsSummary": "烟雾弹",
+   "stealSummary": null,
+   "variants": [
+    {
+     "race": "人系",
+     "lv": "24",
+     "hp": 5400,
+     "break": 220,
+     "exp": 550,
+     "gil": 800,
+     "mrp": 10,
+     "weak": "土"
+    }
+   ],
+   "diff": {},
+   "dropsSteal": [
+    "烟雾弹 掉落",
+    "高级恢复药 偷窃"
+   ],
+   "traits": [],
+   "locationDetail": "奥尔德里昂 · 世界地图"
+  },
+  {
+   "slug": "titan",
+   "name": "泰坦",
+   "summary": "Lv30的BOSS。弱点：风。出现地点：格兰珀特（世界地图）。掉落：魔石。",
+   "boss": true,
+   "lvRange": "30",
+   "weak": "风",
+   "location": "格兰珀特（世界地图）",
+   "dropsSummary": "魔石",
+   "stealSummary": null,
+   "variants": [
+    {
+     "race": "人系",
+     "lv": "30",
+     "hp": 65000,
+     "break": 1500,
+     "exp": 7200,
+     "gil": 6000,
+     "mrp": 75,
+     "weak": "风",
+     "invalid": "土"
+    }
+   ],
+   "diff": {},
+   "dropsSteal": [
+    "魔石 掉落"
+   ],
+   "traits": [],
+   "locationDetail": "格兰珀特 · 世界地图"
+  },
+  {
+   "slug": "tonberry",
+   "name": "提灯怪",
+   "summary": "Lv42的敌人。弱点：雷。出现地点：格罗诺亚神殿、甲板。掉落：手里剑。",
+   "boss": false,
+   "lvRange": "42",
+   "weak": "雷",
+   "location": "格罗诺亚神殿、甲板",
+   "dropsSummary": "手里剑",
+   "stealSummary": null,
+   "variants": [],
+   "diff": {},
+   "dropsSteal": [
+    "Lv 42 · 格罗诺亚神殿",
+    "手里剑 掉落",
+    "手里剑 偷窃",
+    "风魔手里剑 偷窃（稀有）",
+    "Lv 42 · 甲板",
+    "手里剑 偷窃",
+    "风魔手里剑 偷窃（稀有）"
+   ],
+   "traits": [],
+   "locationDetail": "格罗诺亚神殿、甲板"
+  },
+  {
+   "slug": "typhon",
+   "name": "提丰",
+   "summary": "Lv35的BOSS。弱点：冰。出现地点：飞空艇。掉落：圣灵药。",
+   "boss": true,
+   "lvRange": "35",
+   "weak": "冰",
+   "location": "飞空艇",
+   "dropsSummary": "圣灵药",
+   "stealSummary": null,
+   "variants": [
+    {
+     "race": "精灵系",
+     "lv": "35",
+     "hp": 75000,
+     "break": 600,
+     "exp": 9500,
+     "gil": 10000,
+     "mrp": 90,
+     "weak": "冰",
+     "resist": "风"
+    }
+   ],
+   "diff": {},
+   "dropsSteal": [
+    "圣灵药 掉落"
+   ],
+   "traits": [],
+   "locationDetail": "飞空艇"
+  },
+  {
+   "slug": "ultima-weapon",
+   "name": "究极神兵",
+   "summary": "Lv70的BOSS。弱点：火、冰、风、土、雷、水、光、暗。出现地点：阿朵拉（世界地图）。掉落：终极圣灵药。",
+   "boss": true,
+   "lvRange": "70",
+   "weak": "火、冰、风、土、雷、水、光、暗",
+   "location": "阿朵拉（世界地图）",
+   "dropsSummary": "终极圣灵药",
+   "stealSummary": null,
+   "variants": [],
+   "diff": {},
+   "dropsSteal": [
+    "终极圣灵药 掉落"
+   ],
+   "traits": [],
+   "locationDetail": "阿朵拉 · 世界地图"
+  },
+  {
+   "slug": "umbra",
+   "name": "常暗之维利亚斯",
+   "summary": "Lv17～50的BOSS。弱点：光。出现地点：格兰谢尔特城、漂浮大陆。掉落：恶魔指环。",
+   "boss": true,
+   "lvRange": "17～50",
+   "weak": "光",
+   "location": "格兰谢尔特城、漂浮大陆",
+   "dropsSummary": "恶魔指环",
+   "stealSummary": null,
+   "variants": [
+    {
+     "race": "人系",
+     "lv": "17",
+     "hp": 99999,
+     "break": 1000,
+     "exp": 300,
+     "gil": 300,
+     "mrp": 6,
+     "weak": "光",
+     "resist": "暗"
+    },
+    {
+     "race": "人系",
+     "lv": "50",
+     "hp": 260000,
+     "break": 1500,
+     "exp": 50000,
+     "gil": 21000,
+     "mrp": 300,
+     "weak": "光",
+     "resist": "暗"
+    }
+   ],
+   "diff": {
+    "17": {
+     "破防槽": [
+      400100016,
+      0,
+      0
+     ]
+    },
+    "50": {
+     "生命值": [
+      1560002600004160,
+      0,
+      0
+     ],
+     "破防槽": [
+      600150024,
+      0,
+      0
+     ],
+     "速度": [
+      2162703,
+      7,
+      8
+     ]
+    }
+   },
+   "dropsSteal": [
+    "Lv 17",
+    "没有可掉落的道具，也没有可偷窃的道具。",
+    "Lv 50",
+    "恶魔指环 掉落"
+   ],
+   "traits": [],
+   "locationDetail": "格兰谢尔特城、漂浮大陆"
+  },
+  {
+   "slug": "vindemiatrix",
+   "name": "温德米亚特里克斯",
+   "summary": "Lv50～75的BOSS。弱点：暗。出现地点：十二武具之间。掉落：魔雾特级以太、圣灵药。",
+   "boss": true,
+   "lvRange": "50～75",
+   "weak": "暗",
+   "location": "十二武具之间",
+   "dropsSummary": "魔雾特级以太、圣灵药",
+   "stealSummary": null,
+   "variants": [],
+   "diff": {},
+   "dropsSteal": [
+    "Lv 50 · 250,000 生命值",
+    "魔雾特级以太 掉落",
+    "Lv 50 · 250,000 生命值",
+    "魔雾特级以太 掉落",
+    "Lv 50 · 270,000 生命值",
+    "魔雾特级以太 掉落",
+    "Lv 75 · 800,000 生命值",
+    "圣灵药 掉落",
+    "Lv 75 · 800,000 生命值",
+    "圣灵药 掉落",
+    "Lv 75 · 1,200,000 生命值"
+   ],
+   "traits": [],
+   "locationDetail": "十二武具之间"
+  },
+  {
+   "slug": "white-elemental",
+   "name": "辉白元素",
+   "summary": "Lv48的敌人。弱点：暗。出现地点：漂浮大陆、竞技场。掉落：魔雾高级以太、特级以太。",
+   "boss": false,
+   "lvRange": "48",
+   "weak": "暗",
+   "location": "漂浮大陆、竞技场",
+   "dropsSummary": "魔雾高级以太、特级以太",
+   "stealSummary": null,
+   "variants": [],
+   "diff": {},
+   "dropsSteal": [
+    "Lv 48 · 漂浮大陆",
+    "魔雾高级以太 掉落",
+    "特级以太 掉落（稀有）",
+    "Lv 48 · 竞技场",
+    "没有可掉落的道具，也没有可偷窃的道具。"
+   ],
+   "traits": [],
+   "locationDetail": "漂浮大陆、竞技场"
+  },
+  {
+   "slug": "white-peak",
+   "name": "白峰鸟",
+   "summary": "Lv15的敌人。弱点：火。出现地点：迪尔纳特（世界地图）。",
+   "boss": false,
+   "lvRange": "15",
+   "weak": "火",
+   "location": "迪尔纳特（世界地图）",
+   "dropsSummary": null,
+   "stealSummary": null,
+   "variants": [
+    {
+     "race": "鸟系",
+     "lv": "15",
+     "hp": 320,
+     "break": 50,
+     "exp": 21,
+     "gil": 30,
+     "mrp": 11,
+     "weak": "火",
+     "resist": "冰"
+    }
+   ],
+   "diff": {},
+   "dropsSteal": [
+    "没有可掉落的道具，也没有可偷窃的道具。"
+   ],
+   "traits": [],
+   "locationDetail": "迪尔纳特 · 世界地图"
+  },
+  {
+   "slug": "wild-maneuverer",
+   "name": "野生冰原蚁狮",
+   "summary": "Lv40～46的BOSS。弱点：火、水。出现地点：竞技场、灵峰山。掉落：冰遁卷轴·壹、冰遁卷轴·贰。",
+   "boss": true,
+   "lvRange": "40～46",
+   "weak": "火、水",
+   "location": "竞技场、灵峰山",
+   "dropsSummary": "冰遁卷轴·壹、冰遁卷轴·贰",
+   "stealSummary": null,
+   "variants": [
+    {
+     "race": "虫系",
+     "lv": "40",
+     "hp": 135000,
+     "break": 750,
+     "exp": 0,
+     "gil": 0,
+     "weak": "火"
+    },
+    {
+     "race": "虫系",
+     "lv": "46",
+     "hp": 18700,
+     "break": 270,
+     "exp": 3400,
+     "gil": 1700,
+     "mrp": 109,
+     "weak": "水"
+    }
+   ],
+   "diff": {
+    "40": {
+     "生命值": [
+      810001350002160,
+      0,
+      0
+     ],
+     "破防槽": [
+      30075012,
+      0,
+      0
+     ],
+     "速度": [
+      1602002,
+      8,
+      0
+     ]
+    },
+    "46": {
+     "生命值": [
+      1122018700299,
+      2,
+      0
+     ],
+     "破防槽": [
+      1082704,
+      3,
+      2
+     ]
+    }
+   },
+   "dropsSteal": [
+    "Lv 40",
+    "没有可掉落的道具，也没有可偷窃的道具。",
+    "Lv 46",
+    "冰遁卷轴·壹 掉落",
+    "冰遁卷轴·贰 掉落（稀有）"
+   ],
+   "traits": [],
+   "locationDetail": "竞技场、灵峰山"
+  },
+  {
+   "slug": "wild-rat",
+   "name": "狂野鼠",
+   "summary": "Lv8的敌人。弱点：冰。出现地点：格兰珀特（世界地图）。",
+   "boss": false,
+   "lvRange": "8",
+   "weak": "冰",
+   "location": "格兰珀特（世界地图）",
+   "dropsSummary": null,
+   "stealSummary": null,
+   "variants": [
+    {
+     "race": "兽系",
+     "lv": "8",
+     "hp": 320,
+     "break": 50,
+     "exp": 20,
+     "gil": 45,
+     "mrp": 6,
+     "weak": "冰"
+    }
+   ],
+   "diff": {},
+   "dropsSteal": [
+    "没有可掉落的道具，也没有可偷窃的道具。"
+   ],
+   "traits": [],
+   "locationDetail": "格兰珀特 · 世界地图"
+  },
+  {
+   "slug": "yakhanati",
+   "name": "锐牙魔石兽",
+   "summary": "Lv40的BOSS。弱点：风、暗。出现地点：至圣殿。",
+   "boss": true,
+   "lvRange": "40",
+   "weak": "风、暗",
+   "location": "至圣殿",
+   "dropsSummary": null,
+   "stealSummary": null,
+   "variants": [
+    {
+     "race": "岩石系",
+     "lv": "40",
+     "hp": 145000,
+     "break": 720,
+     "exp": 18000,
+     "gil": 18500,
+     "mrp": 200,
+     "weak": "风暗"
+    }
+   ],
+   "diff": {},
+   "dropsSteal": [
+    "没有可掉落的道具，也没有可偷窃的道具。"
+   ],
+   "traits": [],
+   "locationDetail": "至圣殿"
+  },
+  {
+   "slug": "zone-eater",
+   "name": "吞空巨虫",
+   "summary": "Lv55的BOSS。弱点：风、光。出现地点：竞技场。",
+   "boss": true,
+   "lvRange": "55",
+   "weak": "风、光",
+   "location": "竞技场",
+   "dropsSummary": null,
+   "stealSummary": null,
+   "variants": [
+    {
+     "race": "虫系",
+     "lv": "55",
+     "hp": 468000,
+     "break": 2100,
+     "exp": 0,
+     "gil": 0,
+     "weak": "风光",
+     "absorb": "土暗"
+    }
+   ],
+   "diff": {},
+   "dropsSteal": [
+    "没有可掉落的道具，也没有可偷窃的道具。"
+   ],
+   "traits": [],
+   "locationDetail": "竞技场"
+  }
+ ]
+}
