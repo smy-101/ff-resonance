@@ -861,6 +861,14 @@ async function interactions(port, site) {
       await p.ev("(function(){ var s = document.getElementById('m-region'); s.value = '地点待关联'; s.dispatchEvent(new Event('change', { bubbles: true })); })()");
       const pend = await p.ev("document.querySelectorAll('#m-table tbody tr[data-m]:not([hidden])').length");
       if (pend !== 96) throw new Error('地区「待关联」应为 96 种（205 条记录），实际 ' + pend);
+      const infTxt = await p.ev("document.querySelector('[data-m-infer]').textContent");
+      if (!/68 种已按其他证据推出章节/.test(infTxt) || !/28 种仍待关联/.test(infTxt)) throw new Error('章节推断的统计文字不对：' + infTxt);
+      const queen = await p.ev("(function(){ var tr = document.getElementById('m-58') ? null : null; var rows = Array.from(document.querySelectorAll('#m-table tbody tr[data-m]')); var r = rows.filter(function (x) { return x.querySelector('.m-name b').textContent === '魔界花皇后'; })[0]; if (!r) return null; return { ch: r.querySelector('.m-region span').textContent, inf: (r.querySelector('.m-region small.is-tbd') || {}).textContent }; })()");
+      if (!queen || !/第 4 章/.test(queen.ch) || !/按(竞技场名单|首领弱点表的地点)/.test(queen.inf || '')) throw new Error('魔界花皇后应按竞技场名单 / 首领弱点表地点推断为第 4 章：' + JSON.stringify(queen));
+      await p.ev("document.getElementById('m-clear').click()");
+      await p.ev("(function(){ var s = document.getElementById('m-region'); s.value = '4'; s.dispatchEvent(new Event('change', { bubbles: true })); })()");
+      const ch4 = await p.ev("document.querySelectorAll('#m-table tbody tr[data-m]:not([hidden])').length");
+      if (ch4 !== 66) throw new Error('第 4 章（含推断）应为 66 种，实际 ' + ch4);
       await p.ev("document.getElementById('m-clear').click()");
       await p.ev("(function(){ var i = document.getElementById('m-q'); i.value = '吉尔伽美什'; i.dispatchEvent(new Event('input', { bubbles: true })); })()");
       const g1 = await p.ev("document.querySelectorAll('#m-table tbody tr[data-m]:not([hidden])').length");
@@ -897,7 +905,7 @@ async function interactions(port, site) {
     } finally { await d.close(); }
   });
 
-  await test('第五轮 · 能力索引：玩家可用 689 行、种类 / 属性 / 幻兵筛选、只看说明待补 309、极限技说明来自 research/10、敌方技能折叠视图 963 行、#a-500040 直达', async () => {
+  await test('第五轮 · 能力索引：玩家可用 689 行、种类 / 属性 / 幻兵筛选、只看说明待补 1（医者本心）、自译说明与日文原文、极限技说明来自 research/10、敌方技能折叠视图 963 行、#a-500040 直达', async () => {
     const p = await open('abilities.html', 1280, 900, false);
     try {
       const n = await p.ev("document.querySelectorAll('#ab-table tbody tr').length");
@@ -912,7 +920,20 @@ async function interactions(port, site) {
       await p.ev("document.getElementById('ab-clear').click()");
       await p.ev("(function(){ var c = document.getElementById('ab-nodesc'); c.checked = true; c.dispatchEvent(new Event('change', { bubbles: true })); })()");
       const nd = await p.ev("document.querySelectorAll('#ab-table tbody tr:not([hidden])').length");
-      if (nd !== 309) throw new Error('只看说明待补应 309 条，实际 ' + nd);
+      if (nd !== 1) throw new Error('只看说明待补应 1 条（医者本心），实际 ' + nd);
+      const ndName = await p.ev("document.querySelector('#ab-table tbody tr:not([hidden]) .ab-name b').textContent");
+      if (ndName !== '医者本心') throw new Error('待补的那条应是医者本心，实际 ' + ndName);
+      await p.ev("document.getElementById('ab-clear').click()");
+      /* 自译说明 + 日文原文可展开（data/derived） */
+      await p.ev("(function(){ var i = document.getElementById('ab-q'); i.value = '火耐性'; i.dispatchEvent(new Event('input', { bubbles: true })); })()");
+      const dv = await p.ev("(function(){ var trs = Array.from(document.querySelectorAll('#ab-table tbody tr:not([hidden])')); var tr = trs.filter(function (x) { return x.querySelector('.ab-name b').textContent === '火耐性'; })[0]; if (!tr) return null; var d = tr.querySelector('.ab-desc'); var ja = d.querySelector('.ab-ja'); return { n: trs.length, d: d.querySelector('span').textContent, tag: d.querySelector('.tag').textContent, ja: ja ? ja.querySelector('p').textContent : null, sum: ja ? ja.querySelector('summary').textContent : null }; })()");
+      if (!dv || dv.d !== '受到的火属性伤害减半' || dv.tag !== '自译说明' || !/半減/.test(dv.ja || '') || dv.sum !== '日文原文') throw new Error('「火耐性」应是自译说明且带日文原文：' + JSON.stringify(dv));
+      await p.ev("document.getElementById('ab-clear').click()");
+      const stats = await p.ev("document.getElementById('ab-scope').textContent");
+      if (!/data\/derived 的中文说明 284 条/.test(stats) || !/待补 1 条|其余 1 条标/.test(stats) || !/日文原文/.test(stats)) throw new Error('口径说明里的数字不对：' + stats.slice(0, 300));
+      await p.ev("(function(){ var i = document.getElementById('ab-q'); i.value = '艾美利亚'; i.dispatchEvent(new Event('input', { bubbles: true })); })()");
+      const ma = await p.ev("(function(){ var trs = Array.from(document.querySelectorAll('#ab-table tbody tr:not([hidden])')); var tr = trs.filter(function (x) { return /MASTER/.test(x.querySelector('.ab-name b').textContent); })[0]; return tr ? tr.querySelector('.ab-desc span').textContent : null; })()");
+      if (!/艾美利亚通过精通等级解锁的全部能力/.test(ma || '')) throw new Error('大师能力应套模板：' + ma);
       await p.ev("document.getElementById('ab-clear').click()");
       await p.ev("(function(){ var i = document.getElementById('ab-q'); i.value = '无尽驱动'; i.dispatchEvent(new Event('input', { bubbles: true })); })()");
       const inf = await p.ev("({ n: document.querySelectorAll('#ab-table tbody tr:not([hidden])').length, d: (document.querySelector('#ab-table tbody tr:not([hidden]) .ab-desc') || {}).textContent, kind: (document.querySelector('#ab-table tbody tr:not([hidden]) td:nth-child(2)') || {}).textContent })");
@@ -973,7 +994,7 @@ async function interactions(port, site) {
     const l = await open('library.html', 1280, 900, false);
     try {
       const r = await l.ev("({ cards: document.querySelectorAll('#db-report .db-card').length, x: document.querySelectorAll('#db-report .db-x').length, ok: document.querySelectorAll('#db-report .table--db .tag-cyan').length, txt: document.querySelector('#db-report .db-x p').textContent, rows: document.querySelectorAll('#db-report .table--db tbody tr').length })");
-      if (r.cards !== 3 || r.x !== 5 || r.rows < 12) throw new Error('资料库数据口径区块不对：' + JSON.stringify(r));
+      if (r.cards !== 3 || r.x !== 6 || r.rows < 15) throw new Error('资料库数据口径区块不对：' + JSON.stringify(r));
       if (!/完全对不上的名字 0 个/.test(r.txt) || !/完全不一致的 BOSS 0 个/.test(r.txt)) throw new Error('交叉校验结论文字不对：' + r.txt);
       if (l.errors.length) throw new Error(l.errors.join('; '));
       return '456 行 / 资料库 5 块';

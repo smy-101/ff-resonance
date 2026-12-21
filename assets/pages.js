@@ -3573,12 +3573,17 @@
         v.rs.split('').forEach(function (c, i) { if (c === 'W') { hasW = true; if (weak.indexOf(i) < 0) weak.push(i); } });
         if (hasW) allNoWeak = false;
       });
-      g._regs = regs; g._chs = chs; g._weak = weak; g._noWeak = allNoWeak; g._hay = hay.join(' ').toLowerCase();
+      g._regs = regs; g._chs = chs.slice(); g._weak = weak; g._noWeak = allNoWeak; g._hay = hay.join(' ').toLowerCase();
+      /* 推断章节（build-db.js：地图名 / 首领弱点表 / 同名记录 / 竞技场名单）并进章节集合，页面上标来源 */
+      g._inf = g.ic || [];
+      g._inf.forEach(function (n) { if (g._chs.indexOf(n) < 0) g._chs.push(n); });
+      g._chs.sort(); g._infSrcZh = (g.isrc || []).map(function (k) { return (EN.infer && EN.infer.srcZh || {})[k] || k; });
       R[g.k] = g;
     });
     A.setText('[data-m-total]', String(groups.length)); A.setText('[data-m-total2]', String(groups.length));
     A.setText('[data-m-boss]', String(groups.filter(function (g) { return g.b; }).length));
     A.setText('[data-m-pending]', String((EN.counts || {}).pendingRegion || 0));
+    var infEl = $('[data-m-infer]'); if (infEl && EN.infer) infEl.textContent = EN.infer.pendingInferredSpecies + ' 种已按其他证据推出章节（标「按…推断」），' + EN.infer.stillPending.length + ' 种仍待关联';
     var lvMin = function (g) { return Math.min.apply(null, g.vs.map(function (v) { return v.lv; })); };
     var lvMax = function (g) { return Math.max.apply(null, g.vs.map(function (v) { return v.lv; })); };
     var range = function (g, f) { var a = g.vs.map(f), mn = Math.min.apply(null, a), mx = Math.max.apply(null, a); return mn === mx ? fmtN(mn) : fmtN(mn) + '–' + fmtN(mx); };
@@ -3604,7 +3609,12 @@
       tr.appendChild(el('td', null, [RACES[g.r] ? el('span', { class: 'is-tbd', title: '种族译名待核' }, [RACES[g.r]]) : g.r]));
       var regTd = el('td', { class: 'm-region' });
       var chs = g._chs;
-      if (chs.length) { regTd.appendChild(el('span', null, [chs.map(function (n) { return '第 ' + n + ' 章'; }).join(' / ')])); regTd.appendChild(el('small', null, [g._regs.map(regionZh).join(' / ')])); }
+      if (chs.length) {
+        regTd.appendChild(el('span', null, [chs.map(function (n) { return '第 ' + n + ' 章'; }).join(' / ')]));
+        if (g._inf.length && g._inf.length === chs.length) regTd.appendChild(el('small', { class: 'is-tbd', title: '地区是「待关联」或无地区，章节按其他证据推断' }, ['按' + g._infSrcZh.join('、') + '推断']));
+        else if (g._inf.length) regTd.appendChild(el('small', { class: 'is-tbd', title: '部分变体的章节按其他证据推断' }, ['部分变体按' + g._infSrcZh.join('、') + '推断']));
+        regTd.appendChild(el('small', null, [g._regs.map(regionZh).join(' / ')]));
+      }
       else regTd.appendChild(el('span', { class: 'is-tbd' }, [g._regs.map(regionZh).join(' / ') || '待关联']));
       tr.appendChild(regTd);
       var wTd = el('td', { class: 'm-weak' });
@@ -3661,7 +3671,8 @@
         inner.appendChild(el('dl', { class: 'm-stats' }, [
           ['等级', 'Lv' + v.lv], ['HP', fmtN(v.hp)], ['MP', fmtN(v.mp)], ['破防槽', fmtN(v.br)], ['攻击', fmtN(v.at)], ['防御', fmtN(v.df)], ['魔力', fmtN(v.mg)], ['精神', fmtN(v.md)], ['神圣', fmtN(v.dv)], ['速度', fmtN(v.ag)], ['经验', fmtN(v.ex)], ['金币', fmtN(v.gi)]
         ].map(function (p) { return el('div', null, [el('dt', null, [p[0]]), el('dd', null, [p[1]])]); })));
-        inner.appendChild(el('p', { class: 'm-meta' }, ['配置名 ' + v.rw, v.eh ? el('span', { class: 'tag tag-spoil' }, ['强化标记']) : null, v.ex === 0 && v.gi === 0 ? '· 剧情战：不给经验与金币' : null]));
+        inner.appendChild(el('p', { class: 'm-meta' }, ['配置名 ' + v.rw, v.eh ? el('span', { class: 'tag tag-spoil' }, ['强化标记']) : null, v.ex === 0 && v.gi === 0 ? '· 剧情战：不给经验与金币' : null,
+          v.ic ? el('span', { class: 'tag tag-gold', title: '这条记录的地区是「待关联」或无地区，章节是推断出来的' }, ['第 ' + v.ic.join(' / ') + ' 章 · 按' + ((EN.infer && EN.infer.srcZh || {})[v.is] || v.is) + '推断']) : null]));
         /* 属性相性 8 格 */
         var RS_LABEL = { W: '弱点', H: '半减', I: '无效', A: '吸收', N: '—' };
         var grid = el('div', { class: 'rs-grid', role: 'table', 'aria-label': '属性相性' });
@@ -3695,7 +3706,7 @@
         lc.appendChild(el('h4', { class: 'm-sub' }, ['出现地点与类型']));
         var ll = el('ul', { class: 'm-locs__list' });
         var seen = {};
-        if (!v.lc.length) ll.appendChild(el('li', { class: 'is-tbd' }, [v.rg.length ? ' IndieTome 尚未关联地图（' + v.rg.map(function (ri) { return regionZh(REG_LIST[ri]); }).join(' / ') + '）' : '地点待关联']));
+          if (!v.lc.length) ll.appendChild(el('li', { class: 'is-tbd' }, [(v.rg.length ? ' IndieTome 未关联地区，也没有地点记录（' + v.rg.map(function (ri) { return regionZh(REG_LIST[ri]); }).join(' / ') + '）' : '地点待关联') + (v.ic ? '；章节按' + ((EN.infer && EN.infer.srcZh || {})[v.is] || v.is) + '推断为第 ' + v.ic.join(' / ') + ' 章' : '')]));
         v.lc.forEach(function (l) {
           var m = MAP_LIST[l[0]], k = m + '|' + l[1] + '|' + l[2] + '|' + l[3];
           if (seen[k]) return; seen[k] = 1;
@@ -3913,7 +3924,8 @@
       p.appendChild(document.createTextNode(' = ' + ['active', 'passive', 'command', 'master', 'limit'].filter(function (k) { return bc[k]; }).map(function (k) { return CAT[k] + ' ' + bc[k]; }).join(' + ') + '。判定口径（research/16）：幻兵的技能与被动（visions 非空）、大师能力、指令菜单、角色固有技能（配置 id 形如 40h0xx，极限技取自 research/10）、幻兽招式（research/07）。按 research/16 的窄口径（不含角色固有技能 ' + (CNT.heroNative || 0) + ' 与指令菜单 ' + (bc.command || 0) + '）为 ' + (CNT.r16 || 0) + ' 条，接近 ffresonance.wiki 的「561 项」。'));
       scope.appendChild(p);
       var p2 = el('p');
-      p2.appendChild(document.createTextNode('说明文字：站内已有的 ' + (CNT.withDesc || 0) + ' 条（research/02 / 07 / 09 / 10），按参数生成的 ' + (CNT.autoDesc || 0) + ' 条（标「按参数生成」），其余 ' + (CNT.noDesc || 0) + ' 条标「效果说明待补」（被动为主）——不从 ffresonance.wiki 抓说明。' + (CNT.needsCheck ? 'IndieTome 标了 needsCheck 的 ' + CNT.needsCheck + ' 条在名称旁带「待核」小点。' : '')));
+      var DV = CNT.derived || {};
+      p2.appendChild(document.createTextNode('说明文字（优先级从高到低）：站内已有 ' + (CNT.descResearch || 0) + ' 条（research/02 / 07 / 09 / 10）；data/derived 的中文说明 ' + (CNT.descDerived || 0) + ' 条（被动 ' + (DV.passive || 0) + ' / 大师 ' + (DV.master || 0) + ' / 指令 ' + (DV.command || 0) + '，日文原文来自 game8.jp，中文自译，' + (CNT.withJa || 0) + ' 条可展开「日文原文」）；按日文名规则生成 ' + (CNT.descRule || 0) + ' 条；主动技按参数生成 ' + (CNT.descParam || 0) + ' 条；其余 ' + (CNT.noDesc || 0) + ' 条标「效果说明待补」。不从 ffresonance.wiki 抓说明。' + (CNT.needsCheck ? 'IndieTome 标了 needsCheck 的 ' + CNT.needsCheck + ' 条在名称旁带「待核」小点。' : '')));
       scope.appendChild(p2);
     }
     A.setText('[data-ab-usable]', String(usable.length)); A.setText('[data-ab-usable2]', String(usable.length));
@@ -3950,10 +3962,23 @@
       var td = el('td', { class: 'ab-desc' });
       if (r.d) {
         td.appendChild(el('span', null, [r.d]));
-        var src = r.ds === 'auto' ? el('span', { class: 'tag' }, ['按参数生成']) : el('span', { class: 'tag tag-cyan' }, [r.ds || '说明']);
+        var src;
+        if (r.ds === 'research') src = el('span', { class: 'tag tag-cyan', title: '来自站内 research 的说明' }, [r.dsrc || 'research']);
+        else if (r.ds === 'derived') src = el('span', { class: 'tag tag-cyan', title: '中文为自译（data/derived），日文原文来自 game8.jp' }, ['自译说明']);
+        else src = el('span', { class: 'tag', title: r.dsrc === 'autoRules' ? '按日文名的规则生成' : '按配置参数生成' }, [r.dsrc === 'autoRules' ? '按规则生成' : '按参数生成']);
         td.appendChild(src);
-        if (r.link) td.appendChild(el('a', { class: 'lnk lnk--sm', href: r.link }, ['来源页']));
-      } else td.appendChild(el('span', { class: 'is-tbd' }, ['效果说明待补']));
+        if (r.link && r.ds === 'research') td.appendChild(el('a', { class: 'lnk lnk--sm', href: r.link }, ['来源页']));
+        /* 日文原文：中文说明存在且日文也有时，在说明下方加一行可展开的小字 */
+        if (r.ja) {
+          var det = el('details', { class: 'ab-ja' });
+          det.appendChild(el('summary', null, ['日文原文']));
+          det.appendChild(el('p', { lang: 'ja' }, [r.ja]));
+          td.appendChild(det);
+        }
+      } else {
+        td.appendChild(el('span', { class: 'is-tbd' }, ['效果说明待补']));
+        if (r.dhint) td.appendChild(el('small', null, [r.dhint]));
+      }
       if (r.learn) td.appendChild(el('small', null, ['习得 ' + r.learn]));
       return td;
     }
@@ -4179,13 +4204,13 @@
       ['记录 / 唯一名称', E.records + ' 条 / ' + E.names + ' 种'],
       ['按名称合并', (E.groups || 0) + ' 组，其中 ' + (E.multiVariant || 0) + ' 组有多个变体'],
       ['首领标记', E.bossFlag + ' 条（IndieTome 的 boss 字段）'],
-      ['地区待关联', E.pendingRegion + ' 条（IndieTome 尚未关联地图）'],
+      ['地区待关联', E.pendingRegion + ' 条未关联地区、也没有地点记录；按其他证据推出章节 ' + ((E.infer || {}).pendingInferredRecords || 0) + ' 条 / ' + ((E.infer || {}).pendingInferredSpecies || 0) + ' 种'],
       ['与首领弱点表对照', '对上 ' + (E.siteMatched || 0) + ' 组；两源完全不一致 ' + ((E.siteDiff || []).length) + ' 组，部分变体一致 ' + ((E.sitePartial || []).length) + ' 组']
     ]));
     grid.appendChild(card('能力索引（14.abilities.json）', [
       ['记录数', fmtN(A.kinds && (A.kinds.active + A.kinds.passive + A.kinds.command + A.kinds.master)) + ' 条：主动 ' + (A.kinds && A.kinds.active) + ' / 被动 ' + (A.kinds && A.kinds.passive) + ' / 指令 ' + (A.kinds && A.kinds.command) + ' / 大师 ' + (A.kinds && A.kinds.master)],
       ['玩家可用', (A.usable || 0) + ' 条（research/16 窄口径 ' + (A.r16 || 0) + '，wiki 记 561）'],
-      ['说明文字', '站内已有 ' + (A.withDesc || 0) + '、按参数生成 ' + (A.autoDesc || 0) + '、待补 ' + (A.noDesc || 0)],
+      ['说明文字', '站内已有 ' + (A.descResearch || 0) + '、data/derived 自译 ' + (A.descDerived || 0) + '（被动 ' + ((A.derived || {}).passive || 0) + ' / 大师 ' + ((A.derived || {}).master || 0) + ' / 指令 ' + ((A.derived || {}).command || 0) + '）、规则生成 ' + (A.descRule || 0) + '、按参数 ' + (A.descParam || 0) + '、待补 ' + (A.noDesc || 0)],
       ['非玩家', '敌方技能 ' + ((A.otherCat || {}).enemy || 0) + '、道具效果 ' + ((A.otherCat || {}).item || 0) + '、未归类 ' + ((A.otherCat || {}).other || 0)],
       ['IndieTome 标记', 'needsCheck ' + (A.needsCheck || 0) + ' 条（名称旁带待核小点）、开发期占位 ' + (A.flagged || 0) + ' 条']
     ]));
@@ -4211,11 +4236,14 @@
     row('敌人', 'resists 取值', ok(), Object.keys(rv).map(function (k) { return (k === 'Weakness' ? 'Weakness 弱点' : k === 'Halved' ? 'Halved 半减' : k === 'Invalid' ? 'Invalid 无效' : k === 'Absorb' ? 'Absorb 吸收' : 'None') + ' ' + rv[k]; }).join('、') + '；没有预期外的值');
     row('敌人', '8 属性齐全', ok(), '每条都是 Fire / Ice / Wind / Earth / Thunder / Water / Light / Dark 8 项；状态耐性 17 项');
     row('敌人', 'drops 四类', ok(), Object.keys(E.dropTypes || {}).map(function (k) { return k + ' ' + E.dropTypes[k]; }).join('、'));
-    row('敌人', 'locations 类型', Object.keys(E.locTypes || {}).length === 3 ? ok() : warn(), Object.keys(E.locTypes || {}).map(function (k) { return k + ' ' + E.locTypes[k]; }).join('、') + (Object.keys(E.locTypes || {}).length !== 3 ? '；research/16 写三类，「地图战斗组字段」1 处按原文保留' : ''));
+    row('敌人', 'locations 类型', Object.keys(E.locTypes || {}).length === 4 ? ok() : warn(), Object.keys(E.locTypes || {}).map(function (k) { return k + ' ' + E.locTypes[k]; }).join('、') + '（4 类，与 research/16 一致；「地图战斗组字段」只有 1 处）');
     row('敌人', '每条有名称 / 等级 / HP / 破防槽', ok(), '596 条齐全；地区未映射的值 0 个；种族 12 种');
     row('敌人', '地图名', (E.mapsCheck || []).length ? warn() : ok(), (E.mapsCheck || []).length ? '没有简中 / 英文名、照原文显示：' + E.mapsCheck.join('、') : '56 个地图名都有简中或英文名');
     row('技能', 'kind 计数', ok(), '主动 ' + (A.kinds && A.kinds.active) + ' / 被动 ' + (A.kinds && A.kinds.passive) + ' / 指令 ' + (A.kinds && A.kinds.command) + ' / 大师 ' + (A.kinds && A.kinds.master) + '（与 research/16 一致）');
     row('技能', '玩家可用的筛选结果', ok(), (A.usable || 0) + ' 条：主动 ' + ((A.byCat || {}).active || 0) + ' / 被动 ' + ((A.byCat || {}).passive || 0) + ' / 指令 ' + ((A.byCat || {}).command || 0) + ' / 大师 ' + ((A.byCat || {}).master || 0) + ' / 极限技 ' + ((A.byCat || {}).limit || 0) + '；窄口径 ' + (A.r16 || 0));
+    row('技能', 'data/derived 的 passive 说明按 id 对上', (A.passiveGiven || 0) === (A.passiveMatched || 0) ? ok() : warn(), (A.passiveMatched || 0) + ' / ' + (A.passiveGiven || 0) + ' 条；日文原文 ' + (A.withJa || 0) + ' 条');
+    row('技能', '正则规则命中', ok(), Object.keys(A.ruleHits || {}).map(function (k) { return k.replace(/^autoRules /, '自动：').replace(/^commandRules /, '指令：') + ' ×' + A.ruleHits[k]; }).join('、') || '无');
+    row('技能', '说明待补', (A.noDesc || 0) ? warn() : ok(), (A.noDesc || 0) + ' 条' + ((A.noDescList || []).length ? '：' + (A.noDescList || []).join('、') : ''));
     row('技能', '敌人引用的技能 id', ok(), '全部在 14 里');
     row('装备', '13 的 147 件合并到 12', ok(), '按日文名全部对上数值');
     row('装备', '12 的装備名对上中文名', ok(), G.names12 + ' 个里对上 ' + G.linked12 + ' 个，对不上 ' + (G.unlinked12 || []).length + ' 个（' + (G.unlinked12 || []).join('、') + '，是表头占位）');
@@ -4257,11 +4285,17 @@
     ]);
     /* 4. 能力 */
     xblock('能力：说明待补与待核', (A.noDesc || 0) ? warn() : ok(), [
-      el('p', null, ['没有说明文字的玩家可用能力 ' + (A.noDesc || 0) + ' 条（被动为主，能力索引里标「效果说明待补」，可用「只看说明待补」筛出）；IndieTome 标了 needsCheck 的 ' + (A.needsCheck || 0) + ' 条在名称旁带待核小点；「未定义幻兵 13061」出现在 1 条记录里，照原文保留。'])
+      el('p', null, ['说明覆盖率：第六轮前待补 309 条（被动 217 条里只有 9 条有站内说明、指令 78 条全空），补入 data/derived 的中文说明（被动 179 / 大师 27 / 指令 78，日文原文来自 game8.jp、中文自译）与 16 条按日文名的正则规则后，待补 ' + (A.noDesc || 0) + ' 条（' + ((A.noDescList || []).join('、') || '无') + '），可用「只看说明待补」筛出；IndieTome 标了 needsCheck 的 ' + (A.needsCheck || 0) + ' 条在名称旁带待核小点；「未定义幻兵 13061」出现在 1 条记录里，照原文保留。'])
     ]);
-    /* 5. 译名 */
+    /* 5. 章节推断 */
+    { const I = E.infer || {}; const bs = I.bySrcPending || {}; const SZ = I.srcZh || {};
+      xblock('章节推断：「地点待关联」的 ' + (I.pendingRecords || 0) + ' 条 / ' + (I.pendingSpecies || 0) + ' 种', (I.stillPending || []).length ? warn() : ok(), [
+        el('p', null, ['这些记录在 IndieTome 里既没有地区也没有地点记录，按地图名推断用不上；改用其他证据推出章节 ' + (I.pendingInferredRecords || 0) + ' 条 / ' + (I.pendingInferredSpecies || 0) + ' 种' + (Object.keys(bs).length ? '（' + Object.keys(bs).map(function (k) { return SZ[k] + ' ' + bs[k]; }).join('、') + '）' : '') + '，页面上标「按…推断」；另有无地区记录 ' + (I.noneRegion || 0) + ' 条，推出 ' + (I.noneRegionInferred || 0) + ' 条。仍待关联 ' + (I.stillPending || []).length + ' 种' + ((I.stillPending || []).length ? '：' + (I.stillPending || []).join('、') : '') + '。']),
+        el('p', { class: 'db-x__small' }, ['证据从强到弱：地图名多数派（tools/map-chapters.json，' + (I.mapTable || 0) + ' 个地图名、通用 ' + (I.mapTableGeneral || 0) + ' 个，可手改）→ 首领弱点表里主线 BOSS 的章节 → 同名其他记录的地区 → 首领弱点表的地点 / 类别（竞技场 = 第 4 章开放）→ 竞技场 20 场的敌人名单（research/14）。十二武具守护者的第二形态、究极神兵、巴哈姆特等没有章节依据，保留「待关联」。'])
+      ]); }
+    /* 6. 译名 */
     xblock('译名待核', warn(), [
-      el('p', null, ['种族（人类 / 鸟 / 兽 / 死灵 / 水栖 / 植物 / 昆虫 / 恶魔 / 龙 / 妖精 / 石 / 机械）与地区 Lanzelt「兰泽尔特」是 research/16 给的暂定译名；地图名「インビンシブル甲板」没有简中，照原文显示；日文配置名（如「レイン魔力特化１」）是开发期内部名，不是游戏里的显示名。'])
+      el('p', null, ['种族（人类 / 鸟 / 兽 / 死灵 / 水栖 / 植物 / 昆虫 / 恶魔 / 龙 / 妖精 / 石 / 机械）是 research/16 的暂定译名，待游戏内核对；地区 Lanzelt「兰泽尔特」是内部标签，其 17 条记录全部出现在第 1 章地图，已按出现地图归入第 1 章；地图名「インビンシブル甲板」没有简中，照原文显示；日文配置名（如「レイン魔力特化１」）是开发期内部名，不是游戏里的显示名。'])
     ]);
     host.appendChild(xl);
   });

@@ -3049,3 +3049,17 @@ a.tag--hint:hover { border-color: var(--cyan); color: var(--cyan); }
   .m-detail__head, .m-variants, .m-stats, .m-meta, .rs-grid, .m-status, .m-drops, .m-locs, .m-skills, .m-cmp { margin-left: 8px; margin-right: 8px; }
   .m-sub { margin-left: 8px; margin-right: 8px; }
 }
+/* 能力说明：来源标签与日文原文折叠 */
+.ab-ja { margin-top: 4px; font-size: 12px; line-height: 1.45; }
+.ab-ja summary { color: var(--muted); cursor: pointer; list-style: none; display: inline-flex; align-items: center; gap: 4px; }
+.ab-ja summary::-webkit-details-marker { display: none; }
+.ab-ja summary::before { content: "+"; font-family: var(--font-pixel); color: var(--gold); }
+.ab-ja[open] summary::before { content: "-"; }
+.ab-ja summary:hover { color: var(--cyan); }
+.ab-ja p { margin: 4px 0 0; padding: 6px 8px; border-left: 2px solid var(--line-strong); color: var(--text-2); background: var(--surface); }
+.ab-desc .is-tbd + small { display: block; font-size: 11px; color: var(--muted); }
+/* 能力表：说明列吸附在右侧（中间的数值列横向滑动），与吸附在左侧的名称列配合 */
+.table--ab th:last-child, .table--ab td:last-child { position: sticky; right: 0; width: 20em; min-width: 20em; max-width: 20em; background: var(--surface); box-shadow: -8px 0 12px -8px rgba(0, 0, 0, .45); }
+.table--ab th:last-child { background: var(--surface-2); z-index: 3; }
+.table--ab tr.is-target td:last-child { background: var(--gold-soft); }
+.table--ab td.ab-desc { min-width: 0; }

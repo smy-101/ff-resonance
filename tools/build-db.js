@@ -112,7 +112,8 @@ function buildEnemies(D, names, terms, date) {
   const missingDrops = Object.keys(DROP_CODE).filter(t => !(t in dropTypes));
   if (missingDrops.length) note('（提示）drops 四类里没有出现 ' + missingDrops.join(','));
   const locList = Object.keys(locTypes);
-  if (locList.length !== 3) note('（提示）locations 类型共 ' + locList.length + ' 类（research/16 写三类）：' + locList.map(t => t + ' ' + locTypes[t]).join('、'));
+  if (locList.length !== 3) if (locList.length !== 4) note('（提示）locations 类型共 ' + locList.length + ' 类（research/16 记 4 类）：' + locList.map(t => t + ' ' + locTypes[t]).join('、'));
+  if (locList.length) note('  locations 类型：' + locList.map(t => t + ' ' + locTypes[t]).join('、'));
   const badLoc = locList.filter(t => !(t in LOC_CODE));
   if (badLoc.length) fail('locations 类型出现预期外的值：' + badLoc.join(','));
   if (statusKeySets.size !== 1) fail('敌人状态耐性键不统一');
@@ -182,6 +183,37 @@ function buildEnemies(D, names, terms, date) {
     return d;
   }
 
+  /* --- 章节推断：地区里没有章节的记录（无地区 / 地点待关联）---
+     证据从强到弱：① 地图名多数派（tools/map-chapters.json，可手改）② 首领弱点表里主线 BOSS 的章节 ③ 同名其他记录的地区
+     ④ 首领弱点表的地点 / 类别（竞技场 = 第 4 章开放）⑤ 竞技场 20 场的敌人名单（research/14）。推不出的保留「待关联」 */
+  const MAPCH = JSON.parse(read(path.join(ROOT, 'tools', 'map-chapters.json')));
+  const MAP2CH = {}; Object.keys(MAPCH.chapters || {}).forEach(k => (MAPCH.chapters[k] || []).forEach(m => { MAP2CH[m] = Number(k); }));
+  const PLACE_RULES = [[/(塞壬之塔|格兰|柯尔|米特拉|纳夏特|克罗伯斯|土之神殿|剑之洞窟|劫掠者)/, 1], [/(迪尔纳特|雷鸣山|迪尔马基亚|矮人|风之神殿|莫布里兹)/, 2], [/(奥尔德里昂|多尔湖|水之|瀑布回廊|阿穆尔|鲁克鸟)/, 3], [/(佐尔达多|摩组尔|竞技场|兵器工厂|地下隧道|地牢)/, 4], [/(密西迪亚|无名古城|魔道图书|苏尼乌|恢复药工厂|精神世界)/, 5], [/(格罗诺亚|伽贝拉达|研究所废墟|至圣殿|达古尔|斩雨)/, 6], [/(法尔姆|龙之颚|紫安|灵峰山|漂浮大陆|流星湖|林间道路)/, 7], [/(水晶塔)/, 8]];
+  const CAT_CH = { arena: 4 };
+  const ARENA_TEXT = (((D.arena14 || {}).battles) || []).map(b => b.enemies || '');
+  const INF_SRC = { map: '地图名', site: '首领弱点表的章节', sibling: '同名其他记录的地区', place: '首领弱点表的地点', arena: '竞技场名单（research/14）' };
+  const infStats = { records: 0, bySrc: {}, bySrcPending: {}, species: new Set(), none: [] };
+  function inferFor(name, raw, list) {
+    const hasCh = raw.region.split(' / ').some(r => (REGION[r] || { ch: [] }).ch.length);
+    if (hasCh) return null;
+    const counts = {};
+    (raw.locations || []).forEach(l => { const ch = MAP2CH[l.name]; if (ch) counts[ch] = (counts[ch] || 0) + 1; });
+    const keys = Object.keys(counts);
+    if (keys.length) { const mx = Math.max.apply(null, keys.map(k => counts[k])); return { ch: keys.filter(k => counts[k] === mx).map(Number).sort(), src: 'map' }; }
+    const sb = siteFor(name) || [];
+    const story = [...new Set(sb.filter(x => x.cat === 'story' && x.chapter).map(x => x.chapter))];
+    if (story.length) return { ch: story.sort(), src: 'site' };
+    const sibCh = [...new Set([].concat.apply([], list.filter(x => x !== raw && x.region !== '地点待关联' && x.region !== 'None').map(x => x.region.split(' / ').map(r => ((REGION[r] || {}).ch || [])))))].sort();
+    if (sibCh.length) return { ch: sibCh, src: 'sibling' };
+    const metaRows = sb.map(x => (x.cat === 'story' ? x : x)).filter(x => x.place || CAT_CH[x.cat]);
+    for (const x of metaRows) {
+      const rule = PLACE_RULES.filter(p => p[0].test(x.place || ''))[0];
+      if (rule) return { ch: [rule[1]], src: 'place' };
+      if (CAT_CH[x.cat]) return { ch: [CAT_CH[x.cat]], src: 'place' };
+    }
+    if (ARENA_TEXT.some(t => t.indexOf(name) >= 0)) return { ch: [4], src: 'arena' };
+    return null;
+  }
   /* --- 按名称合并成组 --- */
   const mapIdx = {}, regIdx = {}, dropIdx = {}, DROP_LIST = [];
   mapNames.forEach((m, i) => { mapIdx[m] = i; });
@@ -207,7 +239,13 @@ function buildEnemies(D, names, terms, date) {
         lc: v.locations.map(l => [mapIdx[l.name], regIdx[l.region] == null ? regIdx[l.region] = REG_LIST.length - 1 : regIdx[l.region], LOC_CODE[l.type], l.weight, l.weightTotal]),
         sk: v.skills.map(s => [normId(s.id), s.probability, SKILL_ROLE(s.field)]).filter((s, i, arr) => arr.findIndex(t => t[0] === s[0] && t[1] === s[1] && t[2] === s[2]) === i)
       });
+      const rec = g.vs[g.vs.length - 1];
+      const inf = inferFor(name, v, list);
+      if (inf) { rec.ic = inf.ch; rec.is = inf.src; infStats.records++; infStats.bySrc[inf.src] = (infStats.bySrc[inf.src] || 0) + 1; if (v.region === '地点待关联') infStats.bySrcPending[inf.src] = (infStats.bySrcPending[inf.src] || 0) + 1; }
     });
+    g.ic = [...new Set([].concat.apply([], g.vs.map(v => v.ic || [])))].sort();
+    g.isrc = [...new Set(g.vs.map(v => v.is).filter(Boolean))];
+    if (g._pendingRec = list.some(v => v.region === '地点待关联')) { if (g.ic.length) infStats.species.add(name); else infStats.none.push(name); }
     /* 站内首领弱点表并排 + 差异 */
     const sb = siteFor(name);
     if (sb && sb.length) {
@@ -239,6 +277,11 @@ function buildEnemies(D, names, terms, date) {
   out.groups = groups;
   out.counts.groups = groups.length; out.counts.multiVariant = groups.filter(g => g.vs.length > 1).length; out.counts.siteMatched = groups.filter(g => g.site).length;
   out.bossCheck = { matched: bossCheck.matched.length, unmatched: bossCheck.unmatched, diff: bossCheck.diff, partial: bossCheck.partial, merged: bossCheck.merged };
+  out.infer = { srcZh: INF_SRC, records: infStats.records, bySrc: infStats.bySrc, bySrcPending: infStats.bySrcPending, noneRegion: E.filter(e => e.region === 'None').length, noneRegionInferred: E.filter(e => e.region === 'None' && inferFor(e.name, e, byName[e.name])).length, pendingRecords: E.filter(e => e.region === '地点待关联').length, pendingSpecies: new Set(E.filter(e => e.region === '地点待关联').map(e => e.name)).size,
+    pendingInferredRecords: E.filter(e => e.region === '地点待关联' && inferFor(e.name, e, byName[e.name])).length, pendingInferredSpecies: infStats.species.size, stillPending: infStats.none.sort(),
+    mapTable: Object.keys(MAP2CH).length, mapTableGeneral: (MAPCH.general || []).length };
+  note('章节推断：「地点待关联」' + out.infer.pendingRecords + ' 条 / ' + out.infer.pendingSpecies + ' 种里，' + out.infer.pendingInferredRecords + ' 条 / ' + out.infer.pendingInferredSpecies + ' 种推出章节（' + Object.keys(infStats.bySrcPending).map(k => INF_SRC[k] + ' ' + infStats.bySrcPending[k]).join('、') + '；另有无地区记录 ' + out.infer.noneRegion + ' 条，推出章节 ' + out.infer.noneRegionInferred + ' 条），仍待关联 ' + infStats.none.length + ' 种：' + infStats.none.join('、'));
+  note('  地图名 → 章节表：' + out.infer.mapTable + ' 个地图名、通用 ' + out.infer.mapTableGeneral + ' 个；数据里 56 个地图名中有 ' + mapNames.filter(m => !MAP2CH[m] && !(MAPCH.general || []).includes(m)).length + ' 个不在表里：' + mapNames.filter(m => !MAP2CH[m] && !(MAPCH.general || []).includes(m)).join('、'));
   if (bossCheck.unmatched.length) note('（提示）首领弱点表里有 ' + bossCheck.unmatched.length + ' 个名字在图鉴里对不上：' + bossCheck.unmatched.join('、'));
 
   /* --- 20 首领相性：与图鉴交叉校验（按配置名 / 日文显示名），与首领弱点表按中文名对 --- */
@@ -328,6 +371,48 @@ function buildAbilities(D, date) {
     });
   });
   if (Object.keys(heroByIdx).length !== 8) fail('按极限技 id 推断角色序号失败：只得到 ' + Object.keys(heroByIdx).length + ' 个');
+  /* data/derived：协调方整理的中文说明（日文原文来自 game8.jp，中文自译）。
+     passive 按 id；master 模板（{n} = 幻兵名）；指令类 command[id] > commandZh[日文名] > commandRules 正则 > commandDefault；autoRules 按日文名正则 */
+  const DER = path.join(ROOT, 'data', 'derived');
+  const readJson = f => fs.existsSync(path.join(DER, f)) ? JSON.parse(read(path.join(DER, f))) : null;
+  const DZ = readJson('ability-desc-zh.json'), DJa = readJson('ability-desc-ja.json');
+  const JOR = DJa && DJa.items || {};
+  if (!DZ) note('（提示）缺少 data/derived/ability-desc-zh.json，说明补全跳过');
+  if (!DJa) note('（提示）缺少 data/derived/ability-desc-ja.json，日文原文不显示');
+  const ruleHits = {};
+  function derivedDesc(a, rec) {
+    if (!DZ) return null;
+    const id = normId(a.id);
+    if (DZ.passive && DZ.passive[id]) return { d: DZ.passive[id], how: 'ability-desc-zh · passive' };
+    if (a.kind === 'master' && DZ.master) return { d: DZ.master.replace('{n}', (a.visions[0] || {}).name || a.name.replace(/\s*MASTER$/, '')), how: 'master 模板' };
+    if (a.kind === 'command') {
+      if (DZ.command && DZ.command[id]) return { d: DZ.command[id], how: 'command 指定' };
+      if (DZ.commandZh && DZ.commandZh[a.nameJa]) return { d: DZ.commandZh[a.nameJa], how: 'commandZh' };
+      for (const r of DZ.commandRules || []) {
+        const m = new RegExp(r.match).exec(a.nameJa || '');
+        if (!m) continue;
+        ruleHits['commandRules ' + r.match] = (ruleHits['commandRules ' + r.match] || 0) + 1;
+        const zhName = /^(.+?)的(招式|技)$/.exec(a.name);
+        return { d: r.zh.replace('{n}', zhName ? zhName[1] : m[1]), how: 'commandRules' };
+      }
+      return { d: DZ.commandDefault, how: 'commandDefault' };
+    }
+    return null;
+  }
+  function ruleDesc(a, rec) {
+    for (const r of (DZ && DZ.autoRules) || []) {
+      const m = new RegExp(r.match).exec(a.nameJa || '');
+      if (!m) continue;
+      const key = 'autoRules ' + r.match;
+      ruleHits[key] = (ruleHits[key] || 0) + 1;
+      let d = r.zh.replace('{1}', m[1] || '');
+      if (/{el}/.test(d)) d = d.replace('{el}', (DZ.elementZh || {})[m[1]] || m[1]);
+      if (/{st}/.test(d)) d = d.replace('{st}', (DZ.statusZh || {})[m[1]] || m[1]);
+      if (/待补/.test(d)) { rec.dhint = d; return null; }   /* 规则本身就是「待补」的，不算有说明 */
+      return { d, how: 'autoRules' };
+    }
+    return null;
+  }
   /* 站内已有的说明：极限技（research/10）、共鸣（09）、幻兽招式（07）、其他（02） */
   const descByName = {};
   (D.limits && D.limits.list || []).forEach(l => { descByName[l.lv1.name] = { d: l.lv1.desc, s: 'research/10 极限技', link: 'equipment.html#tab-limit' }; descByName[l.lv2.name] = { d: l.lv2.desc, s: 'research/10 极限技', link: 'equipment.html#tab-limit' }; });
@@ -358,7 +443,7 @@ function buildAbilities(D, date) {
         const hero = heroByIdx[id.charAt(2)];
         const lim = limitsByHero[a.name] && /0(30|40)$/.test(id) ? limitsByHero[a.name] : null;
         rec.o = ['角色 ' + (hero || '待核')];
-        if (lim) { rec.c = 'limit'; rec.d = descByName[a.name] ? descByName[a.name].d : null; rec.ds = rec.d ? 'research/10 极限技' : null; rec.learn = lim.learn; }
+        if (lim) { rec.c = 'limit'; rec.learn = lim.learn; }
         else rec.c = 'active';
         rec.u = 1;
       } else if (a.visions.length) { rec.c = 'active'; rec.u = 1; rec.o = a.visions.map(v => v.name); }
@@ -368,12 +453,16 @@ function buildAbilities(D, date) {
       else if (rec.eu > 0 || /^5/.test(id) || /^9/.test(id)) rec.c = 'enemy';
       else rec.c = 'other';
     }
-    /* 说明：站内已有的文字优先 */
-    if (!rec.d && rec.u && descByName[a.name]) { rec.d = descByName[a.name].d; rec.ds = descByName[a.name].s; rec.link = descByName[a.name].link || null; }
+    /* 说明的优先级：站内已有（research/02 / 07 / 09 / 10）> data/derived 的中文说明 > autoRules 正则 > 主动技按参数生成 > 待补 */
+    function setDesc(d, ds, dsrc, link) { rec.d = d; rec.ds = ds; rec.dsrc = dsrc || null; if (link) rec.link = link; }
+    if (!rec.d && rec.u && rec.c === 'limit' && descByName[a.name]) setDesc(descByName[a.name].d, 'research', descByName[a.name].s, descByName[a.name].link);
+    if (!rec.d && rec.u && descByName[a.name]) setDesc(descByName[a.name].d, 'research', descByName[a.name].s, descByName[a.name].link);
     if (!rec.d && rec.u) {
       const mr = mrDesc.filter(m => rec.o.indexOf(m.vision) >= 0 && m.name === a.name)[0];
-      if (mr) { rec.d = 'MR' + mr.mr + '：' + mr.desc; rec.ds = 'research/09 MR 要点'; rec.link = 'visions.html#mr'; }
+      if (mr) setDesc('MR' + mr.mr + '：' + mr.desc, 'research', 'research/09 MR 要点', 'visions.html#mr');
     }
+    if (!rec.d && rec.u) { const dv = derivedDesc(a, rec); if (dv) setDesc(dv.d, 'derived', dv.how, 'library.html#db'); }
+    if (!rec.d && rec.u) { const rv = ruleDesc(a, rec); if (rv) setDesc(rv.d, 'auto', 'autoRules'); }
     if (!rec.d && rec.c !== 'item' && rec.c !== 'enemy' && rec.c !== 'other') {
       const parts = [];
       if (rec.el && rec.el !== 'None') parts.push(EL_ZH[rec.el] + '属性');
@@ -384,8 +473,11 @@ function buildAbilities(D, date) {
       if (rec.hits > 1) parts.push('段数 ' + rec.hits);
       if (rec.c === 'active' && rec.crit != null && rec.dm && rec.dm !== 'None') parts.push('暴击 ' + rec.crit + '%');
       if (rec.mp) parts.push('MP ' + rec.mp);
-      if (a.kind === 'active' && parts.length) { rec.d = parts.join(' · '); rec.ds = 'auto'; }
+      if (a.kind === 'active' && parts.length) setDesc(parts.join(' · '), 'auto', '按参数');
     }
+    /* 日文原文（data/derived/ability-desc-ja.json）：中文说明存在且日文也有时带上 */
+    const jo = JOR[id];
+    if (rec.d && jo && jo.ja) rec.ja = jo.ja;
     return rec;
   });
   out.list = list;
@@ -396,11 +488,35 @@ function buildAbilities(D, date) {
   /* research/16 口径：幻兵技能与被动（visions 非空）+ 大师 + 极限技 + 幻兽招式，不含角色固有技能与指令菜单 */
   out.counts.r16 = usable.filter(r => !(r.c === 'command') && !(r.c === 'active' && r.o.length && /^角色 /.test(r.o[0])) && !(r.o[0] === '全员指令')).length;
   out.counts.heroNative = usable.filter(r => r.c === 'active' && r.o.length && /^角色 /.test(r.o[0])).length;
-  out.counts.withDesc = usable.filter(r => r.d && r.ds !== 'auto').length; out.counts.autoDesc = usable.filter(r => r.ds === 'auto').length; out.counts.noDesc = usable.filter(r => !r.d).length;
+  out.counts.descResearch = usable.filter(r => r.d && r.ds === 'research').length;
+  out.counts.descDerived = usable.filter(r => r.d && r.ds === 'derived').length;
+  out.counts.descRule = usable.filter(r => r.d && r.dsrc === 'autoRules').length;
+  out.counts.descParam = usable.filter(r => r.d && r.dsrc === '按参数').length;
+  out.counts.autoDesc = usable.filter(r => r.d && r.ds === 'auto').length;
+  out.counts.withDesc = usable.filter(r => r.d && r.ds !== 'auto').length;
+  out.counts.noDesc = usable.filter(r => !r.d).length;
+  out.counts.noDescList = usable.filter(r => !r.d).map(r => r.n + '（' + (CAT_ZH[r.c] || r.c) + ' #' + r.i + '）' + (r.dhint ? '：' + r.dhint : ''));
+  out.counts.withJa = usable.filter(r => r.d && r.ja).length;
+  out.counts.derived = { passive: usable.filter(r => r.ds === 'derived' && /passive/.test(r.dsrc || '')).length, master: usable.filter(r => r.ds === 'derived' && /master/.test(r.dsrc || '')).length, command: usable.filter(r => r.ds === 'derived' && /command/.test(r.dsrc || '')).length };
+  out.counts.ruleHits = ruleHits;
+  /* 自检：passive 179 条都要对上 14 里的 id（且是被动） */
+  if (DZ && DZ.passive) {
+    const byId = {}; A.forEach(a => { byId[normId(a.id)] = a; });
+    const pids = Object.keys(DZ.passive);
+    const miss = pids.filter(k => !byId[k]);
+    const notPassive = pids.filter(k => byId[k] && byId[k].kind !== 'passive');
+    out.counts.passiveGiven = pids.length; out.counts.passiveMatched = pids.length - miss.length; out.counts.passiveNotPassive = notPassive.map(k => k + ':' + byId[k].name + '(' + byId[k].kind + ')');
+    if (miss.length) fail('ability-desc-zh.passive 里有 ' + miss.length + ' 个 id 不在 14.abilities.json 里：' + miss.join('、'));
+    if (notPassive.length) note('（提示）passive 里这些 id 在 14 里不是被动：' + out.counts.passiveNotPassive.join('、'));
+    const usablePassiveNoDerived = usable.filter(r => r.c === 'passive' && !DZ.passive[r.i]);
+    out.counts.passiveUsableWithoutEntry = usablePassiveNoDerived.map(r => r.n + '#' + r.i + (r.d ? '→' + r.ds : '→待补'));
+  }
   out.counts.flagged = list.filter(r => r.flg).length; out.counts.needsCheck = list.filter(r => r.chk).length;
   out.counts.visions = [...new Set(list.flatMap(r => r.o.filter(x => !/^角色|^幻兽|^全员/.test(x))))];
   note('玩家可用能力 ' + usable.length + ' 条：' + Object.keys(byCat).map(k => CAT_ZH[k] + ' ' + byCat[k]).join('、') + '；按 research/16 口径（不含角色固有技能 ' + out.counts.heroNative + ' 与指令菜单）为 ' + out.counts.r16 + ' 条；敌方技能 ' + (otherCat.enemy || 0) + '、道具效果 ' + (otherCat.item || 0) + '、未归类 ' + (otherCat.other || 0) + '、开发期占位 ' + (otherCat.command || 0));
-  note('  说明：站内已有 ' + out.counts.withDesc + '、按参数生成 ' + out.counts.autoDesc + '、待补 ' + out.counts.noDesc + '；needsCheck ' + out.counts.needsCheck + ' 条');
+  note('  说明（玩家可用 ' + usable.length + ' 条）：站内已有 ' + out.counts.descResearch + '、data/derived ' + out.counts.descDerived + '（被动 ' + out.counts.derived.passive + ' / 大师 ' + out.counts.derived.master + ' / 指令 ' + out.counts.derived.command + '）、autoRules ' + out.counts.descRule + '、按参数生成 ' + out.counts.descParam + '、待补 ' + out.counts.noDesc + (out.counts.noDescList.length ? '：' + out.counts.noDescList.join('、') : ''));
+  note('  passive ' + out.counts.passiveGiven + ' 条对上 id ' + out.counts.passiveMatched + ' 条；带日文原文 ' + out.counts.withJa + ' 条；正则命中：' + (Object.keys(ruleHits).length ? Object.keys(ruleHits).map(k => k + ' ×' + ruleHits[k]).join('、') : '无'));
+  if (out.counts.passiveUsableWithoutEntry && out.counts.passiveUsableWithoutEntry.length) note('  玩家可用但 passive 表里没有的被动 ' + out.counts.passiveUsableWithoutEntry.length + ' 条：' + out.counts.passiveUsableWithoutEntry.join('、'));
   const dupNames = {}; list.forEach(r => { dupNames[r.n] = (dupNames[r.n] || 0) + 1; });
   out.counts.dupNames = Object.keys(dupNames).filter(n => dupNames[n] > 1).length;
   return out;
@@ -540,13 +656,13 @@ function main() {
   /* 自检汇总 */
   const report = {
     date,
-    enemies: { records: EN.counts.records, names: EN.counts.names, groups: EN.counts.groups, multiVariant: EN.counts.multiVariant, bossFlag: EN.counts.bossFlag, pendingRegion: EN.counts.pendingRegion, mapsCheck: Object.keys(EN.maps).filter(m => EN.maps[m].check), locTypes: EN.counts.locTypes, dropTypes: EN.counts.dropTypes, resistValues: EN.counts.resistValues, siteMatched: EN.counts.siteMatched, siteUnmatched: EN.bossCheck.unmatched, siteDiff: EN.bossCheck.diff, sitePartial: EN.bossCheck.partial, siteMerged: EN.bossCheck.merged },
+    enemies: { records: EN.counts.records, names: EN.counts.names, groups: EN.counts.groups, multiVariant: EN.counts.multiVariant, bossFlag: EN.counts.bossFlag, pendingRegion: EN.counts.pendingRegion, mapsCheck: Object.keys(EN.maps).filter(m => EN.maps[m].check), locTypes: EN.counts.locTypes, dropTypes: EN.counts.dropTypes, resistValues: EN.counts.resistValues, siteMatched: EN.counts.siteMatched, siteUnmatched: EN.bossCheck.unmatched, siteDiff: EN.bossCheck.diff, sitePartial: EN.bossCheck.partial, siteMerged: EN.bossCheck.merged, infer: EN.infer },
     boss20: { rows: EN.check20.rows, matched: EN.check20.matched, unmatched: EN.check20.unmatched, diffs: EN.check20.diffs, notInSite: EN.check20.notInSite },
     abilities: AB.counts,
     gear: GE.report
   };
-  emitCompact('db-enemies.js', 'dbEnemies', EN, ['来源：data/raw/indietome/06.enemies.json（抓取日期 ' + date + '）', '数值为普通难度配置值，率类字段为配置原值；字段说明见 research/16', 'groups[] 按名称合并：{k 锚点, n 中, j 日, e 英, r 种族, b 首领, tr 特性原文, vs[] 变体, site 首领弱点表并排}', '变体 vs：{i id, rw 配置名, rg 记录级地区索引[], lv, hp, mp, br 破防槽, at 攻击, df 防御, mg 魔力, md 精神, dv 神圣, ag 速度, ex 经验, gi 金币, rs 相性 8 位（W 弱 H 半 I 无 A 吸 N 无）, st 状态耐性 17 项, eh 强化, dr 掉落 [类型, 道具, 率], lc 地点 [地图, 地区, 类型, 权重, 总权重], sk 技能 [id, 几率, 角色]}', 'items = 掉落 / 偷窃反查索引；skillIndex = 敌人用到的技能名；check20 / bossCheck = 交叉校验结果']);
-  emitCompact('db-abilities.js', 'dbAbilities', AB, ['来源：data/raw/indietome/14.abilities.json（抓取日期 ' + date + '）', 'list[]：{i id, n 中, j 日, e 英, k 原 kind, c 分类（active / passive / command / master / limit / item / enemy / other）, u 玩家可用, o 习得者, el 属性, dm 物理 / 魔法, tg 目标, mp, ap, hits 段数, brk 破防值, mult 倍率原值, hit 命中原值, crit 暴击原值, d 说明, ds 说明来源, chk needsCheck, flg 开发期标记, eu 引用它的敌人数}', '说明文字：站内已有的（research/02 / 07 / 09 / 10）优先；没有的主动技按参数生成一句（ds = auto）；被动没有文字的不写（页面标待补）。effects 不可读，不输出']);
+  emitCompact('db-enemies.js', 'dbEnemies', EN, ['来源：data/raw/indietome/06.enemies.json（抓取日期 ' + date + '）', '数值为普通难度配置值，率类字段为配置原值；字段说明见 research/16', 'groups[] 按名称合并：{k 锚点, n 中, j 日, e 英, r 种族, b 首领, tr 特性原文, vs[] 变体, site 首领弱点表并排}', '变体 vs：{i id, rw 配置名, rg 记录级地区索引[], lv, hp, mp, br 破防槽, at 攻击, df 防御, mg 魔力, md 精神, dv 神圣, ag 速度, ex 经验, gi 金币, rs 相性 8 位（W 弱 H 半 I 无 A 吸 N 无）, st 状态耐性 17 项, eh 强化, dr 掉落 [类型, 道具, 率], lc 地点 [地图, 地区, 类型, 权重, 总权重], sk 技能 [id, 几率, 角色]}', 'items = 掉落 / 偷窃反查索引；skillIndex = 敌人用到的技能名；check20 / bossCheck = 交叉校验结果', '推断章节：组 ic[]（并集）/ isrc[]，变体 ic[] / is（证据：map 地图名 · site 首领弱点表章节 · sibling 同名记录地区 · place 首领弱点表地点 · arena 竞技场名单）；infer = 统计']);
+  emitCompact('db-abilities.js', 'dbAbilities', AB, ['来源：data/raw/indietome/14.abilities.json（抓取日期 ' + date + '）', 'list[]：{i id, n 中, j 日, e 英, k 原 kind, c 分类（active / passive / command / master / limit / item / enemy / other）, u 玩家可用, o 习得者, el 属性, dm 物理 / 魔法, tg 目标, mp, ap, hits 段数, brk 破防值, mult 倍率原值, hit 命中原值, crit 暴击原值, d 说明, ds 说明来源, chk needsCheck, flg 开发期标记, eu 引用它的敌人数}', '说明文字优先级：站内已有（research/02 / 07 / 09 / 10，ds = research）> data/derived/ability-desc-zh（ds = derived）> autoRules 正则（ds = auto，dsrc = autoRules）> 主动技按参数生成（ds = auto，dsrc = 按参数）> 待补；dsrc = 具体来源，ja = 日文原文（ability-desc-ja）。effects 不可读，不输出']);
   emitCompact('db-gear.js', 'dbGear', GE, ['来源：data/raw/indietome/11.aliases.json（物品清单）+ 12.equipment-stats.json（数值）+ 13.equipment-names.json（147 件的日文显示名与买卖价）+ names.json（英文）+ 站内装备（research/10 饰品 / 最强装备 / 十二武具 / 艾琳武器、items.js 道具表）', 'list[]：{i 物品 ID, n 中, j 日, e 英, t 类型, ts 类型来源（id / suffix / site / null 待核）, buy 买价, sell 卖价, atk 物攻, mag 魔攻, def 物防, mdef 魔防, s 来源标记, fx 效果（站内）, ob 获得地点（站内）}']);
   emitCompact('db-report.js', 'dbReport', report, ['自检与交叉校验结果（资料库页展示）']);
   /* 全站搜索用的轻量索引 */
