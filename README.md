@@ -80,7 +80,7 @@ data/derived/                 在原始数据之上整理的派生数据：abili
   check-data.js               数据自检入口：按顺序跑 build-data.js → build-db.js（两步自带自检，任一步失败退出码 1）；给 npm run check / check:data 用
   lib/chrome.js               启动自己的无头 Chrome（独立配置目录、只按 PID 关自己的进程），自检与缩图共用
   check/run.js                无头 Chrome 自检：横向滚动、控制台报错、图片加载与版权标注、页面源检查（每页有片段、产物无旧标记注释）、交互测试、截图、导出图位清单
-package.json                  只有 scripts 与 engines（node >= 18），没有 dependencies —— 零 npm 依赖；不用 npm install，命令对照见「常用命令」
+package.json                  只有 scripts 与 engines（node >= 22），没有 dependencies —— 零 npm 依赖；不用 npm install，命令对照见「常用命令」
 docs/image-slots.md           图位清单（页面 / 尺寸 / 位置 / 图注 / 现在用的图 / 放图用的文件名；当前 494 处 / 395 个 key），由自检脚本导出
 docs/image-slots.json         同一份清单的机器可读版，给 build-images.js 核对 key
 research/  design/            只读：资料与设计稿
@@ -88,7 +88,7 @@ research/  design/            只读：资料与设计稿
 
 ## 更新数据怎么做
 
-以下命令都在本目录（`ff-resonance/`）内运行（`cd ff-resonance`）。打开站点不需要构建；脚本只在你改数据、改正文 / 改壳、加图或自检时用，零 npm 依赖（`package.json` 只有脚本命令，没有任何包），只需要 Node（生成脚本 ≥ 18；自检 / 抓图用 Node 自带的 fetch，tools 里写的是 ≥ 22）与本机 Chrome / Chromium（只有自检和缩图需要）。生成的东西都提交进仓库，主人打开站点时什么都不用装。
+以下命令都在本目录（`ff-resonance/`）内运行（`cd ff-resonance`）。打开站点不需要构建；脚本只在你改数据、改正文 / 改壳、加图或自检时用，零 npm 依赖（`package.json` 只有脚本命令，没有任何包），只需要 Node ≥ 22（三站统一口径，engines 与各脚本头注释一致；实际只在 Node 26 上验证）与本机 Chrome / Chromium（只有自检和缩图需要）。生成的东西都提交进仓库，主人打开站点时什么都不用装。
 
 1. **事实先写进 `research/`**（游戏助手维护）。保持现有表格格式：
    - `06` 首领弱点表（`| 首领 | 等级 | 弱点 | 其他 | 破防槽 | 危险行动 |`，栏目标题「守护者」也认）
@@ -155,5 +155,5 @@ research/  design/            只读：资料与设计稿
 
 ## 已验证 / 未验证
 
-已验证（无头 Chrome 159，Windows，`file://`）：27 页 × 1280 / 390 无横向滚动、无控制台报错，图片全部加载，交互测试全部通过；浅色主题全部页面；`node tools/build-pages.js --check` 27 页与生成结果一致。
+已验证（无头 Chrome 159，Windows，`file://`，Node 26 / v26.13.1）：27 页 × 1280 / 390 无横向滚动、无控制台报错，图片全部加载，交互测试全部通过；浅色主题全部页面；`node tools/build-pages.js --check` 27 页与生成结果一致。
 未验证：真机 iOS Safari / Firefox 的实际表现；Windows Chrome 通过 `\\wsl.localhost` 路径打开，其它系统的 `file://` 行为应一致但没有逐一试过。
