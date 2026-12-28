@@ -22,6 +22,7 @@
      research/14-竞技场偷窃与刷资源.md → gen/arena14.js、steal14.js、farming14.js、stats14.js
      research/15-通关后终盘与状态异常.md → gen/endgame15.js
      research/17–20 与 07 §二·补、00 繁中 → gen/choices17.js、mr18.js、tips19.js、caves20.js、chests07.js、tw00.js
+     research/23-收集点位置.md       → gen/slate.js 的 places[].notes（99 个碎片的逐片位置描述；不改 key）
      assets/data/meta.js / steps-meta.js  手写补充（生成时读取并核对键）
 
    用法：
@@ -49,6 +50,7 @@ const R17 = path.join(ROOT, 'research', '17-对话选项与属性加成.md');
 const R18 = path.join(ROOT, 'research', '18-幻兵精通等级表.md');
 const R19 = path.join(ROOT, 'research', '19-首领打法要点.md');
 const R20 = path.join(ROOT, 'research', '20-洞窟之主.md');
+const R23 = path.join(ROOT, 'research', '23-收集点位置.md');
 const META = path.join(ROOT, 'assets', 'data', 'meta.js');
 const OUT = path.join(ROOT, 'assets', 'data', 'gen');
 
@@ -361,6 +363,33 @@ function buildSlate() {
     if (cum !== c.cum) { fail('第 ' + c.chapter + ' 章石板累计应为 ' + c.cum + '，逐项相加为 ' + cum); }
     console.log('  第 ' + c.chapter + ' 章：' + places.filter(p => p.chapter === c.chapter).length + ' 处地点，小计 ' + got + '，累计 ' + cum);
   });
+  /* 逐片位置（research/23）：按 章 / 地区 / 地点 / # 配到每处地点，notes[n-1] 对应勾选键 key + '-' + n */
+  const md23 = read(R23);
+  const t23 = parseTables(md23).find(x => x.header[0] === '章' && x.header[1] === '地区' && x.header[2] === '地点' && x.header[3] === '#');
+  if (!t23) throw new Error('research/23 里找不到石板碎片逐片位置表');
+  const placeBy = {};
+  places.forEach(p => { placeBy[p.chapter + '|' + p.region + '|' + p.place] = p; p.notes = []; });
+  t23.rows.forEach((row, ri) => {
+    const chapter = Number(row[0]);
+    const key = chapter + '|' + row[1] + '|' + row[2];
+    const p = placeBy[key];
+    if (!p) { fail('research/23 第 ' + (ri + 1) + ' 行地点对不上 research/07 的石板地点：' + key); return; }
+    const n = Number(row[3]);
+    if (!Number.isInteger(n) || n < 1 || n > p.count) { fail('research/23 第 ' + (ri + 1) + ' 行片序 # 越界：' + key + ' #' + row[3] + '（该地点 ' + p.count + ' 个）'); return; }
+    if (p.notes[n - 1]) { fail('research/23 第 ' + (ri + 1) + ' 行片序重复：' + key + ' #' + n); return; }
+    const desc = row[4];
+    if (!desc || desc.length < 4) { fail('research/23 第 ' + (ri + 1) + ' 行位置描述为空或过短：' + key + ' #' + n); return; }
+    p.notes[n - 1] = desc;
+  });
+  places.forEach(p => {
+    for (let i = 0; i < p.count; i++) {
+      if (!p.notes[i]) fail('research/23 缺 ' + p.place + '（第 ' + p.chapter + ' 章）第 ' + (i + 1) + ' 个碎片的位置描述（' + p.key + '-' + (i + 1) + '）');
+    }
+  });
+  const noted = places.reduce((s, p) => s + p.notes.filter(Boolean).length, 0);
+  const notedExpect = places.reduce((s, p) => s + p.count, 0);
+  if (noted !== notedExpect) fail('石板逐片位置应有 ' + notedExpect + ' 条，实际 ' + noted);
+  console.log('  逐片位置：' + places.length + ' 处地点 / ' + noted + ' 条（research/23）');
   const total = places.reduce((s, p) => s + p.count, 0);
   if (total !== 99) fail('石板碎片总数应为 99，实际 ' + total);
   if (places.length !== 48) fail('石板碎片地点数应为 48，实际 ' + places.length);
@@ -1390,7 +1419,7 @@ const main = () => {
   const stepsMeta = (loadSiteScript(path.join(ROOT, 'assets', 'data', 'steps-meta.js')) || {}).stepsMeta;
   const visionsMeta = (loadSiteScript(path.join(ROOT, 'assets', 'data', 'visions.js')) || {}).visionsMeta;
   const ds = {};
-  [R06, R07, R08, R09, R10, R11, R12, R13, R14, R15, R17, R18, R19, R20].forEach(f => { ds[path.basename(f)] = dated(fs.existsSync(f) ? read(f) : ''); });
+  [R06, R07, R08, R09, R10, R11, R12, R13, R14, R15, R17, R18, R19, R20, R23].forEach(f => { ds[path.basename(f)] = dated(fs.existsSync(f) ? read(f) : ''); });
   console.log('读取 research/' + Object.keys(ds).map(k => k.slice(0, 2) + '（' + ds[k] + '）').join('、') + '、assets/data/meta.js');
   if (!fs.existsSync(OUT)) fs.mkdirSync(OUT, { recursive: true });
 
@@ -1482,8 +1511,8 @@ const main = () => {
   ]);
   emit('slate.js', 'slate', { total: slate.total, placeCount: slate.placeCount, byChapter: slate.byChapter, places: slate.places }, [
     '自动生成，请勿手改 —— node tools/build-data.js',
-    '来源：research/07-幻兽与收集.md §二（整理日期 ' + ds['07-幻兽与收集.md'] + '）',
-    '每处地点一条：chapter / region / place / count；key 是收集清单的勾选键前缀（第 n 个碎片为 key + \'-\' + n）'
+    '来源：research/07-幻兽与收集.md §二（整理日期 ' + ds['07-幻兽与收集.md'] + '）与 research/23-收集点位置.md（逐片位置，' + ds['23-收集点位置.md'] + '）',
+    '每处地点一条：chapter / region / place / count / notes[]；key 是收集清单的勾选键前缀（第 n 个碎片为 key + \'-\' + n）；notes[n-1] 是该碎片的位置描述（按 research/23 的 # 列配对，顺序按巴哈姆特编号升序）'
   ]);
   emit('magicite.js', 'magicite', magicite, [
     '自动生成，请勿手改 —— node tools/build-data.js',

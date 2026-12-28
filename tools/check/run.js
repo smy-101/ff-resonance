@@ -683,6 +683,40 @@ async function interactions(port, site) {
     } finally { await p.close(); }
   });
 
+  /* 石板碎片逐片位置（research/23）：99 条说明进清单与章节页卡；格子 title / 读屏文字带位置；390 宽不撑破 */
+  await test('石板碎片逐片位置：清单 48 处 99 条说明（格子 title 带位置）+ 章节页卡逐片列出，390 宽单列不溢出', async () => {
+    const p = await open('checklist.html', 1280, 900, false);
+    try {
+      const s = await p.ev("(function () { var li = document.querySelectorAll('#slate-groups .slate-place__notes li'); var empty = 0; li.forEach(function (x) { if (!x.textContent.trim()) empty++; }); var cells = document.querySelectorAll('#slate-groups .slate-place .cell'); var t = cells[0] ? (cells[0].getAttribute('title') || '') : ''; var sr = cells[0] ? (cells[0].querySelector('.sr-only') || {}).textContent || '' : ''; var bad = 0; cells.forEach(function (c) { if (!/第 \\d 个：/.test(c.getAttribute('title') || '')) bad++; }); return JSON.stringify({ li: li.length, places: document.querySelectorAll('#slate-groups .slate-place').length, cells: cells.length, empty: empty, badTitle: bad, t: /商业区下层/.test(t), sr: /商业区下层/.test(sr) }); })()");
+      const v = JSON.parse(s);
+      if (v.li !== 99 || v.places !== 48 || v.cells !== 99) throw new Error('数量不对：' + s);
+      if (v.empty || v.badTitle) throw new Error('位置说明缺失 / 格子标题没带说明：' + s);
+      if (!v.t || !v.sr) throw new Error('格子 title / 读屏文字没有位置：' + s);
+      await p.ev("document.querySelector('#slate-groups .cell input').click()");
+      await sleep(120);
+      const ck = await p.ev("document.querySelector('[data-slate-ch=\"1\"]').textContent");
+      if (ck !== '1 / 12') throw new Error('勾选后进度没变：' + ck);
+      await p.ev("window.confirm = function () { return true; }; document.getElementById('ck-reset').click()");
+      if (p.errors.length) throw new Error(p.errors.join('; '));
+    } finally { await p.close(); }
+    const p2 = await open('chapter-4.html', 1280, 900, false);
+    try {
+      const c = await p2.ev("(function () { var li = document.querySelectorAll('.col-card--slate .col-slate__notes li'); var places = document.querySelectorAll('.col-card--slate .col-slate__place').length; var first = li[0] ? li[0].textContent : ''; return JSON.stringify({ li: li.length, places: places, first: /竞技场/.test(first) }); })()");
+      const cv = JSON.parse(c);
+      if (cv.li !== 16 || cv.places !== 11 || !cv.first) throw new Error('第 4 章石板卡不对：' + c);
+      if (p2.errors.length) throw new Error(p2.errors.join('; '));
+    } finally { await p2.close(); }
+    const p3 = await open('chapter-4.html', 390, 844, true);
+    try {
+      const m = await p3.ev("(function () { var li = document.querySelectorAll('.col-card--slate .col-slate__notes li'); var cs = getComputedStyle(document.querySelector('.col-card--slate .col-slate')); return JSON.stringify({ li: li.length, cols: cs.columnCount, sw: document.documentElement.scrollWidth }); })()");
+      const mv = JSON.parse(m);
+      if (mv.li !== 16 || mv.sw > 390) throw new Error('390 宽章节页石板卡异常：' + m);
+      if (String(mv.cols) !== '1') throw new Error('390 宽应单列：' + mv.cols);
+      if (p3.errors.length) throw new Error(p3.errors.join('; '));
+      return '清单 48 处 99 条（title/读屏同步）；第 4 章卡 16 条；390 宽单列、scrollWidth ' + mv.sw + '；勾选仍正常';
+    } finally { await p3.close(); }
+  });
+
   /* 幻兵图鉴：筛选与视图切换 */
   await test('幻兵图鉴：职能筛选、表格视图、#v-cloud 直达', async () => {
     const p = await open('visions.html', 1280, 900, false);

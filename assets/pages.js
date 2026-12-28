@@ -673,19 +673,28 @@
     var grid = el('div', { class: 'collect-grid collect-grid--3' });
     /* 石板 */
     var places = ((D.slate || {}).places || []).filter(function (p) { return p.chapter === c.n; });
-    var slateCard = el('article', { class: 'panel col-card' });
+    var slateCard = el('article', { class: 'panel col-card col-card--slate' });
     slateCard.appendChild(el('h3', { class: 'col-card__title' }, ['石板碎片', el('small', { class: 'col-card__n' }, [(SLATE_SUB[c.n] || 0) + ' 个 · ' + places.length + ' 处地点'])]));
-    var sl = el('ul', { class: 'col-list' });
+    var sl = el('div', { class: 'col-slate' });
     if (places.length) {
       var byRegion = {};
       places.forEach(function (p) { (byRegion[p.region] = byRegion[p.region] || []).push(p); });
       Object.keys(byRegion).forEach(function (r) {
-        sl.appendChild(el('li', null, [el('b', null, [r === '水晶塔' ? '水晶塔' : r]),
-          el('span', null, [byRegion[r].map(function (p) { return p.place + ' ×' + p.count; }).join('、')])]));
+        var grp = el('div', { class: 'col-slate__region' });
+        if (r !== '水晶塔') grp.appendChild(el('p', { class: 'col-slate__r' }, [r]));
+        byRegion[r].forEach(function (p) {
+          var blk = el('div', { class: 'col-slate__place' });
+          blk.appendChild(el('p', { class: 'col-slate__p' }, [el('b', null, [p.place]), el('small', null, [' ×' + p.count])]));
+          var ol = el('ol', { class: 'col-slate__notes' });
+          (p.notes || []).forEach(function (t) { ol.appendChild(el('li', null, [t])); });
+          blk.appendChild(ol);
+          grp.appendChild(blk);
+        });
+        sl.appendChild(grp);
       });
-    } else sl.appendChild(el('li', null, [el('b', null, ['分布']), el('span', { class: 'is-tbd' }, ['待补'])]));
+    } else sl.appendChild(el('p', { class: 'is-tbd' }, ['分布待补']));
     var cum = ((D.slate || {}).byChapter || []).filter(function (x) { return x.chapter === c.n; })[0];
-    if (cum) sl.appendChild(el('li', null, [el('b', null, ['累计']), el('span', null, ['到本章结束共 ' + cum.cum + ' 个'])]));
+    if (cum) sl.appendChild(el('p', { class: 'col-slate__cum' }, ['累计：到本章结束共 ' + cum.cum + ' 个']));
     slateCard.appendChild(sl);
     slateCard.appendChild(el('a', { class: 'btn btn-text', href: 'checklist.html#tab-slate' }, ['去收集清单勾选', ico('i-chevron-r', 'ico ico--sm')]));
     grid.appendChild(slateCard);
@@ -2207,17 +2216,19 @@
       Object.keys(byRegion).forEach(function (r) {
         if (r !== '水晶塔') body.appendChild(el('p', { class: 'slate-region' }, [r]));
         byRegion[r].forEach(function (p) {
+          var notes = p.notes || [];
           var row = el('div', { class: 'slate-place', role: 'group', 'aria-label': r + ' ' + p.place + '，' + p.count + ' 个' });
           row.appendChild(el('span', { class: 'slate-place__name' }, [p.place]));
           var cells = el('span', { class: 'slate-place__cells' });
           for (var i = 1; i <= p.count; i++) {
             var key = p.key + '-' + i;
+            var note = notes[i - 1] || '';
             var input = el('input', { type: 'checkbox', class: 'vh', id: 'slate-' + key, 'data-key': key });
-            var label = el('label', { class: 'cell', 'data-key': key, title: r + ' ' + p.place + ' 第 ' + i + ' 个' }, [
+            var label = el('label', { class: 'cell', 'data-key': key, title: r + ' ' + p.place + ' 第 ' + i + ' 个' + (note ? '：' + note : '') }, [
               input,
               el('span', { class: 'cell__box', 'aria-hidden': 'true' }),
               el('span', { class: 'cell__n', 'aria-hidden': 'true' }, [String(i)]),
-              el('span', { class: 'sr-only' }, [r + ' ' + p.place + ' 第 ' + i + ' 个石板碎片']),
+              el('span', { class: 'sr-only' }, [r + ' ' + p.place + ' 第 ' + i + ' 个石板碎片' + (note ? '：' + note : '')]),
               ico('i-check', 'ico ico--sm')
             ]);
             inputs[key] = A.wireCheck(label, input, key, function () { refresh(true); });
@@ -2225,6 +2236,17 @@
           }
           row.appendChild(cells);
           row.appendChild(el('span', { class: 'slate-place__n', 'data-slate-place': p.key }, ['0/' + p.count]));
+          if (notes.length) {
+            /* 逐片位置：直接可见（触屏没有 hover title），编号与上面的格子对应；小屏换行不撑出横向滚动 */
+            var nlist = el('ol', { class: 'slate-place__notes', 'data-slate-notes': p.key });
+            notes.forEach(function (t, idx) {
+              nlist.appendChild(el('li', { 'data-slate-n': String(idx + 1) }, [
+                el('span', { class: 'slate-place__idx', 'aria-hidden': 'true' }, [String(idx + 1)]),
+                el('span', { class: 'slate-place__txt' }, [t])
+              ]));
+            });
+            row.appendChild(nlist);
+          }
           body.appendChild(row);
         });
       });

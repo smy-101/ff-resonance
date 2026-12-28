@@ -5,7 +5,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>收集清单 · 共鸣攻略手记</title>
-<meta name="description" content="《最终幻想：共鸣》收集清单：石板碎片 99（按地点分组）、幻兵 26、幻兽 9、成就 40，进度保存在本机；附魔石来源。">
+<meta name="description" content="《最终幻想：共鸣》收集清单：石板碎片 99（按地点分组，逐片写位置说明）、幻兵 26、幻兽 9、成就 40，进度保存在本机；附魔石来源（含两处采集点位置）。">
 <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2014%2013%22%3E%3Cpath%20fill%3D%22%2327437A%22%20d%3D%22M6%200h2v1h-2zM5%201h1v1h-1zM8%201h1v1h-1zM4%202h1v1h-1zM9%202h1v1h-1zM3%203h1v1h-1zM10%203h1v1h-1zM2%204h1v1h-1zM11%204h1v1h-1zM1%205h1v1h-1zM12%205h1v1h-1zM0%206h1v1h-1zM13%206h1v1h-1zM1%207h1v1h-1zM12%207h1v1h-1zM2%208h1v1h-1zM11%208h1v1h-1zM3%209h1v1h-1zM10%209h1v1h-1zM4%2010h1v1h-1zM9%2010h1v1h-1zM5%2011h1v1h-1zM8%2011h1v1h-1zM6%2012h2v1h-2z%22%2F%3E%3Cpath%20fill%3D%22%23D9FFFB%22%20d%3D%22M6%201h1v1h-1zM5%202h1v1h-1zM4%203h1v1h-1zM3%204h1v1h-1zM2%205h1v1h-1z%22%2F%3E%3Cpath%20fill%3D%22%2362E8E0%22%20d%3D%22M6%202h2v1h-2zM5%203h4v1h-4zM4%204h6v1h-6zM3%205h8v1h-8zM1%206h11v1h-11zM2%207h9v1h-9zM3%208h7v1h-7zM4%209h5v1h-5zM5%2010h3v1h-3zM6%2011h1v1h-1z%22%2F%3E%3Cpath%20fill%3D%22%232CB5B5%22%20d%3D%22M7%201h1v1h-1zM8%202h1v1h-1zM9%203h1v1h-1zM10%204h1v1h-1zM11%205h1v1h-1zM12%206h1v1h-1zM11%207h1v1h-1zM10%208h1v1h-1zM9%209h1v1h-1zM8%2010h1v1h-1zM7%2011h1v1h-1z%22%2F%3E%3Cpath%20fill%3D%22%23F3C969%22%20d%3D%22M12%200h1v1h-1zM11%201h3v1h-3zM12%202h1v1h-1z%22%2F%3E%3C%2Fsvg%3E">
 <script>
 /* 首帧前生效的本机状态（键名与 assets/app.js 的 THEME_KEY / NAV_KEY 一致）：
@@ -136,7 +136,7 @@ try{var K=["easy","normal","hard"],d=localStorage.getItem("ffrs-difficulty");if(
   </script>
   <div class="sidebar__foot">
     <p>个人自用 · 非官方资料站</p>
-    <p>资料更新 2026-12-20</p>
+    <p>资料更新 2026-12-28</p>
   </div>
 </aside>
 <div class="app" id="app">
@@ -230,7 +230,7 @@ try{var K=["easy","normal","hard"],d=localStorage.getItem("ffrs-difficulty");if(
         <p class="tpanel__count">已勾选 <b data-ck="slate">0</b> / 99 · <span data-ckp="slate">0</span>%</p>
         <div class="bar" role="progressbar" aria-label="石板碎片收集进度" aria-valuemin="0" aria-valuemax="99" aria-valuenow="0" data-ckb="slate"><span class="bar__fill"></span></div>
       </header>
-      <p class="tpanel__note">共 99 个，分布在 48 处地点。交给格兰珀特一带「忘却之宫」的失忆公主换宝箱；里程碑按累计个数计。</p>
+      <p class="tpanel__note">共 99 个，分布在 48 处地点；每个地点下方按格子上的编号 1、2、3… 列出该碎片的位置说明，点格子勾选。交给格兰珀特一带「忘却之宫」的失忆公主换宝箱；里程碑按累计个数计。</p>
       <div class="miles" id="slate-miles" aria-label="里程碑"></div>
       <div class="slate-chs" id="slate-groups"></div>
       <details class="fold" id="slate-chests-wrap">
@@ -272,7 +272,7 @@ try{var K=["easy","normal","hard"],d=localStorage.getItem("ffrs-difficulty");if(
         <h2 class="tpanel__title">魔石来源</h2>
         <p class="tpanel__count">碎片 27 · 魔石 30 · 结晶 29</p>
       </header>
-      <p class="tpanel__note">用途是幻兵觉醒（觉醒 1 碎片 → 觉醒 2 魔石 → 觉醒 3 结晶）。按章节列出宝箱、事件、支线、BOSS 与击倒报酬；采集点与预购特典不计入合计。这一页只做查询，不需要勾选。</p>
+      <p class="tpanel__note">用途是幻兵觉醒（觉醒 1 碎片 → 觉醒 2 魔石 → 觉醒 3 结晶）。按章节列出宝箱、事件、支线、BOSS 与击倒报酬；采集点与预购特典不计入合计（两处采集点位置见下方规则）。这一页只做查询，不需要勾选。</p>
       <ul class="col-list" id="magicite-rules"></ul>
       <div class="mag-chs" id="magicite-list"></div>
       <div class="panel col-card">
@@ -337,12 +337,16 @@ try{var K=["easy","normal","hard"],d=localStorage.getItem("ffrs-difficulty");if(
           <li><a href="https://vgtip.3loumao.org/article/zui-zhong-huan-xiang-gong-ming-quan.html" target="_blank" rel="noopener noreferrer">VGTip 幻兵幻兽全收集<svg class="ico ico--sm" aria-hidden="true"><use href="#i-external"/></svg><span class="sr-only">（新窗口打开）</span></a></li>
           <li><a href="https://vaagame.com/zh-CN/games/final-fantasy-resonance/walkthrough" target="_blank" rel="noopener noreferrer">VAAGAME 流程（完成点 177 处）<svg class="ico ico--sm" aria-hidden="true"><use href="#i-external"/></svg><span class="sr-only">（新窗口打开）</span></a></li>
           <li><a href="https://kamigame.jp/ffrs/index.html" target="_blank" rel="noopener noreferrer">神ゲー攻略 kamigame（地图系收集：光の祠、石板のカケラ、魔石、幻獣、アダマンタイト、隠された宝、洞窟；十二武具の間；コロシアム）<svg class="ico ico--sm" aria-hidden="true"><use href="#i-external"/></svg><span class="sr-only">（新窗口打开）</span></a></li>
+          <li><a href="https://www.gamersky.com/handbook/202610/2233728.shtml" target="_blank" rel="noopener noreferrer">游民星空 全部 99 个石板碎片位置（8 页，IGN Wiki 本地化）<svg class="ico ico--sm" aria-hidden="true"><use href="#i-external"/></svg><span class="sr-only">（新窗口打开）</span></a></li>
+          <li><a href="https://forum.gamer.com.tw/C.php?bsn=179&amp;snA=92354" target="_blank" rel="noopener noreferrer">巴哈姆特哈啦板「石板碎片全位置」（编号 1–99，附影片时间点）<svg class="ico ico--sm" aria-hidden="true"><use href="#i-external"/></svg><span class="sr-only">（新窗口打开）</span></a></li>
+          <li><a href="https://game8.jp/ffrs/822512" target="_blank" rel="noopener noreferrer">game8.jp 石板のカケラの場所一覧（全 99 个逐条位置）<svg class="ico ico--sm" aria-hidden="true"><use href="#i-external"/></svg><span class="sr-only">（新窗口打开）</span></a></li>
+          <li><a href="https://game8.jp/ffrs/829993" target="_blank" rel="noopener noreferrer">game8.jp 魔石 / 坚钢石 / 古びた装備 / 隠された宝 入手一覧<svg class="ico ico--sm" aria-hidden="true"><use href="#i-external"/></svg><span class="sr-only">（新窗口打开）</span></a></li>
         </ul>
       </section>
       <div class="footer__meta">
         <p class="footer__brand"><svg class="footer__crystal" viewBox="0 0 14 13" aria-hidden="true" focusable="false"><use href="#i-crystal"/></svg><span>共鸣攻略手记</span></p>
         <p>个人自用攻略站，非官方。文字自己整理，事实逐条列出来源；图片来自 Square Enix 官方公开素材与各攻略站的截图，逐张来源见<a href="library.html#images">资料库</a>。外站链接在新窗口打开。</p>
-        <p class="footer__line"><span>资料整理 2026-12-20 · v1.0</span><a class="footer__top" href="#main">返回顶部<svg class="ico ico--sm" aria-hidden="true"><use href="#i-arrow-up"/></svg></a></p>
+        <p class="footer__line"><span>资料整理 2026-12-28 · v1.0</span><a class="footer__top" href="#main">返回顶部<svg class="ico ico--sm" aria-hidden="true"><use href="#i-arrow-up"/></svg></a></p>
       </div>
     </div>
   </footer>
