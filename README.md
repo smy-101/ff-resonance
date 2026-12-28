@@ -1,15 +1,17 @@
 # 《最终幻想：共鸣》攻略站（个人用）· ff-resonance/
 
 主人自用的《最终幻想：共鸣 / FINAL FANTASY RESONANCE》个人攻略资料站：查流程、查首领弱点、配队、勾收集进度。
-**纯静态、无构建、无依赖**——双击 `index.html` 就能用，`file://` 下全功能可用；桌面为主，手机也能看。
+**纯静态、零 npm 依赖**——不引入框架 / 打包器 / `node_modules`，全部相对路径，不用 fetch / ES module，双击 `index.html` 就能用（`file://` 下全功能）；桌面为主，手机也能看。
+**页面与数据由 Node 脚本生成**：根目录 27 个 `*.html` 是产物（不要手改），正文源在 `tools/shell/pages/<file>.html`；生成的产物都已提交，打开站点不需要先跑任何构建。
 
-> 本目录（`ff-resonance/`）是完全自包含的游戏站点：页面、assets、data、images、tools、research、docs、design、`README.md`、`.gitignore` 都在这里面，用自己的 `index.html` 打开，不引用上级目录的任何文件。下面所有路径与命令都相对 `ff-resonance/`，命令请先 `cd ff-resonance` 再运行。
+> 本目录（`ff-resonance/`）是完全自包含的游戏站点：页面、assets、data、images、tools、research、docs、design、`README.md`、`package.json`、`.gitignore` 都在这里面，用自己的 `index.html` 打开，不引用上级目录的任何文件。下面所有路径与命令都相对 `ff-resonance/`，命令请先 `cd ff-resonance` 再运行。
 
 资料由「游戏助手」收集整理（`research/`），页面设计稿由「美化助手」产出（`design/`），官方图片素材与说明在 `images/official/`，正式站点由 worker 实现。`research/`、`design/`、`images/official/` 都是只读目录，站点不引用它们。
 
 ## 打开方式
 
 - **直接打开**：双击本目录的 `index.html`。所有页面都是普通 HTML，CSS / JS / 数据 / 图片全是相对路径，不需要服务器。
+- 不需要 `npm install`，也不需要先跑构建：页面与 `assets/data/gen/` 都已生成并提交；`tools/` 只在改数据 / 改正文 / 改壳 / 加图 / 自检时用（见下面「更新数据怎么做」与「常用命令」）。
 - 本地服务器（可选）：在本目录执行 `python3 -m http.server 8080`，访问 `http://localhost:8080/`。
 - 联网时会加载 Google Fonts（Noto Serif SC / Noto Sans SC / Silkscreen）；断网自动降级到系统字体，版面不塌。
 - 收集进度、支线完成、主题、侧栏折叠、首页「当前章节」都存在浏览器 localStorage，换浏览器或清缓存会丢。
@@ -44,7 +46,7 @@
 ## 目录结构
 
 ```
-index.html … library.html     27 个页面（ff-resonance/ 目录内，入口 index.html）
+index.html … library.html     27 个页面（ff-resonance/ 目录内，入口 index.html；★ 全部是 tools/build-pages.js 的产物，不要手改）
 assets/
   styles.css                  全站样式：tokens（深 / 浅两套）+ 组件 + 响应式；文件头有分节目录，16–21 节是正式站新增
   app.js                      共享：主题、侧栏抽屉（分组折叠状态首帧生效，见下）、全局搜索、可排序表格、标签页、勾选存储、当前章节、图位（有图用图 / 无图占位）、难度切换
@@ -72,10 +74,13 @@ data/raw/indietome/           IndieTome 资料库公开加载的结构化数据�
 data/derived/                 在原始数据之上整理的派生数据：ability-desc-zh / ja（玩家可用能力的中文说明与日文原文，game8.jp）
   build-images.js             把 official / own 里的图按图位 key 接进站点：用无头 Chrome 缩放到 images/dist，写 gen/images.js
   images.config.js            官方素材 → 图位 的对应表（含从头像 / 立绘里裁切的区域）
-  sync-shell.js               按 site.js 同步各页面的壳（<head>、图标精灵、侧栏、topbar、页脚），页面正文不动
-  shell/                      壳的模板（head.html、shell-open.html、shell-close.html）。注意三处首帧前生效的东西别删：① head.html 在 <head> 里同步读 localStorage（主题；侧栏分组收起 → html[data-nav-collapsed] + .nav-boot 关过渡；难度 → html[data-diff]），并带一段由 sync-shell 生成的 html[data-nav-collapsed~=key] 折叠 CSS（解析器在侧栏与脚本之间让出一帧时也已是收起的）；② shell-open.html 紧跟侧栏标记后同步贴 is-collapsed / aria-expanded，紧跟 </nav> 相关脚本后、<main> 开头是静态输出的难度 UI（顶栏 #diff / 页面顶部 #diff-bar + 同步 #diff 选中与提示条的脚本）；③ 字体样式表是非阻塞加载（media="print" + onload 切 all + noscript 兜底 + display=swap）——删了或改回阻塞会在慢网把首帧推迟到几秒；难度控件的结构与文案由 tools/sync-shell.js 的 diffHtml / diffBarHtml 生成，app.js 的 initDifficulty 只绑事件与同步状态
+  build-pages.js              生成根目录 27 个页面：site.js 的 pages（标题 / 面包屑 / 当前导航项 / 页脚来源 / 页面脚本）+ shell 模板 + shell/pages/<file>.html 正文片段 → 根目录 *.html（旧名 sync-shell.js；生成结果里不再有标记注释）。--check 只校验磁盘与生成一致；--only=a,b 只处理几页
+  shell/                      壳的模板（head.html、shell-open.html、shell-close.html）。注意三处首帧前生效的东西别删：① head.html 在 <head> 里同步读 localStorage（主题；侧栏分组收起 → html[data-nav-collapsed] + .nav-boot 关过渡；难度 → html[data-diff]），并带一段由 build-pages.js 生成的 html[data-nav-collapsed~=key] 折叠 CSS（解析器在侧栏与脚本之间让出一帧时也已是收起的）；② shell-open.html 紧跟侧栏后同步贴 is-collapsed / aria-expanded，<main> 开头是静态输出的难度 UI（顶栏 #diff / 页面顶部 #diff-bar + 同步 #diff 选中与提示条的脚本）；③ 字体样式表是非阻塞加载（media="print" + onload 切 all + noscript 兜底 + display=swap）——删了或改回阻塞会在慢网把首帧推迟到几秒；难度控件的结构与文案由 tools/build-pages.js 的 diffHtml / diffBarHtml 生成，app.js 的 initDifficulty 只绑事件与同步状态
+  shell/pages/                27 个正文片段 <file>.html = 该页 <main> 里面的 HTML（手写；正文全由 pages.js 渲染的页就是一份空骨架）。改正文改这里，不要改根目录产物
+  check-data.js               数据自检入口：按顺序跑 build-data.js → build-db.js（两步自带自检，任一步失败退出码 1）；给 npm run check / check:data 用
   lib/chrome.js               启动自己的无头 Chrome（独立配置目录、只按 PID 关自己的进程），自检与缩图共用
-  check/run.js                无头 Chrome 自检：横向滚动、控制台报错、图片加载与版权标注、交互测试、截图、导出图位清单
+  check/run.js                无头 Chrome 自检：横向滚动、控制台报错、图片加载与版权标注、页面源检查（每页有片段、产物无旧标记注释）、交互测试、截图、导出图位清单
+package.json                  只有 scripts 与 engines（node >= 18），没有 dependencies —— 零 npm 依赖；不用 npm install，命令对照见「常用命令」
 docs/image-slots.md           图位清单（页面 / 尺寸 / 位置 / 图注 / 现在用的图 / 放图用的文件名；当前 494 处 / 395 个 key），由自检脚本导出
 docs/image-slots.json         同一份清单的机器可读版，给 build-images.js 核对 key
 research/  design/            只读：资料与设计稿
@@ -83,7 +88,7 @@ research/  design/            只读：资料与设计稿
 
 ## 更新数据怎么做
 
-以下命令都在本目录（`ff-resonance/`）内运行（`cd ff-resonance`）。站点本身不需要构建；脚本只在你改数据、改壳或加图时用，零依赖，只需要 Node（≥ 22）与本机 Chrome / Chromium（只有自检和缩图需要）。生成的东西都提交进仓库，主人打开站点时什么都不用装。
+以下命令都在本目录（`ff-resonance/`）内运行（`cd ff-resonance`）。打开站点不需要构建；脚本只在你改数据、改正文 / 改壳、加图或自检时用，零 npm 依赖（`package.json` 只有脚本命令，没有任何包），只需要 Node（生成脚本 ≥ 18；自检 / 抓图用 Node 自带的 fetch，tools 里写的是 ≥ 22）与本机 Chrome / Chromium（只有自检和缩图需要）。生成的东西都提交进仓库，主人打开站点时什么都不用装。
 
 1. **事实先写进 `research/`**（游戏助手维护）。保持现有表格格式：
    - `06` 首领弱点表（`| 首领 | 等级 | 弱点 | 其他 | 破防槽 | 危险行动 |`，栏目标题「守护者」也认）
@@ -97,18 +102,40 @@ research/  design/            只读：资料与设计稿
    - `15` 终盘 BOSS 表 / 古老武具位置表 / 石板宝箱表 / 商船表 / 状态异常表；「谁会施加」那行按首领弱点表里的名字切成 首领 / 招式 / 几率（名字对不上会报错）
    - IndieTome 的结构化数据不放 research：整文件替换 `data/raw/indietome/`（只读目录，字段见 research/16），改同目录 SOURCES.md 里的抓取日期
    - 能力说明的中文 / 日文在 `data/derived/ability-desc-zh.json` / `-ja.json`（passive 按 id、master 模板、commandZh / commandRules / commandDefault、autoRules 正则）；地图名 → 章节在 `tools/map-chapters.json`
-2. **重跑数据**：`node tools/build-data.js`，然后 `node tools/build-db.js`（怪物图鉴 / 能力索引 / 装备全表）。build-db 的自检：敌人 596 / 413、resists 取值、drops 四类、locations 类型、每条有名称 / 等级 / HP / 破防槽；技能 kind 计数与玩家可用数；13 的 147 件合并到 12、缺数值与类型覆盖率；首领相性 20 与首领弱点表 / 图鉴的交叉校验（只报告，不阻断，结果同时写进资料库页）。
+2. **重跑数据**：`node tools/build-data.js`，然后 `node tools/build-db.js`（怪物图鉴 / 能力索引 / 装备全表）；`node tools/check-data.js`（或 `npm run check:data`）把这两步按顺序串起来跑。build-db 的自检：敌人 596 / 413、resists 取值、drops 四类、locations 类型、每条有名称 / 等级 / HP / 破防槽；技能 kind 计数与玩家可用数；13 的 147 件合并到 12、缺数值与类型覆盖率；首领相性 20 与首领弱点表 / 图鉴的交叉校验（只报告，不阻断，结果同时写进资料库页）。
    - 已知的 research 内部不一致会被打印出来并写进页面标「待核」，不阻断生成。当前没有：初始属性分布表（09 §三）与 26 具总表（09 §二）2026-12-20 已核对一致，机制保留。research/14「只能偷到的装备」按标题里的「N 行（去重 M 件）」核对：解析到的件数必须等于去重数，否则报错；「谁会施加」里的首领名必须与首领弱点表一致，对不上时报错。
 3. **手写补充**：`assets/data/meta.js`（首领别名 / 地点 / 打法 / HP / 击倒报酬 / 固定锚点）、`steps-meta.js`（某一步的地点 / 备注 / 相关卡片）、`visions.js`（幻兵 slug / 英文日文名 / 前置备注）、`characters.js`（角色加入 / 身份 / 性格 / 角色支线编号 / 备注）。键必须和 research 里的名字一致，脚本会检查。
 4. **其它数据**：`core.js`（章节、职能顺序与配色、敌人特性、魔石规则与采集点、难度倍率 `F.difficulty`、收集清单提示 `slateNotes`）——石板逐片位置、魔石逐条走法、雷达 13 处隐藏宝藏、古老武具走法都在 research/（23、24、15）由 build-data 生成、`data/derived/bestiary-fill.json`（ffresonance.wiki 怪物图鉴 120 页抽取的补录事实，由 build-db 并入怪物图鉴）、`items.js`（素材、其他道具与能力）、`site.js`（导航、页面清单、来源、术语、更新记录、待采集、搜索词条、图位规格）。字段缺失就写 `null`，页面自动显示「待采集」。
-5. **页面壳**：改了 `site.js` 的 `nav` / `pages` / `sources` 之后运行 `node tools/sync-shell.js`。页面正文（壳标记之外的部分）直接改 HTML 即可，脚本不会碰。
+5. **页面（生成产物）与正文片段**：根目录 27 个 `*.html` 由 `tools/build-pages.js` 生成，**不要手改根目录 HTML**（`--check` 会报不一致）。
+   - 改正文：编辑 `tools/shell/pages/<file>.html`（就是该页 `<main>` 里面的 HTML），然后运行 `node tools/build-pages.js`；
+   - 改壳（标题 / 面包屑 / 当前导航项 / 页脚来源 / 该页加载的脚本）：改 `assets/data/site.js`（`pages` / `nav` / `sources`）或 `tools/shell/*.html`，再运行 `node tools/build-pages.js`；
+   - 新增页面：在 `site.js` 的 `pages` 里加一条 → 运行 `node tools/build-pages.js`（会新建一个空的正文片段并生成只含壳的页面）→ 编辑 `tools/shell/pages/<file>.html` → 再运行一次；
+   - 只处理几页：`node tools/build-pages.js --only=index,chapter-1`；
+   - 校验：`node tools/build-pages.js --check`（与生成结果不一致、缺片段、多余页面 / 多余片段 → 退出码 1）；
+   - 页面专属的 head 内容目前 27 页都没有（正文片段只放正文）；以后需要时走 `pages[].scripts`（脚本）或在 `build-pages.js` 里加显式字段；
+   - 美化助手审查的是根目录产物（渲染后的页面）；需要改时改到片段 / 壳模板 / `site.js`，再运行生成。
 6. **加图**：把图放进 `images/own/`（文件名 = 图位 key，见 `images/own/README.md`），运行 `node tools/build-images.js`。官方图的对应关系在 `tools/images.config.js`，攻略站截图在 `tools/images.external.json`（由 `node tools/fetch-images.js` 按 `tools/image-match.json` 生成；99 张石板定位图是 `slateShots` 步骤）。新增了图位的话先运行 `node tools/check/run.js --slots` 重新导出清单。
-7. **难度切换**：顶栏「难度」（轻松 / 普通 / 专家，默认普通，localStorage 键 `ffrs-difficulty`）的 HTML 由 `tools/sync-shell.js`（`diffHtml` / `diffBarHtml`）静态输出到每页（`#diff` 在顶栏、`#diff-bar` 在 `<main>` 顶部，首帧前由内联脚本按本机存储同步）；`assets/app.js` 的 `initDifficulty` 只取现有节点、绑事件与同步状态（不新建可见元素，否则首帧后会撑开顶栏 / 正文产生 layout-shift）；页面自己用 `A.diffConv` / `A.diffTag` / `A.diffOn` 换算 HP / 破防槽 / 速度并标「换算值」，切换时就地重画，顶部提示条显示我方受伤 / 输出 / MRP 倍率。倍率表在 `assets/data/core.js` 的 `F.difficulty`，`tools/build-db.js` 用同一张表校验 `bestiary-fill.json` 的 diff。
-8. **自检**：`node tools/check/run.js`（可加 `--shots` 截图、`--slots` 导出图位清单、`--light` 浅色主题）。它会用自己的独立配置目录启动一个无头 Chrome，结束时只关自己启动的那个实例。
-8. 大数据库的三个文件只在对应页面加载：在 `site.js` 的 `pages[].scripts` 里声明（如 `assets/data/gen/db-enemies.js`），`sync-shell.js` 会把它写进该页的 `<head>`（通用数据之后、app.js 之前）；全站搜索用每页都加载的轻量索引 `db-index.js`。
-9. 提交到 `main`。
+7. **难度切换**：顶栏「难度」（轻松 / 普通 / 专家，默认普通，localStorage 键 `ffrs-difficulty`）的 HTML 由 `tools/build-pages.js`（`diffHtml` / `diffBarHtml`）静态输出到每页（`#diff` 在顶栏、`#diff-bar` 在 `<main>` 顶部，首帧前由内联脚本按本机存储同步）；`assets/app.js` 的 `initDifficulty` 只取现有节点、绑事件与同步状态（不新建可见元素，否则首帧后会撑开顶栏 / 正文产生 layout-shift）；页面自己用 `A.diffConv` / `A.diffTag` / `A.diffOn` 换算 HP / 破防槽 / 速度并标「换算值」，切换时就地重画，顶部提示条显示我方受伤 / 输出 / MRP 倍率。倍率表在 `assets/data/core.js` 的 `F.difficulty`，`tools/build-db.js` 用同一张表校验 `bestiary-fill.json` 的 diff。
+8. **自检**：`node tools/check/run.js`（可加 `--shots` 截图、`--slots` 导出图位清单、`--light` 浅色主题、`--only=a,b` 只查几页）。它会用自己的独立配置目录启动一个无头 Chrome，结束时只关自己启动的那个实例。一条命令全套：`npm run check`（= `check:data` → `check:pages` → `check:site`，见下「常用命令」）。
+9. 大数据库的三个文件只在对应页面加载：在 `site.js` 的 `pages[].scripts` 里声明（如 `assets/data/gen/db-enemies.js`），`build-pages.js` 会把它写进该页的 `<head>`（通用数据之后、app.js 之前）；全站搜索用每页都加载的轻量索引 `db-index.js`。
+10. 提交到 `main`。
 
-为什么要这些脚本：首领表 120 多行、石板 48 处地点、目标 161 步、幻兵 26 × 觉醒 3 阶、饰品 78 件、支线 33、奖杯 40、竞技场 20 场、只能偷到的装备 40 件、状态异常 10 种 × 施加者——手抄进 JS 容易错，以后每补一批资料都要重抄；27 个页面共用同一套壳；官方截图有 1920×1080，直接放进页面太大。脚本只读 `research/`、`images/official/`，输出提交进仓库，站点运行时不需要 Node。
+## 常用命令（package.json · 零 npm 依赖，不需要 npm install）
+
+| 命令 | 做什么 |
+| --- | --- |
+| `npm run build` | 数据 + 页面：`build:data` → `build:pages` |
+| `npm run build:data` | `node tools/build-data.js` → `node tools/build-db.js`（重出 `assets/data/gen/`） |
+| `npm run build:pages` | `node tools/build-pages.js`（27 页全量生成） |
+| `npm run build:images` | `node tools/build-images.js`（加图后重出 `images/dist/` 与图位清单） |
+| `npm run check` | 全站自检：`check:data` → `check:pages` → `check:site` |
+| `npm run check:data` | `node tools/check-data.js`（build-data + build-db 的自检） |
+| `npm run check:pages` | `node tools/build-pages.js --check`（只校验，不写文件） |
+| `npm run check:site` | `node tools/check/run.js`（无头 Chrome 自检；要传参数如 `-- --light`） |
+
+脚本本身不依赖任何包，`.gitignore` 仍忽略 `node_modules/` 与 `package-lock.json`（防止日后有人误装）。
+
+为什么要这些脚本：首领表 120 多行、石板 48 处地点、目标 161 步、幻兵 26 × 觉醒 3 阶、饰品 78 件、支线 33、奖杯 40、竞技场 20 场、只能偷到的装备 40 件、状态异常 10 种 × 施加者——手抄进 JS 容易错，以后每补一批资料都要重抄；27 个页面共用同一套壳与同一份导航 / 来源数据（正文在 27 个 `tools/shell/pages/` 片段里，整页由 `build-pages.js` 产出）；官方截图有 1920×1080，直接放进页面太大。脚本只读 `research/`、`images/official/`（页面正文片段在 `tools/shell/pages/`），输出提交进仓库，站点运行时不需要 Node。
 
 ## 图片是怎么对上图位的
 
@@ -116,7 +143,7 @@ research/  design/            只读：资料与设计稿
 
 ## 自检覆盖了什么
 
-`node tools/check/run.js` 在 `file://` 下逐页打开 27 个页面，在 1280 与 390 两种宽度检查：无横向滚动（并列出溢出元素）、无控制台报错 / 未捕获异常 / 文件加载失败、图片全部加载成功、官方图都有 © 标注、图位声明的尺寸与规格表一致、关键渲染数量。另有 39 项交互测试（含石板碎片逐片位置、石板定位图缩略图懒加载、弹层缩放 / 拖动 clamp / 键盘 / Esc 重置、定位图弹层可用性、魔石逐条走法、雷达 13 行、可见文案不带 research/NN）：手机抽屉开关、全局搜索（中英日别名）、搜索索引 2,178 条的锚点是否都存在、主题切换、收集清单勾选写入本机与重置、成就折叠与总进度 174、支线筛选 / 勾选 / 跨页读取 / 重置、幻兵职能 / 属性筛选与排序与觉醒展开与觉醒表搜索、角色极限技与支援者、装备页饰品搜索与用途筛选与能力 / 极限技 / 最强武器表、首领表筛选、设为当前章节联动、剧透名与剧透立绘的折叠、第四轮的谜题展开与隐形道路勾选（独立键）、章节页谜题提醒卡、竞技场购物清单（勾选 / 只看未买 / 证书筛选 / 重置，独立键）、偷窃装备搜索与种类筛选、刷资源与能力值表、终盘 / 古老武具 / 商船表、装备页「古老武具在哪」列、首领卡与弱点总表的「会施加的异常」标签、欧米茄与吉尔伽美什的 HP。
+`node tools/check/run.js` 在 `file://` 下逐页打开 27 个页面，在 1280 与 390 两种宽度检查：无横向滚动（并列出溢出元素）、无控制台报错 / 未捕获异常 / 文件加载失败、图片全部加载成功、官方图都有 © 标注、图位声明的尺寸与规格表一致、关键渲染数量；另有静态检查：禁用来源（ffresonance.wiki）、页面源（27 页都有正文片段、根目录产物里没有旧的 ffrs 标记注释）。另有 39 项交互测试（含石板碎片逐片位置、石板定位图缩略图懒加载、弹层缩放 / 拖动 clamp / 键盘 / Esc 重置、定位图弹层可用性、魔石逐条走法、雷达 13 行、可见文案不带 research/NN）：手机抽屉开关、全局搜索（中英日别名）、搜索索引 2,178 条的锚点是否都存在、主题切换、收集清单勾选写入本机与重置、成就折叠与总进度 174、支线筛选 / 勾选 / 跨页读取 / 重置、幻兵职能 / 属性筛选与排序与觉醒展开与觉醒表搜索、角色极限技与支援者、装备页饰品搜索与用途筛选与能力 / 极限技 / 最强武器表、首领表筛选、设为当前章节联动、剧透名与剧透立绘的折叠、第四轮的谜题展开与隐形道路勾选（独立键）、章节页谜题提醒卡、竞技场购物清单（勾选 / 只看未买 / 证书筛选 / 重置，独立键）、偷窃装备搜索与种类筛选、刷资源与能力值表、终盘 / 古老武具 / 商船表、装备页「古老武具在哪」列、首领卡与弱点总表的「会施加的异常」标签、欧米茄与吉尔伽美什的 HP。
 
 ## 约定
 
@@ -128,5 +155,5 @@ research/  design/            只读：资料与设计稿
 
 ## 已验证 / 未验证
 
-已验证（无头 Chrome 159，Windows，`file://`）：27 页 × 1280 / 390 无横向滚动、无控制台报错，图片全部加载，交互测试全部通过；浅色主题全部页面。
+已验证（无头 Chrome 159，Windows，`file://`）：27 页 × 1280 / 390 无横向滚动、无控制台报错，图片全部加载，交互测试全部通过；浅色主题全部页面；`node tools/build-pages.js --check` 27 页与生成结果一致。
 未验证：真机 iOS Safari / Firefox 的实际表现；Windows Chrome 通过 `\\wsl.localhost` 路径打开，其它系统的 `file://` 行为应一致但没有逐一试过。

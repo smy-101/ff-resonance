@@ -7,7 +7,8 @@ desktop.ini
 .vscode/
 .idea/
 
-# 本站无构建、无依赖。以防日后有人误装：
+# 本站零 npm 依赖（package.json 只登记脚本命令，不装任何包；页面与数据由 tools/ 下的脚本生成，产物已提交）。
+# 以防日后有人误装：
 node_modules/
 package-lock.json
 
