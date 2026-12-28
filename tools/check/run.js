@@ -6,6 +6,7 @@
      - 是否出现横向滚动（documentElement.scrollWidth > clientWidth），并列出溢出元素
      - 控制台报错 / 未捕获异常 / 资源加载失败
      - 关键渲染结果的数量（章节卡、首领卡、表格行、幻兽卡…）
+     - 加载性能（无头 Chrome 的加载窗口）：load ≤ 6000 ms、单次最长任务 ≤ 400 ms、长任务合计 ≤ 800 ms（阈值在下面的 OPT）
    可选：
      --shots            每页每个视口截全页图到 tools/check/out/（git 忽略）
      --slices=a,b       另外给这些页面按 1300px 高分段截图（<页>-<宽>-<序号>.png），方便逐段查看
@@ -34,7 +35,8 @@ const { CDP, sleep } = LIB;
 
 const ROOT = path.resolve(__dirname, '..', '..');
 const OUT = path.join(__dirname, 'out');
-const OPT = { shots: false, slots: false, only: null, widths: null, slices: null, light: false, interact: true, loadMax: 6000, taskMax: 300, taskSumMax: 800 };
+/* 加载性能阈值（2026-12-28 起单次最长任务 300 → 400 ms：最重的 abilities / library / bosses 正常就在 273–280 ms，300 离太近会抖；口径见 README「自检覆盖了什么」） */
+const OPT = { shots: false, slots: false, only: null, widths: null, slices: null, light: false, interact: true, loadMax: 6000, taskMax: 400, taskSumMax: 800 };
 process.argv.slice(2).forEach(a => {
   if (a === '--shots') OPT.shots = true;
   else if (a === '--slots') OPT.slots = true;
