@@ -47,7 +47,7 @@
 index.html … library.html     27 个页面（ff-resonance/ 目录内，入口 index.html）
 assets/
   styles.css                  全站样式：tokens（深 / 浅两套）+ 组件 + 响应式；文件头有分节目录，16–21 节是正式站新增
-  app.js                      共享：主题、侧栏抽屉、全局搜索、可排序表格、标签页、勾选存储、当前章节、图位（有图用图 / 无图占位）
+  app.js                      共享：主题、侧栏抽屉（分组折叠状态首帧生效，见下）、全局搜索、可排序表格、标签页、勾选存储、当前章节、图位（有图用图 / 无图占位）、难度切换
   pages.js                    各页面的渲染（章节 / 首页 / 首领表 / 幻兵 / 幻兽 / 角色 / 装备 / 支线 / 清单 / 资料库 / 通关 / 谜题 / 竞技场 / 偷窃 / 刷资源 / 能力值与状态异常 / 怪物图鉴 / 能力索引 / 装备全表 / 数据口径 / 搜索索引）
   data/
     core.js                   手写：八属性、倍率、职能顺序与配色、八章主线、敌人特性、石板里程碑、魔石规则
@@ -72,7 +72,7 @@ data/derived/                 在原始数据之上整理的派生数据：abili
   build-images.js             把 official / own 里的图按图位 key 接进站点：用无头 Chrome 缩放到 images/dist，写 gen/images.js
   images.config.js            官方素材 → 图位 的对应表（含从头像 / 立绘里裁切的区域）
   sync-shell.js               按 site.js 同步各页面的壳（<head>、图标精灵、侧栏、topbar、页脚），页面正文不动
-  shell/                      壳的模板（head.html、shell-open.html、shell-close.html）
+  shell/                      壳的模板（head.html、shell-open.html、shell-close.html）。其中有两段首帧前生效的内联脚本别删：head.html 在 <head> 里同步读 localStorage（主题；侧栏分组收起 → html[data-nav-collapsed] + .nav-boot 关过渡），shell-open.html 紧跟侧栏标记后同步贴 is-collapsed / aria-expanded——否则每次整页跳转，收起的分组都会「先展开再带动画收起」（app.js 是 defer，要到 DOMContentLoaded 才跑）；initNav 对齐存储后在下一帧撤掉 .nav-boot
   lib/chrome.js               启动自己的无头 Chrome（独立配置目录、只按 PID 关自己的进程），自检与缩图共用
   check/run.js                无头 Chrome 自检：横向滚动、控制台报错、图片加载与版权标注、交互测试、截图、导出图位清单
 docs/image-slots.md           图位清单（295 处：页面 / 尺寸 / 位置 / 图注 / 现在用的图 / 放图用的文件名），由自检脚本导出

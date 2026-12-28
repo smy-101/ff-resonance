@@ -74,6 +74,32 @@ const PERF_READ = `(function () {
   return { dcl: p.dcl || Math.round(n.domContentLoadedEventEnd || 0), load: p.load || Math.round(n.loadEventEnd || 0), fcp: fcp == null ? null : Math.round(fcp), longN: long.length, longMax: long.length ? Math.max.apply(null, long) : 0, longSum: long.reduce(function (a, b) { return a + b; }, 0) };
 })()`;
 
+/* 侧栏分组折叠的首帧探针（在文档开始时注入）：从首帧起逐帧量「流程攻略」分组的高度 / 类名 / 动画数，
+   并用 layout-shift 量化侧栏与正文有没有因为分组后收起而偏移 */
+const NAV_PROBE_INSTALL = `(function () {
+  var out = { first: null, dcl: null, maxH: 0, anims: 0, animNames: [], navShifts: 0, navShiftVal: 0, mainShifts: 0, mainShiftVal: 0 };
+  window.__navProbe = out;
+  function m() {
+    var g = document.querySelector('.nav__group[data-nav="walkthrough"]'); if (!g) return null;
+    var it = g.querySelector('.nav__items');
+    var an = document.getAnimations ? document.getAnimations().filter(function (a) { var e = a.effect && a.effect.target; return e && g.contains(e); }) : [];
+    return { c: g.classList.contains('is-collapsed'), aria: g.querySelector('.nav__toggle').getAttribute('aria-expanded'), h: Math.round(it.getBoundingClientRect().height), an: an.length, names: an.map(function (a) { return a.transitionProperty || a.animationName || '?'; }) };
+  }
+  function tick() { var x = m(); if (x) { if (!out.first) out.first = x; if (x.h > out.maxH) out.maxH = x.h; if (x.an > out.anims) { out.anims = x.an; out.animNames = x.names; } } if (performance.now() < 4000) requestAnimationFrame(tick); }
+  requestAnimationFrame(tick);
+  document.addEventListener('DOMContentLoaded', function () { out.dcl = m(); });
+  try {
+    new PerformanceObserver(function (l) {
+      l.getEntries().forEach(function (e) {
+        var inNav = false, inMain = false;
+        (e.sources || []).forEach(function (s) { var n = s.node; if (!n || !n.closest) return; if (n.closest('.sidebar')) inNav = true; else if (n.closest('#app')) inMain = true; });
+        if (inNav) { out.navShifts++; out.navShiftVal += e.value; }
+        if (inMain) { out.mainShifts++; out.mainShiftVal += e.value; }
+      });
+    }).observe({ type: 'layout-shift', buffered: true });
+  } catch (e) { out.lsErr = e.message; }
+})()`;
+
 /* ---------- 页面里的探针 ---------- */
 const PROBE = `(() => {
   const de = document.documentElement, vw = de.clientWidth;
@@ -329,7 +355,8 @@ async function main() {
 /* ---------- 交互测试：在真实页面里点一遍关键操作，读回状态 ---------- */
 async function interactions(port, site) {
   const fails = [];
-  async function open(file, w, h, mobile) {
+  /* pre：在文档开始前执行的脚本（预置 localStorage、装首帧探针），通过 addScriptToEvaluateOnNewDocument 注入 */
+  async function open(file, w, h, mobile, pre) {
     const target = await (await fetch('http://127.0.0.1:' + port + '/json/new?about:blank', { method: 'PUT' })).json();
     const cdp = await CDP.connect(target.webSocketDebuggerUrl);
     const errors = [];
@@ -341,6 +368,7 @@ async function interactions(port, site) {
     await cdp.send('Runtime.enable');
     await cdp.send('Emulation.setDeviceMetricsOverride', { width: w, height: h, deviceScaleFactor: 1, mobile });
     await cdp.send('Emulation.setTouchEmulationEnabled', { enabled: mobile });
+    if (pre) await cdp.send('Page.addScriptToEvaluateOnNewDocument', { source: pre });
     let loaded = false;
     cdp.on(m => { if (m.method === 'Page.loadEventFired') loaded = true; });
     await cdp.send('Page.navigate', { url: fileUrl(file) });
@@ -437,6 +465,76 @@ async function interactions(port, site) {
       if (!(before === 'dark' && after === 'light' && stored)) throw new Error('切换前后：' + before + ' → ' + after + '，已存本机：' + stored);
       if (p.errors.length) throw new Error(p.errors.join('; '));
     } finally { await p.close(); }
+  });
+
+  /* 侧栏分组折叠必须在首帧前生效：状态存在 localStorage，若等 app.js（defer）在 DOMContentLoaded 才贴 is-collapsed，
+     加上 .nav__items 的 grid-template-rows 过渡，每次整页跳转都会「先展开再动画收起」 */
+  await test('侧栏分组折叠首帧生效：无存储状态默认展开不变；预置「流程攻略」收起 → 跳到另一页，首帧 / DOMContentLoaded 已收起、高度从未展开、无折叠动画、侧栏无布局偏移；切换仍持久化', async () => {
+    const kp = await open('index.html', 1280, 900, false);
+    let key = '';
+    try { key = await kp.ev('window.FFRS && window.FFRS.KEYS && window.FFRS.KEYS.nav'); } finally { await kp.close(); }
+    if (!key) throw new Error('读不到侧栏折叠的存储键（window.FFRS.KEYS.nav）');
+    const K = JSON.stringify(key);
+    const SET_COLLAPSED = 'try{localStorage.setItem(' + K + ',JSON.stringify({walkthrough:false}))}catch(e){}';
+    const CLEAR = 'try{localStorage.removeItem(' + K + ')}catch(e){}';
+    const READ = 'JSON.stringify(window.__navProbe)';
+    const TOGGLE = "document.querySelector('.nav__group[data-nav=\"walkthrough\"] .nav__toggle').click()";
+    const fmt = r => '首帧 ' + (r.first ? (r.first.c ? '收起' : '展开') + ' h=' + r.first.h : '—') + ' · DCL ' + (r.dcl ? (r.dcl.c ? '收起' : '展开') + ' h=' + r.dcl.h + ' aria=' + r.dcl.aria : '—') + ' · 最高 h=' + r.maxH + ' · 动画峰值 ' + r.anims + (r.animNames.length ? '(' + r.animNames.join(',') + ')' : '') + ' · 侧栏偏移 ' + r.navShifts + ' 次 / ' + r.navShiftVal.toFixed(4) + ' · 正文偏移 ' + r.mainShifts + ' 次 / ' + r.mainShiftVal.toFixed(4);
+    /* 无存储状态：默认全部展开，首帧就是展开、不播动画、无偏移
+       （本站没有「默认收起的分组」：site.js 的 5 个导航分组没有折叠默认值，壳把它们都渲染成展开） */
+    let defNote = '';
+    const d0 = await open('bosses.html', 1280, 900, false, CLEAR + NAV_PROBE_INSTALL);
+    try {
+      await sleep(700);
+      const r0 = JSON.parse(await d0.ev(READ));
+      if (!r0.first || r0.first.c || !r0.dcl || r0.dcl.c || r0.dcl.aria !== 'true' || r0.anims || r0.navShifts) throw new Error('无存储状态时应默认展开、首帧展开且无动画 / 偏移：' + fmt(r0));
+      if (d0.errors.length) throw new Error(d0.errors.join('; '));
+      defNote = '无存储状态：' + fmt(r0);
+    } finally { await d0.close(); }
+    const p = await open('bosses.html', 1280, 900, false, CLEAR + SET_COLLAPSED + NAV_PROBE_INSTALL);
+    try {
+      await sleep(900);
+      const r = JSON.parse(await p.ev(READ));
+      const bad = [];
+      if (!r.first || !r.first.c) bad.push('首帧不是收起状态');
+      if (!r.dcl || !r.dcl.c || r.dcl.aria !== 'false') bad.push('DOMContentLoaded 时未收起 / aria-expanded 不对');
+      if (r.maxH > (r.dcl ? r.dcl.h : 4) + 1) bad.push('分组高度曾到 ' + r.maxH + 'px（先展开过）');
+      if (r.anims) bad.push('有 ' + r.anims + ' 个折叠动画在跑');
+      if (r.navShifts) bad.push('侧栏布局偏移 ' + r.navShifts + ' 次');
+      if (p.errors.length) bad.push(p.errors.join('; '));
+      if (bad.length) throw new Error(bad.join('；') + '　' + fmt(r));
+      /* 切换持久化：点开 → 存 true；再开一页首帧应是展开且无动画 */
+      await p.ev(TOGGLE);
+      const stored = await p.ev('localStorage.getItem(' + K + ')');
+      if (!/"walkthrough":true/.test(stored || '')) throw new Error('点开后没有写回本机：' + stored);
+      await p.close();
+      const p2 = await open('battle.html', 1280, 900, false, NAV_PROBE_INSTALL);
+      try {
+        await sleep(700);
+        const r2 = JSON.parse(await p2.ev(READ));
+        if (!r2.first || r2.first.c || !r2.dcl || r2.dcl.c || r2.anims) throw new Error('展开状态持久化 / 首帧不对：' + fmt(r2));
+        /* 再收起 → 另一页首帧收起 */
+        await p2.ev(TOGGLE);
+      } finally { await p2.close(); }
+      const p3 = await open('library.html', 1280, 900, false, NAV_PROBE_INSTALL);
+      try {
+        await sleep(700);
+        const r3 = JSON.parse(await p3.ev(READ));
+        if (!r3.first || !r3.first.c || r3.anims) throw new Error('收起后另开一页首帧应收起且无动画：' + fmt(r3));
+      } finally { await p3.close(); }
+      /* 手机端：抽屉里同样是收起，aria 同步 */
+      const m = await open('index.html', 390, 844, true, NAV_PROBE_INSTALL);
+      try {
+        await m.ev("document.getElementById('nav-open').click()");
+        const mob = await m.ev("(function(){ var g=document.querySelector('.nav__group[data-nav=\"walkthrough\"]'); return { open: document.getElementById('sidebar').classList.contains('is-open'), c: g.classList.contains('is-collapsed'), aria: g.querySelector('.nav__toggle').getAttribute('aria-expanded'), vis: getComputedStyle(g.querySelector('.nav__items')).visibility }; })()");
+        if (!mob.open || !mob.c || mob.aria !== 'false') throw new Error('手机抽屉里分组状态不对：' + JSON.stringify(mob));
+        if (m.errors.length) throw new Error(m.errors.join('; '));
+        await m.ev(CLEAR);
+        const left = await m.ev('localStorage.getItem(' + K + ')');
+        if (left !== null) throw new Error('清理后存储键仍在：' + left);
+      } finally { await m.close(); }
+      return defNote + '；预置收起：' + fmt(r) + '；展开 / 收起都持久化，手机抽屉同步';
+    } finally { try { await p.ev(CLEAR); } catch (e) { /* 页面已关 */ } await p.close(); }
   });
 
   /* 收集清单：勾选写入本机，汇总更新，标签页直达，重置 */

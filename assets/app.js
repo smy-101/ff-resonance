@@ -234,7 +234,9 @@
     if (!sidebar || !openBtn || !closeBtn || !scrim || !app) return;
     var mq = window.matchMedia('(max-width: 1199.98px)');
 
-    /* 折叠分组：默认全部展开 */
+    /* 折叠分组：默认全部展开。收起状态在首帧前已由 head + 侧栏后的内联脚本贴好
+       （tools/shell/head.html、shell-open.html：html[data-nav-collapsed] + .nav-boot 关过渡），
+       这里按存储再对齐一遍、绑事件，然后下一帧撤掉 .nav-boot */
     var state = readJson(NAV_KEY) || {};
     function applyGroup(g, expanded) {
       g.classList.toggle('is-collapsed', !expanded);
@@ -254,6 +256,12 @@
         });
       }
     });
+    (function endNavBoot() {
+      var root = document.documentElement;
+      function done() { root.classList.remove('nav-boot'); root.removeAttribute('data-nav-collapsed'); }
+      if (window.requestAnimationFrame) requestAnimationFrame(function () { requestAnimationFrame(done); });
+      else done();
+    })();
 
     /* 抽屉 */
     var isOpen = false;

@@ -7,7 +7,15 @@
 <title>第 7 章 · 夙愿的尽头 · 共鸣攻略手记</title>
 <meta name="description" content="《最终幻想：共鸣》第 7 章「夙愿的尽头」首领弱点表、路线摘要与本章收集。">
 <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2014%2013%22%3E%3Cpath%20fill%3D%22%2327437A%22%20d%3D%22M6%200h2v1h-2zM5%201h1v1h-1zM8%201h1v1h-1zM4%202h1v1h-1zM9%202h1v1h-1zM3%203h1v1h-1zM10%203h1v1h-1zM2%204h1v1h-1zM11%204h1v1h-1zM1%205h1v1h-1zM12%205h1v1h-1zM0%206h1v1h-1zM13%206h1v1h-1zM1%207h1v1h-1zM12%207h1v1h-1zM2%208h1v1h-1zM11%208h1v1h-1zM3%209h1v1h-1zM10%209h1v1h-1zM4%2010h1v1h-1zM9%2010h1v1h-1zM5%2011h1v1h-1zM8%2011h1v1h-1zM6%2012h2v1h-2z%22%2F%3E%3Cpath%20fill%3D%22%23D9FFFB%22%20d%3D%22M6%201h1v1h-1zM5%202h1v1h-1zM4%203h1v1h-1zM3%204h1v1h-1zM2%205h1v1h-1z%22%2F%3E%3Cpath%20fill%3D%22%2362E8E0%22%20d%3D%22M6%202h2v1h-2zM5%203h4v1h-4zM4%204h6v1h-6zM3%205h8v1h-8zM1%206h11v1h-11zM2%207h9v1h-9zM3%208h7v1h-7zM4%209h5v1h-5zM5%2010h3v1h-3zM6%2011h1v1h-1z%22%2F%3E%3Cpath%20fill%3D%22%232CB5B5%22%20d%3D%22M7%201h1v1h-1zM8%202h1v1h-1zM9%203h1v1h-1zM10%204h1v1h-1zM11%205h1v1h-1zM12%206h1v1h-1zM11%207h1v1h-1zM10%208h1v1h-1zM9%209h1v1h-1zM8%2010h1v1h-1zM7%2011h1v1h-1z%22%2F%3E%3Cpath%20fill%3D%22%23F3C969%22%20d%3D%22M12%200h1v1h-1zM11%201h3v1h-3zM12%202h1v1h-1z%22%2F%3E%3C%2Fsvg%3E">
-<script>try{var t=localStorage.getItem("ffrs-theme-v1");if(t==="light"||t==="dark"){document.documentElement.setAttribute("data-theme",t)}}catch(e){}</script>
+<script>
+/* 首帧前生效的本机状态（键名与 assets/app.js 的 THEME_KEY / NAV_KEY 一致）：
+   主题；侧栏分组的折叠——把「收起」的分组 key 记到 <html data-nav-collapsed="a b">，并加 .nav-boot 关掉折叠过渡。
+   紧跟在侧栏标记后面的内联脚本（tools/shell/shell-open.html）据此给分组贴 is-collapsed / aria-expanded，
+   app.js 的 initNav 再按存储对齐一遍，下一帧撤掉 .nav-boot。这样整页跳转时收起的分组首帧就是收起的，
+   不会「先展开、再带动画收起」（以前状态要等 defer 的 app.js 在 DOMContentLoaded 才应用）。 */
+try{var t=localStorage.getItem("ffrs-theme-v1");if(t==="light"||t==="dark"){document.documentElement.setAttribute("data-theme",t)}}catch(e){}
+try{var n=JSON.parse(localStorage.getItem("ffrs-nav-v1")||"{}")||{},c=[];for(var k in n)if(n[k]===false)c.push(k);if(c.length){document.documentElement.setAttribute("data-nav-collapsed",c.join(" "));document.documentElement.classList.add("nav-boot")}}catch(e){}
+</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&family=Noto+Serif+SC:wght@600;700;900&family=Silkscreen:wght@400;700&display=swap" rel="stylesheet">
@@ -114,6 +122,11 @@
     </ul></div>
   </div>
   </nav>
+  <script>
+  /* 首帧前应用侧栏分组的折叠状态：head 里的脚本已按本机存储把它写在 <html data-nav-collapsed> 上（见 tools/shell/head.html），
+     这里在侧栏标记刚解析完时就贴 is-collapsed 与 aria-expanded，不等 defer 的 app.js；事件绑定在 app.js 的 initNav */
+  (function(){try{var c=(document.documentElement.getAttribute("data-nav-collapsed")||"").split(" ");if(!c[0])return;var gs=document.querySelectorAll(".nav__group");for(var i=0;i<gs.length;i++){if(c.indexOf(gs[i].getAttribute("data-nav"))<0)continue;gs[i].classList.add("is-collapsed");var t=gs[i].querySelector(".nav__toggle");if(t)t.setAttribute("aria-expanded","false")}}catch(e){}})();
+  </script>
   <div class="sidebar__foot">
     <p>个人自用 · 非官方资料站</p>
     <p>资料更新 2026-12-20</p>

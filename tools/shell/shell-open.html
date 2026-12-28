@@ -12,6 +12,11 @@
   <nav class="nav" aria-label="攻略分区">
 {{nav}}
   </nav>
+  <script>
+  /* 首帧前应用侧栏分组的折叠状态：head 里的脚本已按本机存储把它写在 <html data-nav-collapsed> 上（见 tools/shell/head.html），
+     这里在侧栏标记刚解析完时就贴 is-collapsed 与 aria-expanded，不等 defer 的 app.js；事件绑定在 app.js 的 initNav */
+  (function(){try{var c=(document.documentElement.getAttribute("data-nav-collapsed")||"").split(" ");if(!c[0])return;var gs=document.querySelectorAll(".nav__group");for(var i=0;i<gs.length;i++){if(c.indexOf(gs[i].getAttribute("data-nav"))<0)continue;gs[i].classList.add("is-collapsed");var t=gs[i].querySelector(".nav__toggle");if(t)t.setAttribute("aria-expanded","false")}}catch(e){}})();
+  </script>
   <div class="sidebar__foot">
     <p>个人自用 · 非官方资料站</p>
     <p>资料更新 {{updated}}</p>

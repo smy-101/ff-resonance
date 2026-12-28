@@ -801,6 +801,10 @@ body::before {
 }
 .nav__items > ul { min-height: 0; overflow: hidden; margin: 0; padding: 2px 0 2px; list-style: none; }
 .is-collapsed .nav__items { grid-template-rows: 0fr; visibility: hidden; }
+/* 首帧过渡：head 里的内联脚本按本机存储给 <html> 加 .nav-boot（见 tools/shell/head.html），
+   侧栏后的内联脚本先把收起的分组贴好；initNav 对齐存储后在下一帧撤掉 .nav-boot——
+   期间不播折叠动画，整页跳转时收起的分组不会「先展开再收起」 */
+.nav-boot .nav__items, .nav-boot .nav__chev { transition: none; }
 .nav__link {
   position: relative;
   display: flex;
