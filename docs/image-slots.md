@@ -10,37 +10,37 @@
 
 官方公开素材在 `images/official/`（清单见其中的 SOURCES.md），对应关系写在 `tools/images.config.js`；页面使用时标注 © SQUARE ENIX，来源页见资料库的「图片来源」。
 
-共 **296** 处图位（296 个不同的 key），其中 **292** 个 key 已有图片。占位框上写的比例与像素尺寸就是压缩版的尺寸。按尺寸汇总：
+共 **494** 处图位（395 个不同的 key），其中 **391** 个 key 已有图片。占位框上写的比例与像素尺寸就是压缩版的尺寸。按尺寸汇总：
 
 | 尺寸 | 数量 |
 | --- | --- |
+| 640×360 | 206 |
 | 960×540 | 170 |
 | 800×450 | 63 |
 | 240×240 | 35 |
-| 640×360 | 8 |
 | 1200×675 | 8 |
 | 480×640 | 8 |
 | 720×1163 | 2 |
-| 640×373 | 1 |
 | 1600×900 | 1 |
+| 640×373 | 1 |
 
 ## 首页（`index.html`，11 处，11 处已有图）
 
 | # | 图位 | 尺寸 | 位置 / 所属 | 图注 | 现在用的图 | 放图用的文件名 |
 | --- | --- | --- | --- | --- | --- | --- |
-| 1 | 图片 | 640×373 | 首页页头 · 游戏标志 | — | 官方图（© SQUARE ENIX · SE 日本官网） `images/official/se/top_kv_logo.webp` | `home-logo` |
-| 2 | 图片 | 1600×900 | 首页 · 主视觉 | 主视觉位 · 16:9 · 1600×900 | 官方图（© SQUARE ENIX · Steam 商店页） `images/official/steam/steam-01.jpg` | `home-hero` |
-| 3 | 图片 | 640×360 | 八章主线 · 探究的开端 | — | 攻略站图（截图：Fextralife（英文界面）） `images/external/fextralife/chapter-1.jpg` | `chapter-1` |
-| 4 | 图片 | 640×360 | 八章主线 · 天空永远是如此湛蓝 | — | 攻略站图（截图：Fextralife（英文界面）） `images/external/fextralife/chapter-2.jpg` | `chapter-2` |
-| 5 | 图片 | 640×360 | 八章主线 · 水都的守护者们 | — | 攻略站图（截图：Fextralife（英文界面）） `images/external/fextralife/chapter-3.jpg` | `chapter-3` |
-| 6 | 图片 | 640×360 | 八章主线 · 向这面旗帜起誓 | — | 攻略站图（截图：Fextralife（英文界面）） `images/external/fextralife/chapter-4.jpg` | `chapter-4` |
-| 7 | 图片 | 640×360 | 八章主线 · 时间留下的伤痕 | — | 攻略站图（截图：Fextralife（英文界面）） `images/external/fextralife/chapter-5.jpg` | `chapter-5` |
-| 8 | 图片 | 640×360 | 八章主线 · 明镜 | — | 攻略站图（截图：Fextralife（英文界面）） `images/external/fextralife/chapter-6.jpg` | `chapter-6` |
-| 9 | 图片 | 640×360 | 八章主线 · 夙愿的尽头 | — | 攻略站图（截图：Fextralife（英文界面）） `images/external/fextralife/chapter-7.jpg` | `chapter-7` |
-| 10 | 图片 | 640×360 | 八章主线 · 生命之梦的终结 | — | 攻略站图（截图：Fextralife（英文界面）） `images/external/fextralife/chapter-8.jpg` | `chapter-8` |
-| 11 | 图片 | 960×540 | 游戏概览 · 游戏画面截图位 · 16:9 · 960×540 | 游戏画面截图位 · 16:9 · 960×540 | 官方图（© SQUARE ENIX · Steam 商店页） `images/official/steam/steam-11.jpg` | `home-overview` |
+| 1 | 图片 | 1600×900 | 首页 · 主视觉 | 官方主视觉 | 官方图（© SQUARE ENIX） `images/official/steam/steam-01.jpg` | `home-hero` |
+| 2 | 图片 | 640×360 | 八章主线 · 探究的开端 | — | 攻略站图（截图：Fextralife（英文界面）） `images/external/fextralife/chapter-1.jpg` | `chapter-1` |
+| 3 | 图片 | 640×360 | 八章主线 · 天空永远是如此湛蓝 | — | 攻略站图（截图：Fextralife（英文界面）） `images/external/fextralife/chapter-2.jpg` | `chapter-2` |
+| 4 | 图片 | 640×360 | 八章主线 · 水都的守护者们 | — | 攻略站图（截图：Fextralife（英文界面）） `images/external/fextralife/chapter-3.jpg` | `chapter-3` |
+| 5 | 图片 | 640×360 | 八章主线 · 向这面旗帜起誓 | — | 攻略站图（截图：Fextralife（英文界面）） `images/external/fextralife/chapter-4.jpg` | `chapter-4` |
+| 6 | 图片 | 640×360 | 八章主线 · 时间留下的伤痕 | — | 攻略站图（截图：Fextralife（英文界面）） `images/external/fextralife/chapter-5.jpg` | `chapter-5` |
+| 7 | 图片 | 640×360 | 八章主线 · 明镜 | — | 攻略站图（截图：Fextralife（英文界面）） `images/external/fextralife/chapter-6.jpg` | `chapter-6` |
+| 8 | 图片 | 640×360 | 八章主线 · 夙愿的尽头 | — | 攻略站图（截图：Fextralife（英文界面）） `images/external/fextralife/chapter-7.jpg` | `chapter-7` |
+| 9 | 图片 | 640×360 | 八章主线 · 生命之梦的终结 | — | 攻略站图（截图：Fextralife（英文界面）） `images/external/fextralife/chapter-8.jpg` | `chapter-8` |
+| 10 | 图片 | 960×540 | 游戏概览 · 世界地图 | 世界地图 | 官方图（© SQUARE ENIX） `images/official/steam/steam-11.jpg` | `home-overview` |
+| 11 | 图片 | 640×373 | 游戏概览 | — | 官方图（© SQUARE ENIX · SE 日本官网） `images/official/se/top_kv_logo.webp` | `home-logo` |
 
-## 第 1 章 · 探究的开端（`chapter-1.html`，32 处，31 处已有图）
+## 第 1 章 · 探究的开端（`chapter-1.html`，44 处，43 处已有图）
 
 | # | 图位 | 尺寸 | 位置 / 所属 | 图注 | 现在用的图 | 放图用的文件名 |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -74,10 +74,22 @@
 | 28 | 图片 | 800×450 | 本章首领与关键战 · 劫掠者 | — | 攻略站图（截图：game8.jp（日文界面）） `images/external/game8/boss-raider.webp` | `boss-raider` |
 | 29 | 图片 | 800×450 | 本章首领与关键战 · 常暗之维利亚斯 | — | 攻略站图（截图：game8.jp（日文界面）） `images/external/game8/boss-veritas-dark.webp` | `boss-veritas-dark` |
 | 30 | 图片 | 800×450 | 本章首领与关键战 · 蚁狮 | — | 攻略站图（截图：game8.jp（日文界面）） `images/external/game8/boss-antlion.webp` | `boss-antlion` |
-| 31 | 首领头图位 | 800×450 | 本章首领与关键战 · 鲨鱼 | — | **待补** | `boss-shark.jpg（.png / .webp 也行）` |
-| 32 | 图片 | 1200×675 | 本章速查 | 第 1 章 · 章节场景 | 攻略站图（截图：Fextralife（英文界面）） `images/external/fextralife/chapter-1.jpg` | `chapter-1-route` |
+| 31 | 首领截图待补 | 800×450 | 本章首领与关键战 · 鲨鱼 | — | **待补** | `boss-shark.jpg（.png / .webp 也行）` |
+| 32 | 图片 | 640×360 | 章节收集 · 商业区 第 1 个 | — | 攻略站图（截图：game8.jp（日文界面）） `images/external/game8/slate-1-1-1.webp` | `slate-shot-1-1-1` |
+| 33 | 图片 | 640×360 | 章节收集 · 柯尔村 第 1 个 | — | 攻略站图（截图：game8.jp（日文界面）） `images/external/game8/slate-1-2-1.webp` | `slate-shot-1-2-1` |
+| 34 | 图片 | 640×360 | 章节收集 · 港都格兰珀特 第 1 个 | — | 攻略站图（截图：game8.jp（日文界面）） `images/external/game8/slate-1-3-1.webp` | `slate-shot-1-3-1` |
+| 35 | 图片 | 640×360 | 章节收集 · 港都格兰珀特 第 2 个 | — | 攻略站图（截图：game8.jp（日文界面）） `images/external/game8/slate-1-3-2.webp` | `slate-shot-1-3-2` |
+| 36 | 图片 | 640×360 | 章节收集 · 塞壬之塔 第 1 个 | — | 攻略站图（截图：game8.jp（日文界面）） `images/external/game8/slate-1-4-1.webp` | `slate-shot-1-4-1` |
+| 37 | 图片 | 640×360 | 章节收集 · 塞壬之塔 第 2 个 | — | 攻略站图（截图：game8.jp（日文界面）） `images/external/game8/slate-1-4-2.webp` | `slate-shot-1-4-2` |
+| 38 | 图片 | 640×360 | 章节收集 · 塞壬之塔 第 3 个 | — | 攻略站图（截图：game8.jp（日文界面）） `images/external/game8/slate-1-4-3.webp` | `slate-shot-1-4-3` |
+| 39 | 图片 | 640×360 | 章节收集 · 剑之洞窟 第 1 个 | — | 攻略站图（截图：game8.jp（日文界面）） `images/external/game8/slate-1-5-1.webp` | `slate-shot-1-5-1` |
+| 40 | 图片 | 640×360 | 章节收集 · 纳夏特镇 第 1 个 | — | 攻略站图（截图：game8.jp（日文界面）） `images/external/game8/slate-1-6-1.webp` | `slate-shot-1-6-1` |
+| 41 | 图片 | 640×360 | 章节收集 · 纳夏特镇 第 2 个 | — | 攻略站图（截图：game8.jp（日文界面）） `images/external/game8/slate-1-6-2.webp` | `slate-shot-1-6-2` |
+| 42 | 图片 | 640×360 | 章节收集 · 克罗伯斯遗迹 第 1 个 | — | 攻略站图（截图：game8.jp（日文界面）） `images/external/game8/slate-1-7-1.webp` | `slate-shot-1-7-1` |
+| 43 | 图片 | 640×360 | 章节收集 · 克罗伯斯遗迹 第 2 个 | — | 攻略站图（截图：game8.jp（日文界面）） `images/external/game8/slate-1-7-2.webp` | `slate-shot-1-7-2` |
+| 44 | 图片 | 1200×675 | 本章速查 | 第 1 章 · 章节场景 | 攻略站图（截图：Fextralife（英文界面）） `images/external/fextralife/chapter-1.jpg` | `chapter-1-route` |
 
-## 第 2 章 · 天空永远是如此湛蓝（`chapter-2.html`，24 处，24 处已有图）
+## 第 2 章 · 天空永远是如此湛蓝（`chapter-2.html`，39 处，39 处已有图）
 
 | # | 图位 | 尺寸 | 位置 / 所属 | 图注 | 现在用的图 | 放图用的文件名 |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -104,9 +116,24 @@
 | 21 | 图片 | 800×450 | 本章首领与关键战 · 天风之维利亚斯 | — | 攻略站图（截图：game8.jp（日文界面）） `images/external/game8/boss-veritas-wind.webp` | `boss-veritas-wind` |
 | 22 | 图片 | 800×450 | 本章首领与关键战 · 拉姆 幻兽试炼 | — | 攻略站图（截图：game8.jp（日文界面）） `images/external/game8/boss-ramuh.webp` | `boss-ramuh` |
 | 23 | 图片 | 800×450 | 本章首领与关键战 · 守护者 | — | 攻略站图（截图：Game8（英文界面）） `images/external/game8co/boss-ch2-7-guardian.webp` | `boss-ch2-7` |
-| 24 | 图片 | 1200×675 | 本章速查 | 第 2 章 · 章节场景 | 攻略站图（截图：Fextralife（英文界面）） `images/external/fextralife/chapter-2.jpg` | `chapter-2-route` |
+| 24 | 图片 | 640×360 | 章节收集 · 工业都市迪尔马基亚 第 1 个 | — | 攻略站图（截图：game8.jp（日文界面）） `images/external/game8/slate-2-1-1.webp` | `slate-shot-2-1-1` |
+| 25 | 图片 | 640×360 | 章节收集 · 工业都市迪尔马基亚 第 2 个 | — | 攻略站图（截图：game8.jp（日文界面）） `images/external/game8/slate-2-1-2.webp` | `slate-shot-2-1-2` |
+| 26 | 图片 | 640×360 | 章节收集 · 造船厂 第 1 个 | — | 攻略站图（截图：game8.jp（日文界面）） `images/external/game8/slate-2-2-1.webp` | `slate-shot-2-2-1` |
+| 27 | 图片 | 640×360 | 章节收集 · 造船厂 第 2 个 | — | 攻略站图（截图：game8.jp（日文界面）） `images/external/game8/slate-2-2-2.webp` | `slate-shot-2-2-2` |
+| 28 | 图片 | 640×360 | 章节收集 · 雷鸣山 第 1 个 | — | 攻略站图（截图：game8.jp（日文界面）） `images/external/game8/slate-2-3-1.webp` | `slate-shot-2-3-1` |
+| 29 | 图片 | 640×360 | 章节收集 · 雷鸣山 第 2 个 | — | 攻略站图（截图：game8.jp（日文界面）） `images/external/game8/slate-2-3-2.webp` | `slate-shot-2-3-2` |
+| 30 | 图片 | 640×360 | 章节收集 · 雷鸣山 第 3 个 | — | 攻略站图（截图：game8.jp（日文界面）） `images/external/game8/slate-2-3-3.webp` | `slate-shot-2-3-3` |
+| 31 | 图片 | 640×360 | 章节收集 · 矮人的工坊 第 1 个 | — | 攻略站图（截图：game8.jp（日文界面）） `images/external/game8/slate-2-4-1.webp` | `slate-shot-2-4-1` |
+| 32 | 图片 | 640×360 | 章节收集 · 矮人的工坊 第 2 个 | — | 攻略站图（截图：game8.jp（日文界面）） `images/external/game8/slate-2-4-2.webp` | `slate-shot-2-4-2` |
+| 33 | 图片 | 640×360 | 章节收集 · 莫布里兹飞空艇工厂 第 1 个 | — | 攻略站图（截图：game8.jp（日文界面）） `images/external/game8/slate-2-5-1.webp` | `slate-shot-2-5-1` |
+| 34 | 图片 | 640×360 | 章节收集 · 莫布里兹飞空艇工厂 第 2 个 | — | 攻略站图（截图：game8.jp（日文界面）） `images/external/game8/slate-2-5-2.webp` | `slate-shot-2-5-2` |
+| 35 | 图片 | 640×360 | 章节收集 · 莫布里兹飞空艇工厂 第 3 个 | — | 攻略站图（截图：game8.jp（日文界面）） `images/external/game8/slate-2-5-3.webp` | `slate-shot-2-5-3` |
+| 36 | 图片 | 640×360 | 章节收集 · 风之神殿 第 1 个 | — | 攻略站图（截图：game8.jp（日文界面）） `images/external/game8/slate-2-6-1.webp` | `slate-shot-2-6-1` |
+| 37 | 图片 | 640×360 | 章节收集 · 风之神殿 第 2 个 | — | 攻略站图（截图：game8.jp（日文界面）） `images/external/game8/slate-2-6-2.webp` | `slate-shot-2-6-2` |
+| 38 | 图片 | 640×360 | 章节收集 · 风之神殿 第 3 个 | — | 攻略站图（截图：game8.jp（日文界面）） `images/external/game8/slate-2-6-3.webp` | `slate-shot-2-6-3` |
+| 39 | 图片 | 1200×675 | 本章速查 | 第 2 章 · 章节场景 | 攻略站图（截图：Fextralife（英文界面）） `images/external/fextralife/chapter-2.jpg` | `chapter-2-route` |
 
-## 第 3 章 · 水都的守护者们（`chapter-3.html`，30 处，30 处已有图）
+## 第 3 章 · 水都的守护者们（`chapter-3.html`，45 处，45 处已有图）
 
 | # | 图位 | 尺寸 | 位置 / 所属 | 图注 | 现在用的图 | 放图用的文件名 |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -139,9 +166,24 @@
 | 27 | 图片 | 800×450 | 本章首领与关键战 · 水龙 | — | 攻略站图（截图：game8.jp（日文界面）） `images/external/game8/boss-ch3-2.webp` | `boss-ch3-2` |
 | 28 | 图片 | 800×450 | 本章首领与关键战 · 利维亚桑 | — | 攻略站图（截图：game8.jp（日文界面）） `images/external/game8/boss-leviathan.webp` | `boss-leviathan` |
 | 29 | 图片 | 800×450 | 本章首领与关键战 · 水华之维利亚斯 | — | 攻略站图（截图：game8.jp（日文界面）） `images/external/game8/boss-veritas-water.webp` | `boss-veritas-water` |
-| 30 | 图片 | 1200×675 | 本章速查 | 第 3 章 · 章节场景 | 攻略站图（截图：Fextralife（英文界面）） `images/external/fextralife/chapter-3.jpg` | `chapter-3-route` |
+| 30 | 图片 | 640×360 | 章节收集 · 水都奥尔德里昂 第 1 个 | — | 攻略站图（截图：game8.jp（日文界面）） `images/external/game8/slate-3-1-1.webp` | `slate-shot-3-1-1` |
+| 31 | 图片 | 640×360 | 章节收集 · 水都奥尔德里昂 第 2 个 | — | 攻略站图（截图：game8.jp（日文界面）） `images/external/game8/slate-3-1-2.webp` | `slate-shot-3-1-2` |
+| 32 | 图片 | 640×360 | 章节收集 · 水都奥尔德里昂 第 3 个 | — | 攻略站图（截图：game8.jp（日文界面）） `images/external/game8/slate-3-1-3.webp` | `slate-shot-3-1-3` |
+| 33 | 图片 | 640×360 | 章节收集 · 水都奥尔德里昂 第 4 个 | — | 攻略站图（截图：game8.jp（日文界面）） `images/external/game8/slate-3-1-4.webp` | `slate-shot-3-1-4` |
+| 34 | 图片 | 640×360 | 章节收集 · 水之洞窟 第 1 个 | — | 攻略站图（截图：game8.jp（日文界面）） `images/external/game8/slate-3-2-1.webp` | `slate-shot-3-2-1` |
+| 35 | 图片 | 640×360 | 章节收集 · 水之洞窟 第 2 个 | — | 攻略站图（截图：game8.jp（日文界面）） `images/external/game8/slate-3-2-2.webp` | `slate-shot-3-2-2` |
+| 36 | 图片 | 640×360 | 章节收集 · 水之洞窟 第 3 个 | — | 攻略站图（截图：game8.jp（日文界面）） `images/external/game8/slate-3-2-3.webp` | `slate-shot-3-2-3` |
+| 37 | 图片 | 640×360 | 章节收集 · 瀑布回廊 第 1 个 | — | 攻略站图（截图：game8.jp（日文界面）） `images/external/game8/slate-3-3-1.webp` | `slate-shot-3-3-1` |
+| 38 | 图片 | 640×360 | 章节收集 · 瀑布回廊 第 2 个 | — | 攻略站图（截图：game8.jp（日文界面）） `images/external/game8/slate-3-3-2.webp` | `slate-shot-3-3-2` |
+| 39 | 图片 | 640×360 | 章节收集 · 瀑布回廊 第 3 个 | — | 攻略站图（截图：game8.jp（日文界面）） `images/external/game8/slate-3-3-3.webp` | `slate-shot-3-3-3` |
+| 40 | 图片 | 640×360 | 章节收集 · 水之神殿 第 1 个 | — | 攻略站图（截图：game8.jp（日文界面）） `images/external/game8/slate-3-4-1.webp` | `slate-shot-3-4-1` |
+| 41 | 图片 | 640×360 | 章节收集 · 水之神殿 第 2 个 | — | 攻略站图（截图：game8.jp（日文界面）） `images/external/game8/slate-3-4-2.webp` | `slate-shot-3-4-2` |
+| 42 | 图片 | 640×360 | 章节收集 · 水之神殿 第 3 个 | — | 攻略站图（截图：game8.jp（日文界面）） `images/external/game8/slate-3-4-3.webp` | `slate-shot-3-4-3` |
+| 43 | 图片 | 640×360 | 章节收集 · 阿穆尔镇 第 1 个 | — | 攻略站图（截图：game8.jp（日文界面）） `images/external/game8/slate-3-5-1.webp` | `slate-shot-3-5-1` |
+| 44 | 图片 | 640×360 | 章节收集 · 阿穆尔镇 第 2 个 | — | 攻略站图（截图：game8.jp（日文界面）） `images/external/game8/slate-3-5-2.webp` | `slate-shot-3-5-2` |
+| 45 | 图片 | 1200×675 | 本章速查 | 第 3 章 · 章节场景 | 攻略站图（截图：Fextralife（英文界面）） `images/external/fextralife/chapter-3.jpg` | `chapter-3-route` |
 
-## 第 4 章 · 向这面旗帜起誓（`chapter-4.html`，34 处，34 处已有图）
+## 第 4 章 · 向这面旗帜起誓（`chapter-4.html`，50 处，50 处已有图）
 
 | # | 图位 | 尺寸 | 位置 / 所属 | 图注 | 现在用的图 | 放图用的文件名 |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -178,9 +220,25 @@
 | 31 | 图片 | 800×450 | 本章首领与关键战 · 饿鬼 Ver5 再战 | — | 攻略站图（截图：游民星空（英文界面）） `images/external/gamersky/gk-p41-02-116.jpg` | `boss-ch4-5` |
 | 32 | 图片 | 800×450 | 本章首领与关键战 · 实验体 9 号 | — | 攻略站图（截图：Game8（英文界面）） `images/external/game8co/boss-ch4-6-test-subject.webp` | `boss-ch4-6` |
 | 33 | 图片 | 800×450 | 本章首领与关键战 · 999 号 | — | 攻略站图（截图：游民星空（英文界面）） `images/external/gamersky/gk-p41-04-118.jpg` | `boss-ch4-7` |
-| 34 | 图片 | 1200×675 | 本章速查 | 第 4 章 · 章节场景 | 攻略站图（截图：Fextralife（英文界面）） `images/external/fextralife/chapter-4.jpg` | `chapter-4-route` |
+| 34 | 图片 | 640×360 | 章节收集 · 竞技场 第 1 个 | — | 攻略站图（截图：game8.jp（日文界面）） `images/external/game8/slate-4-1-1.webp` | `slate-shot-4-1-1` |
+| 35 | 图片 | 640×360 | 章节收集 · 摩组尔站 第 1 个 | — | 攻略站图（截图：game8.jp（日文界面）） `images/external/game8/slate-4-2-1.webp` | `slate-shot-4-2-1` |
+| 36 | 图片 | 640×360 | 章节收集 · 地下隧道 第 1 个 | — | 攻略站图（截图：game8.jp（日文界面）） `images/external/game8/slate-4-3-1.webp` | `slate-shot-4-3-1` |
+| 37 | 图片 | 640×360 | 章节收集 · 地下隧道 第 2 个 | — | 攻略站图（截图：game8.jp（日文界面）） `images/external/game8/slate-4-3-2.webp` | `slate-shot-4-3-2` |
+| 38 | 图片 | 640×360 | 章节收集 · 反叛军的基地 第 1 个 | — | 攻略站图（截图：game8.jp（日文界面）） `images/external/game8/slate-4-4-1.webp` | `slate-shot-4-4-1` |
+| 39 | 图片 | 640×360 | 章节收集 · 反叛军的基地 第 2 个 | — | 攻略站图（截图：game8.jp（日文界面）） `images/external/game8/slate-4-4-2.webp` | `slate-shot-4-4-2` |
+| 40 | 图片 | 640×360 | 章节收集 · 兵器工厂 第 1 个 | — | 攻略站图（截图：game8.jp（日文界面）） `images/external/game8/slate-4-5-1.webp` | `slate-shot-4-5-1` |
+| 41 | 图片 | 640×360 | 章节收集 · 兵器工厂 第 2 个 | — | 攻略站图（截图：game8.jp（日文界面）） `images/external/game8/slate-4-5-2.webp` | `slate-shot-4-5-2` |
+| 42 | 图片 | 640×360 | 章节收集 · 地牢 第 1 个 | — | 攻略站图（截图：game8.jp（日文界面）） `images/external/game8/slate-4-6-1.webp` | `slate-shot-4-6-1` |
+| 43 | 图片 | 640×360 | 章节收集 · 地牢 第 2 个 | — | 攻略站图（截图：game8.jp（日文界面）） `images/external/game8/slate-4-6-2.webp` | `slate-shot-4-6-2` |
+| 44 | 图片 | 640×360 | 章节收集 · 佐尔达多城 第 1 个 | — | 攻略站图（截图：game8.jp（日文界面）） `images/external/game8/slate-4-7-1.webp` | `slate-shot-4-7-1` |
+| 45 | 图片 | 640×360 | 章节收集 · 佐尔达多城 第 2 个 | — | 攻略站图（截图：game8.jp（日文界面）） `images/external/game8/slate-4-7-2.webp` | `slate-shot-4-7-2` |
+| 46 | 图片 | 640×360 | 章节收集 · 佐尔达多城前广场 第 1 个 | — | 攻略站图（截图：game8.jp（日文界面）） `images/external/game8/slate-4-8-1.webp` | `slate-shot-4-8-1` |
+| 47 | 图片 | 640×360 | 章节收集 · 帝都居住区 第 1 个 | — | 攻略站图（截图：game8.jp（日文界面）） `images/external/game8/slate-4-9-1.webp` | `slate-shot-4-9-1` |
+| 48 | 图片 | 640×360 | 章节收集 · 贫民窟 第 1 个 | — | 攻略站图（截图：game8.jp（日文界面）） `images/external/game8/slate-4-10-1.webp` | `slate-shot-4-10-1` |
+| 49 | 图片 | 640×360 | 章节收集 · 帝都前车站 第 1 个 | — | 攻略站图（截图：game8.jp（日文界面）） `images/external/game8/slate-4-11-1.webp` | `slate-shot-4-11-1` |
+| 50 | 图片 | 1200×675 | 本章速查 | 第 4 章 · 章节场景 | 攻略站图（截图：Fextralife（英文界面）） `images/external/fextralife/chapter-4.jpg` | `chapter-4-route` |
 
-## 第 5 章 · 时间留下的伤痕（`chapter-5.html`，53 处，53 处已有图）
+## 第 5 章 · 时间留下的伤痕（`chapter-5.html`，70 处，70 处已有图）
 
 | # | 图位 | 尺寸 | 位置 / 所属 | 图注 | 现在用的图 | 放图用的文件名 |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -236,9 +294,26 @@
 | 50 | 图片 | 800×450 | 本章首领与关键战 · 比布罗斯 | — | 攻略站图（截图：game8.jp（日文界面）） `images/external/game8/boss-ch5-6.webp` | `boss-ch5-6` |
 | 51 | 图片 | 800×450 | 本章首领与关键战 · 魔人菲娜 | — | 攻略站图（截图：game8.jp（日文界面）） `images/external/game8/boss-dark-fina.webp` | `boss-dark-fina` |
 | 52 | 图片 | 800×450 | 本章首领与关键战 · 王土之维利亚斯 | — | 攻略站图（截图：game8.jp（日文界面）） `images/external/game8/boss-veritas-earth.webp` | `boss-veritas-earth` |
-| 53 | 图片 | 1200×675 | 本章速查 | 第 5 章 · 章节场景 | 攻略站图（截图：Fextralife（英文界面）） `images/external/fextralife/chapter-5.jpg` | `chapter-5-route` |
+| 53 | 图片 | 640×360 | 章节收集 · 魔道都市密西迪亚 第 1 个 | — | 攻略站图（截图：game8.jp（日文界面）） `images/external/game8/slate-5-1-1.webp` | `slate-shot-5-1-1` |
+| 54 | 图片 | 640×360 | 章节收集 · 魔道都市密西迪亚 第 2 个 | — | 攻略站图（截图：game8.jp（日文界面）） `images/external/game8/slate-5-1-2.webp` | `slate-shot-5-1-2` |
+| 55 | 图片 | 640×360 | 章节收集 · 魔道都市密西迪亚 第 3 个 | — | 攻略站图（截图：game8.jp（日文界面）） `images/external/game8/slate-5-1-3.webp` | `slate-shot-5-1-3` |
+| 56 | 图片 | 640×360 | 章节收集 · 苏尼乌村 第 1 个 | — | 攻略站图（截图：game8.jp（日文界面）） `images/external/game8/slate-5-2-1.webp` | `slate-shot-5-2-1` |
+| 57 | 图片 | 640×360 | 章节收集 · 苏尼乌村 第 2 个 | — | 攻略站图（截图：game8.jp（日文界面）） `images/external/game8/slate-5-2-2.webp` | `slate-shot-5-2-2` |
+| 58 | 图片 | 640×360 | 章节收集 · 无名古城 第 1 个 | — | 攻略站图（截图：game8.jp（日文界面）） `images/external/game8/slate-5-3-1.webp` | `slate-shot-5-3-1` |
+| 59 | 图片 | 640×360 | 章节收集 · 无名古城 第 2 个 | — | 攻略站图（截图：game8.jp（日文界面）） `images/external/game8/slate-5-3-2.webp` | `slate-shot-5-3-2` |
+| 60 | 图片 | 640×360 | 章节收集 · 魔道图书馆 第 1 个 | — | 攻略站图（截图：game8.jp（日文界面）） `images/external/game8/slate-5-4-1.webp` | `slate-shot-5-4-1` |
+| 61 | 图片 | 640×360 | 章节收集 · 魔道图书馆 第 2 个 | — | 攻略站图（截图：game8.jp（日文界面）） `images/external/game8/slate-5-4-2.webp` | `slate-shot-5-4-2` |
+| 62 | 图片 | 640×360 | 章节收集 · 菲娜的精神世界 第 1 个 | — | 攻略站图（截图：game8.jp（日文界面）） `images/external/game8/slate-5-5-1.webp` | `slate-shot-5-5-1` |
+| 63 | 图片 | 640×360 | 章节收集 · 菲娜的精神世界 第 2 个 | — | 攻略站图（截图：game8.jp（日文界面）） `images/external/game8/slate-5-5-2.webp` | `slate-shot-5-5-2` |
+| 64 | 图片 | 640×360 | 章节收集 · 菲娜的精神世界 第 3 个 | — | 攻略站图（截图：game8.jp（日文界面）） `images/external/game8/slate-5-5-3.webp` | `slate-shot-5-5-3` |
+| 65 | 图片 | 640×360 | 章节收集 · 菲娜的精神世界 第 4 个 | — | 攻略站图（截图：game8.jp（日文界面）） `images/external/game8/slate-5-5-4.webp` | `slate-shot-5-5-4` |
+| 66 | 图片 | 640×360 | 章节收集 · 密西迪亚塔 第 1 个 | — | 攻略站图（截图：game8.jp（日文界面）） `images/external/game8/slate-5-6-1.webp` | `slate-shot-5-6-1` |
+| 67 | 图片 | 640×360 | 章节收集 · 密西迪亚塔 第 2 个 | — | 攻略站图（截图：game8.jp（日文界面）） `images/external/game8/slate-5-6-2.webp` | `slate-shot-5-6-2` |
+| 68 | 图片 | 640×360 | 章节收集 · 密西迪亚塔 第 3 个 | — | 攻略站图（截图：game8.jp（日文界面）） `images/external/game8/slate-5-6-3.webp` | `slate-shot-5-6-3` |
+| 69 | 图片 | 640×360 | 章节收集 · 密西迪亚塔 第 4 个 | — | 攻略站图（截图：game8.jp（日文界面）） `images/external/game8/slate-5-6-4.webp` | `slate-shot-5-6-4` |
+| 70 | 图片 | 1200×675 | 本章速查 | 第 5 章 · 章节场景 | 攻略站图（截图：Fextralife（英文界面）） `images/external/fextralife/chapter-5.jpg` | `chapter-5-route` |
 
-## 第 6 章 · 明镜（`chapter-6.html`，28 处，27 处已有图）
+## 第 6 章 · 明镜（`chapter-6.html`，40 处，39 处已有图）
 
 | # | 图位 | 尺寸 | 位置 / 所属 | 图注 | 现在用的图 | 放图用的文件名 |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -248,7 +323,7 @@
 | 4 | 图片 | 960×540 | 目标时间线 · 第 04 步 取得研究所废墟的白辉石2/2 | 第 04 步 · 取得研究所废墟的白辉石（2/2） | 攻略站图（截图：game8.jp（日文界面）） `images/external/game8/ch6-09-547032a0.webp` | `step-6-04` |
 | 5 | 图片 | 960×540 | 目标时间线 · 第 05 步 将白辉石交给婆婆 | 第 05 步 · 将白辉石交给婆婆 | 攻略站图（截图：game8.jp（日文界面）） `images/external/game8/ch6-ov-6557c64d.webp` | `step-6-05` |
 | 6 | 图片 | 960×540 | 目标时间线 · 第 06 步 去接菲娜 | 第 06 步 · 去接菲娜 | 攻略站图（截图：game8.jp（日文界面）） `images/external/game8/step-6-06-fina-holy.webp` | `step-6-06` |
-| 7 | 步骤截图位 | 960×540 | 目标时间线 · 第 07 步 以神圣之力越过瘴气沼泽 | 第 07 步 · 以神圣之力越过瘴气沼泽 | **待补** | `step-6-07.jpg（.png / .webp 也行）` |
+| 7 | 步骤截图待补 | 960×540 | 目标时间线 · 第 07 步 以神圣之力越过瘴气沼泽 | 第 07 步 · 以神圣之力越过瘴气沼泽 | **待补** | `step-6-07.jpg（.png / .webp 也行）` |
 | 8 | 图片 | 960×540 | 目标时间线 · 第 08 步 前往格罗诺亚神殿1/3 | 第 08 步 · 前往格罗诺亚神殿（1/3） | 攻略站图（截图：game8.jp（日文界面）） `images/external/game8/ch6-36-6e528722.webp` | `step-6-08` |
 | 9 | 图片 | 960×540 | 目标时间线 · 第 09 步 前往格罗诺亚神殿2/3 | 第 09 步 · 前往格罗诺亚神殿（2/3） | 攻略站图（截图：game8.jp（日文界面）） `images/external/game8/ch6-36-6e528722.webp` | `step-6-09` |
 | 10 | 图片 | 960×540 | 目标时间线 · 第 10 步 前往格罗诺亚神殿3/3 | 第 10 步 · 前往格罗诺亚神殿（3/3） | 攻略站图（截图：game8.jp（日文界面）） `images/external/game8/ch6-36-6e528722.webp` | `step-6-10` |
@@ -269,9 +344,21 @@
 | 25 | 图片 | 800×450 | 本章首领与关键战 · 冰刃之维利亚斯 | — | 攻略站图（截图：game8.jp（日文界面）） `images/external/game8/boss-veritas-frost.webp` | `boss-veritas-frost` |
 | 26 | 图片 | 800×450 | 本章首领与关键战 · 拉斯韦尔 剧情战 | — | 攻略站图（截图：game8.jp（日文界面）） `images/external/game8/boss-lasswell-story.webp` | `boss-lasswell-story` |
 | 27 | 图片 | 800×450 | 本章首领与关键战 · 奥丁的幻影 | — | 攻略站图（截图：game8.jp（日文界面）） `images/external/game8/boss-odin-phantom.webp` | `boss-odin-phantom` |
-| 28 | 图片 | 1200×675 | 本章速查 | 第 6 章 · 章节场景 | 攻略站图（截图：Fextralife（英文界面）） `images/external/fextralife/chapter-6.jpg` | `chapter-6-route` |
+| 28 | 图片 | 640×360 | 章节收集 · 地下城镇伽贝拉达 第 1 个 | — | 攻略站图（截图：game8.jp（日文界面）） `images/external/game8/slate-6-1-1.webp` | `slate-shot-6-1-1` |
+| 29 | 图片 | 640×360 | 章节收集 · 研究所废墟 第 1 个 | — | 攻略站图（截图：game8.jp（日文界面）） `images/external/game8/slate-6-2-1.webp` | `slate-shot-6-2-1` |
+| 30 | 图片 | 640×360 | 章节收集 · 研究所废墟 第 2 个 | — | 攻略站图（截图：game8.jp（日文界面）） `images/external/game8/slate-6-2-2.webp` | `slate-shot-6-2-2` |
+| 31 | 图片 | 640×360 | 章节收集 · 研究所废墟 第 3 个 | — | 攻略站图（截图：game8.jp（日文界面）） `images/external/game8/slate-6-2-3.webp` | `slate-shot-6-2-3` |
+| 32 | 图片 | 640×360 | 章节收集 · 荒废的山路 第 1 个 | — | 攻略站图（截图：game8.jp（日文界面）） `images/external/game8/slate-6-3-1.webp` | `slate-shot-6-3-1` |
+| 33 | 图片 | 640×360 | 章节收集 · 荒废的山路 第 2 个 | — | 攻略站图（截图：game8.jp（日文界面）） `images/external/game8/slate-6-3-2.webp` | `slate-shot-6-3-2` |
+| 34 | 图片 | 640×360 | 章节收集 · 格罗诺亚神殿 第 1 个 | — | 攻略站图（截图：game8.jp（日文界面）） `images/external/game8/slate-6-4-1.webp` | `slate-shot-6-4-1` |
+| 35 | 图片 | 640×360 | 章节收集 · 格罗诺亚神殿 第 2 个 | — | 攻略站图（截图：game8.jp（日文界面）） `images/external/game8/slate-6-4-2.webp` | `slate-shot-6-4-2` |
+| 36 | 图片 | 640×360 | 章节收集 · 格罗诺亚神殿 第 3 个 | — | 攻略站图（截图：game8.jp（日文界面）） `images/external/game8/slate-6-4-3.webp` | `slate-shot-6-4-3` |
+| 37 | 图片 | 640×360 | 章节收集 · 至圣殿 第 1 个 | — | 攻略站图（截图：game8.jp（日文界面）） `images/external/game8/slate-6-5-1.webp` | `slate-shot-6-5-1` |
+| 38 | 图片 | 640×360 | 章节收集 · 至圣殿 第 2 个 | — | 攻略站图（截图：game8.jp（日文界面）） `images/external/game8/slate-6-5-2.webp` | `slate-shot-6-5-2` |
+| 39 | 图片 | 640×360 | 章节收集 · 达古尔镇 第 1 个 | — | 攻略站图（截图：game8.jp（日文界面）） `images/external/game8/slate-6-6-1.webp` | `slate-shot-6-6-1` |
+| 40 | 图片 | 1200×675 | 本章速查 | 第 6 章 · 章节场景 | 攻略站图（截图：Fextralife（英文界面）） `images/external/fextralife/chapter-6.jpg` | `chapter-6-route` |
 
-## 第 7 章 · 夙愿的尽头（`chapter-7.html`，15 处，15 处已有图）
+## 第 7 章 · 夙愿的尽头（`chapter-7.html`，24 处，24 处已有图）
 
 | # | 图位 | 尺寸 | 位置 / 所属 | 图注 | 现在用的图 | 放图用的文件名 |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -289,9 +376,18 @@
 | 12 | 图片 | 800×450 | 本章首领与关键战 · 水华之维利亚斯 | — | 攻略站图（截图：game8.jp（日文界面）） `images/external/game8/boss-veritas-water-2.webp` | `boss-veritas-water-2` |
 | 13 | 图片 | 800×450 | 本章首领与关键战 · 王土之维利亚斯 | — | 攻略站图（截图：game8.jp（日文界面）） `images/external/game8/boss-veritas-earth-2.webp` | `boss-veritas-earth-2` |
 | 14 | 图片 | 800×450 | 本章首领与关键战 · 常暗之维利亚斯 | — | 攻略站图（截图：game8.jp（日文界面）） `images/external/game8/boss-veritas-dark-2.webp` | `boss-veritas-dark-2` |
-| 15 | 图片 | 1200×675 | 本章速查 | 第 7 章 · 章节场景 | 攻略站图（截图：Fextralife（英文界面）） `images/external/fextralife/chapter-7.jpg` | `chapter-7-route` |
+| 15 | 图片 | 640×360 | 章节收集 · 紫安镇 第 1 个 | — | 攻略站图（截图：game8.jp（日文界面）） `images/external/game8/slate-7-1-1.webp` | `slate-shot-7-1-1` |
+| 16 | 图片 | 640×360 | 章节收集 · 灵峰山 第 1 个 | — | 攻略站图（截图：game8.jp（日文界面）） `images/external/game8/slate-7-2-1.webp` | `slate-shot-7-2-1` |
+| 17 | 图片 | 640×360 | 章节收集 · 灵峰山 第 2 个 | — | 攻略站图（截图：game8.jp（日文界面）） `images/external/game8/slate-7-2-2.webp` | `slate-shot-7-2-2` |
+| 18 | 图片 | 640×360 | 章节收集 · 流星湖 第 1 个 | — | 攻略站图（截图：game8.jp（日文界面）） `images/external/game8/slate-7-3-1.webp` | `slate-shot-7-3-1` |
+| 19 | 图片 | 640×360 | 章节收集 · 漂浮大陆 第 1 个 | — | 攻略站图（截图：game8.jp（日文界面）） `images/external/game8/slate-7-4-1.webp` | `slate-shot-7-4-1` |
+| 20 | 图片 | 640×360 | 章节收集 · 漂浮大陆 第 2 个 | — | 攻略站图（截图：game8.jp（日文界面）） `images/external/game8/slate-7-4-2.webp` | `slate-shot-7-4-2` |
+| 21 | 图片 | 640×360 | 章节收集 · 林间道路 第 1 个 | — | 攻略站图（截图：game8.jp（日文界面）） `images/external/game8/slate-7-5-1.webp` | `slate-shot-7-5-1` |
+| 22 | 图片 | 640×360 | 章节收集 · 林间道路 第 2 个 | — | 攻略站图（截图：game8.jp（日文界面）） `images/external/game8/slate-7-5-2.webp` | `slate-shot-7-5-2` |
+| 23 | 图片 | 640×360 | 章节收集 · 龙之颚 第 1 个 | — | 攻略站图（截图：game8.jp（日文界面）） `images/external/game8/slate-7-6-1.webp` | `slate-shot-7-6-1` |
+| 24 | 图片 | 1200×675 | 本章速查 | 第 7 章 · 章节场景 | 攻略站图（截图：Fextralife（英文界面）） `images/external/fextralife/chapter-7.jpg` | `chapter-7-route` |
 
-## 第 8 章 · 生命之梦的终结（`chapter-8.html`，15 处，13 处已有图）
+## 第 8 章 · 生命之梦的终结（`chapter-8.html`，18 处，16 处已有图）
 
 | # | 图位 | 尺寸 | 位置 / 所属 | 图注 | 现在用的图 | 放图用的文件名 |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -301,15 +397,18 @@
 | 4 | 图片 | 960×540 | 目标时间线 · 第 04 步 前往水晶塔的顶端4/6 | 第 04 步 · 前往水晶塔的顶端（4/6） | 攻略站图（截图：game8.jp（日文界面）） `images/external/game8/ch8-11-19e7c317.webp` | `step-8-04` |
 | 5 | 图片 | 960×540 | 目标时间线 · 第 05 步 前往水晶塔的顶端5/6 | 第 05 步 · 前往水晶塔的顶端（5/6） | 攻略站图（截图：game8.jp（日文界面）） `images/external/game8/ch8-11-19e7c317.webp` | `step-8-05` |
 | 6 | 图片 | 960×540 | 目标时间线 · 第 06 步 前往水晶塔的顶端6/6 | 第 06 步 · 前往水晶塔的顶端（6/6） | 攻略站图（截图：game8.jp（日文界面）） `images/external/game8/ch8-11-19e7c317.webp` | `step-8-06` |
-| 7 | 首领头图位 | 800×450 | 本章首领与关键战 · 但丁 | — | **待补** | `boss-dante.jpg（.png / .webp 也行）` |
+| 7 | 首领截图待补 | 800×450 | 本章首领与关键战 · 但丁 | — | **待补** | `boss-dante.jpg（.png / .webp 也行）` |
 | 8 | 图片 | 800×450 | 本章首领与关键战 · 暗黑巴哈姆特 | — | 官方图（© SQUARE ENIX · PS Store HK（官方截图）） `images/external/ps/ps-01.jpg` | `boss-ch8-2` |
 | 9 | 图片 | 800×450 | 本章首领与关键战 · 贝希摩斯 | — | 攻略站图（截图：game8.jp（日文界面）） `images/external/game8/boss-ch8-3.webp` | `boss-ch8-3` |
 | 10 | 图片 | 800×450 | 本章首领与关键战 · 苏尔 | — | 攻略站图（截图：game8.jp（日文界面）） `images/external/game8/boss-sol.webp` | `boss-sol` |
-| 11 | 首领头图位 | 800×450 | 本章首领与关键战 · 愤怒的咆哮 | — | **待补** | `boss-ch8-5.jpg（.png / .webp 也行）` |
+| 11 | 首领截图待补 | 800×450 | 本章首领与关键战 · 愤怒的咆哮 | — | **待补** | `boss-ch8-5.jpg（.png / .webp 也行）` |
 | 12 | 图片 | 800×450 | 本章首领与关键战 · 混沌之暗 | — | 攻略站图（截图：game8.jp（日文界面）） `images/external/game8/boss-ch8-6.webp` | `boss-ch8-6` |
 | 13 | 图片 | 800×450 | 本章首领与关键战 · 右手 | — | 攻略站图（截图：Game8（英文界面）） `images/external/game8co/boss-ch8-7-right-hand.webp` | `boss-ch8-7` |
 | 14 | 图片 | 800×450 | 本章首领与关键战 · 左手 | — | 攻略站图（截图：game8.jp（日文界面）） `images/external/game8/boss-ch8-8-left-hand.webp` | `boss-ch8-8` |
-| 15 | 图片 | 1200×675 | 本章速查 | 第 8 章 · 章节场景 | 攻略站图（截图：Fextralife（英文界面）） `images/external/fextralife/chapter-8.jpg` | `chapter-8-route` |
+| 15 | 图片 | 640×360 | 章节收集 · 水晶塔 第 1 个 | — | 攻略站图（截图：game8.jp（日文界面）） `images/external/game8/slate-8-1-1.webp` | `slate-shot-8-1-1` |
+| 16 | 图片 | 640×360 | 章节收集 · 水晶塔 第 2 个 | — | 攻略站图（截图：game8.jp（日文界面）） `images/external/game8/slate-8-1-2.webp` | `slate-shot-8-1-2` |
+| 17 | 图片 | 640×360 | 章节收集 · 水晶塔 第 3 个 | — | 攻略站图（截图：game8.jp（日文界面）） `images/external/game8/slate-8-1-3.webp` | `slate-shot-8-1-3` |
+| 18 | 图片 | 1200×675 | 本章速查 | 第 8 章 · 章节场景 | 攻略站图（截图：Fextralife（英文界面）） `images/external/fextralife/chapter-8.jpg` | `chapter-8-route` |
 
 ## 对话选项（`choices.html`，0 处）
 
@@ -435,10 +534,109 @@
 | # | 图位 | 尺寸 | 位置 / 所属 | 图注 | 现在用的图 | 放图用的文件名 |
 | --- | --- | --- | --- | --- | --- | --- |
 
-## 收集清单（`checklist.html`，0 处）
+## 收集清单（`checklist.html`，99 处，99 处已有图）
 
 | # | 图位 | 尺寸 | 位置 / 所属 | 图注 | 现在用的图 | 放图用的文件名 |
 | --- | --- | --- | --- | --- | --- | --- |
+| 1 | 图片 | 640×360 | 收集清单 · 商业区 第 1 个 | — | 攻略站图（截图：game8.jp（日文界面）） `images/external/game8/slate-1-1-1.webp` | `slate-shot-1-1-1` |
+| 2 | 图片 | 640×360 | 收集清单 · 柯尔村 第 1 个 | — | 攻略站图（截图：game8.jp（日文界面）） `images/external/game8/slate-1-2-1.webp` | `slate-shot-1-2-1` |
+| 3 | 图片 | 640×360 | 收集清单 · 港都格兰珀特 第 1 个 | — | 攻略站图（截图：game8.jp（日文界面）） `images/external/game8/slate-1-3-1.webp` | `slate-shot-1-3-1` |
+| 4 | 图片 | 640×360 | 收集清单 · 港都格兰珀特 第 2 个 | — | 攻略站图（截图：game8.jp（日文界面）） `images/external/game8/slate-1-3-2.webp` | `slate-shot-1-3-2` |
+| 5 | 图片 | 640×360 | 收集清单 · 塞壬之塔 第 1 个 | — | 攻略站图（截图：game8.jp（日文界面）） `images/external/game8/slate-1-4-1.webp` | `slate-shot-1-4-1` |
+| 6 | 图片 | 640×360 | 收集清单 · 塞壬之塔 第 2 个 | — | 攻略站图（截图：game8.jp（日文界面）） `images/external/game8/slate-1-4-2.webp` | `slate-shot-1-4-2` |
+| 7 | 图片 | 640×360 | 收集清单 · 塞壬之塔 第 3 个 | — | 攻略站图（截图：game8.jp（日文界面）） `images/external/game8/slate-1-4-3.webp` | `slate-shot-1-4-3` |
+| 8 | 图片 | 640×360 | 收集清单 · 剑之洞窟 第 1 个 | — | 攻略站图（截图：game8.jp（日文界面）） `images/external/game8/slate-1-5-1.webp` | `slate-shot-1-5-1` |
+| 9 | 图片 | 640×360 | 收集清单 · 纳夏特镇 第 1 个 | — | 攻略站图（截图：game8.jp（日文界面）） `images/external/game8/slate-1-6-1.webp` | `slate-shot-1-6-1` |
+| 10 | 图片 | 640×360 | 收集清单 · 纳夏特镇 第 2 个 | — | 攻略站图（截图：game8.jp（日文界面）） `images/external/game8/slate-1-6-2.webp` | `slate-shot-1-6-2` |
+| 11 | 图片 | 640×360 | 收集清单 · 克罗伯斯遗迹 第 1 个 | — | 攻略站图（截图：game8.jp（日文界面）） `images/external/game8/slate-1-7-1.webp` | `slate-shot-1-7-1` |
+| 12 | 图片 | 640×360 | 收集清单 · 克罗伯斯遗迹 第 2 个 | — | 攻略站图（截图：game8.jp（日文界面）） `images/external/game8/slate-1-7-2.webp` | `slate-shot-1-7-2` |
+| 13 | 图片 | 640×360 | 收集清单 · 工业都市迪尔马基亚 第 1 个 | — | 攻略站图（截图：game8.jp（日文界面）） `images/external/game8/slate-2-1-1.webp` | `slate-shot-2-1-1` |
+| 14 | 图片 | 640×360 | 收集清单 · 工业都市迪尔马基亚 第 2 个 | — | 攻略站图（截图：game8.jp（日文界面）） `images/external/game8/slate-2-1-2.webp` | `slate-shot-2-1-2` |
+| 15 | 图片 | 640×360 | 收集清单 · 造船厂 第 1 个 | — | 攻略站图（截图：game8.jp（日文界面）） `images/external/game8/slate-2-2-1.webp` | `slate-shot-2-2-1` |
+| 16 | 图片 | 640×360 | 收集清单 · 造船厂 第 2 个 | — | 攻略站图（截图：game8.jp（日文界面）） `images/external/game8/slate-2-2-2.webp` | `slate-shot-2-2-2` |
+| 17 | 图片 | 640×360 | 收集清单 · 雷鸣山 第 1 个 | — | 攻略站图（截图：game8.jp（日文界面）） `images/external/game8/slate-2-3-1.webp` | `slate-shot-2-3-1` |
+| 18 | 图片 | 640×360 | 收集清单 · 雷鸣山 第 2 个 | — | 攻略站图（截图：game8.jp（日文界面）） `images/external/game8/slate-2-3-2.webp` | `slate-shot-2-3-2` |
+| 19 | 图片 | 640×360 | 收集清单 · 雷鸣山 第 3 个 | — | 攻略站图（截图：game8.jp（日文界面）） `images/external/game8/slate-2-3-3.webp` | `slate-shot-2-3-3` |
+| 20 | 图片 | 640×360 | 收集清单 · 矮人的工坊 第 1 个 | — | 攻略站图（截图：game8.jp（日文界面）） `images/external/game8/slate-2-4-1.webp` | `slate-shot-2-4-1` |
+| 21 | 图片 | 640×360 | 收集清单 · 矮人的工坊 第 2 个 | — | 攻略站图（截图：game8.jp（日文界面）） `images/external/game8/slate-2-4-2.webp` | `slate-shot-2-4-2` |
+| 22 | 图片 | 640×360 | 收集清单 · 莫布里兹飞空艇工厂 第 1 个 | — | 攻略站图（截图：game8.jp（日文界面）） `images/external/game8/slate-2-5-1.webp` | `slate-shot-2-5-1` |
+| 23 | 图片 | 640×360 | 收集清单 · 莫布里兹飞空艇工厂 第 2 个 | — | 攻略站图（截图：game8.jp（日文界面）） `images/external/game8/slate-2-5-2.webp` | `slate-shot-2-5-2` |
+| 24 | 图片 | 640×360 | 收集清单 · 莫布里兹飞空艇工厂 第 3 个 | — | 攻略站图（截图：game8.jp（日文界面）） `images/external/game8/slate-2-5-3.webp` | `slate-shot-2-5-3` |
+| 25 | 图片 | 640×360 | 收集清单 · 风之神殿 第 1 个 | — | 攻略站图（截图：game8.jp（日文界面）） `images/external/game8/slate-2-6-1.webp` | `slate-shot-2-6-1` |
+| 26 | 图片 | 640×360 | 收集清单 · 风之神殿 第 2 个 | — | 攻略站图（截图：game8.jp（日文界面）） `images/external/game8/slate-2-6-2.webp` | `slate-shot-2-6-2` |
+| 27 | 图片 | 640×360 | 收集清单 · 风之神殿 第 3 个 | — | 攻略站图（截图：game8.jp（日文界面）） `images/external/game8/slate-2-6-3.webp` | `slate-shot-2-6-3` |
+| 28 | 图片 | 640×360 | 收集清单 · 水都奥尔德里昂 第 1 个 | — | 攻略站图（截图：game8.jp（日文界面）） `images/external/game8/slate-3-1-1.webp` | `slate-shot-3-1-1` |
+| 29 | 图片 | 640×360 | 收集清单 · 水都奥尔德里昂 第 2 个 | — | 攻略站图（截图：game8.jp（日文界面）） `images/external/game8/slate-3-1-2.webp` | `slate-shot-3-1-2` |
+| 30 | 图片 | 640×360 | 收集清单 · 水都奥尔德里昂 第 3 个 | — | 攻略站图（截图：game8.jp（日文界面）） `images/external/game8/slate-3-1-3.webp` | `slate-shot-3-1-3` |
+| 31 | 图片 | 640×360 | 收集清单 · 水都奥尔德里昂 第 4 个 | — | 攻略站图（截图：game8.jp（日文界面）） `images/external/game8/slate-3-1-4.webp` | `slate-shot-3-1-4` |
+| 32 | 图片 | 640×360 | 收集清单 · 水之洞窟 第 1 个 | — | 攻略站图（截图：game8.jp（日文界面）） `images/external/game8/slate-3-2-1.webp` | `slate-shot-3-2-1` |
+| 33 | 图片 | 640×360 | 收集清单 · 水之洞窟 第 2 个 | — | 攻略站图（截图：game8.jp（日文界面）） `images/external/game8/slate-3-2-2.webp` | `slate-shot-3-2-2` |
+| 34 | 图片 | 640×360 | 收集清单 · 水之洞窟 第 3 个 | — | 攻略站图（截图：game8.jp（日文界面）） `images/external/game8/slate-3-2-3.webp` | `slate-shot-3-2-3` |
+| 35 | 图片 | 640×360 | 收集清单 · 瀑布回廊 第 1 个 | — | 攻略站图（截图：game8.jp（日文界面）） `images/external/game8/slate-3-3-1.webp` | `slate-shot-3-3-1` |
+| 36 | 图片 | 640×360 | 收集清单 · 瀑布回廊 第 2 个 | — | 攻略站图（截图：game8.jp（日文界面）） `images/external/game8/slate-3-3-2.webp` | `slate-shot-3-3-2` |
+| 37 | 图片 | 640×360 | 收集清单 · 瀑布回廊 第 3 个 | — | 攻略站图（截图：game8.jp（日文界面）） `images/external/game8/slate-3-3-3.webp` | `slate-shot-3-3-3` |
+| 38 | 图片 | 640×360 | 收集清单 · 水之神殿 第 1 个 | — | 攻略站图（截图：game8.jp（日文界面）） `images/external/game8/slate-3-4-1.webp` | `slate-shot-3-4-1` |
+| 39 | 图片 | 640×360 | 收集清单 · 水之神殿 第 2 个 | — | 攻略站图（截图：game8.jp（日文界面）） `images/external/game8/slate-3-4-2.webp` | `slate-shot-3-4-2` |
+| 40 | 图片 | 640×360 | 收集清单 · 水之神殿 第 3 个 | — | 攻略站图（截图：game8.jp（日文界面）） `images/external/game8/slate-3-4-3.webp` | `slate-shot-3-4-3` |
+| 41 | 图片 | 640×360 | 收集清单 · 阿穆尔镇 第 1 个 | — | 攻略站图（截图：game8.jp（日文界面）） `images/external/game8/slate-3-5-1.webp` | `slate-shot-3-5-1` |
+| 42 | 图片 | 640×360 | 收集清单 · 阿穆尔镇 第 2 个 | — | 攻略站图（截图：game8.jp（日文界面）） `images/external/game8/slate-3-5-2.webp` | `slate-shot-3-5-2` |
+| 43 | 图片 | 640×360 | 收集清单 · 竞技场 第 1 个 | — | 攻略站图（截图：game8.jp（日文界面）） `images/external/game8/slate-4-1-1.webp` | `slate-shot-4-1-1` |
+| 44 | 图片 | 640×360 | 收集清单 · 摩组尔站 第 1 个 | — | 攻略站图（截图：game8.jp（日文界面）） `images/external/game8/slate-4-2-1.webp` | `slate-shot-4-2-1` |
+| 45 | 图片 | 640×360 | 收集清单 · 地下隧道 第 1 个 | — | 攻略站图（截图：game8.jp（日文界面）） `images/external/game8/slate-4-3-1.webp` | `slate-shot-4-3-1` |
+| 46 | 图片 | 640×360 | 收集清单 · 地下隧道 第 2 个 | — | 攻略站图（截图：game8.jp（日文界面）） `images/external/game8/slate-4-3-2.webp` | `slate-shot-4-3-2` |
+| 47 | 图片 | 640×360 | 收集清单 · 反叛军的基地 第 1 个 | — | 攻略站图（截图：game8.jp（日文界面）） `images/external/game8/slate-4-4-1.webp` | `slate-shot-4-4-1` |
+| 48 | 图片 | 640×360 | 收集清单 · 反叛军的基地 第 2 个 | — | 攻略站图（截图：game8.jp（日文界面）） `images/external/game8/slate-4-4-2.webp` | `slate-shot-4-4-2` |
+| 49 | 图片 | 640×360 | 收集清单 · 兵器工厂 第 1 个 | — | 攻略站图（截图：game8.jp（日文界面）） `images/external/game8/slate-4-5-1.webp` | `slate-shot-4-5-1` |
+| 50 | 图片 | 640×360 | 收集清单 · 兵器工厂 第 2 个 | — | 攻略站图（截图：game8.jp（日文界面）） `images/external/game8/slate-4-5-2.webp` | `slate-shot-4-5-2` |
+| 51 | 图片 | 640×360 | 收集清单 · 地牢 第 1 个 | — | 攻略站图（截图：game8.jp（日文界面）） `images/external/game8/slate-4-6-1.webp` | `slate-shot-4-6-1` |
+| 52 | 图片 | 640×360 | 收集清单 · 地牢 第 2 个 | — | 攻略站图（截图：game8.jp（日文界面）） `images/external/game8/slate-4-6-2.webp` | `slate-shot-4-6-2` |
+| 53 | 图片 | 640×360 | 收集清单 · 佐尔达多城 第 1 个 | — | 攻略站图（截图：game8.jp（日文界面）） `images/external/game8/slate-4-7-1.webp` | `slate-shot-4-7-1` |
+| 54 | 图片 | 640×360 | 收集清单 · 佐尔达多城 第 2 个 | — | 攻略站图（截图：game8.jp（日文界面）） `images/external/game8/slate-4-7-2.webp` | `slate-shot-4-7-2` |
+| 55 | 图片 | 640×360 | 收集清单 · 佐尔达多城前广场 第 1 个 | — | 攻略站图（截图：game8.jp（日文界面）） `images/external/game8/slate-4-8-1.webp` | `slate-shot-4-8-1` |
+| 56 | 图片 | 640×360 | 收集清单 · 帝都居住区 第 1 个 | — | 攻略站图（截图：game8.jp（日文界面）） `images/external/game8/slate-4-9-1.webp` | `slate-shot-4-9-1` |
+| 57 | 图片 | 640×360 | 收集清单 · 贫民窟 第 1 个 | — | 攻略站图（截图：game8.jp（日文界面）） `images/external/game8/slate-4-10-1.webp` | `slate-shot-4-10-1` |
+| 58 | 图片 | 640×360 | 收集清单 · 帝都前车站 第 1 个 | — | 攻略站图（截图：game8.jp（日文界面）） `images/external/game8/slate-4-11-1.webp` | `slate-shot-4-11-1` |
+| 59 | 图片 | 640×360 | 收集清单 · 魔道都市密西迪亚 第 1 个 | — | 攻略站图（截图：game8.jp（日文界面）） `images/external/game8/slate-5-1-1.webp` | `slate-shot-5-1-1` |
+| 60 | 图片 | 640×360 | 收集清单 · 魔道都市密西迪亚 第 2 个 | — | 攻略站图（截图：game8.jp（日文界面）） `images/external/game8/slate-5-1-2.webp` | `slate-shot-5-1-2` |
+| 61 | 图片 | 640×360 | 收集清单 · 魔道都市密西迪亚 第 3 个 | — | 攻略站图（截图：game8.jp（日文界面）） `images/external/game8/slate-5-1-3.webp` | `slate-shot-5-1-3` |
+| 62 | 图片 | 640×360 | 收集清单 · 苏尼乌村 第 1 个 | — | 攻略站图（截图：game8.jp（日文界面）） `images/external/game8/slate-5-2-1.webp` | `slate-shot-5-2-1` |
+| 63 | 图片 | 640×360 | 收集清单 · 苏尼乌村 第 2 个 | — | 攻略站图（截图：game8.jp（日文界面）） `images/external/game8/slate-5-2-2.webp` | `slate-shot-5-2-2` |
+| 64 | 图片 | 640×360 | 收集清单 · 无名古城 第 1 个 | — | 攻略站图（截图：game8.jp（日文界面）） `images/external/game8/slate-5-3-1.webp` | `slate-shot-5-3-1` |
+| 65 | 图片 | 640×360 | 收集清单 · 无名古城 第 2 个 | — | 攻略站图（截图：game8.jp（日文界面）） `images/external/game8/slate-5-3-2.webp` | `slate-shot-5-3-2` |
+| 66 | 图片 | 640×360 | 收集清单 · 魔道图书馆 第 1 个 | — | 攻略站图（截图：game8.jp（日文界面）） `images/external/game8/slate-5-4-1.webp` | `slate-shot-5-4-1` |
+| 67 | 图片 | 640×360 | 收集清单 · 魔道图书馆 第 2 个 | — | 攻略站图（截图：game8.jp（日文界面）） `images/external/game8/slate-5-4-2.webp` | `slate-shot-5-4-2` |
+| 68 | 图片 | 640×360 | 收集清单 · 菲娜的精神世界 第 1 个 | — | 攻略站图（截图：game8.jp（日文界面）） `images/external/game8/slate-5-5-1.webp` | `slate-shot-5-5-1` |
+| 69 | 图片 | 640×360 | 收集清单 · 菲娜的精神世界 第 2 个 | — | 攻略站图（截图：game8.jp（日文界面）） `images/external/game8/slate-5-5-2.webp` | `slate-shot-5-5-2` |
+| 70 | 图片 | 640×360 | 收集清单 · 菲娜的精神世界 第 3 个 | — | 攻略站图（截图：game8.jp（日文界面）） `images/external/game8/slate-5-5-3.webp` | `slate-shot-5-5-3` |
+| 71 | 图片 | 640×360 | 收集清单 · 菲娜的精神世界 第 4 个 | — | 攻略站图（截图：game8.jp（日文界面）） `images/external/game8/slate-5-5-4.webp` | `slate-shot-5-5-4` |
+| 72 | 图片 | 640×360 | 收集清单 · 密西迪亚塔 第 1 个 | — | 攻略站图（截图：game8.jp（日文界面）） `images/external/game8/slate-5-6-1.webp` | `slate-shot-5-6-1` |
+| 73 | 图片 | 640×360 | 收集清单 · 密西迪亚塔 第 2 个 | — | 攻略站图（截图：game8.jp（日文界面）） `images/external/game8/slate-5-6-2.webp` | `slate-shot-5-6-2` |
+| 74 | 图片 | 640×360 | 收集清单 · 密西迪亚塔 第 3 个 | — | 攻略站图（截图：game8.jp（日文界面）） `images/external/game8/slate-5-6-3.webp` | `slate-shot-5-6-3` |
+| 75 | 图片 | 640×360 | 收集清单 · 密西迪亚塔 第 4 个 | — | 攻略站图（截图：game8.jp（日文界面）） `images/external/game8/slate-5-6-4.webp` | `slate-shot-5-6-4` |
+| 76 | 图片 | 640×360 | 收集清单 · 地下城镇伽贝拉达 第 1 个 | — | 攻略站图（截图：game8.jp（日文界面）） `images/external/game8/slate-6-1-1.webp` | `slate-shot-6-1-1` |
+| 77 | 图片 | 640×360 | 收集清单 · 研究所废墟 第 1 个 | — | 攻略站图（截图：game8.jp（日文界面）） `images/external/game8/slate-6-2-1.webp` | `slate-shot-6-2-1` |
+| 78 | 图片 | 640×360 | 收集清单 · 研究所废墟 第 2 个 | — | 攻略站图（截图：game8.jp（日文界面）） `images/external/game8/slate-6-2-2.webp` | `slate-shot-6-2-2` |
+| 79 | 图片 | 640×360 | 收集清单 · 研究所废墟 第 3 个 | — | 攻略站图（截图：game8.jp（日文界面）） `images/external/game8/slate-6-2-3.webp` | `slate-shot-6-2-3` |
+| 80 | 图片 | 640×360 | 收集清单 · 荒废的山路 第 1 个 | — | 攻略站图（截图：game8.jp（日文界面）） `images/external/game8/slate-6-3-1.webp` | `slate-shot-6-3-1` |
+| 81 | 图片 | 640×360 | 收集清单 · 荒废的山路 第 2 个 | — | 攻略站图（截图：game8.jp（日文界面）） `images/external/game8/slate-6-3-2.webp` | `slate-shot-6-3-2` |
+| 82 | 图片 | 640×360 | 收集清单 · 格罗诺亚神殿 第 1 个 | — | 攻略站图（截图：game8.jp（日文界面）） `images/external/game8/slate-6-4-1.webp` | `slate-shot-6-4-1` |
+| 83 | 图片 | 640×360 | 收集清单 · 格罗诺亚神殿 第 2 个 | — | 攻略站图（截图：game8.jp（日文界面）） `images/external/game8/slate-6-4-2.webp` | `slate-shot-6-4-2` |
+| 84 | 图片 | 640×360 | 收集清单 · 格罗诺亚神殿 第 3 个 | — | 攻略站图（截图：game8.jp（日文界面）） `images/external/game8/slate-6-4-3.webp` | `slate-shot-6-4-3` |
+| 85 | 图片 | 640×360 | 收集清单 · 至圣殿 第 1 个 | — | 攻略站图（截图：game8.jp（日文界面）） `images/external/game8/slate-6-5-1.webp` | `slate-shot-6-5-1` |
+| 86 | 图片 | 640×360 | 收集清单 · 至圣殿 第 2 个 | — | 攻略站图（截图：game8.jp（日文界面）） `images/external/game8/slate-6-5-2.webp` | `slate-shot-6-5-2` |
+| 87 | 图片 | 640×360 | 收集清单 · 达古尔镇 第 1 个 | — | 攻略站图（截图：game8.jp（日文界面）） `images/external/game8/slate-6-6-1.webp` | `slate-shot-6-6-1` |
+| 88 | 图片 | 640×360 | 收集清单 · 紫安镇 第 1 个 | — | 攻略站图（截图：game8.jp（日文界面）） `images/external/game8/slate-7-1-1.webp` | `slate-shot-7-1-1` |
+| 89 | 图片 | 640×360 | 收集清单 · 灵峰山 第 1 个 | — | 攻略站图（截图：game8.jp（日文界面）） `images/external/game8/slate-7-2-1.webp` | `slate-shot-7-2-1` |
+| 90 | 图片 | 640×360 | 收集清单 · 灵峰山 第 2 个 | — | 攻略站图（截图：game8.jp（日文界面）） `images/external/game8/slate-7-2-2.webp` | `slate-shot-7-2-2` |
+| 91 | 图片 | 640×360 | 收集清单 · 流星湖 第 1 个 | — | 攻略站图（截图：game8.jp（日文界面）） `images/external/game8/slate-7-3-1.webp` | `slate-shot-7-3-1` |
+| 92 | 图片 | 640×360 | 收集清单 · 漂浮大陆 第 1 个 | — | 攻略站图（截图：game8.jp（日文界面）） `images/external/game8/slate-7-4-1.webp` | `slate-shot-7-4-1` |
+| 93 | 图片 | 640×360 | 收集清单 · 漂浮大陆 第 2 个 | — | 攻略站图（截图：game8.jp（日文界面）） `images/external/game8/slate-7-4-2.webp` | `slate-shot-7-4-2` |
+| 94 | 图片 | 640×360 | 收集清单 · 林间道路 第 1 个 | — | 攻略站图（截图：game8.jp（日文界面）） `images/external/game8/slate-7-5-1.webp` | `slate-shot-7-5-1` |
+| 95 | 图片 | 640×360 | 收集清单 · 林间道路 第 2 个 | — | 攻略站图（截图：game8.jp（日文界面）） `images/external/game8/slate-7-5-2.webp` | `slate-shot-7-5-2` |
+| 96 | 图片 | 640×360 | 收集清单 · 龙之颚 第 1 个 | — | 攻略站图（截图：game8.jp（日文界面）） `images/external/game8/slate-7-6-1.webp` | `slate-shot-7-6-1` |
+| 97 | 图片 | 640×360 | 收集清单 · 水晶塔 第 1 个 | — | 攻略站图（截图：game8.jp（日文界面）） `images/external/game8/slate-8-1-1.webp` | `slate-shot-8-1-1` |
+| 98 | 图片 | 640×360 | 收集清单 · 水晶塔 第 2 个 | — | 攻略站图（截图：game8.jp（日文界面）） `images/external/game8/slate-8-1-2.webp` | `slate-shot-8-1-2` |
+| 99 | 图片 | 640×360 | 收集清单 · 水晶塔 第 3 个 | — | 攻略站图（截图：game8.jp（日文界面）） `images/external/game8/slate-8-1-3.webp` | `slate-shot-8-1-3` |
 
 ## 支线任务（`quests.html`，0 处）
 

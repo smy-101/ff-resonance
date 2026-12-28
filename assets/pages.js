@@ -51,6 +51,62 @@
     return (mn === mx ? fmt(mn) : fmt(mn) + '–' + fmt(mx)) + (diffNormal() ? '' : '（换算值）');
   }
 
+  /* ---------- 石板碎片定位图（research/24）：game8.jp 每片 1 张游戏截图（日文界面） ----------
+     缩略图 loading=lazy、只取 320 变体；点开用 <dialog> 放大到 640 并显示图注 / 走法 / 来源。
+     图位 key = slate-shot-<碎片 key>（如 slate-shot-1-3-1），清单与章节页共用同一批图。 */
+  function slateShotSlot(key) { return 'slate-shot-' + String(key).replace(/^slate-/, ''); }
+  var SHOT_LB = null;
+  function shotLightbox() {
+    if (SHOT_LB) return SHOT_LB;
+    var dlg = el('dialog', { class: 'shot-lb', id: 'shot-lb', 'aria-label': '石板碎片定位图放大' });
+    var close = el('button', { type: 'button', class: 'shot-lb__x', 'aria-label': '关闭大图' }, ['×']);
+    var img = el('img', { class: 'shot-lb__img', alt: '' });
+    var meta = el('div', { class: 'shot-lb__meta' }, [
+      el('p', { class: 'shot-lb__cap' }),
+      el('p', { class: 'shot-lb__note' }),
+      el('p', { class: 'shot-lb__src' })
+    ]);
+    dlg.appendChild(el('div', { class: 'shot-lb__in' }, [close, img, meta]));
+    close.addEventListener('click', function () { dlg.close(); });
+    dlg.addEventListener('click', function (e) { if (e.target === dlg) dlg.close(); });
+    document.body.appendChild(dlg);
+    SHOT_LB = dlg;
+    return dlg;
+  }
+  function openSlateShot(key, label, note) {
+    var im = A.imageFor(slateShotSlot(key));
+    if (!im) return;
+    var dlg = shotLightbox();
+    var img = dlg.querySelector('.shot-lb__img');
+    img.src = im.src;
+    img.alt = label + ' 的定位图（日文界面）';
+    var ss = [im.src + ' ' + im.w + 'w'].concat((im.srcset || []).map(function (v) { return v[0] + ' ' + v[1] + 'w'; }));
+    img.setAttribute('srcset', ss.join(', '));
+    img.setAttribute('sizes', '(max-width: 720px) 90vw, 680px');
+    img.setAttribute('width', String(im.w)); img.setAttribute('height', String(im.h));
+    dlg.querySelector('.shot-lb__cap').textContent = label;
+    dlg.querySelector('.shot-lb__note').textContent = note || '';
+    dlg.querySelector('.shot-lb__src').textContent = (im.credit || '截图：game8.jp（日文界面）') + ' · 点图外或按 Esc 关闭';
+    if (dlg.showModal) { if (!dlg.open) dlg.showModal(); } else dlg.setAttribute('open', '');
+    dlg.querySelector('.shot-lb__x').focus();
+  }
+  function slateThumbEl(key, label, note) {
+    var slot = slateShotSlot(key);
+    var im = A.imageFor(slot);
+    var btn = el('button', { type: 'button', class: 'slate-thumb ph' + (im ? ' ph--img' : ''), 'data-slot': slot, 'data-size': im ? (im.w + 'x' + im.h) : '640x360',
+      'aria-label': (im ? '放大定位图：' : '定位图待补：') + label });
+    if (im) {
+      btn.setAttribute('data-credit', im.credit || '');
+      var thumb = im.srcset && im.srcset.length ? im.srcset[im.srcset.length - 1][0] : im.src;
+      btn.appendChild(el('img', { src: thumb, width: String(im.w), height: String(im.h), alt: label + ' 定位图缩略图（日文界面）', loading: 'lazy', decoding: 'async' }));
+      btn.appendChild(el('span', { class: 'ph__credit sr-only', 'aria-hidden': 'true' }, [im.credit || '']));
+      btn.addEventListener('click', function () { openSlateShot(key, label, note); });
+    } else {
+      btn.appendChild(el('span', { class: 'slate-thumb__ph', 'aria-hidden': 'true' }, [ico('i-picture', 'ico ico--sm')]));
+    }
+    return btn;
+  }
+
   /* =====================================================================
      0. 数据整理：把手写补充（meta.js）并入自动生成的首领 / 幻兽
      ===================================================================== */
@@ -686,7 +742,13 @@
           var blk = el('div', { class: 'col-slate__place' });
           blk.appendChild(el('p', { class: 'col-slate__p' }, [el('b', null, [p.place]), el('small', null, [' ×' + p.count])]));
           var ol = el('ol', { class: 'col-slate__notes' });
-          (p.notes || []).forEach(function (t) { ol.appendChild(el('li', null, [t])); });
+          (p.notes || []).forEach(function (t, idx) {
+            var li = el('li', { class: 'has-thumb' }, [
+              el('span', { class: 'col-slate__txt' }, [t]),
+              slateThumbEl(p.key + '-' + (idx + 1), r + ' · ' + p.place + ' 第 ' + (idx + 1) + ' 个石板碎片', t)
+            ]);
+            ol.appendChild(li);
+          });
           blk.appendChild(ol);
           grp.appendChild(blk);
         });
@@ -2237,12 +2299,14 @@
           row.appendChild(cells);
           row.appendChild(el('span', { class: 'slate-place__n', 'data-slate-place': p.key }, ['0/' + p.count]));
           if (notes.length) {
-            /* 逐片位置：直接可见（触屏没有 hover title），编号与上面的格子对应；小屏换行不撑出横向滚动 */
+            /* 逐片位置：直接可见（触屏没有 hover title），编号与上面的格子对应；缩略图 = 定位图（懒加载，点开放大） */
             var nlist = el('ol', { class: 'slate-place__notes', 'data-slate-notes': p.key });
             notes.forEach(function (t, idx) {
-              nlist.appendChild(el('li', { 'data-slate-n': String(idx + 1) }, [
-                el('span', { class: 'slate-place__idx', 'aria-hidden': 'true' }, [String(idx + 1)]),
-                el('span', { class: 'slate-place__txt' }, [t])
+              var n = idx + 1;
+              nlist.appendChild(el('li', { 'data-slate-n': String(n), class: 'has-thumb' }, [
+                el('span', { class: 'slate-place__idx', 'aria-hidden': 'true' }, [String(n)]),
+                el('span', { class: 'slate-place__txt' }, [t]),
+                slateThumbEl(p.key + '-' + n, r + ' · ' + p.place + ' 第 ' + n + ' 个石板碎片', t)
               ]));
             });
             row.appendChild(nlist);
@@ -2319,7 +2383,13 @@
       var sec = el('section', { class: 'mag-ch' });
       sec.appendChild(el('h3', { class: 'mag-ch__h' }, [ch ? el('a', { href: ch.page }, [chapterTitle(ch)]) : g.chapterText]));
       sec.appendChild(el('ul', { class: 'mag-list' }, g.items.map(function (it) {
-        return el('li', { class: 'mag-item' }, [el('span', { class: 'tag ' + (it.label === '击倒报酬' ? 'tag-gold' : it.label === 'BOSS' ? 'tag-cyan' : '') }, [it.label]), el('span', null, [it.text])]);
+        return el('li', { class: 'mag-item' }, [
+          el('span', { class: 'tag ' + (it.label === '击倒报酬' ? 'tag-gold' : it.label === 'BOSS' ? 'tag-cyan' : '') }, [it.label]),
+          el('div', { class: 'mag-item__body' }, [
+            el('span', { class: 'mag-item__text' }, [it.text]),
+            it.note ? el('p', { class: 'mag-item__note' }, [it.note]) : null
+          ])
+        ]);
       })));
       magHost.appendChild(sec);
     });
@@ -3744,6 +3814,26 @@
     }
     var shn = byId('sh-note');
     if (shn && E.shipNote) shn.appendChild(el('li', null, [E.shipNote]));
+    /* 密西迪亚雷达 13 处隐藏宝藏（research/24 §三） */
+    var rdHost = byId('radar-table');
+    if (rdHost && E.radar) {
+      var rdt = el('table', { class: 'table table--radar' });
+      rdt.appendChild(el('caption', { class: 'sr-only' }, ['密西迪亚雷达 13 处隐藏宝藏：顺序、宝藏、扫描地点、所需雷达素材']));
+      var rdr = el('tr');
+      ['序', '宝藏', '扫描地点', '雷达'].forEach(function (h) { rdr.appendChild(el('th', { scope: 'col' }, [h])); });
+      rdt.appendChild(el('thead', null, [rdr]));
+      var rdb = el('tbody');
+      (E.radar || []).forEach(function (r) {
+        rdb.appendChild(el('tr', { 'data-radar-n': String(r.n) }, [
+          el('td', { class: 'tn' }, [String(r.n)]),
+          el('td', null, [el('b', null, [r.item])]),
+          el('td', null, [r.place]),
+          el('td', null, [el('span', { class: 'tag ' + (r.n <= 5 ? '' : r.n <= 9 ? 'tag-cyan' : 'tag-gold') }, [r.tier])])
+        ]));
+      });
+      rdt.appendChild(rdb);
+      rdHost.appendChild(A.tableWrap(rdt, false).wrap);
+    }
   });
 
 

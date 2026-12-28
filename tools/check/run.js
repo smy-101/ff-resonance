@@ -187,6 +187,10 @@ const SETTLE_IMAGES = `(async () => {
 const SLOTS = `((FILE) => {
   const txt = n => n ? n.textContent.replace(/\\s+/g, ' ').trim() : '';
   function where(n) {
+    const sp = n.closest('.slate-place');
+    if (sp) return '收集清单 · ' + txt(sp.querySelector('.slate-place__name')) + ' 第 ' + (n.getAttribute('data-slot') || '').split('-').pop() + ' 个';
+    const cs = n.closest('.col-slate__place');
+    if (cs) return '章节收集 · ' + txt(cs.querySelector('.col-slate__p b')) + ' 第 ' + (n.getAttribute('data-slot') || '').split('-').pop() + ' 个';
     if (n.closest('#char-spoiler')) return '剧透折叠区 · 立绘' + (n.classList.contains('ph--portrait') ? '（角色卡的半身像）' : '（整张）');
     const step = n.closest('.step');
     if (step) return '目标时间线 · 第 ' + txt(step.querySelector('.step__num')) + ' 步 ' + txt(step.querySelector('.step__goal'));
@@ -714,6 +718,53 @@ async function interactions(port, site) {
       if (String(mv.cols) !== '1') throw new Error('390 宽应单列：' + mv.cols);
       if (p3.errors.length) throw new Error(p3.errors.join('; '));
       return '清单 48 处 99 条（title/读屏同步）；第 4 章卡 16 条；390 宽单列、scrollWidth ' + mv.sw + '；勾选仍正常';
+    } finally { await p3.close(); }
+  });
+
+  /* 第十四轮：石板定位图（懒加载 / 点开 dialog 放大）、魔石逐条走法、雷达 13 处隐藏宝藏 */
+  await test('石板定位图：清单 99 张 + 章节页 12 张缩略图（loading=lazy、320 变体）；点开 dialog 放大到 640；魔石 39 条走法；雷达 13 行', async () => {
+    const p = await open('checklist.html', 1280, 900, false);
+    try {
+      await p.ev("(function(){ var t=document.querySelector('[role=tab][data-tab=slate]'); if (t) t.click(); })()");
+      await sleep(300);
+      const s = await p.ev("(function(){ var th=Array.from(document.querySelectorAll('#slate-groups .slate-thumb')); var imgs=th.map(function(b){return b.querySelector('img');}).filter(Boolean); var loaded=imgs.filter(function(i){return i.complete&&i.naturalWidth>0;}).length; var lazy=imgs.filter(function(i){return i.getAttribute('loading')==='lazy';}).length; var small=imgs.filter(function(i){return /-320x180\\./.test(i.getAttribute('src')||'');}).length; return JSON.stringify({th:th.length, imgs:imgs.length, loaded:loaded, lazy:lazy, small:small}); })()");
+      const v = JSON.parse(s);
+      if (v.th !== 99 || v.imgs !== 99) throw new Error('缩略图数量不对：' + s);
+      if (v.lazy !== 99 || v.small !== 99) throw new Error('应全部 lazy + 320 变体：' + s);
+      if (v.loaded >= 99) throw new Error('首屏不应把 99 张缩略图全部加载：' + s);
+      await p.ev("document.querySelector('#slate-groups .slate-thumb').click()");
+      await sleep(500);
+      const d = await p.ev("(function(){ var dl=document.getElementById('shot-lb'); var im=dl.querySelector('.shot-lb__img'); return JSON.stringify({open: dl.open, w: im.naturalWidth, src: im.getAttribute('src'), cap: dl.querySelector('.shot-lb__cap').textContent, srcTxt: dl.querySelector('.shot-lb__src').textContent}); })()");
+      const dv = JSON.parse(d);
+      if (!dv.open) throw new Error('点缩略图没打开放大 dialog：' + d);
+      if (!/640x360/.test(dv.src) || dv.w < 630) throw new Error('放大图不是 640 变体：' + d);
+      if (!/石板碎片/.test(dv.cap) || !/game8\.jp（日文界面）/.test(dv.srcTxt)) throw new Error('图注 / 来源不对：' + d);
+      await p.ev("document.querySelector('#shot-lb .shot-lb__x').click()");
+      await sleep(150);
+      const closed = await p.ev("!document.getElementById('shot-lb').open");
+      if (!closed) throw new Error('关闭按钮没有关掉 dialog');
+      await p.ev("document.querySelector('[role=tab][data-tab=magicite]').click()");
+      await sleep(200);
+      const m = await p.ev("(function(){ var notes=Array.from(document.querySelectorAll('#tab-magicite .mag-item__note')); var all=notes.map(function(x){return x.textContent;}).join(' '); return JSON.stringify({n: notes.length, it: document.querySelectorAll('#tab-magicite .mag-item').length, hasOld: /忘却之宫/.test(all), hasDragon: /巨龙/.test(all), hasRadar: /雷达/.test(all)}); })()");
+      const mv = JSON.parse(m);
+      if (mv.n !== 39 || mv.it !== 39 || !mv.hasOld || !mv.hasDragon) throw new Error('魔石走法不对：' + m);
+      if (p.errors.length) throw new Error(p.errors.join('; '));
+    } finally { await p.close(); }
+    const p2 = await open('chapter-1.html', 1280, 900, false);
+    try {
+      const c = await p2.ev("JSON.stringify({th: document.querySelectorAll('.col-card--slate .slate-thumb').length, lazy: document.querySelectorAll('.col-card--slate .slate-thumb img[loading=lazy]').length, loaded: Array.from(document.querySelectorAll('.col-card--slate .slate-thumb img')).filter(function(i){return i.complete&&i.naturalWidth>0;}).length})");
+      const cv = JSON.parse(c);
+      if (cv.th !== 12 || cv.lazy !== 12) throw new Error('章节页缩略图不对：' + c);
+      if (p2.errors.length) throw new Error(p2.errors.join('; '));
+    } finally { await p2.close(); }
+    const p3 = await open('endgame.html', 1280, 900, false);
+    try {
+      const r = await p3.ev("(function(){ var tr=document.querySelectorAll('#radar-table tbody tr'); var last=tr[tr.length-1]; return JSON.stringify({n:tr.length, first:tr[0]?tr[0].textContent:'', last:last?last.textContent:''}); })()");
+      const rv = JSON.parse(r);
+      if (rv.n !== 13) throw new Error('雷达表行数：' + r);
+      if (!/坚钢石/.test(rv.first) || !/精通坠饰/.test(rv.last) || !/魔导天线/.test(rv.first) || !/高输出发电机/.test(rv.last)) throw new Error('雷达表内容不对：' + r);
+      if (p3.errors.length) throw new Error(p3.errors.join('; '));
+      return '清单 99 张 lazy（首屏只加载可见几张）+ dialog 640 放大与来源；章节页 12 张；魔石 39 条走法；雷达 13 行';
     } finally { await p3.close(); }
   });
 

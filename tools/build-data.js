@@ -23,6 +23,7 @@
      research/15-通关后终盘与状态异常.md → gen/endgame15.js
      research/17–20 与 07 §二·补、00 繁中 → gen/choices17.js、mr18.js、tips19.js、caves20.js、chests07.js、tw00.js
      research/23-收集点位置.md       → gen/slate.js 的 places[].notes（99 个碎片的逐片位置描述；不改 key）
+     research/24-收集点位置图片与魔石来源.md → gen/magicite.js 的 items[].note（39 组逐条走法）、gen/endgame15.js 的 radar（雷达 13 处隐藏宝藏）
      assets/data/meta.js / steps-meta.js  手写补充（生成时读取并核对键）
 
    用法：
@@ -51,6 +52,7 @@ const R18 = path.join(ROOT, 'research', '18-幻兵精通等级表.md');
 const R19 = path.join(ROOT, 'research', '19-首领打法要点.md');
 const R20 = path.join(ROOT, 'research', '20-洞窟之主.md');
 const R23 = path.join(ROOT, 'research', '23-收集点位置.md');
+const R24 = path.join(ROOT, 'research', '24-收集点位置图片与魔石来源.md');
 const META = path.join(ROOT, 'assets', 'data', 'meta.js');
 const OUT = path.join(ROOT, 'assets', 'data', 'gen');
 
@@ -400,7 +402,18 @@ function buildMagicite() {
   const md = read(R07);
   const t = parseTables(md).find(x => x.header[0] === '章' && x.header[1] === '来源');
   if (!t) throw new Error('research/07 里找不到魔石表');
-  return t.rows.map(row => {
+  /* 逐条走法（research/24 §二）：按 章 / 序 配到每组 item，类别需一致；39 组缺一即失败 */
+  const md24 = read(R24);
+  const t24 = parseTables(md24).find(x => x.header[0] === '章' && x.header[1] === '序' && x.header[2] === '类别' && x.header[3] === '走法说明');
+  if (!t24) throw new Error('research/24 里找不到魔石来源走法表');
+  const noteBy = {};
+  t24.rows.forEach((row, i) => {
+    const k = row[0] + '|' + row[1];
+    if (noteBy[k]) fail('research/24 魔石走法表第 ' + (i + 1) + ' 行重复：' + k);
+    if (!row[3] || row[3].length < 6) fail('research/24 魔石走法表第 ' + (i + 1) + ' 行走法为空：' + k);
+    noteBy[k] = { label: row[2], note: row[3] };
+  });
+  const out = t.rows.map(row => {
     const chapter = /^\d+$/.test(row[0]) ? Number(row[0]) : null;
     const items = [];
     let label = null;
@@ -412,8 +425,20 @@ function buildMagicite() {
       if (!label) throw new Error('魔石来源缺少类别：「' + clause + '」');
       items.push({ label, text: clause });
     });
+    items.forEach((it, idx) => {
+      const k = row[0] + '|' + (idx + 1);
+      const hit = noteBy[k];
+      if (!hit) { fail('research/24 缺魔石走法：第 ' + row[0] + ' 章第 ' + (idx + 1) + ' 条（' + it.label + '「' + it.text + '」）'); return; }
+      if (hit.label !== it.label) { fail('research/24 魔石走法类别对不上：' + k + '（表 ' + hit.label + ' / research/07 ' + it.label + '）'); return; }
+      it.note = hit.note;
+      delete noteBy[k];
+    });
     return { chapter, chapterText: row[0], items };
   });
+  const left = Object.keys(noteBy);
+  if (left.length) fail('research/24 魔石走法多出 ' + left.length + ' 条对不上 research/07：' + left.slice(0, 5).join('、'));
+  console.log('  魔石走法：' + t24.rows.length + ' 组逐条说明（research/24 §二）');
+  return out;
 }
 /* 按句号 / 分号切分，但括号里的分隔符不算（research/07 的备注写在括号里） */
 function splitClauses(s) {
@@ -907,7 +932,7 @@ function buildTrophies12() {
   const remedyNotes = secDrop ? bulletLines(secDrop.body).map(stripBold) : [];
   const secPost = secs.find(s => /通关后/.test(s.heading));
   const postgame = secPost ? bulletLines(secPost.body).map(stripBold) : [];
-  [['可错过要素', missable.length, 5], ['三次无法回头', oneWay.length, 3], ['需特殊回去方法', returnMethods.length, 6], ['掉落补救', dropRemedies.length, 8]].forEach(([label, got, want]) => {
+  [['可错过要素', missable.length, 6], ['三次无法回头', oneWay.length, 3], ['需特殊回去方法', returnMethods.length, 6], ['掉落补救', dropRemedies.length, 8]].forEach(([label, got, want]) => {
     if (got !== want) fail(label + '预期 ' + want + ' 行，实际 ' + got + ' 行');
   });
   return { date, trophies, platRoute, missableNote, missable, oneWayNote, oneWay, returnMethods, dropRemedies, remedyNotes, postgame };
@@ -1116,6 +1141,16 @@ function buildEndgame15(knownBosses) {
   const ships = tShip.rows.map(r => { const m = /^([\d,]+)/.exec(r[1]); return { item: r[0], price: m ? Number(m[0].replace(/,/g, '')) : null, note: r[1].replace(/^[\d,]+\s*/, '').replace(/^（|）$/g, '') || null }; });
   if (ships.length !== 5) fail('商船商品预期 5 件，实际 ' + ships.length);
   const shipNote = sec(/艘商船/).body.map(stripBold).find(l => /密西迪亚雷达共/.test(l)) || '';
+  /* 雷达 13 处隐藏宝藏（research/24 §三） */
+  const tRadar = parseTables(read(R24)).find(t => t.header[0] === '序' && t.header[1] === '宝藏' && t.header[2] === '扫描地点');
+  if (!tRadar) throw new Error('research/24 里找不到雷达 13 处隐藏宝藏表');
+  const radar = tRadar.rows.map(r => ({ n: Number(r[0]), item: r[1], place: r[2], tier: r[3], note: r[4] }));
+  if (radar.length !== 13) fail('雷达隐藏宝藏应为 13 处，实际 ' + radar.length);
+  radar.forEach((r, i) => {
+    if (r.n !== i + 1) fail('雷达隐藏宝藏序号应为 ' + (i + 1) + '，实际 ' + r.n);
+    const want = i < 5 ? '魔导天线' : i < 9 ? '共鸣石' : '高输出发电机';
+    if (r.tier.indexOf(want) < 0) fail('雷达第 ' + r.n + ' 处素材应为 ' + want + '，实际「' + r.tier + '」');
+  });
   const status = tStatus.rows.map(r => ({ name: r[0], effect: r[1], cure: r[2], prevent: r[3] }));
   if (status.length !== 10) fail('状态异常预期 10 种，实际 ' + status.length);
   const statusNotes = bulletLines(sec(/状态异常速查/).body).map(stripBold);
@@ -1155,7 +1190,7 @@ function buildEndgame15(knownBosses) {
     return { status: m[1], kinds: Number(m[2]), detail: m[3], sources };
   }).filter(Boolean);
   if (casters.length !== 10) fail('谁会施加预期 10 种异常，实际 ' + casters.length);
-  return { date, ngPlus, bosses, others, oldGear, twelveNotes, caveIntro, chests, chestNote, ships, shipNote, status, statusNotes, who, casters };
+  return { date, ngPlus, bosses, others, oldGear, twelveNotes, caveIntro, chests, chestNote, ships, shipNote, radar, status, statusNotes, who, casters };
 }
 
 /* =====================================================================
@@ -1419,7 +1454,7 @@ const main = () => {
   const stepsMeta = (loadSiteScript(path.join(ROOT, 'assets', 'data', 'steps-meta.js')) || {}).stepsMeta;
   const visionsMeta = (loadSiteScript(path.join(ROOT, 'assets', 'data', 'visions.js')) || {}).visionsMeta;
   const ds = {};
-  [R06, R07, R08, R09, R10, R11, R12, R13, R14, R15, R17, R18, R19, R20, R23].forEach(f => { ds[path.basename(f)] = dated(fs.existsSync(f) ? read(f) : ''); });
+  [R06, R07, R08, R09, R10, R11, R12, R13, R14, R15, R17, R18, R19, R20, R23, R24].forEach(f => { ds[path.basename(f)] = dated(fs.existsSync(f) ? read(f) : ''); });
   console.log('读取 research/' + Object.keys(ds).map(k => k.slice(0, 2) + '（' + ds[k] + '）').join('、') + '、assets/data/meta.js');
   if (!fs.existsSync(OUT)) fs.mkdirSync(OUT, { recursive: true });
 
@@ -1482,7 +1517,7 @@ const main = () => {
   console.log('  宝箱 ' + CH07.chests.length + ' 个（' + CH07.chests[0].count + ' → ' + CH07.chests[24].count + '）；繁中已确认 ' + TW00.pairs.length + ' 项');
   console.log('通关后与状态异常（15）：');
   const E15 = buildEndgame15(B.bosses.filter(b => !b.noData).map(b => b.name).concat(B.bosses.map(b => b.base)));
-  console.log('  终盘 BOSS ' + E15.bosses.length + ' 场，古老武具 ' + E15.oldGear.length + ' 处，商船 ' + E15.ships.length + ' 件，状态异常 ' + E15.status.length + ' 种 / 施加者 ' + E15.casters.length + ' 条');
+  console.log('  终盘 BOSS ' + E15.bosses.length + ' 场，古老武具 ' + E15.oldGear.length + ' 处，商船 ' + E15.ships.length + ' 件，雷达隐藏宝藏 ' + E15.radar.length + ' 处，状态异常 ' + E15.status.length + ' 种 / 施加者 ' + E15.casters.length + ' 条');
   E15.bosses.forEach(x => { const hit = B.bosses.filter(b => b.name === x.boss || b.base === x.boss); if (!hit.length) fail('终盘 BOSS「' + x.boss + '」不在首领弱点表里'); });
   /* 十二武具表：8 件英雄武器按「英雄 / 类型」对应古老武具的类型，4 件防具饰品按类型文字对应 */
   E15.oldGear.forEach(g => {
@@ -1516,8 +1551,8 @@ const main = () => {
   ]);
   emit('magicite.js', 'magicite', magicite, [
     '自动生成，请勿手改 —— node tools/build-data.js',
-    '来源：research/07-幻兽与收集.md §三（整理日期 ' + ds['07-幻兽与收集.md'] + '）',
-    '按章列出魔石来源：items[].label 为 宝箱 / 事件 / 支线 / BOSS / 击倒报酬 / 采集点 / 竞技场首胜'
+    '来源：research/07-幻兽与收集.md §三（整理日期 ' + ds['07-幻兽与收集.md'] + '）与 research/24-收集点位置图片与魔石来源.md §二（走法，' + ds['24-收集点位置图片与魔石来源.md'] + '）',
+    '按章列出魔石来源：items[].label 为 宝箱 / 事件 / 支线 / BOSS / 击倒报酬 / 采集点 / 竞技场首胜；items[].note 为逐条走法（research/24 §二）'
   ]);
   emit('urns.js', 'urns', urns, ['瓮没有表格，数据由 meta.js 提供，这里原样转存以便页面统一读取']);
   emit('steps.js', 'goalLists', ST.chapters, [
@@ -1600,10 +1635,10 @@ const main = () => {
   ]);
   emit('endgame15.js', 'endgame15', {
     ngPlus: E15.ngPlus, bosses: E15.bosses, others: E15.others, oldGear: E15.oldGear, twelveNotes: E15.twelveNotes, caveIntro: E15.caveIntro,
-    chests: E15.chests, chestNote: E15.chestNote, ships: E15.ships, shipNote: E15.shipNote, status: E15.status, statusNotes: E15.statusNotes, casters: E15.casters
+    chests: E15.chests, chestNote: E15.chestNote, ships: E15.ships, shipNote: E15.shipNote, radar: E15.radar, status: E15.status, statusNotes: E15.statusNotes, casters: E15.casters
   }, [
     '自动生成，请勿手改 —— node tools/build-data.js',
-    '来源：research/15-通关后终盘与状态异常.md（整理日期 ' + E15.date + '）',
+    '来源：research/15-通关后终盘与状态异常.md（整理日期 ' + E15.date + '）与 research/24 §三（雷达 13 处隐藏宝藏，' + ds['24-收集点位置图片与魔石来源.md'] + '）',
     'bosses 终盘 8 场（等级 / HP / 地点）；oldGear 十二武具的古老武具 12 处；ships 商船 5 件；status 状态异常 10 种；casters 谁会施加（status / kinds / detail）'
   ]);
   emit('trophies12.js', 'trophies12', {

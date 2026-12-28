@@ -935,5 +935,1000 @@
         "title": "第 6 章步骤截图 · game8.jp 第 6 章攻略「おばばに白輝石を渡す」（伽贝拉达婆婆家，把白辉石交出后菲娜学会神圣）"
       }
     ]
+  },
+  "slateShots": {
+    "_note": "第十四轮：石板碎片 99 张位置截图（game8.jp/ffrs/822512 每行的「見た目」1920×1080 或 1000×562 截图）。slot 已按 research/23 的逐片编号配对（每处地点内按巴哈姆特编号升序；各地点配对见 research/24）；文件存 images/external/game8/slate-<key>.webp；page 为来源页。日文界面。",
+    "items": [
+      {
+        "slot": "slate-shot-1-1-1",
+        "site": "game8",
+        "src": "https://img.game8.jp/13074227/272b08dfe151acdf5d3b1f8fac0a07e9.webp/original",
+        "file": "game8/slate-1-1-1.webp",
+        "alt": "石版のカケラ1見た目",
+        "minW": 900,
+        "title": "第 1 章 · 商业区 第 1 个 · game8.jp 位置截图（日文界面）",
+        "page": "https://game8.jp/ffrs/822512"
+      },
+      {
+        "slot": "slate-shot-1-2-1",
+        "site": "game8",
+        "src": "https://img.game8.jp/13074235/0f4eeaaeaed539d2c7b8a89c0b813d9c.webp/original",
+        "file": "game8/slate-1-2-1.webp",
+        "alt": "石版のカケラ2見た目",
+        "minW": 900,
+        "title": "第 1 章 · 柯尔村 第 1 个 · game8.jp 位置截图（日文界面）",
+        "page": "https://game8.jp/ffrs/822512"
+      },
+      {
+        "slot": "slate-shot-1-3-1",
+        "site": "game8",
+        "src": "https://img.game8.jp/13074231/be9d060038b2f149c3bf598ee298d671.webp/original",
+        "file": "game8/slate-1-3-1.webp",
+        "alt": "石版のカケラ4見た目",
+        "minW": 900,
+        "title": "第 1 章 · 港都格兰珀特 第 1 个 · game8.jp 位置截图（日文界面）",
+        "page": "https://game8.jp/ffrs/822512"
+      },
+      {
+        "slot": "slate-shot-1-3-2",
+        "site": "game8",
+        "src": "https://img.game8.jp/13074229/26194845412a335e68738a3b4f07b36f.webp/original",
+        "file": "game8/slate-1-3-2.webp",
+        "alt": "石版のカケラ3見た目",
+        "minW": 900,
+        "title": "第 1 章 · 港都格兰珀特 第 2 个 · game8.jp 位置截图（日文界面）",
+        "page": "https://game8.jp/ffrs/822512"
+      },
+      {
+        "slot": "slate-shot-1-4-1",
+        "site": "game8",
+        "src": "https://img.game8.jp/13074232/c86f0c43c19f7f68a9a453f1bdf554b4.webp/original",
+        "file": "game8/slate-1-4-1.webp",
+        "alt": "石版のカケラ9見た目",
+        "minW": 900,
+        "title": "第 1 章 · 塞壬之塔 第 1 个 · game8.jp 位置截图（日文界面）",
+        "page": "https://game8.jp/ffrs/822512"
+      },
+      {
+        "slot": "slate-shot-1-4-2",
+        "site": "game8",
+        "src": "https://img.game8.jp/13074237/05b3a75fd7cc886dc507ebaba5ba7c22.webp/original",
+        "file": "game8/slate-1-4-2.webp",
+        "alt": "石版のカケラ10見た目",
+        "minW": 900,
+        "title": "第 1 章 · 塞壬之塔 第 2 个 · game8.jp 位置截图（日文界面）",
+        "page": "https://game8.jp/ffrs/822512"
+      },
+      {
+        "slot": "slate-shot-1-4-3",
+        "site": "game8",
+        "src": "https://img.game8.jp/13074236/6ec8ee7cf09eae6738cbbee016c005eb.webp/original",
+        "file": "game8/slate-1-4-3.webp",
+        "alt": "石版のカケラ11見た目",
+        "minW": 900,
+        "title": "第 1 章 · 塞壬之塔 第 3 个 · game8.jp 位置截图（日文界面）",
+        "page": "https://game8.jp/ffrs/822512"
+      },
+      {
+        "slot": "slate-shot-1-5-1",
+        "site": "game8",
+        "src": "https://img.game8.jp/13074228/2be2ea6b29622c5d1ccfeac6ce6b3306.webp/original",
+        "file": "game8/slate-1-5-1.webp",
+        "alt": "石版のカケラ12見た目",
+        "minW": 900,
+        "title": "第 1 章 · 剑之洞窟 第 1 个 · game8.jp 位置截图（日文界面）",
+        "page": "https://game8.jp/ffrs/822512"
+      },
+      {
+        "slot": "slate-shot-1-6-1",
+        "site": "game8",
+        "src": "https://img.game8.jp/13074233/3851dba1ae06add01052975d7d4c2766.webp/original",
+        "file": "game8/slate-1-6-1.webp",
+        "alt": "石版のカケラ5見た目",
+        "minW": 900,
+        "title": "第 1 章 · 纳夏特镇 第 1 个 · game8.jp 位置截图（日文界面）",
+        "page": "https://game8.jp/ffrs/822512"
+      },
+      {
+        "slot": "slate-shot-1-6-2",
+        "site": "game8",
+        "src": "https://img.game8.jp/13074234/6ac739869ff850a590156c63eff6a9b6.webp/original",
+        "file": "game8/slate-1-6-2.webp",
+        "alt": "石版のカケラ6見た目",
+        "minW": 900,
+        "title": "第 1 章 · 纳夏特镇 第 2 个 · game8.jp 位置截图（日文界面）",
+        "page": "https://game8.jp/ffrs/822512"
+      },
+      {
+        "slot": "slate-shot-1-7-1",
+        "site": "game8",
+        "src": "https://img.game8.jp/13074238/9fa076fd2043065cbe90dda2a9a04bc1.webp/original",
+        "file": "game8/slate-1-7-1.webp",
+        "alt": "石版のカケラ7見た目",
+        "minW": 900,
+        "title": "第 1 章 · 克罗伯斯遗迹 第 1 个 · game8.jp 位置截图（日文界面）",
+        "page": "https://game8.jp/ffrs/822512"
+      },
+      {
+        "slot": "slate-shot-1-7-2",
+        "site": "game8",
+        "src": "https://img.game8.jp/13074230/cd9b1306bc29d0ba5534998a2cbf7389.webp/original",
+        "file": "game8/slate-1-7-2.webp",
+        "alt": "石版のカケラ8見た目",
+        "minW": 900,
+        "title": "第 1 章 · 克罗伯斯遗迹 第 2 个 · game8.jp 位置截图（日文界面）",
+        "page": "https://game8.jp/ffrs/822512"
+      },
+      {
+        "slot": "slate-shot-2-1-1",
+        "site": "game8",
+        "src": "https://img.game8.jp/13115758/c9ef6be20824bd4543830dd9080ebbbc.webp/original",
+        "file": "game8/slate-2-1-1.webp",
+        "alt": "石版のカケラ13見た目",
+        "minW": 900,
+        "title": "第 2 章 · 工业都市迪尔马基亚 第 1 个 · game8.jp 位置截图（日文界面）",
+        "page": "https://game8.jp/ffrs/822512"
+      },
+      {
+        "slot": "slate-shot-2-1-2",
+        "site": "game8",
+        "src": "https://img.game8.jp/13115885/45a5925000ab296488fe323c988b1c39.webp/original",
+        "file": "game8/slate-2-1-2.webp",
+        "alt": "石版のカケラ14見た目",
+        "minW": 900,
+        "title": "第 2 章 · 工业都市迪尔马基亚 第 2 个 · game8.jp 位置截图（日文界面）",
+        "page": "https://game8.jp/ffrs/822512"
+      },
+      {
+        "slot": "slate-shot-2-2-1",
+        "site": "game8",
+        "src": "https://img.game8.jp/13115763/66d08e45b88690c2a64f049049250896.webp/original",
+        "file": "game8/slate-2-2-1.webp",
+        "alt": "石版のカケラ16見た目",
+        "minW": 900,
+        "title": "第 2 章 · 造船厂 第 1 个 · game8.jp 位置截图（日文界面）",
+        "page": "https://game8.jp/ffrs/822512"
+      },
+      {
+        "slot": "slate-shot-2-2-2",
+        "site": "game8",
+        "src": "https://img.game8.jp/13115757/afaadadef6b7d461e182977363fa25a2.webp/original",
+        "file": "game8/slate-2-2-2.webp",
+        "alt": "石版のカケラ15見た目",
+        "minW": 900,
+        "title": "第 2 章 · 造船厂 第 2 个 · game8.jp 位置截图（日文界面）",
+        "page": "https://game8.jp/ffrs/822512"
+      },
+      {
+        "slot": "slate-shot-2-3-1",
+        "site": "game8",
+        "src": "https://img.game8.jp/13115761/80978dd61084b231d761d093da7b0de9.webp/original",
+        "file": "game8/slate-2-3-1.webp",
+        "alt": "石版のカケラ17見た目",
+        "minW": 900,
+        "title": "第 2 章 · 雷鸣山 第 1 个 · game8.jp 位置截图（日文界面）",
+        "page": "https://game8.jp/ffrs/822512"
+      },
+      {
+        "slot": "slate-shot-2-3-2",
+        "site": "game8",
+        "src": "https://img.game8.jp/13115762/11acd55dc4b56f6fc0cfa29d15abf1b5.webp/original",
+        "file": "game8/slate-2-3-2.webp",
+        "alt": "石版のカケラ18見た目",
+        "minW": 900,
+        "title": "第 2 章 · 雷鸣山 第 2 个 · game8.jp 位置截图（日文界面）",
+        "page": "https://game8.jp/ffrs/822512"
+      },
+      {
+        "slot": "slate-shot-2-3-3",
+        "site": "game8",
+        "src": "https://img.game8.jp/13115760/34d4b71affee39e660cf383393ba171e.webp/original",
+        "file": "game8/slate-2-3-3.webp",
+        "alt": "石版のカケラ19見た目",
+        "minW": 900,
+        "title": "第 2 章 · 雷鸣山 第 3 个 · game8.jp 位置截图（日文界面）",
+        "page": "https://game8.jp/ffrs/822512"
+      },
+      {
+        "slot": "slate-shot-2-4-1",
+        "site": "game8",
+        "src": "https://img.game8.jp/13115756/35bdfd7e5c41cac7902c500c3c13caf0.webp/original",
+        "file": "game8/slate-2-4-1.webp",
+        "alt": "石版のカケラ20見た目",
+        "minW": 900,
+        "title": "第 2 章 · 矮人的工坊 第 1 个 · game8.jp 位置截图（日文界面）",
+        "page": "https://game8.jp/ffrs/822512"
+      },
+      {
+        "slot": "slate-shot-2-4-2",
+        "site": "game8",
+        "src": "https://img.game8.jp/13115759/4f6ae9dce7d4483d621102d979adfef7.webp/original",
+        "file": "game8/slate-2-4-2.webp",
+        "alt": "石版のカケラ21見た目",
+        "minW": 900,
+        "title": "第 2 章 · 矮人的工坊 第 2 个 · game8.jp 位置截图（日文界面）",
+        "page": "https://game8.jp/ffrs/822512"
+      },
+      {
+        "slot": "slate-shot-2-5-1",
+        "site": "game8",
+        "src": "https://img.game8.jp/13115858/e7c05cef723a5b14a3c1eaaf22578072.webp/original",
+        "file": "game8/slate-2-5-1.webp",
+        "alt": "石版のカケラ22見た目",
+        "minW": 900,
+        "title": "第 2 章 · 莫布里兹飞空艇工厂 第 1 个 · game8.jp 位置截图（日文界面）",
+        "page": "https://game8.jp/ffrs/822512"
+      },
+      {
+        "slot": "slate-shot-2-5-2",
+        "site": "game8",
+        "src": "https://img.game8.jp/13115855/4f70ef9df0bf7ea77184194a999a01c2.webp/original",
+        "file": "game8/slate-2-5-2.webp",
+        "alt": "石版のカケラ23見た目",
+        "minW": 900,
+        "title": "第 2 章 · 莫布里兹飞空艇工厂 第 2 个 · game8.jp 位置截图（日文界面）",
+        "page": "https://game8.jp/ffrs/822512"
+      },
+      {
+        "slot": "slate-shot-2-5-3",
+        "site": "game8",
+        "src": "https://img.game8.jp/13115856/9fa0f126688fa1ff024cb04fcba2448b.webp/original",
+        "file": "game8/slate-2-5-3.webp",
+        "alt": "石版のカケラ24見た目",
+        "minW": 900,
+        "title": "第 2 章 · 莫布里兹飞空艇工厂 第 3 个 · game8.jp 位置截图（日文界面）",
+        "page": "https://game8.jp/ffrs/822512"
+      },
+      {
+        "slot": "slate-shot-2-6-1",
+        "site": "game8",
+        "src": "https://img.game8.jp/13115859/5884f1bdd6a299c777e9a670f8288a81.webp/original",
+        "file": "game8/slate-2-6-1.webp",
+        "alt": "石版のカケラ25見た目",
+        "minW": 900,
+        "title": "第 2 章 · 风之神殿 第 1 个 · game8.jp 位置截图（日文界面）",
+        "page": "https://game8.jp/ffrs/822512"
+      },
+      {
+        "slot": "slate-shot-2-6-2",
+        "site": "game8",
+        "src": "https://img.game8.jp/13115860/fa79853f3754b289102a7238d5a7f706.webp/original",
+        "file": "game8/slate-2-6-2.webp",
+        "alt": "石版のカケラ26見た目",
+        "minW": 900,
+        "title": "第 2 章 · 风之神殿 第 2 个 · game8.jp 位置截图（日文界面）",
+        "page": "https://game8.jp/ffrs/822512"
+      },
+      {
+        "slot": "slate-shot-2-6-3",
+        "site": "game8",
+        "src": "https://img.game8.jp/13115857/80dc52b0623ace6c1c08e9e18627144e.webp/original",
+        "file": "game8/slate-2-6-3.webp",
+        "alt": "石版のカケラ27見た目",
+        "minW": 900,
+        "title": "第 2 章 · 风之神殿 第 3 个 · game8.jp 位置截图（日文界面）",
+        "page": "https://game8.jp/ffrs/822512"
+      },
+      {
+        "slot": "slate-shot-3-1-1",
+        "site": "game8",
+        "src": "https://img.game8.jp/13116230/623015170868ad1b0ca47b83bbc54d23.webp/original",
+        "file": "game8/slate-3-1-1.webp",
+        "alt": "石版のカケラ28見た目",
+        "minW": 900,
+        "title": "第 3 章 · 水都奥尔德里昂 第 1 个 · game8.jp 位置截图（日文界面）",
+        "page": "https://game8.jp/ffrs/822512"
+      },
+      {
+        "slot": "slate-shot-3-1-2",
+        "site": "game8",
+        "src": "https://img.game8.jp/13116232/db38acff8bf2164629501e21044477cf.webp/original",
+        "file": "game8/slate-3-1-2.webp",
+        "alt": "石版のカケラ29見た目",
+        "minW": 900,
+        "title": "第 3 章 · 水都奥尔德里昂 第 2 个 · game8.jp 位置截图（日文界面）",
+        "page": "https://game8.jp/ffrs/822512"
+      },
+      {
+        "slot": "slate-shot-3-1-3",
+        "site": "game8",
+        "src": "https://img.game8.jp/13116229/8e4d7651d9947e5e799229e7a1870009.webp/original",
+        "file": "game8/slate-3-1-3.webp",
+        "alt": "石版のカケラ30見た目",
+        "minW": 900,
+        "title": "第 3 章 · 水都奥尔德里昂 第 3 个 · game8.jp 位置截图（日文界面）",
+        "page": "https://game8.jp/ffrs/822512"
+      },
+      {
+        "slot": "slate-shot-3-1-4",
+        "site": "game8",
+        "src": "https://img.game8.jp/13116231/eadaa13f7ec03e35620bc5dd277fbe46.webp/original",
+        "file": "game8/slate-3-1-4.webp",
+        "alt": "石版のカケラ31見た目",
+        "minW": 900,
+        "title": "第 3 章 · 水都奥尔德里昂 第 4 个 · game8.jp 位置截图（日文界面）",
+        "page": "https://game8.jp/ffrs/822512"
+      },
+      {
+        "slot": "slate-shot-3-2-1",
+        "site": "game8",
+        "src": "https://img.game8.jp/13116265/07d026e65ef4e4f8303b31601f15d52e.webp/original",
+        "file": "game8/slate-3-2-1.webp",
+        "alt": "石版のカケラ32見た目",
+        "minW": 900,
+        "title": "第 3 章 · 水之洞窟 第 1 个 · game8.jp 位置截图（日文界面）",
+        "page": "https://game8.jp/ffrs/822512"
+      },
+      {
+        "slot": "slate-shot-3-2-2",
+        "site": "game8",
+        "src": "https://img.game8.jp/13116264/cd4da62472d1a7ed766a6ad9bd29fb03.webp/original",
+        "file": "game8/slate-3-2-2.webp",
+        "alt": "石版のカケラ33見た目",
+        "minW": 900,
+        "title": "第 3 章 · 水之洞窟 第 2 个 · game8.jp 位置截图（日文界面）",
+        "page": "https://game8.jp/ffrs/822512"
+      },
+      {
+        "slot": "slate-shot-3-2-3",
+        "site": "game8",
+        "src": "https://img.game8.jp/13116266/136fbe6588d6b893abb3aa533be78da2.webp/original",
+        "file": "game8/slate-3-2-3.webp",
+        "alt": "石版のカケラ34見た目",
+        "minW": 900,
+        "title": "第 3 章 · 水之洞窟 第 3 个 · game8.jp 位置截图（日文界面）",
+        "page": "https://game8.jp/ffrs/822512"
+      },
+      {
+        "slot": "slate-shot-3-3-1",
+        "site": "game8",
+        "src": "https://img.game8.jp/13116292/fc188e2985f78cfeae75d219a8453476.webp/original",
+        "file": "game8/slate-3-3-1.webp",
+        "alt": "石版のカケラ35見た目",
+        "minW": 900,
+        "title": "第 3 章 · 瀑布回廊 第 1 个 · game8.jp 位置截图（日文界面）",
+        "page": "https://game8.jp/ffrs/822512"
+      },
+      {
+        "slot": "slate-shot-3-3-2",
+        "site": "game8",
+        "src": "https://img.game8.jp/13116293/07ed4dc7bc2fffcd4d773b0f43ce7158.webp/original",
+        "file": "game8/slate-3-3-2.webp",
+        "alt": "石版のカケラ36見た目",
+        "minW": 900,
+        "title": "第 3 章 · 瀑布回廊 第 2 个 · game8.jp 位置截图（日文界面）",
+        "page": "https://game8.jp/ffrs/822512"
+      },
+      {
+        "slot": "slate-shot-3-3-3",
+        "site": "game8",
+        "src": "https://img.game8.jp/13116291/0705b5f3a082d5845f55236b57727690.webp/original",
+        "file": "game8/slate-3-3-3.webp",
+        "alt": "石版のカケラ37見た目",
+        "minW": 900,
+        "title": "第 3 章 · 瀑布回廊 第 3 个 · game8.jp 位置截图（日文界面）",
+        "page": "https://game8.jp/ffrs/822512"
+      },
+      {
+        "slot": "slate-shot-3-4-1",
+        "site": "game8",
+        "src": "https://img.game8.jp/13116398/1f3fcc5228f6361b100f7cfcd384afa7.webp/original",
+        "file": "game8/slate-3-4-1.webp",
+        "alt": "石版のカケラ40見た目",
+        "minW": 900,
+        "title": "第 3 章 · 水之神殿 第 1 个 · game8.jp 位置截图（日文界面）",
+        "page": "https://game8.jp/ffrs/822512"
+      },
+      {
+        "slot": "slate-shot-3-4-2",
+        "site": "game8",
+        "src": "https://img.game8.jp/13116394/aedf35b257e712b32e4ccdc03eb85d3d.webp/original",
+        "file": "game8/slate-3-4-2.webp",
+        "alt": "石版のカケラ41見た目",
+        "minW": 900,
+        "title": "第 3 章 · 水之神殿 第 2 个 · game8.jp 位置截图（日文界面）",
+        "page": "https://game8.jp/ffrs/822512"
+      },
+      {
+        "slot": "slate-shot-3-4-3",
+        "site": "game8",
+        "src": "https://img.game8.jp/13116393/31e834dc03fa4db2f4620af8c64e8442.webp/original",
+        "file": "game8/slate-3-4-3.webp",
+        "alt": "石版のカケラ42見た目",
+        "minW": 900,
+        "title": "第 3 章 · 水之神殿 第 3 个 · game8.jp 位置截图（日文界面）",
+        "page": "https://game8.jp/ffrs/822512"
+      },
+      {
+        "slot": "slate-shot-3-5-1",
+        "site": "game8",
+        "src": "https://img.game8.jp/13116374/75d85692fb0f5509597040e692334a4c.webp/original",
+        "file": "game8/slate-3-5-1.webp",
+        "alt": "石版のカケラ38見た目",
+        "minW": 900,
+        "title": "第 3 章 · 阿穆尔镇 第 1 个 · game8.jp 位置截图（日文界面）",
+        "page": "https://game8.jp/ffrs/822512"
+      },
+      {
+        "slot": "slate-shot-3-5-2",
+        "site": "game8",
+        "src": "https://img.game8.jp/13116375/232993a5f8d29447794ec595a719cae2.webp/original",
+        "file": "game8/slate-3-5-2.webp",
+        "alt": "石版のカケラ39見た目",
+        "minW": 900,
+        "title": "第 3 章 · 阿穆尔镇 第 2 个 · game8.jp 位置截图（日文界面）",
+        "page": "https://game8.jp/ffrs/822512"
+      },
+      {
+        "slot": "slate-shot-4-1-1",
+        "site": "game8",
+        "src": "https://img.game8.jp/13117997/220a17e0422662b34f613aabca68d2a6.webp/original",
+        "file": "game8/slate-4-1-1.webp",
+        "alt": "石版のカケラ58見た目",
+        "minW": 900,
+        "title": "第 4 章 · 竞技场 第 1 个 · game8.jp 位置截图（日文界面）",
+        "page": "https://game8.jp/ffrs/822512"
+      },
+      {
+        "slot": "slate-shot-4-2-1",
+        "site": "game8",
+        "src": "https://img.game8.jp/13116670/b043dd0cf52edce8ca76b765ec7a0ede.webp/original",
+        "file": "game8/slate-4-2-1.webp",
+        "alt": "石版のカケラ43見た目",
+        "minW": 900,
+        "title": "第 4 章 · 摩组尔站 第 1 个 · game8.jp 位置截图（日文界面）",
+        "page": "https://game8.jp/ffrs/822512"
+      },
+      {
+        "slot": "slate-shot-4-3-1",
+        "site": "game8",
+        "src": "https://img.game8.jp/13116687/dfc37e5b71a2af6aba9c220d8afae75a.webp/original",
+        "file": "game8/slate-4-3-1.webp",
+        "alt": "石版のカケラ48見た目",
+        "minW": 900,
+        "title": "第 4 章 · 地下隧道 第 1 个 · game8.jp 位置截图（日文界面）",
+        "page": "https://game8.jp/ffrs/822512"
+      },
+      {
+        "slot": "slate-shot-4-3-2",
+        "site": "game8",
+        "src": "https://img.game8.jp/13116688/dccd18f813aa933f65c300d5aa7cf129.webp/original",
+        "file": "game8/slate-4-3-2.webp",
+        "alt": "石版のカケラ49見た目",
+        "minW": 900,
+        "title": "第 4 章 · 地下隧道 第 2 个 · game8.jp 位置截图（日文界面）",
+        "page": "https://game8.jp/ffrs/822512"
+      },
+      {
+        "slot": "slate-shot-4-4-1",
+        "site": "game8",
+        "src": "https://img.game8.jp/13116694/11a49f58494e9d0baf0f4bebb5a69446.webp/original",
+        "file": "game8/slate-4-4-1.webp",
+        "alt": "石版のカケラ50見た目",
+        "minW": 900,
+        "title": "第 4 章 · 反叛军的基地 第 1 个 · game8.jp 位置截图（日文界面）",
+        "page": "https://game8.jp/ffrs/822512"
+      },
+      {
+        "slot": "slate-shot-4-4-2",
+        "site": "game8",
+        "src": "https://img.game8.jp/13116693/dc6ab10fa7a071a9f95ec66d9b517a88.webp/original",
+        "file": "game8/slate-4-4-2.webp",
+        "alt": "石版のカケラ51見た目",
+        "minW": 900,
+        "title": "第 4 章 · 反叛军的基地 第 2 个 · game8.jp 位置截图（日文界面）",
+        "page": "https://game8.jp/ffrs/822512"
+      },
+      {
+        "slot": "slate-shot-4-5-1",
+        "site": "game8",
+        "src": "https://img.game8.jp/13116796/a13dc2a4124b17abaedd8bd868da27f6.webp/original",
+        "file": "game8/slate-4-5-1.webp",
+        "alt": "石版のカケラ53見た目",
+        "minW": 900,
+        "title": "第 4 章 · 兵器工厂 第 1 个 · game8.jp 位置截图（日文界面）",
+        "page": "https://game8.jp/ffrs/822512"
+      },
+      {
+        "slot": "slate-shot-4-5-2",
+        "site": "game8",
+        "src": "https://img.game8.jp/13116794/c663d525d7262e2d9b3beb7edb5c5a0c.webp/original",
+        "file": "game8/slate-4-5-2.webp",
+        "alt": "石版のカケラ52見た目",
+        "minW": 900,
+        "title": "第 4 章 · 兵器工厂 第 2 个 · game8.jp 位置截图（日文界面）",
+        "page": "https://game8.jp/ffrs/822512"
+      },
+      {
+        "slot": "slate-shot-4-6-1",
+        "site": "game8",
+        "src": "https://img.game8.jp/13116793/280938ded58a4ee1ca298e7582ff3bd2.webp/original",
+        "file": "game8/slate-4-6-1.webp",
+        "alt": "石版のカケラ54見た目",
+        "minW": 900,
+        "title": "第 4 章 · 地牢 第 1 个 · game8.jp 位置截图（日文界面）",
+        "page": "https://game8.jp/ffrs/822512"
+      },
+      {
+        "slot": "slate-shot-4-6-2",
+        "site": "game8",
+        "src": "https://img.game8.jp/13116795/2ae4430c7fe26a2aadb92f8b97d7d761.webp/original",
+        "file": "game8/slate-4-6-2.webp",
+        "alt": "石版のカケラ55見た目",
+        "minW": 900,
+        "title": "第 4 章 · 地牢 第 2 个 · game8.jp 位置截图（日文界面）",
+        "page": "https://game8.jp/ffrs/822512"
+      },
+      {
+        "slot": "slate-shot-4-7-1",
+        "site": "game8",
+        "src": "https://img.game8.jp/13117160/9a99d3b311cb99a94504148b01adc829.webp/original",
+        "file": "game8/slate-4-7-1.webp",
+        "alt": "石版のカケラ56見た目",
+        "minW": 900,
+        "title": "第 4 章 · 佐尔达多城 第 1 个 · game8.jp 位置截图（日文界面）",
+        "page": "https://game8.jp/ffrs/822512"
+      },
+      {
+        "slot": "slate-shot-4-7-2",
+        "site": "game8",
+        "src": "https://img.game8.jp/13117159/42fdf1b1f586982fb51e3aa0e1d93f70.webp/original",
+        "file": "game8/slate-4-7-2.webp",
+        "alt": "石版のカケラ57見た目",
+        "minW": 900,
+        "title": "第 4 章 · 佐尔达多城 第 2 个 · game8.jp 位置截图（日文界面）",
+        "page": "https://game8.jp/ffrs/822512"
+      },
+      {
+        "slot": "slate-shot-4-8-1",
+        "site": "game8",
+        "src": "https://img.game8.jp/13116680/021243411f8261325ef2cf14cce03d22.webp/original",
+        "file": "game8/slate-4-8-1.webp",
+        "alt": "石版のカケラ45見た目",
+        "minW": 900,
+        "title": "第 4 章 · 佐尔达多城前广场 第 1 个 · game8.jp 位置截图（日文界面）",
+        "page": "https://game8.jp/ffrs/822512"
+      },
+      {
+        "slot": "slate-shot-4-9-1",
+        "site": "game8",
+        "src": "https://img.game8.jp/13116684/90d46443a42a00029a0fc2aebc62af3a.webp/original",
+        "file": "game8/slate-4-9-1.webp",
+        "alt": "石版のカケラ46見た目",
+        "minW": 900,
+        "title": "第 4 章 · 帝都居住区 第 1 个 · game8.jp 位置截图（日文界面）",
+        "page": "https://game8.jp/ffrs/822512"
+      },
+      {
+        "slot": "slate-shot-4-10-1",
+        "site": "game8",
+        "src": "https://img.game8.jp/13116679/8969833e401d8eacc783e411af1203e1.webp/original",
+        "file": "game8/slate-4-10-1.webp",
+        "alt": "石版のカケラ47見た目",
+        "minW": 900,
+        "title": "第 4 章 · 贫民窟 第 1 个 · game8.jp 位置截图（日文界面）",
+        "page": "https://game8.jp/ffrs/822512"
+      },
+      {
+        "slot": "slate-shot-4-11-1",
+        "site": "game8",
+        "src": "https://img.game8.jp/13116669/6f09a142757ee46fbd03aeb5c565d29e.webp/original",
+        "file": "game8/slate-4-11-1.webp",
+        "alt": "石版のカケラ44見た目",
+        "minW": 900,
+        "title": "第 4 章 · 帝都前车站 第 1 个 · game8.jp 位置截图（日文界面）",
+        "page": "https://game8.jp/ffrs/822512"
+      },
+      {
+        "slot": "slate-shot-5-1-1",
+        "site": "game8",
+        "src": "https://img.game8.jp/13117998/6cc0e79393a59f1fdd6f9de454c97a3d.webp/original",
+        "file": "game8/slate-5-1-1.webp",
+        "alt": "石版のカケラ59見た目",
+        "minW": 900,
+        "title": "第 5 章 · 魔道都市密西迪亚 第 1 个 · game8.jp 位置截图（日文界面）",
+        "page": "https://game8.jp/ffrs/822512"
+      },
+      {
+        "slot": "slate-shot-5-1-2",
+        "site": "game8",
+        "src": "https://img.game8.jp/13117999/f2e85215bf0dc9ac99ef9320c1257398.webp/original",
+        "file": "game8/slate-5-1-2.webp",
+        "alt": "石版のカケラ61見た目",
+        "minW": 900,
+        "title": "第 5 章 · 魔道都市密西迪亚 第 2 个 · game8.jp 位置截图（日文界面）",
+        "page": "https://game8.jp/ffrs/822512"
+      },
+      {
+        "slot": "slate-shot-5-1-3",
+        "site": "game8",
+        "src": "https://img.game8.jp/13118000/6b61dc2406b0a2ce9ee9581ed387bbdf.webp/original",
+        "file": "game8/slate-5-1-3.webp",
+        "alt": "石版のカケラ60見た目",
+        "minW": 900,
+        "title": "第 5 章 · 魔道都市密西迪亚 第 3 个 · game8.jp 位置截图（日文界面）",
+        "page": "https://game8.jp/ffrs/822512"
+      },
+      {
+        "slot": "slate-shot-5-2-1",
+        "site": "game8",
+        "src": "https://img.game8.jp/13118015/95359c31c98c091d5a4f0feb44836774.webp/original",
+        "file": "game8/slate-5-2-1.webp",
+        "alt": "石版のカケラ62見た目",
+        "minW": 900,
+        "title": "第 5 章 · 苏尼乌村 第 1 个 · game8.jp 位置截图（日文界面）",
+        "page": "https://game8.jp/ffrs/822512"
+      },
+      {
+        "slot": "slate-shot-5-2-2",
+        "site": "game8",
+        "src": "https://img.game8.jp/13118014/b9b62051b06b5d25d97d840157e079ac.webp/original",
+        "file": "game8/slate-5-2-2.webp",
+        "alt": "石版のカケラ63見た目",
+        "minW": 900,
+        "title": "第 5 章 · 苏尼乌村 第 2 个 · game8.jp 位置截图（日文界面）",
+        "page": "https://game8.jp/ffrs/822512"
+      },
+      {
+        "slot": "slate-shot-5-3-1",
+        "site": "game8",
+        "src": "https://img.game8.jp/13118045/565acf9cb457160d2494cfe7877b83d7.webp/original",
+        "file": "game8/slate-5-3-1.webp",
+        "alt": "石版のカケラ64見た目",
+        "minW": 900,
+        "title": "第 5 章 · 无名古城 第 1 个 · game8.jp 位置截图（日文界面）",
+        "page": "https://game8.jp/ffrs/822512"
+      },
+      {
+        "slot": "slate-shot-5-3-2",
+        "site": "game8",
+        "src": "https://img.game8.jp/13118043/25e4abdb345d6cfecb222855b399c89a.webp/original",
+        "file": "game8/slate-5-3-2.webp",
+        "alt": "石版のカケラ65見た目",
+        "minW": 900,
+        "title": "第 5 章 · 无名古城 第 2 个 · game8.jp 位置截图（日文界面）",
+        "page": "https://game8.jp/ffrs/822512"
+      },
+      {
+        "slot": "slate-shot-5-4-1",
+        "site": "game8",
+        "src": "https://img.game8.jp/13121526/9a96b3ecdbbec26c881926425ecc19ef.webp/original",
+        "file": "game8/slate-5-4-1.webp",
+        "alt": "石版のカケラ66見た目",
+        "minW": 900,
+        "title": "第 5 章 · 魔道图书馆 第 1 个 · game8.jp 位置截图（日文界面）",
+        "page": "https://game8.jp/ffrs/822512"
+      },
+      {
+        "slot": "slate-shot-5-4-2",
+        "site": "game8",
+        "src": "https://img.game8.jp/13118044/7d4d195e3429c86db7bcffcf6444b6ec.webp/original",
+        "file": "game8/slate-5-4-2.webp",
+        "alt": "石版のカケラ67見た目",
+        "minW": 900,
+        "title": "第 5 章 · 魔道图书馆 第 2 个 · game8.jp 位置截图（日文界面）",
+        "page": "https://game8.jp/ffrs/822512"
+      },
+      {
+        "slot": "slate-shot-5-5-1",
+        "site": "game8",
+        "src": "https://img.game8.jp/13118570/1cd7594a3f3b44a9d5c0b8901f08b7bb.webp/original",
+        "file": "game8/slate-5-5-1.webp",
+        "alt": "石版のカケラ68見た目",
+        "minW": 900,
+        "title": "第 5 章 · 菲娜的精神世界 第 1 个 · game8.jp 位置截图（日文界面）",
+        "page": "https://game8.jp/ffrs/822512"
+      },
+      {
+        "slot": "slate-shot-5-5-2",
+        "site": "game8",
+        "src": "https://img.game8.jp/13118569/1c915dd11a147c45d63111468c19f999.webp/original",
+        "file": "game8/slate-5-5-2.webp",
+        "alt": "石版のカケラ69見た目",
+        "minW": 900,
+        "title": "第 5 章 · 菲娜的精神世界 第 2 个 · game8.jp 位置截图（日文界面）",
+        "page": "https://game8.jp/ffrs/822512"
+      },
+      {
+        "slot": "slate-shot-5-5-3",
+        "site": "game8",
+        "src": "https://img.game8.jp/13118571/8298ef7036fccd9554705b7e095be0f7.webp/original",
+        "file": "game8/slate-5-5-3.webp",
+        "alt": "石版のカケラ70見た目",
+        "minW": 900,
+        "title": "第 5 章 · 菲娜的精神世界 第 3 个 · game8.jp 位置截图（日文界面）",
+        "page": "https://game8.jp/ffrs/822512"
+      },
+      {
+        "slot": "slate-shot-5-5-4",
+        "site": "game8",
+        "src": "https://img.game8.jp/13118596/f780f64bd6bd8aaede09a0018202285a.webp/original",
+        "file": "game8/slate-5-5-4.webp",
+        "alt": "石版のカケラ75見た目",
+        "minW": 900,
+        "title": "第 5 章 · 菲娜的精神世界 第 4 个 · game8.jp 位置截图（日文界面）",
+        "page": "https://game8.jp/ffrs/822512"
+      },
+      {
+        "slot": "slate-shot-5-6-1",
+        "site": "game8",
+        "src": "https://img.game8.jp/13118590/a38a082f6658989c4cdf6d327459b986.webp/original",
+        "file": "game8/slate-5-6-1.webp",
+        "alt": "石版のカケラ71見た目",
+        "minW": 900,
+        "title": "第 5 章 · 密西迪亚塔 第 1 个 · game8.jp 位置截图（日文界面）",
+        "page": "https://game8.jp/ffrs/822512"
+      },
+      {
+        "slot": "slate-shot-5-6-2",
+        "site": "game8",
+        "src": "https://img.game8.jp/13118592/9c6155e67787d196f1a3602f38f2e793.webp/original",
+        "file": "game8/slate-5-6-2.webp",
+        "alt": "石版のカケラ72見た目",
+        "minW": 900,
+        "title": "第 5 章 · 密西迪亚塔 第 2 个 · game8.jp 位置截图（日文界面）",
+        "page": "https://game8.jp/ffrs/822512"
+      },
+      {
+        "slot": "slate-shot-5-6-3",
+        "site": "game8",
+        "src": "https://img.game8.jp/13118593/594151609613f38b55f426c78a3ecc32.webp/original",
+        "file": "game8/slate-5-6-3.webp",
+        "alt": "石版のカケラ73見た目",
+        "minW": 900,
+        "title": "第 5 章 · 密西迪亚塔 第 3 个 · game8.jp 位置截图（日文界面）",
+        "page": "https://game8.jp/ffrs/822512"
+      },
+      {
+        "slot": "slate-shot-5-6-4",
+        "site": "game8",
+        "src": "https://img.game8.jp/13118591/a015cfa28f17fbedbd010c92b2e33be6.webp/original",
+        "file": "game8/slate-5-6-4.webp",
+        "alt": "石版のカケラ74見た目",
+        "minW": 900,
+        "title": "第 5 章 · 密西迪亚塔 第 4 个 · game8.jp 位置截图（日文界面）",
+        "page": "https://game8.jp/ffrs/822512"
+      },
+      {
+        "slot": "slate-shot-6-1-1",
+        "site": "game8",
+        "src": "https://img.game8.jp/13119436/5a8e38cff290c99f8d9876f95b6fac3c.webp/original",
+        "file": "game8/slate-6-1-1.webp",
+        "alt": "石版のカケラ76見た目",
+        "minW": 900,
+        "title": "第 6 章 · 地下城镇伽贝拉达 第 1 个 · game8.jp 位置截图（日文界面）",
+        "page": "https://game8.jp/ffrs/822512"
+      },
+      {
+        "slot": "slate-shot-6-2-1",
+        "site": "game8",
+        "src": "https://img.game8.jp/13119438/2f727aecab3e37da091ebe14528ea1ca.webp/original",
+        "file": "game8/slate-6-2-1.webp",
+        "alt": "石版のカケラ77見た目",
+        "minW": 900,
+        "title": "第 6 章 · 研究所废墟 第 1 个 · game8.jp 位置截图（日文界面）",
+        "page": "https://game8.jp/ffrs/822512"
+      },
+      {
+        "slot": "slate-shot-6-2-2",
+        "site": "game8",
+        "src": "https://img.game8.jp/13119437/aeacbd78b99178f6947933458e02fa3b.webp/original",
+        "file": "game8/slate-6-2-2.webp",
+        "alt": "石版のカケラ78見た目",
+        "minW": 900,
+        "title": "第 6 章 · 研究所废墟 第 2 个 · game8.jp 位置截图（日文界面）",
+        "page": "https://game8.jp/ffrs/822512"
+      },
+      {
+        "slot": "slate-shot-6-2-3",
+        "site": "game8",
+        "src": "https://img.game8.jp/13119435/c0fe47d8290ae01afa1334e5957ea3ee.webp/original",
+        "file": "game8/slate-6-2-3.webp",
+        "alt": "石版のカケラ79見た目",
+        "minW": 900,
+        "title": "第 6 章 · 研究所废墟 第 3 个 · game8.jp 位置截图（日文界面）",
+        "page": "https://game8.jp/ffrs/822512"
+      },
+      {
+        "slot": "slate-shot-6-3-1",
+        "site": "game8",
+        "src": "https://img.game8.jp/13119501/e96dcb444869858793d34e8909dc5be9.webp/original",
+        "file": "game8/slate-6-3-1.webp",
+        "alt": "石版のカケラ80見た目",
+        "minW": 900,
+        "title": "第 6 章 · 荒废的山路 第 1 个 · game8.jp 位置截图（日文界面）",
+        "page": "https://game8.jp/ffrs/822512"
+      },
+      {
+        "slot": "slate-shot-6-3-2",
+        "site": "game8",
+        "src": "https://img.game8.jp/13119502/d370a4d4df3167ce575c1e532d47b94b.webp/original",
+        "file": "game8/slate-6-3-2.webp",
+        "alt": "石版のカケラ81見た目",
+        "minW": 900,
+        "title": "第 6 章 · 荒废的山路 第 2 个 · game8.jp 位置截图（日文界面）",
+        "page": "https://game8.jp/ffrs/822512"
+      },
+      {
+        "slot": "slate-shot-6-4-1",
+        "site": "game8",
+        "src": "https://img.game8.jp/13120370/07a333b9d7ba270d7960431475480a77.webp/original",
+        "file": "game8/slate-6-4-1.webp",
+        "alt": "石版のカケラ83見た目",
+        "minW": 900,
+        "title": "第 6 章 · 格罗诺亚神殿 第 1 个 · game8.jp 位置截图（日文界面）",
+        "page": "https://game8.jp/ffrs/822512"
+      },
+      {
+        "slot": "slate-shot-6-4-2",
+        "site": "game8",
+        "src": "https://img.game8.jp/13120371/a8828b9fb8c2a12778b4a71b44d12121.webp/original",
+        "file": "game8/slate-6-4-2.webp",
+        "alt": "石版のカケラ84見た目",
+        "minW": 900,
+        "title": "第 6 章 · 格罗诺亚神殿 第 2 个 · game8.jp 位置截图（日文界面）",
+        "page": "https://game8.jp/ffrs/822512"
+      },
+      {
+        "slot": "slate-shot-6-4-3",
+        "site": "game8",
+        "src": "https://img.game8.jp/13120369/fd13532705fed7a86bab03cca8338497.webp/original",
+        "file": "game8/slate-6-4-3.webp",
+        "alt": "石版のカケラ85見た目",
+        "minW": 900,
+        "title": "第 6 章 · 格罗诺亚神殿 第 3 个 · game8.jp 位置截图（日文界面）",
+        "page": "https://game8.jp/ffrs/822512"
+      },
+      {
+        "slot": "slate-shot-6-5-1",
+        "site": "game8",
+        "src": "https://img.game8.jp/13120378/f1f6e951b9b0421b75f7cde257de855f.webp/original",
+        "file": "game8/slate-6-5-1.webp",
+        "alt": "石版のカケラ86見た目",
+        "minW": 900,
+        "title": "第 6 章 · 至圣殿 第 1 个 · game8.jp 位置截图（日文界面）",
+        "page": "https://game8.jp/ffrs/822512"
+      },
+      {
+        "slot": "slate-shot-6-5-2",
+        "site": "game8",
+        "src": "https://img.game8.jp/13120379/1c3024ab0c3c266a5795bd77ba1e53b4.webp/original",
+        "file": "game8/slate-6-5-2.webp",
+        "alt": "石版のカケラ87見た目",
+        "minW": 900,
+        "title": "第 6 章 · 至圣殿 第 2 个 · game8.jp 位置截图（日文界面）",
+        "page": "https://game8.jp/ffrs/822512"
+      },
+      {
+        "slot": "slate-shot-6-6-1",
+        "site": "game8",
+        "src": "https://img.game8.jp/13119503/744cc19a0243e1a26d8771c48813736b.webp/original",
+        "file": "game8/slate-6-6-1.webp",
+        "alt": "石版のカケラ82見た目",
+        "minW": 900,
+        "title": "第 6 章 · 达古尔镇 第 1 个 · game8.jp 位置截图（日文界面）",
+        "page": "https://game8.jp/ffrs/822512"
+      },
+      {
+        "slot": "slate-shot-7-1-1",
+        "site": "game8",
+        "src": "https://img.game8.jp/13120381/b567f73648bbe27f6494e16a408fd253.webp/original",
+        "file": "game8/slate-7-1-1.webp",
+        "alt": "石版のカケラ88見た目",
+        "minW": 900,
+        "title": "第 7 章 · 紫安镇 第 1 个 · game8.jp 位置截图（日文界面）",
+        "page": "https://game8.jp/ffrs/822512"
+      },
+      {
+        "slot": "slate-shot-7-2-1",
+        "site": "game8",
+        "src": "https://img.game8.jp/13121003/54ca12b30abbfa7ffa4e1e243ae13fc6.webp/original",
+        "file": "game8/slate-7-2-1.webp",
+        "alt": "石版のカケラ89見た目",
+        "minW": 900,
+        "title": "第 7 章 · 灵峰山 第 1 个 · game8.jp 位置截图（日文界面）",
+        "page": "https://game8.jp/ffrs/822512"
+      },
+      {
+        "slot": "slate-shot-7-2-2",
+        "site": "game8",
+        "src": "https://img.game8.jp/13121002/89d10e0d68caa3c841115a3efd346ba5.webp/original",
+        "file": "game8/slate-7-2-2.webp",
+        "alt": "石版のカケラ90見た目",
+        "minW": 900,
+        "title": "第 7 章 · 灵峰山 第 2 个 · game8.jp 位置截图（日文界面）",
+        "page": "https://game8.jp/ffrs/822512"
+      },
+      {
+        "slot": "slate-shot-7-3-1",
+        "site": "game8",
+        "src": "https://img.game8.jp/13121004/56ef572c9f1afa05249cd0a496521fa5.webp/original",
+        "file": "game8/slate-7-3-1.webp",
+        "alt": "石版のカケラ91見た目",
+        "minW": 900,
+        "title": "第 7 章 · 流星湖 第 1 个 · game8.jp 位置截图（日文界面）",
+        "page": "https://game8.jp/ffrs/822512"
+      },
+      {
+        "slot": "slate-shot-7-4-1",
+        "site": "game8",
+        "src": "https://img.game8.jp/13121025/332484f014d8b51fca3d7b2f86d0880a.webp/original",
+        "file": "game8/slate-7-4-1.webp",
+        "alt": "石版のカケラ94見た目",
+        "minW": 900,
+        "title": "第 7 章 · 漂浮大陆 第 1 个 · game8.jp 位置截图（日文界面）",
+        "page": "https://game8.jp/ffrs/822512"
+      },
+      {
+        "slot": "slate-shot-7-4-2",
+        "site": "game8",
+        "src": "https://img.game8.jp/13121026/ecff1b6846084dfc8dd55579b4527403.webp/original",
+        "file": "game8/slate-7-4-2.webp",
+        "alt": "石版のカケラ95見た目",
+        "minW": 900,
+        "title": "第 7 章 · 漂浮大陆 第 2 个 · game8.jp 位置截图（日文界面）",
+        "page": "https://game8.jp/ffrs/822512"
+      },
+      {
+        "slot": "slate-shot-7-5-1",
+        "site": "game8",
+        "src": "https://img.game8.jp/13121005/fe0081b73173e3be737e2789b6a0c69d.webp/original",
+        "file": "game8/slate-7-5-1.webp",
+        "alt": "石版のカケラ92見た目",
+        "minW": 900,
+        "title": "第 7 章 · 林间道路 第 1 个 · game8.jp 位置截图（日文界面）",
+        "page": "https://game8.jp/ffrs/822512"
+      },
+      {
+        "slot": "slate-shot-7-5-2",
+        "site": "game8",
+        "src": "https://img.game8.jp/13121006/a4fba97d0e11c1ee5501f0df2ecfcd4b.webp/original",
+        "file": "game8/slate-7-5-2.webp",
+        "alt": "石版のカケラ93見た目",
+        "minW": 900,
+        "title": "第 7 章 · 林间道路 第 2 个 · game8.jp 位置截图（日文界面）",
+        "page": "https://game8.jp/ffrs/822512"
+      },
+      {
+        "slot": "slate-shot-7-6-1",
+        "site": "game8",
+        "src": "https://img.game8.jp/13121587/b4dc815ad59b141a99d1dde45ff6103d.webp/original",
+        "file": "game8/slate-7-6-1.webp",
+        "alt": "石版のカケラ99見た目",
+        "minW": 900,
+        "title": "第 7 章 · 龙之颚 第 1 个 · game8.jp 位置截图（日文界面）",
+        "page": "https://game8.jp/ffrs/822512"
+      },
+      {
+        "slot": "slate-shot-8-1-1",
+        "site": "game8",
+        "src": "https://img.game8.jp/13121027/a233aa08056485d881b001ebd067c9a0.webp/original",
+        "file": "game8/slate-8-1-1.webp",
+        "alt": "石版のカケラ96見た目",
+        "minW": 900,
+        "title": "第 8 章 · 水晶塔 第 1 个 · game8.jp 位置截图（日文界面）",
+        "page": "https://game8.jp/ffrs/822512"
+      },
+      {
+        "slot": "slate-shot-8-1-2",
+        "site": "game8",
+        "src": "https://img.game8.jp/13121029/e1f135b44f56f4b3d979c76f98e16282.webp/original",
+        "file": "game8/slate-8-1-2.webp",
+        "alt": "石版のカケラ97見た目",
+        "minW": 900,
+        "title": "第 8 章 · 水晶塔 第 2 个 · game8.jp 位置截图（日文界面）",
+        "page": "https://game8.jp/ffrs/822512"
+      },
+      {
+        "slot": "slate-shot-8-1-3",
+        "site": "game8",
+        "src": "https://img.game8.jp/13121028/cb2ea8fb74341c7c39c0a0ee56133c94.webp/original",
+        "file": "game8/slate-8-1-3.webp",
+        "alt": "石版のカケラ98見た目",
+        "minW": 900,
+        "title": "第 8 章 · 水晶塔 第 3 个 · game8.jp 位置截图（日文界面）",
+        "page": "https://game8.jp/ffrs/822512"
+      }
+    ]
   }
 }

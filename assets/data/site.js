@@ -165,16 +165,16 @@
       sources: ['ffwiki-zh-guides', 'indietome', 'appmedia', 'kamigame', 'game8-jp', 'gamersky-walkthrough'],
       search: ['刷', '练级', '升级', '经验值', '金币', '金策', 'MRP', '练级地点', '金属仙人掌', '金币龟', '仙人掌怪', '熟练者的手镯', '精通坠饰', '购物清单', 'farming'] },
     { file: 'checklist.html', title: '收集清单', nav: 'checklist', crumb: ['个人进度', '收集清单'], scripts: ['assets/data/gen/caves20.js', 'assets/data/gen/chests07.js'],
-      desc: '《最终幻想：共鸣》收集清单：石板碎片 99（按地点分组，逐片写位置说明）、幻兵 26、幻兽 9、成就 40，进度保存在本机；附魔石来源（含两处采集点位置）。',
-      sources: ['ffwiki-zh-db', 'indietome', 'juyev', 'vgtip', 'vaagame', 'kamigame', 'gamersky-shards', 'bahamut-shards', 'game8-jp-shards', 'game8-jp-items'],
+      desc: '《最终幻想：共鸣》收集清单：石板碎片 99（按地点分组，逐片写位置说明 + 99 张 game8.jp 定位图，点开放大）、幻兵 26、幻兽 9、成就 40，进度保存在本机；附魔石来源逐条走法（含两处采集点位置）。',
+      sources: ['ffwiki-zh-db', 'ffwiki-zh-magicite', 'indietome', 'juyev', 'vgtip', 'vaagame', 'kamigame', 'gamersky-shards', 'bahamut-shards', 'game8-jp-shards', 'game8-jp-items'],
       search: ['进度', '勾选', '收集', '石板碎片', '石板位置', '碎片位置', '99个', 'checklist', '成就', '奖杯'] },
     { file: 'quests.html', title: '支线任务', nav: 'quests', crumb: ['图鉴与资料', '支线任务'],
       desc: '《最终幻想：共鸣》支线故事全 33 个：委托人、承接地点、章节与解锁条件、报酬；可按章节筛选并勾选完成（进度存本机，无一错过）。',
       sources: ['ffwiki-zh-guides', 'ffwiki-zh-db', 'indietome', 'juyev', 'gamersky-walkthrough', 'vaagame'],
       search: ['支线', '支线故事', '支线任务', 'quest', '委托', '重拾决心', '机械鸟', '莫古', '炼意者'] },
     { file: 'endgame.html', title: '通关与奖杯', nav: 'endgame', crumb: ['图鉴与资料', '通关与奖杯'], scripts: ['assets/data/gen/tips19.js'],
-      desc: '《最终幻想：共鸣》通关与奖杯：40 个奖杯的条件与参考页、白金路线要点、可错过要素（没有）、三次无法回头、6 个需特殊回去方法的地点、掉落补救与通关后内容。',
-      sources: ['ffwiki-zh-guides', 'ffwiki-zh-db', 'game8-jp', 'kamigame', 'h1g', 'game-tier', 'game8-jp-items'],
+      desc: '《最终幻想：共鸣》通关与奖杯：40 个奖杯的条件与参考页、白金路线要点、可错过要素（几乎没有：5 个宝箱 + 飞空艇商店）、三次无法回头、6 个需特殊回去方法的地点、掉落补救、古老武具 12 处、商船 5 艘与密西迪亚雷达 13 处隐藏宝藏（顺序 / 扫描地点 / 素材）。',
+      sources: ['ffwiki-zh-guides', 'ffwiki-zh-db', 'ffwiki-zh-radar', 'game8-jp', 'kamigame', 'h1g', 'game-tier', 'game8-jp-items'],
       search: ['奖杯', '白金', '通关后', '无法回头', '可错过', '掉落补救', 'trophy', '重拾决心', '全面进攻机械鸟'] },
     { file: 'library.html', title: '资料库', nav: 'library', crumb: ['图鉴与资料', '资料库'], scripts: ['assets/data/gen/db-report.js', 'assets/data/gen/tw00.js'],
       desc: '《最终幻想：共鸣》资料库：资料来源（简中 / 英文 / 日文）、IndieTome 数据来源与口径、大数据库自检与待核清单、术语四语对照表、更新记录与待采集清单。',
@@ -216,6 +216,7 @@
     { title: '终盘 BOSS 8 场', alias: ['终盘', '萨菲罗斯', '究极神兵', '沉睡狮', '失控魔导兵器', '欧米茄'], href: 'endgame.html#bosses', sum: '等级 / HP / 地点；剧情不强制' },
     { title: '古老武具在哪', alias: ['古老武具', '十二武具', '古老的'], href: 'endgame.html#oldgear', sum: '12 件古老武具的位置' },
     { title: '5 艘商船', alias: ['商船', '船上商店', '海上'], href: 'endgame.html#ships', sum: '各卖 1 件、只卖 1 次' },
+    { title: '密西迪亚雷达 13 处隐藏宝藏', alias: ['隐藏宝藏', '雷达', '密西迪亚雷达', '隐藏宝'], href: 'endgame.html#radar', sum: '13 处：顺序、奖励、扫描地点与所需雷达素材' },
     { title: '怪物图鉴', alias: ['敌人图鉴', '怪物', 'Bestiary', 'モンスター', '敌人', '种族', '变体'], href: 'monsters.html', sum: '413 种敌人：数值、相性、耐性、掉落、地点、技能' },
     { title: '掉落 / 偷窃反查', alias: ['掉落反查', '偷窃反查', '谁掉落', '从哪偷', '道具来源'], href: 'monsters.html#rev', sum: '输入道具名，列出所有掉落 / 偷窃它的敌人' },
     { title: '能力索引', alias: ['技能表', '能力表', 'Ability', 'アビリティ', '被动', '主动技能', '指令'], href: 'abilities.html', sum: '玩家可用能力 689 条，可按种类 / 属性 / 幻兵筛选' },
@@ -252,6 +253,7 @@
     { re: '^boss-', w: 800, h: 450, desc: '首领头图 / 首领截图' },
     { re: '^(vision|esper)-', w: 240, h: 240, desc: '幻兵 / 幻兽头像' },
     { re: '^char-', w: 480, h: 640, desc: '角色立绘（半身）' },
+    { re: '^slate-shot-', w: 640, h: 360, variants: [320], desc: '石板碎片定位图（game8.jp 位置截图，日文界面；清单 / 章节页缩略图，点开放大）' },
     { re: '^characters-', w: 720, h: 1163, fit: 'contain', desc: '角色页整张立绘（透明底）' },
     { re: '.', w: 960, h: 540, variants: [640], desc: '页面说明图' }
   ];
@@ -335,6 +337,8 @@
     /* 简中 · 攻略 wiki / 资料库 */
     { id: 'ffwiki-zh', group: 'zh', kind: 'wiki', label: 'ffresonance.wiki 简中（最系统）', url: 'https://ffresonance.wiki/zh-hans/', note: '流程、BOSS 59 场、幻兵 26、怪物图鉴 409、能力 561、互动地图 104 处、玩法指南 45 课；只做事实参考' },
     { id: 'ffwiki-zh-guides', group: 'zh', kind: 'wiki', label: 'ffresonance.wiki 攻略索引', url: 'https://ffresonance.wiki/zh-hans/guides/', note: '首领弱点、9 只幻兽、石板碎片与魔石等指南都在这里' },
+    { id: 'ffwiki-zh-magicite', group: 'zh', kind: 'wiki', label: 'ffresonance.wiki 魔石位置（魔石碎片 / 魔石 / 结晶逐章）', url: 'https://ffresonance.wiki/zh-hans/guides/ff-resonance-magicite-locations/', note: '只取事实、文字自写；2026-12-28 与 game8 对账用于 research/24 §二' },
+    { id: 'ffwiki-zh-radar', group: 'zh', kind: 'wiki', label: 'ffresonance.wiki 密西迪亚雷达 13 处隐藏宝藏', url: 'https://ffresonance.wiki/zh-hans/guides/ff-resonance-mysidia-radar-treasures/', note: '只取事实（顺序、扫描地点、素材档位）；2026-12-28 用于 research/24 §三，未用其图' },
     { id: 'ffwiki-zh-combat', group: 'zh', kind: 'wiki', label: 'ffresonance.wiki 新手战斗', url: 'https://ffresonance.wiki/zh-hans/guides/ff-resonance-combat-for-beginners/' },
     { id: 'ffwiki-zh-tips', group: 'zh', kind: 'wiki', label: 'ffresonance.wiki 新手技巧', url: 'https://ffresonance.wiki/zh-hans/guides/ff-resonance-beginner-tips/' },
     { id: 'ffwiki-zh-visions', group: 'zh', kind: 'wiki', label: 'ffresonance.wiki 幻兵 26 具位置', url: 'https://ffresonance.wiki/zh-hans/guides/ff-resonance-all-visions-locations/' },
@@ -505,6 +509,12 @@
 
   /* 更新记录 */
   F.changelog = [
+    { date: '2026-12-28', title: '第十四轮：石板碎片 99 张定位图（game8.jp）+ 魔石来源 39 组逐条走法 + 雷达 13 处隐藏宝藏', items: [
+      '石板碎片 99 个逐片位置配图：game8.jp 822512 的 99 张游戏截图（日文界面，66 张 1920×1080 + 33 张 1000×562，原图约 8.9 MB，压缩版 640×360 / 320×180 共 198 个文件约 4.5 MB）收进 images/external/game8/slate-<key>.webp 与图位 slate-shot-<key>；逐个按描述内容与 research/23 的编号配对（配对表见 research/24 §一，tools/image-match.json 的 slateShots 可重抓）。checklist.html#tab-slate 与 8 张章节页收集卡里每片旁加 16:9 缩略图（loading=lazy，只取 320 变体，不拖首屏），点开 <dialog> 放大到 640 + 图注 / 走法 / 「截图：game8.jp（日文界面）」。游民星空同批截图（英文界面）与 game8 同位置，未重复收录。',
+      '魔石来源：checklist.html#tab-magicite 的 39 组 / 86 条来源逐条补走法说明（research/24 §二，build-data 生成 magicite.js 的 items[].note）：宝箱写出具体箱子与数量（如忘却之宫 9/24/40/64 个碎片对应箱）；支线写清任务；BOSS / 击倒报酬写洞窟、等级与洞窟之主对应；竞技场写战斗场次；采集点 / 竞技场 / 商船 / 跳绳 / 雷达等补录（game8 另列 10 条原表未计来源，18 条事件赠礼 game8 未单列，逐条对账在 research/24 §二；不改原表 86 条合计口径）。',
+      '密西迪亚雷达 13 处隐藏宝藏：endgame.html 新增 #radar 小节，逐处列出序号、宝藏、扫描地点（区域 + 地标 + 方向）、所需雷达档位（魔导天线 ①–⑤ / 共鸣石 ⑥–⑨ / 高输出发电机 ⑩–⑬）与找法（research/24 §三，wiki 表 + game8 核对）；game8 的 13 处地图是一张带大幅徽标的 2880×2880 世界地图，按「不搬带大水印的图」未收，页面上只有文字表。',
+      '来源：资料库与页脚新增 ffresonance.wiki 魔石位置 / 密西迪亚雷达两篇（只取事实）；来源清单、更新记录、页面描述同步。'
+    ] },
     { date: '2026-12-28', title: '第十三轮：石板碎片 99 个逐片位置（research/23）+ 坚钢石 8 处逐条 + 魔石采集点位置', items: [
       '补上 99 个石板碎片的逐片位置文字（此前只有按地点计数）：新增 research/23-收集点位置.md（游民星空 8 页、巴哈姆特哈啦板编号 1–99、game8.jp 全 99 个，三家交叉核对；IndieTome / ffresonance.wiki 只核对地点与个数），tools/build-data.js 读取表格生成 slate.js 的 places[].notes，key（slate-<章>-<地点序>-<片序>）与 48 处地点顺序不变。',
       'checklist.html#tab-slate：每个地点行下方新增逐片编号位置说明（可直接读，触屏可用；格子 title / 读屏文字同步带上位置）；章节页「收集与支线触发点 → 石板碎片」卡改为按地区列出各地点的逐片位置。',
@@ -585,7 +595,10 @@
     { t: '极限技、最强武器防具、十二武具、艾琳武器、坚钢石 8 处、推荐饰品', s: 'done', d: 'research/10 已入库。' },
     { t: '支线 33 个', s: 'done', d: 'research/11 已入库，见支线任务页。' },
     { t: '成就清单（40 个奖杯）与通关内容', s: 'done', d: 'research/12 已入库，见收集清单的成就页签与通关与奖杯页。' },
-    { t: '99 个石板碎片的具体位置', s: 'part', d: '已有按地点计数的清单（48 处）；每个碎片的位置描述待补。' },
+    { t: '99 个石板碎片的具体位置与定位图', s: 'done', d: 'research/23：48 处 99 条逐片位置；research/24：99 张 game8.jp 截图（日文界面），清单与章节页逐片显示、点开放大。' },
+    { t: '魔石来源逐条走法', s: 'done', d: 'research/24 §二：39 组 / 86 条逐条说明（game8.jp 与 research/07 对账；10 条 game8 另列来源写入规则补充）。' },
+    { t: '密西迪亚雷达 13 处隐藏宝藏', s: 'done', d: 'research/24 §三 + 通关页 #radar：顺序、扫描地点、三档素材；game8 仅一张带大幅徽标的世界地图，未收图。' },
+    { t: '可错过要素', s: 'done', d: '2026-12-28 按 wiki 更新更正 research/12 §三：5 个宝箱 + 飞空艇商店下架商品会错过，其余不会。' },
     { t: '目标时间线的地点与备注', s: 'part', d: '多数步骤只有目标原文；地点、备注与截图位逐步补。' },
     { t: '全部对话选项与永久属性加成表', s: 'done', d: 'research/17 已入库：8 处剧情选项（3 处剧透折叠）+ 8 条支线奖励，见「对话选项」页。' },
     { t: '每具幻兵的性能值与英雄契合度', s: 'part', d: 'MR1–9 表已入库（research/18）；基础能力值与各等级学会能力待采。' },
@@ -602,6 +615,6 @@
     { t: '支线幻兵的英 / 日名、特伦与莉亚的日文名、英雄日文名', s: 'todo', d: '7 具支线幻兵与 7 位英雄的别名待补。' },
     { t: '职能英文名（支援者、阻碍者）与维利亚斯前缀英文', s: 'todo', d: '待核，见术语表。' },
     { t: '官方繁中术语', s: 'todo', d: '术语表繁中列全部待核；可对照 SE 亚洲繁中页。' },
-    { t: '图片', s: 'part', d: '官方公开素材已放进 24 个图位；步骤截图、首领头图等 270 多处等主人游玩时截图，放图方法见 images/own/README.md。' }
+    { t: '图片', s: 'part', d: '官方公开素材、攻略站截图与 99 张石板定位图已入图位（共 391 个 key）；步骤截图等剩余占位等主人游玩时截图，放图方法见 images/own/README.md。' }
   ];
 })();

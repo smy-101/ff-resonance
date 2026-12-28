@@ -6,7 +6,7 @@
  * （tools/build-images.js 会读它生成 images/dist 与 manifest）。
  * PS Store 官方截图另生成编号总览 images/external/ps/contact-sheet-*.png（供人工挑选图位）。
  *
- * 用法：node tools/fetch-images.js [--only=chars,fextra,visions,steps,bosses,espers,ps] [--fresh]
+ * 用法：node tools/fetch-images.js [--only=chars,fextra,visions,steps,bosses,espers,ps,pslots,g8extra,gamersky,round13,slateshots] [--fresh]
  *   --fresh  忽略 HTML 缓存（/tmp/ffrs-imgcache）重新抓页面
  * 依赖：Node ≥ 22（fetch）、tools/lib/chrome.js（截图总览）。需要联网。
  * 来源与许可：research/00-来源与术语.md §一（2026-12-21 更新）；ffresonance.wiki 图片禁用。
@@ -666,13 +666,35 @@ async function doRound13() {
   }
   log('  配入 ' + ok + ' / ' + list.length);
 }
+/* ================= 11. 第十四轮：石板碎片 99 张定位截图（tools/image-match.json 的 slateShots；配对见 research/24） ================= */
+async function doSlateShots() {
+  if (!want('slateshots')) return;
+  const list = (MATCH.slateShots || {}).items || [];
+  log('\n== 第十四轮 石板碎片定位图（' + list.length + ' 条） ==');
+  const seenSlot = {};
+  let ok = 0;
+  for (const it of list) {
+    if (seenSlot[it.slot]) { log('  ! ' + it.slot + ' 在清单里出现两次，只用第一条'); continue; }
+    seenSlot[it.slot] = 1;
+    if (!SLOT_KEYS.has(it.slot)) { log('  ✗ ' + it.slot + ' 不是图位 key'); continue; }
+    if (FORBIDDEN.test(it.src || '') || FORBIDDEN.test(it.page || '')) { log('  ✗ ' + it.slot + ' 指向禁用来源'); continue; }
+    delete entries[it.slot];
+    let abs;
+    try { abs = saveFile(it.file, it.src, it.page || ''); } catch (e) { log('  ✗ ' + it.slot + '：' + e.message); continue; }
+    const dim = imgDims(abs);
+    if (dim[0] < (it.minW || 600)) { log('  ✗ ' + it.slot + '：原图 ' + dim[0] + '×' + dim[1] + ' 小于 ' + (it.minW || 600)); continue; }
+    put(it.slot, { from: it.file, site: it.site, alt: it.alt || '', url: it.src, title: it.title || '', page: it.page || '' });
+    ok++;
+  }
+  log('  配入 ' + ok + ' / ' + list.length);
+}
 function extSitesOf(key) { return (require('./images.config').externalSites || {})[key] || null; }
 
 /* ================= 主流程 ================= */
 (async () => {
   const t0 = Date.now();
   if (ARGS.includes('--sheets-only')) { await doPS(); return; }
-  const order = ['chars', 'fextra', 'visions', 'bosses', 'steps', 'espers', 'ps', 'pslots', 'g8extra', 'gamersky', 'round13'];
+  const order = ['chars', 'fextra', 'visions', 'bosses', 'steps', 'espers', 'ps', 'pslots', 'g8extra', 'gamersky', 'round13', 'slateshots'];
   for (const step of order) {
     if (step === 'chars') await doChars();
     else if (step === 'fextra') await doFextra();
@@ -685,6 +707,7 @@ function extSitesOf(key) { return (require('./images.config').externalSites || {
     else if (step === 'g8extra') await doGame8Extra();
     else if (step === 'gamersky') await doGamersky();
     else if (step === 'round13') await doRound13();
+    else if (step === 'slateshots') await doSlateShots();
   }
   // 落盘：只保留仍是图位的条目，按 key 排序；保留上一轮 _bossDone 以免 --only=steps 时丢 BOSS 配图
   if (EXT_JSON._bossDone) for (const [k, v] of Object.entries(EXT_JSON._bossDone)) if (!entries[k] && SLOT_KEYS.has(k)) entries[k] = v;
