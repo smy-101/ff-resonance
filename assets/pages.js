@@ -2602,6 +2602,17 @@
     });
 
     /* 魔石来源 */
+    /* 魔石走法说明（build-data 从 research/24 生成）里夹着几处只给维护者看的出处（research/NN、「原表」）：
+       数据文件照旧不动，渲染时换成玩家话，事实不变。改了数据后若有新的 research/NN 漏到页面上，
+       tools/check/run.js 的「可见文案不带 research/NN」断言会报出来。 */
+    var NOTE_PLAYER = [
+      [/（洞窟位置按 research\/20 在格罗诺亚，原表归在第 5 章）/g, '（洞窟本身在格罗诺亚；这里按原先的归类仍列在第 5 章）'],
+      [/（按 research\/07 原表，game8 未单列）/g, '（game8 未单列）'],
+      [/原表按地点归在第 5 章/g, '原先按地点列在第 5 章']
+    ];
+    function playerNote(s) {
+      return NOTE_PLAYER.reduce(function (t, r) { return t.replace(r[0], r[1]); }, String(s == null ? '' : s));
+    }
     var magHost = byId('magicite-list');
     if (magHost) (D.magicite || []).forEach(function (g) {
       var ch = g.chapter ? CHAPTERS[g.chapter - 1] : null;
@@ -2612,7 +2623,7 @@
           el('span', { class: 'tag ' + (it.label === '击倒报酬' ? 'tag-gold' : it.label === 'BOSS' ? 'tag-cyan' : '') }, [it.label]),
           el('div', { class: 'mag-item__body' }, [
             el('span', { class: 'mag-item__text' }, [it.text]),
-            it.note ? el('p', { class: 'mag-item__note' }, [it.note]) : null
+            it.note ? el('p', { class: 'mag-item__note' }, [playerNote(it.note)]) : null
           ])
         ]);
       })));

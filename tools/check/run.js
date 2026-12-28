@@ -928,6 +928,29 @@ async function interactions(port, site) {
     } finally { await pr.close(); }
   });
 
+  /* 收尾：收集清单 / 通关 / 章节页的可见文案不带维护者出处（research/NN）：石板提示与魔石规则改玩家话，魔石走法里的出处在渲染层换掉 */
+  await test('可见文案不带 research/NN：收集清单（全部页签）+ 通关 + 八张章节页的正文、title / aria-label / alt 里都没有 research/数字；石板提示与魔石补录规则是玩家话', async () => {
+    const SCAN = "(function(){ document.querySelectorAll('details').forEach(function (d) { d.open = true; }); document.querySelectorAll('[role=tabpanel]').forEach(function (n) { n.hidden = false; }); var re = /research\\/\\d+/, hits = []; var w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT), n; while ((n = w.nextNode())) { var el = n.parentElement; if (!el || el.closest('script,style,noscript,#search-index') || !re.test(n.nodeValue)) continue; hits.push((el.tagName.toLowerCase() + (typeof el.className === 'string' && el.className ? '.' + el.className.trim().split(/\\s+/)[0] : '')) + ' …' + n.nodeValue.replace(/\\s+/g, ' ').slice(Math.max(0, n.nodeValue.search(re) - 16), n.nodeValue.search(re) + 26)); } document.querySelectorAll('body [title], body [aria-label], body [alt]').forEach(function (x) { ['title', 'aria-label', 'alt'].forEach(function (a) { var v = x.getAttribute(a); if (v && re.test(v)) hits.push('ATTR ' + a + ' …' + v.slice(0, 60)); }); }); return JSON.stringify({ hits: hits, slateNote: (document.querySelector('#slate-notes li:last-child') || {}).textContent || '', rules: Array.from(document.querySelectorAll('#magicite-rules li')).map(function (x) { return x.textContent; }), notes: Array.from(document.querySelectorAll('#tab-magicite .mag-item__note')).map(function (x) { return x.textContent; }).join(' ') }); })()";
+    const files = ['checklist.html', 'endgame.html', 'chapter-1.html', 'chapter-2.html', 'chapter-3.html', 'chapter-4.html', 'chapter-5.html', 'chapter-6.html', 'chapter-7.html', 'chapter-8.html'];
+    const bad = [];
+    let first = null;
+    for (const file of files) {
+      const p = await open(file, 1280, 900, false);
+      try {
+        const v = JSON.parse(await p.ev(SCAN));
+        if (file === 'checklist.html') first = v;
+        v.hits.forEach(h => bad.push(file + '：' + h));
+        if (p.errors.length) throw new Error(p.errors.join('; '));
+      } finally { await p.close(); }
+    }
+    if (bad.length) throw new Error('可见文案里有 research/NN：' + bad.slice(0, 6).join(' | '));
+    if (!first || !/三家交叉核对/.test(first.slateNote) || /原表|搬运/.test(first.slateNote)) throw new Error('石板提示应是玩家话（保留来源名、不带出处）：' + (first && first.slateNote));
+    const rule = first.rules.find(x => /补录/.test(x)) || '';
+    if (!/另列了 10 条/.test(rule) || !/18 条事件赠礼/.test(rule) || /原表/.test(rule)) throw new Error('魔石补录规则应保留 10 条 / 18 条的事实且不带出处：' + rule);
+    if (/原表/.test(first.notes)) throw new Error('魔石走法里不该再有「原表」：' + first.notes.match(/.{0,20}原表.{0,20}/)[0]);
+    return '10 个页面 0 处；石板提示「…三家交叉核对」、补录规则「10 条 … 18 条」保留事实';
+  });
+
   /* 幻兵图鉴：筛选与视图切换 */
   await test('幻兵图鉴：职能筛选、表格视图、#v-cloud 直达', async () => {
     const p = await open('visions.html', 1280, 900, false);
