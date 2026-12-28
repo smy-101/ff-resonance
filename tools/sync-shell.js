@@ -73,6 +73,53 @@ ${items}
   </div>`;
   }).join('\n');
 }
+/* ---------- 难度切换 UI：静态输出（首帧前就在 DOM 里，app.js 的 initDifficulty 只绑事件与同步状态） ----------
+   research/22 §一：轻松 / 普通 / 专家；倍率与名称来自 core.js 的 F.difficulty。
+   选中状态由 head / 侧栏后的内联脚本按本机存储（F.difficulty.key）在首帧前同步到 html[data-diff]、#diff-bar、#diff 上；
+   之前这些节点由 app.js 启动时创建，顶栏控件与 #diff-bar 会让顶栏与正文在首帧后再挪一次（layout-shift）。 */
+function diffHtml(D) {
+  const c = D.difficulty || {};
+  const order = c.order || ['easy', 'normal', 'hard'];
+  const names = c.names || {};
+  const def = c.def || 'normal';
+  const btns = order.map(k => `        <button type="button" class="diff-switch__btn${k === def ? ' is-cur' : ''}" data-diff="${esc(k)}" aria-pressed="${k === def}" title="${esc(names[k] || k)}">${esc(names[k] || k)}</button>`).join('\n');
+  return `      <div class="diff" id="diff">
+        <button type="button" class="diff__cur" id="diff-cur" aria-haspopup="true" aria-expanded="false" aria-controls="diff-sheet" aria-label="难度：${esc(names[def] || def)}，点开切换"><span class="diff__cur-lbl" aria-hidden="true">难度</span><span class="diff__cur-t">${esc(names[def] || def)}</span><svg class="ico ico--sm diff__chev" aria-hidden="true" focusable="false"><use href="#i-chevron"/></svg></button>
+        <div class="diff__sheet" id="diff-sheet">
+          <div class="diff-switch" role="group" aria-label="难度切换" id="diff-switch"><span class="diff-switch__lbl" aria-hidden="true">难度</span>
+${btns}
+          </div>
+          <button type="button" class="diff__help-btn" id="diff-help-btn" aria-expanded="false" aria-controls="diff-help"><svg class="ico ico--sm" aria-hidden="true" focusable="false"><use href="#i-info"/></svg>换算说明</button>
+        </div>
+      </div>`;
+}
+function diffBarHtml(D) {
+  const c = D.difficulty || {};
+  const names = c.names || {};
+  const def = c.def || 'normal';
+  const nm = esc(names[def] || def);
+  const namesJson = JSON.stringify(Object.assign({}, names));
+  const defJson = JSON.stringify(def);
+  return `  <div class="diff-bar" id="diff-bar" role="status" aria-live="polite" aria-label="当前难度" hidden>
+    <svg class="ico ico--sm diff-bar__ico" aria-hidden="true" focusable="false"><use href="#i-info"/></svg>
+    <p class="diff-bar__t"><b>${nm}难度</b><span class="diff-bar__long">：表里的敌人 HP / 破防槽 / 速度已按倍率换算，并标「换算值」。</span><span class="diff-bar__short">：HP / 破防槽 / 速度已换算。</span><span class="diff-bar__tiny">：数值已换算。</span></p>
+    <button type="button" class="diff-bar__link" id="diff-bar-help">换算说明</button>
+    <button type="button" class="icon-btn diff-bar__close" id="diff-bar-close" aria-label="关闭这条提示"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-close"/></svg></button>
+  </div>
+  <script>
+  /* 首帧前同步难度 UI：head 里的脚本已按本机存储写好 html[data-diff]（键见 core.js 的 difficulty.key）；这里把选中状态贴到 #diff 与 #diff-bar 上（普通时提示条保持 hidden），不等 defer 的 app.js */
+  (function(){try{var N=${namesJson},D=${defJson},r=document.documentElement,d=r.getAttribute("data-diff");if(!N[d])d=D;r.setAttribute("data-diff",d);var b=document.getElementById("diff-bar");if(b)b.hidden=(d===D);var t=b&&b.querySelector(".diff-bar__t b");if(t)t.textContent=N[d]+"难度";var c=document.getElementById("diff-cur");if(c){var x=c.querySelector(".diff__cur-t");if(x)x.textContent=N[d];c.setAttribute("aria-label","难度："+N[d]+"，点开切换")}var s=document.querySelectorAll("#diff-switch [data-diff]");for(var i=0;i<s.length;i++){var k=s[i].getAttribute("data-diff"),on=k===d;s[i].classList.toggle("is-cur",on);s[i].setAttribute("aria-pressed",String(on))}}catch(e){}})();
+  </script>`;
+}
+/* 侧栏「收起」分组的首帧样式：head 里的内联脚本把收起的 key 写到 html[data-nav-collapsed="a b"]，
+   这里按 nav 的 key 生成对应 CSS——即使解析器在导航标记和紧随的内联脚本之间让出一帧（先绘制一次），
+   首帧也已经是收起的（不依赖脚本先跑）。内联脚本随后仍补 is-collapsed / aria-expanded，initNav 对齐后撤掉该属性。 */
+function navCollapseCss(D) {
+  return (D.nav || []).map(g => {
+    const k = esc(g.key);
+    return `html[data-nav-collapsed~="${k}"] .nav__group[data-nav="${k}"]>.nav__items{grid-template-rows:0fr;visibility:hidden}html[data-nav-collapsed~="${k}"] .nav__group[data-nav="${k}"] .nav__chev{transform:rotate(-90deg)}`;
+  }).join('');
+}
 function sourcesHtml(D, ids) {
   return (ids || []).map(id => {
     const s = D.sources.filter(x => x.id === id)[0];
@@ -87,12 +134,16 @@ function render(tpl, vars) {
   });
 }
 function buildPage(D, scripts, page, content) {
+  const dc = D.difficulty || {};
+  const diffKey = JSON.stringify(dc.key || 'ffrs-difficulty');
+  const diffKeys = JSON.stringify(dc.order || ['easy', 'normal', 'hard']);
   const head = render(fs.readFileSync(path.join(SHELL, 'head.html'), 'utf8'), {
-    title: esc(page.title), desc: esc(page.desc), scripts: scripts.map(s => `<script src="${s}" defer></script>`).join('\n')
+    title: esc(page.title), desc: esc(page.desc), scripts: scripts.map(s => `<script src="${s}" defer></script>`).join('\n'),
+    diffKey, diffKeys, navCollapseCss: navCollapseCss(D)
   });
   const crumb = page.crumb.join(' › ');
   const shell = render(fs.readFileSync(path.join(SHELL, 'shell-open.html'), 'utf8'), {
-    nav: navHtml(D, page.nav), crumb: esc(crumb), updated: esc(D.site.updated)
+    nav: navHtml(D, page.nav), diff: diffHtml(D), diffBar: diffBarHtml(D), crumb: esc(crumb), updated: esc(D.site.updated)
   });
   const close = render(fs.readFileSync(path.join(SHELL, 'shell-close.html'), 'utf8'), {
     sources: sourcesHtml(D, page.sources), updated: esc(D.site.updated), version: esc(D.site.version)
@@ -122,6 +173,7 @@ ${BLOCK.close[1]}
 /* ---------- 校验 ---------- */
 function validate(D) {
   const problems = [];
+  if (!D.difficulty || !Array.isArray(D.difficulty.order) || !D.difficulty.names || !D.difficulty.def) problems.push('core.js 缺少 F.difficulty（难度倍率与名称，静态难度 UI 需要）');
   const files = new Set(D.pages.map(p => p.file));
   const navKeys = new Set();
   D.nav.forEach(g => g.items.forEach(it => { if (!it.soft) navKeys.add(it.key); }));

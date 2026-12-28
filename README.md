@@ -72,7 +72,7 @@ data/derived/                 在原始数据之上整理的派生数据：abili
   build-images.js             把 official / own 里的图按图位 key 接进站点：用无头 Chrome 缩放到 images/dist，写 gen/images.js
   images.config.js            官方素材 → 图位 的对应表（含从头像 / 立绘里裁切的区域）
   sync-shell.js               按 site.js 同步各页面的壳（<head>、图标精灵、侧栏、topbar、页脚），页面正文不动
-  shell/                      壳的模板（head.html、shell-open.html、shell-close.html）。其中有两段首帧前生效的内联脚本别删：head.html 在 <head> 里同步读 localStorage（主题；侧栏分组收起 → html[data-nav-collapsed] + .nav-boot 关过渡），shell-open.html 紧跟侧栏标记后同步贴 is-collapsed / aria-expanded——否则每次整页跳转，收起的分组都会「先展开再带动画收起」（app.js 是 defer，要到 DOMContentLoaded 才跑）；initNav 对齐存储后在下一帧撤掉 .nav-boot
+  shell/                      壳的模板（head.html、shell-open.html、shell-close.html）。注意三处首帧前生效的东西别删：① head.html 在 <head> 里同步读 localStorage（主题；侧栏分组收起 → html[data-nav-collapsed] + .nav-boot 关过渡；难度 → html[data-diff]），并带一段由 sync-shell 生成的 html[data-nav-collapsed~=key] 折叠 CSS（解析器在侧栏与脚本之间让出一帧时也已是收起的）；② shell-open.html 紧跟侧栏标记后同步贴 is-collapsed / aria-expanded，紧跟 </nav> 相关脚本后、<main> 开头是静态输出的难度 UI（顶栏 #diff / 页面顶部 #diff-bar + 同步 #diff 选中与提示条的脚本）；③ 字体样式表是非阻塞加载（media="print" + onload 切 all + noscript 兜底 + display=swap）——删了或改回阻塞会在慢网把首帧推迟到几秒；难度控件的结构与文案由 tools/sync-shell.js 的 diffHtml / diffBarHtml 生成，app.js 的 initDifficulty 只绑事件与同步状态
   lib/chrome.js               启动自己的无头 Chrome（独立配置目录、只按 PID 关自己的进程），自检与缩图共用
   check/run.js                无头 Chrome 自检：横向滚动、控制台报错、图片加载与版权标注、交互测试、截图、导出图位清单
 docs/image-slots.md           图位清单（295 处：页面 / 尺寸 / 位置 / 图注 / 现在用的图 / 放图用的文件名），由自检脚本导出
@@ -102,7 +102,7 @@ research/  design/            只读：资料与设计稿
 4. **其它数据**：`core.js`（章节、职能顺序与配色、敌人特性、魔石规则、难度倍率 `F.difficulty`）、`data/derived/bestiary-fill.json`（ffresonance.wiki 怪物图鉴 120 页抽取的补录事实，由 build-db 并入怪物图鉴）、`items.js`（素材、其他道具与能力）、`site.js`（导航、页面清单、来源、术语、更新记录、待采集、搜索词条、图位规格）。字段缺失就写 `null`，页面自动显示「待采集」。
 5. **页面壳**：改了 `site.js` 的 `nav` / `pages` / `sources` 之后运行 `node tools/sync-shell.js`。页面正文（壳标记之外的部分）直接改 HTML 即可，脚本不会碰。
 6. **加图**：把图放进 `images/own/`（文件名 = 图位 key，见 `images/own/README.md`），运行 `node tools/build-images.js`。官方图的对应关系在 `tools/images.config.js`。新增了图位的话先运行 `node tools/check/run.js --slots` 重新导出清单。
-7. **难度切换**：顶栏「难度」（轻松 / 普通 / 专家，默认普通，localStorage 键 `ffrs-difficulty`）由 `assets/app.js` 统一注入；页面自己用 `A.diffConv` / `A.diffTag` / `A.diffOn` 换算 HP / 破防槽 / 速度并标「换算值」，切换时就地重画，顶部提示条显示我方受伤 / 输出 / MRP 倍率。倍率表在 `assets/data/core.js` 的 `F.difficulty`，`tools/build-db.js` 用同一张表校验 `bestiary-fill.json` 的 diff。
+7. **难度切换**：顶栏「难度」（轻松 / 普通 / 专家，默认普通，localStorage 键 `ffrs-difficulty`）的 HTML 由 `tools/sync-shell.js`（`diffHtml` / `diffBarHtml`）静态输出到每页（`#diff` 在顶栏、`#diff-bar` 在 `<main>` 顶部，首帧前由内联脚本按本机存储同步）；`assets/app.js` 的 `initDifficulty` 只取现有节点、绑事件与同步状态（不新建可见元素，否则首帧后会撑开顶栏 / 正文产生 layout-shift）；页面自己用 `A.diffConv` / `A.diffTag` / `A.diffOn` 换算 HP / 破防槽 / 速度并标「换算值」，切换时就地重画，顶部提示条显示我方受伤 / 输出 / MRP 倍率。倍率表在 `assets/data/core.js` 的 `F.difficulty`，`tools/build-db.js` 用同一张表校验 `bestiary-fill.json` 的 diff。
 8. **自检**：`node tools/check/run.js`（可加 `--shots` 截图、`--slots` 导出图位清单、`--light` 浅色主题）。它会用自己的独立配置目录启动一个无头 Chrome，结束时只关自己启动的那个实例。
 8. 大数据库的三个文件只在对应页面加载：在 `site.js` 的 `pages[].scripts` 里声明（如 `assets/data/gen/db-enemies.js`），`sync-shell.js` 会把它写进该页的 `<head>`（通用数据之后、app.js 之前）；全站搜索用每页都加载的轻量索引 `db-index.js`。
 9. 提交到 `main`。
@@ -123,7 +123,7 @@ research/  design/            只读：资料与设计稿
 - 内容只取自 `research/`，文字自写；`ffresonance.wiki` 等声明禁止转载的站点只做事实参考。
 - 图片：官方图只用 Square Enix 公开宣传素材（Steam 商店页、SE 官网），每张标注 © SQUARE ENIX 与来源页，仅供个人使用；自己截的图放 `images/own/`。原图不动，页面用压缩版。
 - 魔人菲娜是剧透角色：角色页的卡片与立绘默认折叠，首领表、首领卡与目标原文里的名字默认模糊，悬停或点击显示；章节奖杯名称与两个支线名也默认折叠 / 模糊；章节奖杯不进全局搜索。
-- localStorage 键：主题、侧栏折叠、收集勾选（设计稿沿用的三个键名，收集勾选里含 `slate-*` / `vision-*` / `esper-*` / `ach-*` / `quest-*`）与 `ffrs.currentChapter`（首页「当前章节」）。收集清单总进度 = 石板 99 + 幻兵 26 + 幻兽 9 + 成就 40 = 174；支线 33 用同一份存储（`quest-*`）但单独计。
+- localStorage 键（全部 8 个）：主题、侧栏折叠、收集勾选（设计稿沿用的三个键名，收集勾选里含 `slate-*` / `vision-*` / `esper-*` / `ach-*` / `quest-*`）、`ffrs.currentChapter`（首页「当前章节」）、`ffrs-difficulty`（难度，默认普通）、`ffrs-choices`（对话选项）、`ffrs-route-hidden`（谜题隐形道路）、`ffrs-arena-shop`（竞技场购物清单）。页内折叠（`<details>`）不存状态；锚点 / 搜索直达只临时展开，不写存储。收集清单总进度 = 石板 99 + 幻兵 26 + 幻兽 9 + 成就 40 = 174；支线 33 用同一份存储（`quest-*`）但单独计。
 
 ## 已验证 / 未验证
 

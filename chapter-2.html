@@ -15,11 +15,17 @@
    不会「先展开、再带动画收起」（以前状态要等 defer 的 app.js 在 DOMContentLoaded 才应用）。 */
 try{var t=localStorage.getItem("ffrs-theme-v1");if(t==="light"||t==="dark"){document.documentElement.setAttribute("data-theme",t)}}catch(e){}
 try{var n=JSON.parse(localStorage.getItem("ffrs-nav-v1")||"{}")||{},c=[];for(var k in n)if(n[k]===false)c.push(k);if(c.length){document.documentElement.setAttribute("data-nav-collapsed",c.join(" "));document.documentElement.classList.add("nav-boot")}}catch(e){}
+/* 难度（research/22 §一）：本机存的难度 key（core.js 的 F.difficulty.key）合法就写到 html[data-diff]，首帧前生效 */
+try{var K=["easy","normal","hard"],d=localStorage.getItem("ffrs-difficulty");if(K.indexOf(d)>=0){document.documentElement.setAttribute("data-diff",d)}}catch(e){}
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&family=Noto+Serif+SC:wght@600;700;900&family=Silkscreen:wght@400;700&display=swap" rel="stylesheet">
+<!-- 字体样式表不阻塞首帧：media="print" 先非阻塞取回，onload 再切回 all（无 JS 时 noscript 里的阻塞版兜底）；
+     断网 / 慢网时首帧直接用 CSS 里的系统字体栈，字体到了再换（display=swap）。 -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&family=Noto+Serif+SC:wght@600;700;900&family=Silkscreen:wght@400;700&display=swap" media="print" onload="this.media='all'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&family=Noto+Serif+SC:wght@600;700;900&family=Silkscreen:wght@400;700&display=swap"></noscript>
 <link rel="stylesheet" href="assets/styles.css">
+<style>html[data-nav-collapsed~="overview"] .nav__group[data-nav="overview"]>.nav__items{grid-template-rows:0fr;visibility:hidden}html[data-nav-collapsed~="overview"] .nav__group[data-nav="overview"] .nav__chev{transform:rotate(-90deg)}html[data-nav-collapsed~="walkthrough"] .nav__group[data-nav="walkthrough"]>.nav__items{grid-template-rows:0fr;visibility:hidden}html[data-nav-collapsed~="walkthrough"] .nav__group[data-nav="walkthrough"] .nav__chev{transform:rotate(-90deg)}html[data-nav-collapsed~="systems"] .nav__group[data-nav="systems"]>.nav__items{grid-template-rows:0fr;visibility:hidden}html[data-nav-collapsed~="systems"] .nav__group[data-nav="systems"] .nav__chev{transform:rotate(-90deg)}html[data-nav-collapsed~="database"] .nav__group[data-nav="database"]>.nav__items{grid-template-rows:0fr;visibility:hidden}html[data-nav-collapsed~="database"] .nav__group[data-nav="database"] .nav__chev{transform:rotate(-90deg)}html[data-nav-collapsed~="progress"] .nav__group[data-nav="progress"]>.nav__items{grid-template-rows:0fr;visibility:hidden}html[data-nav-collapsed~="progress"] .nav__group[data-nav="progress"] .nav__chev{transform:rotate(-90deg)}</style>
 <script src="assets/data/characters.js" defer></script>
 <script src="assets/data/core.js" defer></script>
 <script src="assets/data/gen/arena14.js" defer></script>
@@ -138,11 +144,32 @@ try{var n=JSON.parse(localStorage.getItem("ffrs-nav-v1")||"{}")||{},c=[];for(var
     <p class="topbar__brand">共鸣攻略手记</p>
     <p class="topbar__crumb">流程攻略 › 第 2 章 · 天空永远是如此湛蓝</p>
     <div class="topbar__actions">
+      <div class="diff" id="diff">
+        <button type="button" class="diff__cur" id="diff-cur" aria-haspopup="true" aria-expanded="false" aria-controls="diff-sheet" aria-label="难度：普通，点开切换"><span class="diff__cur-lbl" aria-hidden="true">难度</span><span class="diff__cur-t">普通</span><svg class="ico ico--sm diff__chev" aria-hidden="true" focusable="false"><use href="#i-chevron"/></svg></button>
+        <div class="diff__sheet" id="diff-sheet">
+          <div class="diff-switch" role="group" aria-label="难度切换" id="diff-switch"><span class="diff-switch__lbl" aria-hidden="true">难度</span>
+        <button type="button" class="diff-switch__btn" data-diff="easy" aria-pressed="false" title="轻松">轻松</button>
+        <button type="button" class="diff-switch__btn is-cur" data-diff="normal" aria-pressed="true" title="普通">普通</button>
+        <button type="button" class="diff-switch__btn" data-diff="hard" aria-pressed="false" title="专家">专家</button>
+          </div>
+          <button type="button" class="diff__help-btn" id="diff-help-btn" aria-expanded="false" aria-controls="diff-help"><svg class="ico ico--sm" aria-hidden="true" focusable="false"><use href="#i-info"/></svg>换算说明</button>
+        </div>
+      </div>
       <button type="button" class="search-trigger" id="search-open" aria-haspopup="dialog"><svg class="ico" aria-hidden="true"><use href="#i-search"/></svg><span class="search-trigger__label">搜索资料</span><kbd class="kbd" id="search-kbd">Ctrl K</kbd></button>
       <button type="button" class="icon-btn" id="theme-toggle" aria-label="切换为浅色主题"><svg class="ico ico-sun" aria-hidden="true"><use href="#i-sun"/></svg><svg class="ico ico-moon" aria-hidden="true"><use href="#i-moon"/></svg></button>
     </div>
   </header>
   <main id="main" class="main" tabindex="-1">
+  <div class="diff-bar" id="diff-bar" role="status" aria-live="polite" aria-label="当前难度" hidden>
+    <svg class="ico ico--sm diff-bar__ico" aria-hidden="true" focusable="false"><use href="#i-info"/></svg>
+    <p class="diff-bar__t"><b>普通难度</b><span class="diff-bar__long">：表里的敌人 HP / 破防槽 / 速度已按倍率换算，并标「换算值」。</span><span class="diff-bar__short">：HP / 破防槽 / 速度已换算。</span><span class="diff-bar__tiny">：数值已换算。</span></p>
+    <button type="button" class="diff-bar__link" id="diff-bar-help">换算说明</button>
+    <button type="button" class="icon-btn diff-bar__close" id="diff-bar-close" aria-label="关闭这条提示"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-close"/></svg></button>
+  </div>
+  <script>
+  /* 首帧前同步难度 UI：head 里的脚本已按本机存储写好 html[data-diff]（键见 core.js 的 difficulty.key）；这里把选中状态贴到 #diff 与 #diff-bar 上（普通时提示条保持 hidden），不等 defer 的 app.js */
+  (function(){try{var N={"easy":"轻松","normal":"普通","hard":"专家"},D="normal",r=document.documentElement,d=r.getAttribute("data-diff");if(!N[d])d=D;r.setAttribute("data-diff",d);var b=document.getElementById("diff-bar");if(b)b.hidden=(d===D);var t=b&&b.querySelector(".diff-bar__t b");if(t)t.textContent=N[d]+"难度";var c=document.getElementById("diff-cur");if(c){var x=c.querySelector(".diff__cur-t");if(x)x.textContent=N[d];c.setAttribute("aria-label","难度："+N[d]+"，点开切换")}var s=document.querySelectorAll("#diff-switch [data-diff]");for(var i=0;i<s.length;i++){var k=s[i].getAttribute("data-diff"),on=k===d;s[i].classList.toggle("is-cur",on);s[i].setAttribute("aria-pressed",String(on))}}catch(e){}})();
+  </script>
   <noscript><p class="notice" role="note">这本手记的导航搜索、时间线、首领卡、图鉴与清单由 JavaScript 渲染，请启用 JavaScript 后再打开。</p></noscript>
 <!--/ffrs:shell-->
 <div class="wrap" data-chapter-page>

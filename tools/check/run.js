@@ -83,7 +83,7 @@ const NAV_PROBE_INSTALL = `(function () {
     var g = document.querySelector('.nav__group[data-nav="walkthrough"]'); if (!g) return null;
     var it = g.querySelector('.nav__items');
     var an = document.getAnimations ? document.getAnimations().filter(function (a) { var e = a.effect && a.effect.target; return e && g.contains(e); }) : [];
-    return { c: g.classList.contains('is-collapsed'), aria: g.querySelector('.nav__toggle').getAttribute('aria-expanded'), h: Math.round(it.getBoundingClientRect().height), an: an.length, names: an.map(function (a) { return a.transitionProperty || a.animationName || '?'; }) };
+    return { c: g.classList.contains('is-collapsed') || getComputedStyle(it).visibility === 'hidden', aria: g.querySelector('.nav__toggle').getAttribute('aria-expanded'), h: Math.round(it.getBoundingClientRect().height), an: an.length, names: an.map(function (a) { return a.transitionProperty || a.animationName || '?'; }) };
   }
   function tick() { var x = m(); if (x) { if (!out.first) out.first = x; if (x.h > out.maxH) out.maxH = x.h; if (x.an > out.anims) { out.anims = x.an; out.animNames = x.names; } } if (performance.now() < 4000) requestAnimationFrame(tick); }
   requestAnimationFrame(tick);
@@ -98,6 +98,36 @@ const NAV_PROBE_INSTALL = `(function () {
       });
     }).observe({ type: 'layout-shift', buffered: true });
   } catch (e) { out.lsErr = e.message; }
+})()`;
+
+/* 难度 UI 首帧探针（文档开始时注入）：逐帧量 #diff / #diff-bar 的存在、高度、显隐、当前难度文字，
+   并用 layout-shift 抓「来源在 #diff / #diff-bar / .topbar__actions」的条目（难度 UI 首帧后才注入时会有） */
+const DIFF_PROBE = `(function () {
+  var out = window.__diffProbe = { first: null, dcl: null, load: null, last: null, maxBarH: 0, ls: [] };
+  function snap(tag) {
+    var d = document.getElementById('diff'), bar = document.getElementById('diff-bar');
+    if (!d || !bar) return;
+    var ct = d.querySelector('.diff__cur-t'), barName = bar.querySelector('.diff-bar__t b'), act = document.querySelector('#diff-switch .diff-switch__btn.is-cur');
+    var o = { tag: tag || '', t: Math.round(performance.now()), diffW: Math.round(d.getBoundingClientRect().width), barHidden: !!bar.hidden, barH: Math.round(bar.getBoundingClientRect().height), cur: ct ? ct.textContent : '', barName: barName ? barName.textContent : '', curKey: act ? act.getAttribute('data-diff') : '', attr: document.documentElement.getAttribute('data-diff') };
+    if (!out.first) out.first = o;
+    if (tag) out[tag] = o;
+    out.last = o;
+    if (o.barH > out.maxBarH) out.maxBarH = o.barH;
+  }
+  function tick() { snap(''); if (performance.now() < 4000) requestAnimationFrame(tick); }
+  requestAnimationFrame(tick);
+  document.addEventListener('DOMContentLoaded', function () { snap('dcl'); });
+  window.addEventListener('load', function () { snap('load'); });
+  try {
+    new PerformanceObserver(function (l) {
+      l.getEntries().forEach(function (e) {
+        (e.sources || []).forEach(function (s) {
+          var n = s.node; if (!n || !n.closest) return;
+          if (n.closest('#diff-bar') || n.closest('#diff')) out.ls.push({ v: +e.value.toFixed(4), t: Math.round(e.startTime), n: (n.id ? '#' + n.id : '') + (typeof n.className === 'string' && n.className ? '.' + n.className.trim().split(/\\s+/).join('.') : '') });
+        });
+      });
+    }).observe({ type: 'layout-shift', buffered: true });
+  } catch (e) {}
 })()`;
 
 /* ---------- 页面里的探针 ---------- */
@@ -356,7 +386,7 @@ async function main() {
 async function interactions(port, site) {
   const fails = [];
   /* pre：在文档开始前执行的脚本（预置 localStorage、装首帧探针），通过 addScriptToEvaluateOnNewDocument 注入 */
-  async function open(file, w, h, mobile, pre) {
+  async function open(file, w, h, mobile, pre, net) {
     const target = await (await fetch('http://127.0.0.1:' + port + '/json/new?about:blank', { method: 'PUT' })).json();
     const cdp = await CDP.connect(target.webSocketDebuggerUrl);
     const errors = [];
@@ -369,9 +399,11 @@ async function interactions(port, site) {
     await cdp.send('Emulation.setDeviceMetricsOverride', { width: w, height: h, deviceScaleFactor: 1, mobile });
     await cdp.send('Emulation.setTouchEmulationEnabled', { enabled: mobile });
     if (pre) await cdp.send('Page.addScriptToEvaluateOnNewDocument', { source: pre });
+    if (net) { await cdp.send('Network.enable'); await cdp.send('Network.setCacheDisabled', { cacheDisabled: true }); await cdp.send('Network.emulateNetworkConditions', net); }
     let loaded = false;
     cdp.on(m => { if (m.method === 'Page.loadEventFired') loaded = true; });
-    await cdp.send('Page.navigate', { url: fileUrl(file) });
+    const navUrl = file.indexOf('#') > 0 ? fileUrl(file.split('#')[0]) + '#' + file.slice(file.indexOf('#') + 1) : fileUrl(file);
+    await cdp.send('Page.navigate', { url: navUrl });
     const t0 = Date.now();
     while (!loaded && Date.now() - t0 < 15000) await sleep(100);
     await sleep(300);
@@ -535,6 +567,92 @@ async function interactions(port, site) {
       } finally { await m.close(); }
       return defNote + '；预置收起：' + fmt(r) + '；展开 / 收起都持久化，手机抽屉同步';
     } finally { try { await p.ev(CLEAR); } catch (e) { /* 页面已关 */ } await p.close(); }
+  });
+
+  /* 难度切换 UI 首帧静态就位（第十三轮后续）：壳静态输出 #diff / #diff-bar，内联脚本首帧前按本机存储同步；
+     之前由 app.js 启动时注入（顶栏控件 + #diff-bar 撑开正文），首帧后再挪一次 → layout-shift */
+  await test('难度 UI 首帧静态就位：无存 / 预置「专家」首帧都在 DOM、选中与提示条正确、高度稳定、无难度来源的 layout-shift；切换仍持久化', async () => {
+    const kp = await open('index.html', 1280, 900, false);
+    let dk = '';
+    try { dk = await kp.ev('window.FFRS && window.FFRS.D && window.FFRS.D.difficulty && window.FFRS.D.difficulty.key'); } finally { await kp.close(); }
+    if (!dk) throw new Error('读不到难度存储键（FFRS.D.difficulty.key）');
+    const K = JSON.stringify(dk);
+    const CLEAR = 'try{localStorage.removeItem(' + K + ')}catch(e){}';
+    const fmt = r => '首帧 ' + (r.first ? 'attr=' + r.first.attr + ' 当前=' + r.first.cur + ' 选中=' + r.first.curKey + ' 提示条' + (r.first.barHidden ? '隐藏' : '显示 h=' + r.first.barH) + '「' + r.first.barName + '」' : '—') + ' · DCL 提示条' + (r.dcl && r.dcl.barHidden ? '隐藏' : '显示 h=' + (r.dcl ? r.dcl.barH : '?')) + ' · 提示条最高 h=' + r.maxBarH + ' · 难度/顶栏 layout-shift ' + r.ls.length + (r.ls.length ? '(' + JSON.stringify(r.ls) + ')' : '');
+    /* A. 无存（普通）：提示条首帧隐藏、控件在 DOM、无难度来源的偏移 */
+    const pa = await open('bosses.html', 1280, 900, false, CLEAR + DIFF_PROBE);
+    try {
+      await sleep(800);
+      const a = JSON.parse(await pa.ev('JSON.stringify(window.__diffProbe)'));
+      if (!a.first || a.first.attr !== 'normal' || a.first.cur !== '普通' || a.first.curKey !== 'normal' || !a.first.barHidden || a.first.barH !== 0 || a.first.diffW < 100) throw new Error('普通首帧不对：' + fmt(a));
+      if (!a.dcl || !a.dcl.barHidden || a.maxBarH !== 0) throw new Error('普通加载期提示条不应出现：' + fmt(a));
+      if (a.ls.length) throw new Error('难度 UI 自己有 layout-shift：' + JSON.stringify(a.ls));
+      if (!a.last || a.last.diffW !== a.first.diffW) throw new Error('顶栏难度控件宽度在加载中变了：' + a.first.diffW + ' → ' + (a.last && a.last.diffW));
+      if (pa.errors.length) throw new Error(pa.errors.join('; '));
+    } finally { await pa.close(); }
+    /* B. 预置「专家」：提示条首帧就在、高度稳定、文字 / 选中首帧正确、无难度来源偏移；切换持久化 */
+    let note = '';
+    const pb = await open('battle.html', 1280, 900, false, 'try{localStorage.setItem(' + K + ',"hard")}catch(e){}' + DIFF_PROBE);
+    try {
+      await sleep(800);
+      const b = JSON.parse(await pb.ev('JSON.stringify(window.__diffProbe)'));
+      if (!b.first || b.first.attr !== 'hard' || b.first.cur !== '专家' || b.first.curKey !== 'hard' || b.first.barHidden || b.first.barH < 20 || b.first.barName !== '专家难度') throw new Error('专家首帧不对：' + fmt(b));
+      if (!b.dcl || b.dcl.barH !== b.first.barH || b.maxBarH !== b.first.barH) throw new Error('提示条高度不稳定：' + fmt(b));
+      if (b.ls.length) throw new Error('难度 UI 自己有 layout-shift：' + JSON.stringify(b.ls));
+      if (!b.last || b.last.diffW !== b.first.diffW) throw new Error('顶栏难度控件宽度在加载中变了：' + b.first.diffW + ' → ' + (b.last && b.last.diffW));
+      if (pb.errors.length) throw new Error(pb.errors.join('; '));
+      /* 切换：点「普通」→ 提示条收起、写本机 normal；点「轻松」→ 提示条显示「轻松难度」、写 easy；再回「专家」→ 写 hard */
+      await pb.ev("document.querySelector('#diff-switch .diff-switch__btn[data-diff=\"normal\"]').click()");
+      const n0 = await pb.ev("({ hidden: document.getElementById('diff-bar').hidden, attr: document.documentElement.getAttribute('data-diff'), ls: localStorage.getItem(" + K + "), cur: document.querySelector('#diff-cur .diff__cur-t').textContent, pressed: document.querySelector('#diff-switch .diff-switch__btn[data-diff=\"normal\"]').getAttribute('aria-pressed') })");
+      if (!n0.hidden || n0.attr !== 'normal' || n0.ls !== 'normal' || n0.cur !== '普通' || n0.pressed !== 'true') throw new Error('切普通后状态不对：' + JSON.stringify(n0));
+      await pb.ev("document.querySelector('#diff-switch .diff-switch__btn[data-diff=\"easy\"]').click()");
+      const n1 = await pb.ev("({ hidden: document.getElementById('diff-bar').hidden, name: document.querySelector('#diff-bar .diff-bar__t b').textContent, cur: document.querySelector('#diff-cur .diff__cur-t').textContent, ls: localStorage.getItem(" + K + "), h: Math.round(document.getElementById('diff-bar').getBoundingClientRect().height) })");
+      if (n1.hidden || n1.name !== '轻松难度' || n1.cur !== '轻松' || n1.ls !== 'easy' || n1.h < 20) throw new Error('切轻松后状态不对：' + JSON.stringify(n1));
+      /* 换算表里的「换算值」随切换更新（轻松：贝尔摩达 HP 2,000 → 1,200；见前一条测试） */
+      await pb.ev("document.querySelector('#diff-switch .diff-switch__btn[data-diff=\"hard\"]').click()");
+      if ((await pb.ev('localStorage.getItem(' + K + ')')) !== 'hard') throw new Error('切回专家没有写本机');
+      note = fmt(b);
+      await pb.ev(CLEAR);
+    } finally { await pb.close(); }
+    /* C. 静态核对全部页面（壳生成）：#diff / #diff-bar 在 HTML 源码里（不是 app.js 启动后才建），
+       字体样式表非阻塞（media="print" + onload 切 all + noscript 兜底 + display=swap） */
+    const files = site.pages.map(x => x.file);
+    const missing = files.filter(f => {
+      const src = fs.readFileSync(path.join(ROOT, f), 'utf8');
+      return !/id="diff"/.test(src) || !/id="diff-bar"/.test(src) || !/id="diff-switch"/.test(src) || !/id="diff-cur"/.test(src);
+    });
+    if (missing.length) throw new Error('这些页面的 HTML 源码里没有静态难度 UI：' + missing.join('、'));
+    const badFont = files.filter(f => {
+      const src = fs.readFileSync(path.join(ROOT, f), 'utf8');
+      const fm = src.match(/<link rel="stylesheet" href="https:\/\/fonts\.googleapis\.com\/css2[^>]*>/);
+      return !fm || !/media="print"/.test(fm[0]) || !/onload="this\.media='all'"/.test(fm[0]) || !/display=swap/.test(fm[0]) || !/<noscript><link rel="stylesheet" href="https:\/\/fonts\.googleapis\.com\/css2[^>]*"><\/noscript>/.test(src);
+    });
+    if (badFont.length) throw new Error('这些页面的字体样式表不是非阻塞写法（media=print + onload + noscript）：' + badFont.join('、'));
+    return note + '；27 页静态源码都有难度 UI，字体样式表非阻塞';
+  });
+
+  /* 字体非阻塞：节流 400ms / 40KB/s 下首帧不再被 Google Fonts CSS 阻塞；离线时用系统字体栈、不报错 */
+  await test('字体非阻塞：节流 400ms/40KB/s 下 FCP 仍 < 1.5s（修前 5.0–6.2s）；离线模拟时页面可用、字体回退系统栈、无 JS 报错', async () => {
+    const THROTTLE = { offline: false, latency: 400, downloadThroughput: 40 * 1024, uploadThroughput: 40 * 1024 };
+    const pt = await open('battle.html', 1280, 900, false, null, THROTTLE);
+    let fcp = 0;
+    try {
+      const paint = await pt.ev("(function(){ var e=performance.getEntriesByType('paint').filter(function(x){ return x.name==='first-contentful-paint'; })[0]; return { fcp: e ? Math.round(e.startTime) : -1, css: (performance.getEntriesByType('resource').filter(function(r){ return /fonts\\.googleapis\\.com/.test(r.name); })[0] || {}).responseEnd }; })()");
+      fcp = paint.fcp;
+      if (!(fcp > 0 && fcp < 1500)) throw new Error('节流下 FCP 应 < 1500 ms，实际 ' + fcp + ' ms');
+      if (pt.errors.length) throw new Error(pt.errors.join('; '));
+    } finally { await pt.close(); }
+    const OFF = { offline: true, latency: 0, downloadThroughput: -1, uploadThroughput: -1 };
+    const po = await open('monsters.html', 1280, 900, false, null, OFF);
+    try {
+      await sleep(500);
+      const o = await po.ev("(function(){ var e=performance.getEntriesByType('paint').filter(function(x){ return x.name==='first-contentful-paint'; })[0]; return { fcp: e ? Math.round(e.startTime) : -1, font: getComputedStyle(document.body).fontFamily, h1: (document.querySelector('h1') || document.body).textContent.slice(0, 12), rows: document.querySelectorAll('#m-table tbody tr[data-m]').length }; })()");
+      if (!(o.fcp > 0 && o.fcp < 2000)) throw new Error('离线时 FCP 应 < 2000 ms，实际 ' + o.fcp + ' ms');
+      if (!/Noto Sans SC/.test(o.font)) throw new Error('离线时正文字体栈被改坏：' + o.font);
+      if (o.rows < 400) throw new Error('离线时页面 JS 没正常渲染：怪物行 ' + o.rows);
+      if (po.errors.length) throw new Error('离线时有 JS 报错：' + po.errors.join('; '));
+      return '节流 FCP ' + fcp + ' ms（修前约 5000–6200 ms）；离线 FCP ' + o.fcp + ' ms、怪物 ' + o.rows + ' 行、字体栈保留';
+    } finally { await po.close(); }
   });
 
   /* 收集清单：勾选写入本机，汇总更新，标签页直达，重置 */
@@ -1426,6 +1544,25 @@ async function interactions(port, site) {
     const pr = await open('index.html', 1280, 900, false);
     try { await pr.ev("localStorage.setItem('ffrs-difficulty','normal')"); } finally { await pr.close(); }
     return '普通→专家 3,200/232→轻松 1,200/58；普通无提示条、换算说明按需展开；手机折叠菜单；首领表 / 首领卡 / 幻兽 / 终盘 / 洞窟之主换算；补录与两源不一致显示';
+  });
+
+  /* 排查（2b）：页内折叠（<details>）不记状态；锚点直达触发展开不写 localStorage（本站没有「带记忆的页内折叠」） */
+  await test('页内折叠不写记忆：chapter-1.html#chapter-list 锚点直达会展开但不写 localStorage；无 hash 时保持收起', async () => {
+    const CLR = 'try{localStorage.clear()}catch(e){}';
+    const p = await open('chapter-1.html#chapter-list', 1280, 900, false, CLR);
+    try {
+      const st = await p.ev("(function(){ var d=document.getElementById('chapter-list'); return { open: d && d.open, keys: Object.keys(localStorage), n: localStorage.length }; })()");
+      if (!st.open) throw new Error('#chapter-list 锚点直达没有展开 details');
+      if (st.n !== 0) throw new Error('锚点展开 details 写了 localStorage：' + JSON.stringify(st.keys));
+      if (p.errors.length) throw new Error(p.errors.join('; '));
+    } finally { await p.close(); }
+    const p2 = await open('chapter-1.html', 1280, 900, false, CLR);
+    try {
+      const st2 = await p2.ev("(function(){ var d=document.getElementById('chapter-list'); return { open: d && d.open, n: localStorage.length }; })()");
+      if (st2.open || st2.n !== 0) throw new Error('无 hash 时 chapter-list 应保持收起且不写存储：' + JSON.stringify(st2));
+      if (p2.errors.length) throw new Error(p2.errors.join('; '));
+    } finally { await p2.close(); }
+    return '锚点展开 details 不写本机；无 hash 保持收起；全站 localStorage 只有主题 / 侧栏折叠 / 收集勾选 / 当前章节 / 难度 / 对话选项 / 谜题隐形道路 / 竞技场购物清单 8 个键，没有页内折叠记忆';
   });
 
   return fails;

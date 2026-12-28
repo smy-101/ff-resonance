@@ -10,6 +10,7 @@
      ffrs-nav-v1        侧栏分组折叠状态（JSON）
      ffrs-collection-v1    收集勾选状态（JSON map）
      ffrs.currentChapter      首页「当前章节」的章号
+     ffrs-difficulty          难度 easy | normal | hard（core.js 的 F.difficulty.key；头里的内联脚本也会读它）
    ===================================================================== */
 (function () {
   'use strict';
@@ -872,36 +873,27 @@
     var root = document.documentElement;
     root.setAttribute('data-diff', DIFF_CUR);
 
+    /* 难度 UI 的结构由壳静态输出（tools/sync-shell.js 的 diffHtml / diffBarHtml：顶栏 #diff 与 #main 顶部的 #diff-bar），
+       head + 侧栏后的内联脚本已在首帧前按本机存储把选中状态 / 提示条显隐贴好；
+       这里只取现有节点、绑事件、把状态对齐——不再新建可见元素（原先 initDifficulty 启动时插顶栏控件与 #diff-bar，
+       会在首帧后再撑开一次顶栏 / 正文，产生 layout-shift） */
     var btns = {};
-    var box = null, curBtn = null, curText = null, sheet = null, helpBtn = null, help = null, helpCloser = null;
-    var bar = null, dismissed = false;
+    var box = byId('diff'), curBtn = byId('diff-cur'), curText = curBtn && $('.diff__cur-t', curBtn), helpBtn = byId('diff-help-btn');
+    var bar = byId('diff-bar'), barName = bar && $('.diff-bar__t b', bar), dismissed = false;
+    var help = null, helpCloser = null;
 
-    /* ---------- 顶栏 ---------- */
-    var actions = $('.topbar__actions');
-    if (actions) {
-      box = el('div', { class: 'diff', id: 'diff' });
-      curText = el('span', { class: 'diff__cur-t' }, [diffName()]);
-      curBtn = el('button', { type: 'button', class: 'diff__cur', id: 'diff-cur', 'aria-haspopup': 'true', 'aria-expanded': 'false', 'aria-controls': 'diff-sheet' }, [
-        el('span', { class: 'diff__cur-lbl', 'aria-hidden': 'true' }, ['难度']),
-        curText,
-        ico('i-chevron', 'ico ico--sm diff__chev')
-      ]);
-      box.appendChild(curBtn);
-      sheet = el('div', { class: 'diff__sheet', id: 'diff-sheet' });
-      var sw = el('div', { class: 'diff-switch', role: 'group', 'aria-label': '难度切换', id: 'diff-switch' });
-      sw.appendChild(el('span', { class: 'diff-switch__lbl', 'aria-hidden': 'true' }, ['难度']));
-      keys.forEach(function (k) {
-        var b = el('button', { type: 'button', class: 'diff-switch__btn', 'data-diff': k, 'aria-pressed': 'false', title: (cfg.names || {})[k] || k }, [diffName(k)]);
-        b.addEventListener('click', function () { setDifficulty(k); setSheet(false); });
-        btns[k] = b; sw.appendChild(b);
-      });
-      sheet.appendChild(sw);
-      helpBtn = el('button', { type: 'button', class: 'diff__help-btn', id: 'diff-help-btn', 'aria-expanded': 'false', 'aria-controls': 'diff-help' }, [ico('i-info', 'ico ico--sm'), '换算说明']);
-      sheet.appendChild(helpBtn);
-      box.appendChild(sheet);
-      actions.insertBefore(box, actions.firstChild);
-
-      /* ---------- 换算说明弹层（挂在 body 下，避开 topbar 的 backdrop-filter；默认收起） ---------- */
+    $$('#diff-switch [data-diff]').forEach(function (b) {
+      btns[b.getAttribute('data-diff')] = b;
+      b.addEventListener('click', function () { setDifficulty(b.getAttribute('data-diff')); setSheet(false); });
+    });
+    if (curBtn) curBtn.addEventListener('click', function () { if (box) setSheet(!box.classList.contains('is-open')); });
+    if (bar) {
+      var bh = byId('diff-bar-help'), bc = byId('diff-bar-close');
+      if (bh) bh.addEventListener('click', function () { setHelp(true); });
+      if (bc) bc.addEventListener('click', function () { dismissed = true; paint(false); });
+    }
+    if (box && curBtn) {
+      /* ---------- 换算说明弹层（挂在 body 下，避开 topbar 的 backdrop-filter；默认收起，position:fixed 不影响布局） ---------- */
       help = el('div', { class: 'diff-help', id: 'diff-help', role: 'dialog', 'aria-modal': 'false', 'aria-labelledby': 'diff-help-title', hidden: true });
       helpCloser = el('button', { type: 'button', class: 'icon-btn diff-help__close', id: 'diff-help-close', 'aria-label': '关闭换算说明' }, [ico('i-close')]);
       help.appendChild(el('div', { class: 'diff-help__head' }, [el('h2', { class: 'diff-help__title', id: 'diff-help-title' }, ['难度换算说明']), helpCloser]));
@@ -928,7 +920,7 @@
       help.appendChild(el('div', { class: 'diff-help__table-wrap' }, [tbl]));
       help.appendChild(el('p', { class: 'diff-help__note' }, ['只改数值，不改招式、掉落、属性相性和出现地点。' + (cfg.note || '')]));
       document.body.appendChild(help);
-      helpBtn.addEventListener('click', function () { setHelp(help.hidden); });
+      if (helpBtn) helpBtn.addEventListener('click', function () { setHelp(help.hidden); });
       helpCloser.addEventListener('click', function () { setHelp(false); if (helpBtn) helpBtn.focus(); });
       /* 点外面 / Esc 收起；打开抽屉或搜索时也收起 */
       document.addEventListener('mousedown', function (e) {
@@ -963,39 +955,20 @@
       if (helpBtn) helpBtn.setAttribute('aria-expanded', String(open));
       if (open) { var c = $('.diff-help__close', help); if (c) c.focus(); }
     }
-    if (curBtn) curBtn.addEventListener('click', function () { setSheet(!box.classList.contains('is-open')); });
 
-    /* ---------- 页面顶部的一行短提示：只在难度不是普通时出现，可关闭 ---------- */
-    var main = byId('main');
-    if (main) {
-      bar = el('div', { class: 'diff-bar', id: 'diff-bar', role: 'status', 'aria-live': 'polite', 'aria-label': '当前难度', hidden: true });
-      main.insertBefore(bar, main.firstChild);
-    }
+    /* 只同步状态：顶栏选中、当前难度文字；#diff-bar 只在难度不是普通时出现，可关闭（dismissed 只在本次页面有效） */
     function paint(flash) {
       Object.keys(btns).forEach(function (k) {
         btns[k].setAttribute('aria-pressed', String(k === DIFF_CUR));
         btns[k].classList.toggle('is-cur', k === DIFF_CUR);
       });
-      if (curText) { curText.textContent = diffName(); }
+      if (curText) curText.textContent = diffName();
       if (curBtn) curBtn.setAttribute('aria-label', '难度：' + diffName() + '，点开切换');
       if (!bar) return;
       var show = !diffIsNormal() && !dismissed;
       bar.hidden = !show;
       if (!show) return;
-      bar.textContent = '';
-      bar.appendChild(ico('i-info', 'ico ico--sm diff-bar__ico'));
-      bar.appendChild(el('p', { class: 'diff-bar__t' }, [
-        el('b', null, [diffName() + '难度']),
-        el('span', { class: 'diff-bar__long' }, ['：表里的敌人 HP / 破防槽 / 速度已按倍率换算，并标「换算值」。']),
-        el('span', { class: 'diff-bar__short' }, ['：HP / 破防槽 / 速度已换算。']),
-        el('span', { class: 'diff-bar__tiny' }, ['：数值已换算。'])
-      ]));
-      var hb = el('button', { type: 'button', class: 'diff-bar__link', id: 'diff-bar-help' }, ['换算说明']);
-      hb.addEventListener('click', function () { setHelp(true); });
-      bar.appendChild(hb);
-      var cb = el('button', { type: 'button', class: 'icon-btn diff-bar__close', id: 'diff-bar-close', 'aria-label': '关闭这条提示' }, [ico('i-close')]);
-      cb.addEventListener('click', function () { dismissed = true; paint(false); });
-      bar.appendChild(cb);
+      if (barName) barName.textContent = diffName() + '难度';
       if (flash && !reducedMotion()) { bar.classList.remove('is-flash'); void bar.offsetWidth; bar.classList.add('is-flash'); }
     }
     function setDifficulty(k) {

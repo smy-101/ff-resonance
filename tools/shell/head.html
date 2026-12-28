@@ -11,9 +11,15 @@
    不会「先展开、再带动画收起」（以前状态要等 defer 的 app.js 在 DOMContentLoaded 才应用）。 */
 try{var t=localStorage.getItem("ffrs-theme-v1");if(t==="light"||t==="dark"){document.documentElement.setAttribute("data-theme",t)}}catch(e){}
 try{var n=JSON.parse(localStorage.getItem("ffrs-nav-v1")||"{}")||{},c=[];for(var k in n)if(n[k]===false)c.push(k);if(c.length){document.documentElement.setAttribute("data-nav-collapsed",c.join(" "));document.documentElement.classList.add("nav-boot")}}catch(e){}
+/* 难度（research/22 §一）：本机存的难度 key（core.js 的 F.difficulty.key）合法就写到 html[data-diff]，首帧前生效 */
+try{var K={{diffKeys}},d=localStorage.getItem({{diffKey}});if(K.indexOf(d)>=0){document.documentElement.setAttribute("data-diff",d)}}catch(e){}
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&family=Noto+Serif+SC:wght@600;700;900&family=Silkscreen:wght@400;700&display=swap" rel="stylesheet">
+<!-- 字体样式表不阻塞首帧：media="print" 先非阻塞取回，onload 再切回 all（无 JS 时 noscript 里的阻塞版兜底）；
+     断网 / 慢网时首帧直接用 CSS 里的系统字体栈，字体到了再换（display=swap）。 -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&family=Noto+Serif+SC:wght@600;700;900&family=Silkscreen:wght@400;700&display=swap" media="print" onload="this.media='all'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&family=Noto+Serif+SC:wght@600;700;900&family=Silkscreen:wght@400;700&display=swap"></noscript>
 <link rel="stylesheet" href="assets/styles.css">
+<style>{{navCollapseCss}}</style>
 {{scripts}}
