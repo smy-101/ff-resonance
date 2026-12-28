@@ -1,0 +1,20 @@
+{
+  "name": "ff-resonance",
+  "version": "1.0.0",
+  "private": true,
+  "description": "《最终幻想：共鸣 / FINAL FANTASY RESONANCE》个人攻略站：纯静态、零 npm 依赖（不引入框架 / 打包器 / node_modules）；根目录 27 个页面与 assets/data/gen/ 由 tools/ 下的 Node 脚本生成，产物已提交，双击 index.html 即可用（file:// 下全功能，不需要在打开前构建）。",
+  "license": "UNLICENSED",
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "build": "npm run build:data && npm run build:pages",
+    "build:data": "node tools/build-data.js && node tools/build-db.js",
+    "build:pages": "node tools/build-pages.js",
+    "build:images": "node tools/build-images.js",
+    "check": "npm run check:data && npm run check:pages && npm run check:site",
+    "check:data": "node tools/check-data.js",
+    "check:pages": "node tools/build-pages.js --check",
+    "check:site": "node tools/check/run.js"
+  }
+}
