@@ -53,34 +53,51 @@
 
   /* ---------- 石板碎片定位图（research/24）：game8.jp 每片 1 张游戏截图（日文界面） ----------
      缩略图 loading=lazy、只取 320 变体；点开 <dialog>：先 640 变体，再按需换 1920×1080 / 1000×562 原图。
-     弹层可缩放（fit 1× – 4×）：＋ / − / 还原按钮、滚轮、双击（适应 ↔ 2×）、双指捏合、放大后拖动平移（clamp 到图边）、
-     键盘 + / - / 0（放大后方向键平移）、Esc 关闭；关闭时重置缩放与平移。
+     弹层可缩放（适应 1× – 4×）：＋ / − / 还原按钮、滚轮、双击（适应 ↔ 2×）、双指捏合、放大后拖动平移（clamp 到图边）、
+     键盘 + / - / 0（放大后方向键平移）、Esc 关闭；关闭时重置缩放与平移，焦点回到点开的那张缩略图。
+     布局：工具栏固定在上，舞台 + 说明在下方；视口太矮时舞台让出高度（图在舞台里居中留边），说明区自己滚动，
+     平移范围按图的实际边界算（16:9 舞台时与原来的 [-(s-1)·边长, 0] 相同）。
      图位 key = slate-shot-<碎片 key>（如 slate-shot-1-3-1），清单与章节页共用同一批图。 */
   function slateShotSlot(key) { return 'slate-shot-' + String(key).replace(/^slate-/, ''); }
-  var SHOT_LB = null;
+  var SHOT_LB = null, SHOT_OPENER = null;
   var SHOT_Z = { s: 1, x: 0, y: 0, min: 1, max: 4, step: 0.5, pointers: {}, drag: null, pinch: null, hires: 0 };
+  /* 工具栏的 − / ＋ 用和站内图标同规格的线稿（24 网格、2px 方头描边），不用字体里的加减号 */
+  function shotGlyph(d) {
+    var s = svg('ico', null, '0 0 24 24');
+    var p = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+    p.setAttribute('d', d);
+    s.appendChild(p);
+    return s;
+  }
   function shotLightbox() {
     if (SHOT_LB) return SHOT_LB;
     var dlg = el('dialog', { class: 'shot-lb', id: 'shot-lb', 'aria-label': '石板碎片定位图放大' });
-    var close = el('button', { type: 'button', class: 'shot-lb__x', 'aria-label': '关闭大图' }, ['×']);
-    var outBtn = el('button', { type: 'button', class: 'shot-lb__zoom', 'data-zoom': 'out', 'aria-label': '缩小（- 键）' }, ['−']);
+    var outBtn = el('button', { type: 'button', class: 'shot-lb__zoom', 'data-zoom': 'out', 'aria-label': '缩小' }, [shotGlyph('M5 12h14')]);
     var pct = el('output', { class: 'shot-lb__pct', 'aria-live': 'polite', 'aria-label': '当前缩放比例' }, ['100%']);
-    var inBtn = el('button', { type: 'button', class: 'shot-lb__zoom', 'data-zoom': 'in', 'aria-label': '放大（+ 键）' }, ['＋']);
-    var resetBtn = el('button', { type: 'button', class: 'shot-lb__zoom shot-lb__zoom--reset', 'data-zoom': 'reset', 'aria-label': '还原为适应大小（0 键）' }, ['还原']);
-    var toolbar = el('div', { class: 'shot-lb__bar' }, [
-      el('div', { class: 'shot-lb__tools', role: 'group', 'aria-label': '缩放' }, [outBtn, pct, inBtn, resetBtn]),
-      close
-    ]);
+    var inBtn = el('button', { type: 'button', class: 'shot-lb__zoom', 'data-zoom': 'in', 'aria-label': '放大' }, [shotGlyph('M12 5v14M5 12h14')]);
+    var resetBtn = el('button', { type: 'button', class: 'shot-lb__zoom shot-lb__zoom--reset', 'data-zoom': 'reset', 'aria-label': '还原缩放' }, ['还原']);
+    var origLink = el('a', { class: 'shot-lb__zoom shot-lb__zoom--orig', 'data-zoom': 'orig', target: '_blank', rel: 'noopener', 'aria-label': '查看原图（新窗口打开）' }, ['原图']);
+    var close = el('button', { type: 'button', class: 'shot-lb__x', 'aria-label': '关闭' }, [ico('i-close')]);
     var img = el('img', { class: 'shot-lb__img', alt: '', draggable: 'false' });
     var canvas = el('div', { class: 'shot-lb__canvas' }, [img]);
-    var stage = el('div', { class: 'shot-lb__stage', tabindex: '0', role: 'group', 'aria-label': '定位图；可滚轮、双击或双指缩放，放大后拖动平移' }, [canvas]);
+    var stage = el('div', { class: 'shot-lb__stage', tabindex: '0', role: 'group', 'aria-label': '定位图，可缩放查看' }, [canvas]);
     var meta = el('div', { class: 'shot-lb__meta' }, [
       el('p', { class: 'shot-lb__cap' }),
       el('p', { class: 'shot-lb__note' }),
       el('p', { class: 'shot-lb__src' }),
-      el('p', { class: 'shot-lb__hint' }, ['滚轮 / 双击 / 双指捏合缩放 · 放大后拖动平移 · 点图外或按 Esc 关闭'])
+      /* 操作提示按主输入方式二选一显示（CSS：(pointer: coarse), (hover: none)）：触屏 / 鼠标各说各的 */
+      el('p', { class: 'shot-lb__hint' }, [
+        el('span', { class: 'shot-lb__hint-m' }, ['滚轮或双击缩放，放大后拖动查看；键盘 + − 0 缩放，Esc 或点空白处关闭']),
+        el('span', { class: 'shot-lb__hint-t' }, ['双指捏合缩放，放大后拖动查看；点空白处或右上角按钮关闭'])
+      ])
     ]);
-    dlg.appendChild(el('div', { class: 'shot-lb__in' }, [toolbar, stage, meta]));
+    dlg.appendChild(el('div', { class: 'shot-lb__in' }, [
+      el('div', { class: 'shot-lb__bar' }, [
+        el('div', { class: 'shot-lb__tools', role: 'group', 'aria-label': '缩放' }, [outBtn, pct, inBtn, resetBtn, origLink]),
+        close
+      ]),
+      el('div', { class: 'shot-lb__body' }, [stage, meta])
+    ]));
     close.addEventListener('click', function () { dlg.close(); });
     dlg.addEventListener('click', function (e) { if (e.target === dlg) dlg.close(); });
     dlg.addEventListener('keydown', shotKey);
@@ -95,6 +112,7 @@
     stage.addEventListener('pointerup', shotPointerEnd);
     stage.addEventListener('pointercancel', shotPointerEnd);
     window.addEventListener('resize', function () { if (dlg.open) { shotClamp(); shotRender(); } });
+    if (window.ResizeObserver) { new ResizeObserver(function () { if (dlg.open) { shotClamp(); shotRender(); } }).observe(stage); }
     document.body.appendChild(dlg);
     SHOT_LB = dlg;
     return dlg;
@@ -103,12 +121,33 @@
     var dlg = SHOT_LB;
     return { dlg: dlg, stage: dlg.querySelector('.shot-lb__stage'), canvas: dlg.querySelector('.shot-lb__canvas'), img: dlg.querySelector('.shot-lb__img') };
   }
+  /* 画布（舞台去掉 1px 描边，真正被缩放 / 平移的框）的位置与尺寸：按舞台的排版盒子减描边来算、保留小数——
+     画布自己带 transform，getBoundingClientRect 量到的是缩放后的框；clientWidth / clientHeight 又会取整 */
+  function shotRect() {
+    var st = shotBits().stage, r = st.getBoundingClientRect(), cs = getComputedStyle(st);
+    var bl = parseFloat(cs.borderLeftWidth) || 0, bt = parseFloat(cs.borderTopWidth) || 0;
+    return { left: r.left + bl, top: r.top + bt, width: r.width - bl - (parseFloat(cs.borderRightWidth) || 0), height: r.height - bt - (parseFloat(cs.borderBottomWidth) || 0) };
+  }
+  /* 图在画布里按 object-fit: contain 适应后的位置：fw × fh 与左上角偏移 (ox, oy)；16:9 舞台里正好铺满（ox = oy = 0） */
+  function shotFit() {
+    var r = shotRect(), sw = r.width, sh = r.height, b = shotBits();
+    if (!sw || !sh) return null;
+    var iw = b.img.naturalWidth || parseFloat(b.img.getAttribute('width')) || 16;
+    var ih = b.img.naturalHeight || parseFloat(b.img.getAttribute('height')) || 9;
+    var fw = Math.min(sw, sh * iw / ih), fh = fw * ih / iw;
+    if (sw - fw < 2) { fw = sw; }   /* 差不到 2px（描边造成的零点几像素）就当铺满，不留缝 */
+    if (sh - fh < 2) { fh = sh; }
+    return { sw: sw, sh: sh, fw: fw, fh: fh, ox: (sw - fw) / 2, oy: (sh - fh) / 2 };
+  }
+  /* 平移范围：缩放后的图必须盖住舞台——比舞台大就贴边，比舞台小就居中 */
   function shotClamp() {
-    var b = shotBits(); var sw = b.stage.clientWidth, sh = b.stage.clientHeight;
-    if (!sw || !sh) return;
-    var maxX = (SHOT_Z.s - 1) * sw, maxY = (SHOT_Z.s - 1) * sh;
-    SHOT_Z.x = Math.max(-maxX, Math.min(0, SHOT_Z.x));
-    SHOT_Z.y = Math.max(-maxY, Math.min(0, SHOT_Z.y));
+    var f = shotFit(); if (!f) return;
+    var s = SHOT_Z.s, w = s * f.fw, h = s * f.fh;
+    var left = SHOT_Z.x + s * f.ox, top = SHOT_Z.y + s * f.oy;
+    left = w >= f.sw - .5 ? Math.max(f.sw - w, Math.min(0, left)) : (f.sw - w) / 2;
+    top = h >= f.sh - .5 ? Math.max(f.sh - h, Math.min(0, top)) : (f.sh - h) / 2;
+    SHOT_Z.x = left - s * f.ox;
+    SHOT_Z.y = top - s * f.oy;
   }
   function shotRender() {
     if (!SHOT_LB) return;
@@ -119,12 +158,13 @@
     b.dlg.setAttribute('data-pan', Math.round(SHOT_Z.x) + ',' + Math.round(SHOT_Z.y));
     b.dlg.querySelector('.shot-lb__pct').textContent = Math.round(SHOT_Z.s * 100) + '%';
     var outBtn = b.dlg.querySelector('[data-zoom="out"]'), inBtn = b.dlg.querySelector('[data-zoom="in"]'), resetBtn = b.dlg.querySelector('[data-zoom="reset"]');
-    outBtn.disabled = SHOT_Z.s <= SHOT_Z.min + 0.001;
-    resetBtn.disabled = SHOT_Z.s <= SHOT_Z.min + 0.001 && Math.abs(SHOT_Z.x) < 0.5 && Math.abs(SHOT_Z.y) < 0.5;
+    var atMin = SHOT_Z.s <= SHOT_Z.min + 0.001;
+    outBtn.disabled = atMin;
+    resetBtn.disabled = atMin && Math.abs(SHOT_Z.x) < 0.5 && Math.abs(SHOT_Z.y) < 0.5;
     inBtn.disabled = SHOT_Z.s >= SHOT_Z.max - 0.001;
   }
   function shotZoomTo(ns, pt) {
-    var b = shotBits(); var sw = b.stage.clientWidth || 1, sh = b.stage.clientHeight || 1;
+    var r = shotRect(); var sw = r.width || 1, sh = r.height || 1;
     ns = Math.max(SHOT_Z.min, Math.min(SHOT_Z.max, ns));
     var ax = pt ? pt.x : sw / 2, ay = pt ? pt.y : sh / 2;
     var wx = (ax - SHOT_Z.x) / SHOT_Z.s, wy = (ay - SHOT_Z.y) / SHOT_Z.s;
@@ -134,7 +174,7 @@
   }
   function shotReset() { SHOT_Z.s = SHOT_Z.min; SHOT_Z.x = 0; SHOT_Z.y = 0; shotClamp(); shotRender(); }
   function shotLocal(e) {
-    var r = shotBits().stage.getBoundingClientRect();
+    var r = shotRect();
     return { x: e.clientX - r.left, y: e.clientY - r.top };
   }
   function shotPointerDown(e) {
@@ -227,13 +267,17 @@
     b.img.removeAttribute('src'); b.img.removeAttribute('srcset'); b.img.removeAttribute('data-hires');
     b.dlg.removeAttribute('data-hires'); b.dlg.setAttribute('data-scale', '1.00'); b.dlg.setAttribute('data-pan', '0,0');
     b.dlg.querySelector('.shot-lb__pct').textContent = '100%';
+    /* 焦点回到点开的缩略图：浏览器自己也会还焦点，但触屏点按钮不聚焦（Safari），这里显式还回去且不滚动 */
+    var op = SHOT_OPENER; SHOT_OPENER = null;
+    if (op && document.contains(op)) { try { op.focus({ preventScroll: true }); } catch (err) { op.focus(); } }
   }
-  function openSlateShot(key, label, note) {
+  function openSlateShot(key, label, note, opener) {
     var im = A.imageFor(slateShotSlot(key));
     if (!im) return;
     var dlg = shotLightbox();
     var b = shotBits();
     var token = ++SHOT_Z.hires;
+    SHOT_OPENER = opener || null;
     b.img.alt = label + ' 的定位图（日文界面）';
     b.img.removeAttribute('srcset'); b.img.removeAttribute('data-hires');
     b.dlg.removeAttribute('data-hires');
@@ -242,11 +286,13 @@
     b.dlg.querySelector('.shot-lb__cap').textContent = label;
     b.dlg.querySelector('.shot-lb__note').textContent = note || '';
     b.dlg.querySelector('.shot-lb__src').textContent = im.credit || '截图：game8.jp（日文界面）';
+    var orig = b.dlg.querySelector('[data-zoom="orig"]');
+    if (im.orig) orig.href = im.orig; else orig.removeAttribute('href');
     SHOT_Z.s = 1; SHOT_Z.x = 0; SHOT_Z.y = 0; SHOT_Z.pointers = {}; SHOT_Z.drag = null; SHOT_Z.pinch = null;
     document.documentElement.classList.add('shot-lb-open');
     if (dlg.showModal) { if (!dlg.open) dlg.showModal(); } else dlg.setAttribute('open', '');
     shotRender();
-    b.stage.focus();
+    try { b.stage.focus({ preventScroll: true }); } catch (err) { b.stage.focus(); }
     if (im.orig) {
       var hi = new Image();
       hi.onload = function () {
@@ -270,7 +316,7 @@
       var thumb = im.srcset && im.srcset.length ? im.srcset[im.srcset.length - 1][0] : im.src;
       btn.appendChild(el('img', { src: thumb, width: String(im.w), height: String(im.h), alt: label + ' 定位图缩略图（日文界面）', loading: 'lazy', decoding: 'async' }));
       btn.appendChild(el('span', { class: 'ph__credit sr-only', 'aria-hidden': 'true' }, [im.credit || '']));
-      btn.addEventListener('click', function () { openSlateShot(key, label, note); });
+      btn.addEventListener('click', function () { openSlateShot(key, label, note, btn); });
     } else {
       btn.appendChild(el('span', { class: 'slate-thumb__ph', 'aria-hidden': 'true' }, [ico('i-picture', 'ico ico--sm')]));
     }
@@ -910,20 +956,23 @@
         if (r !== '水晶塔') grp.appendChild(el('p', { class: 'col-slate__r' }, [r]));
         byRegion[r].forEach(function (p) {
           var blk = el('div', { class: 'col-slate__place' });
-          blk.appendChild(el('p', { class: 'col-slate__p' }, [el('b', null, [p.place]), el('small', null, [' ×' + p.count])]));
+          blk.appendChild(el('p', { class: 'col-slate__p' }, [el('b', null, [p.place]), el('small', null, ['×' + p.count])]));
+          /* 每片一行：编号（与收集清单里的格子同号）+ 位置说明 + 定位截图缩略图（懒加载，点开放大） */
           var ol = el('ol', { class: 'col-slate__notes' });
           (p.notes || []).forEach(function (t, idx) {
-            var li = el('li', { class: 'has-thumb' }, [
+            var n = idx + 1;
+            ol.appendChild(el('li', { class: 'has-thumb' }, [
+              el('span', { class: 'col-slate__n', 'aria-hidden': 'true' }, [String(n)]),
               el('span', { class: 'col-slate__txt' }, [t]),
-              slateThumbEl(p.key + '-' + (idx + 1), r + ' · ' + p.place + ' 第 ' + (idx + 1) + ' 个石板碎片', t)
-            ]);
-            ol.appendChild(li);
+              slateThumbEl(p.key + '-' + n, r + ' · ' + p.place + ' 第 ' + n + ' 个石板碎片', t)
+            ]));
           });
           blk.appendChild(ol);
           grp.appendChild(blk);
         });
         sl.appendChild(grp);
       });
+      if (places.some(function (p) { return (p.notes || []).length; })) sl.appendChild(el('p', { class: 'col-slate__src' }, ['定位截图：game8.jp（日文界面），点缩略图可放大对照。']));
     } else sl.appendChild(el('p', { class: 'is-tbd' }, ['分布待补']));
     var cum = ((D.slate || {}).byChapter || []).filter(function (x) { return x.chapter === c.n; })[0];
     if (cum) sl.appendChild(el('p', { class: 'col-slate__cum' }, ['累计：到本章结束共 ' + cum.cum + ' 个']));
@@ -2450,11 +2499,13 @@
         byRegion[r].forEach(function (p) {
           var notes = p.notes || [];
           var row = el('div', { class: 'slate-place', role: 'group', 'aria-label': r + ' ' + p.place + '，' + p.count + ' 个' });
-          row.appendChild(el('span', { class: 'slate-place__name' }, [p.place]));
-          var cells = el('span', { class: 'slate-place__cells' });
-          for (var i = 1; i <= p.count; i++) {
+          /* 头：地点名 + 进度 */
+          row.appendChild(el('div', { class: 'slate-place__head' }, [
+            el('span', { class: 'slate-place__name' }, [p.place]),
+            el('span', { class: 'slate-place__n', 'data-slate-place': p.key }, ['0 / ' + p.count])
+          ]));
+          function cellEl(i, note) {
             var key = p.key + '-' + i;
-            var note = notes[i - 1] || '';
             var input = el('input', { type: 'checkbox', class: 'vh', id: 'slate-' + key, 'data-key': key });
             var label = el('label', { class: 'cell', 'data-key': key, title: r + ' ' + p.place + ' 第 ' + i + ' 个' + (note ? '：' + note : '') }, [
               input,
@@ -2464,22 +2515,26 @@
               ico('i-check', 'ico ico--sm')
             ]);
             inputs[key] = A.wireCheck(label, input, key, function () { refresh(true); });
-            cells.appendChild(label);
+            return label;
           }
-          row.appendChild(cells);
-          row.appendChild(el('span', { class: 'slate-place__n', 'data-slate-place': p.key }, ['0/' + p.count]));
           if (notes.length) {
-            /* 逐片位置：直接可见（触屏没有 hover title），编号与上面的格子对应；缩略图 = 定位图（懒加载，点开放大） */
+            /* 逐片位置：每片一行 = 编号格子 + 位置说明 + 定位截图（缩略图懒加载，点开放大）；
+               格子就是编号，不再另加一层编号；触屏没有 hover title，所以位置说明直接可见 */
             var nlist = el('ol', { class: 'slate-place__notes', 'data-slate-notes': p.key });
-            notes.forEach(function (t, idx) {
-              var n = idx + 1;
-              nlist.appendChild(el('li', { 'data-slate-n': String(n), class: 'has-thumb' }, [
-                el('span', { class: 'slate-place__idx', 'aria-hidden': 'true' }, [String(n)]),
-                el('span', { class: 'slate-place__txt' }, [t]),
-                slateThumbEl(p.key + '-' + n, r + ' · ' + p.place + ' 第 ' + n + ' 个石板碎片', t)
+            for (var i = 1; i <= p.count; i++) {
+              var t = notes[i - 1] || '';
+              nlist.appendChild(el('li', { 'data-slate-n': String(i), class: 'has-thumb' }, [
+                cellEl(i, t),
+                t ? el('span', { class: 'slate-place__txt' }, [t]) : el('span', { class: 'slate-place__txt is-tbd' }, ['位置说明待补']),
+                slateThumbEl(p.key + '-' + i, r + ' · ' + p.place + ' 第 ' + i + ' 个石板碎片', t)
               ]));
-            });
+            }
             row.appendChild(nlist);
+          } else {
+            /* 没有逐片位置资料时：只排一行格子 */
+            var cells = el('span', { class: 'slate-place__cells' });
+            for (var j = 1; j <= p.count; j++) cells.appendChild(cellEl(j, ''));
+            row.appendChild(cells);
           }
           body.appendChild(row);
         });
@@ -2672,7 +2727,7 @@
         var sub = SLATE_SUB[n] || 0;
         A.setText('[data-slate-ch="' + n + '"]', (perCh[n] || 0) + ' / ' + sub);
         A.setBar($('[data-slate-chb="' + n + '"]'), perCh[n] || 0, sub);
-        byCh[n].forEach(function (p) { A.setText('[data-slate-place="' + p.key + '"]', (perPlace[p.key] || 0) + '/' + p.count); });
+        byCh[n].forEach(function (p) { A.setText('[data-slate-place="' + p.key + '"]', (perPlace[p.key] || 0) + ' / ' + p.count); });
       });
       $$('[data-mile]').forEach(function (m) { m.classList.toggle('is-done', c.slate >= Number(m.getAttribute('data-mile'))); });
       /* 忘却之宫宝箱：已开 / 下一个 / 未到；洞窟之主奖杯进度 */
@@ -4002,7 +4057,7 @@
         ]));
       });
       rdt.appendChild(rdb);
-      rdHost.appendChild(A.tableWrap(rdt, false).wrap);
+      var _rdw = A.tableWrap(rdt, true); rdHost.appendChild(_rdw.wrap); rdHost.appendChild(_rdw.hint);   /* 窄屏在容器里横滚，提示只在手机显示 */
     }
   });
 

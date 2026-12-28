@@ -643,18 +643,24 @@ a:hover { text-decoration-thickness: 2px; }
 .col-list li::before { content: ""; position: absolute; left: 0; top: 9px; width: 5px; height: 5px; background: var(--cyan); }
 .col-list li > b { color: var(--text); font-weight: 700; }
 .col-list li > span { color: var(--text-2); }
-.col-slate { display: block; columns: 2; column-gap: 36px; }
-.col-slate__region { display: block; margin: 0 0 10px; }
-.col-slate__r { margin: 0 0 2px; font: 700 12px/1.4 var(--font-body); letter-spacing: .04em; color: var(--gold); }
-.col-slate__place { margin: 6px 0 0; break-inside: avoid; }
-.col-slate__p { margin: 0; font-size: 14px; line-height: 1.5; color: var(--text); }
-.col-slate__p small { font-size: 12px; color: var(--muted); }
-.col-slate__notes { list-style: none; margin: 4px 0 0; padding: 0; display: grid; gap: 4px; counter-reset: csn; }
-.col-slate__notes li { position: relative; padding-left: 22px; font-size: 13px; line-height: 1.55; color: var(--text-2); counter-increment: csn; }
-.col-slate__notes li.has-thumb { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px 8px; align-items: start; }
-.col-slate__notes .slate-thumb { width: 88px; }
-.col-slate__notes li::before { content: counter(csn); position: absolute; left: 0; top: 2px; min-width: 16px; height: 16px; display: inline-grid; place-items: center; border: 1px solid var(--line-strong); border-radius: 4px; font: 700 10px/1 var(--font-pixel); color: var(--muted); }
-.col-slate__cum { margin: 10px 0 0; font-size: 13px; line-height: 1.5; color: var(--muted); }
+/* 章节页「石板碎片」卡：每片一行 = 编号（与收集清单里的格子同号）+ 位置说明 + 定位截图缩略图。
+   单列，不用多栏（多栏里缩略图会把说明挤成十来个字一行）；行宽 ≥ 420px 时缩略图靠右，更窄（手机）时落到说明下方。 */
+.col-slate { display: grid; gap: 14px; }
+.col-slate__region { display: grid; gap: 12px; }
+.col-slate__r { margin: 0; font: 700 var(--fs-small)/1.4 var(--font-body); letter-spacing: .02em; color: var(--gold); }
+.col-slate__place { display: grid; gap: 6px; }
+.col-slate__p { display: flex; align-items: baseline; gap: 6px; margin: 0; font-size: 14px; line-height: 1.5; color: var(--text); }
+.col-slate__p small { font-size: var(--fs-small); color: var(--muted); font-variant-numeric: tabular-nums; }
+.col-slate__notes { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; container-type: inline-size; container-name: slate-line; }
+.col-slate__notes li { display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: 10px; row-gap: 6px; align-items: start; }
+.col-slate__n { display: inline-grid; place-items: center; width: 22px; height: 22px; margin-top: 1px; border: 1px solid var(--line-strong); border-radius: var(--r); background: var(--surface); color: var(--muted); font: 700 var(--fs-label)/1 var(--font-body); font-variant-numeric: tabular-nums; }
+.col-slate__txt { padding-top: 2px; font-size: 14px; line-height: 1.55; color: var(--text-2); }
+.col-slate__notes .slate-thumb { grid-column: 2; width: 100%; max-width: 128px; }   /* 手机：缩略图落在说明下方、与说明同一起点，不占半屏 */
+@container slate-line (min-width: 420px) {
+  .col-slate__notes li { grid-template-columns: auto minmax(0, 1fr) clamp(108px, 22%, 140px); }
+  .col-slate__notes .slate-thumb { grid-column: auto; max-width: none; }
+}
+.col-slate__cum, .col-slate__src { margin: 0; font-size: var(--fs-small); line-height: 1.5; color: var(--muted); }
 
 /* ---------------------------------------------------------------------
    4. 夜空背景与 dither
@@ -2455,51 +2461,105 @@ a.tag--hint:hover { border-color: var(--cyan); color: var(--cyan); }
 .slate-ch__chev { color: var(--muted); transition: transform .18s ease-out; }
 .slate-ch[open] > .slate-ch__sum { border-bottom: 1px solid var(--line); }
 .slate-ch[open] > .slate-ch__sum .slate-ch__chev { transform: rotate(180deg); }
-.slate-ch__body { display: grid; gap: 10px; padding: 12px 14px 16px 52px; }
-.slate-region { margin: 6px 0 0; font: 700 var(--fs-small)/1.4 var(--font-body); letter-spacing: .02em; color: var(--gold); }
-.slate-place { display: grid; grid-template-columns: minmax(120px, 190px) minmax(0, 1fr) auto; align-items: center; gap: 10px 12px; padding: 8px 10px; border: 1px solid var(--line); border-radius: var(--r); background: var(--surface-2); }
-.slate-place__name { font-size: 14px; font-weight: 700; color: var(--text); }
-.slate-place__cells { display: flex; flex-wrap: wrap; gap: 6px; }
-.slate-place__cells .cell { width: 40px; min-height: 40px; }
-.slate-place__n { min-width: 2.2em; font-size: 13px; color: var(--text-2); font-variant-numeric: tabular-nums; text-align: right; }
-.slate-place__notes { grid-column: 1 / -1; list-style: none; margin: 2px 0 0; padding: 8px 0 0; border-top: 1px dashed var(--line); display: grid; gap: 5px; }
-.slate-place__notes li { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 7px; align-items: start; font-size: 13px; line-height: 1.55; color: var(--text-2); }
-.slate-place__idx { display: inline-grid; place-items: center; min-width: 18px; height: 18px; margin-top: 1px; border: 1px solid var(--line-strong); border-radius: 4px; background: var(--surface); font: 700 10px/1 var(--font-pixel); color: var(--muted); }
-/* 石板碎片定位图缩略图（.ph 图位机制；点开由 .shot-lb 放大） */
-.slate-thumb { width: 104px; flex: none; padding: 0; cursor: zoom-in; border-radius: 6px; }
-.slate-thumb img { transition: transform .15s ease-out; }
+.slate-ch__body { display: grid; gap: 0; padding: 6px 16px 14px 52px; }
+.slate-region { margin: 14px 0 0; font: 700 var(--fs-small)/1.4 var(--font-body); letter-spacing: .02em; color: var(--gold); }
+/* 地点行：不套盒子，地点之间用一条细线 + 留白分组；头 = 地点名 + 进度，下面每片一行 */
+.slate-place { display: grid; gap: 8px; padding: 10px 0 14px; border-top: 1px solid var(--line); }
+.slate-place:first-child, .slate-region + .slate-place { border-top: 0; padding-top: 6px; }
+.slate-place__head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }
+.slate-place__name { font-size: 15px; font-weight: 700; color: var(--text); }
+.slate-place__cells { display: flex; flex-wrap: wrap; gap: 8px; }
+.slate-place__cells .cell { width: 44px; min-height: 44px; }
+.slate-place__n { min-width: 2.2em; font-size: var(--fs-small); color: var(--muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
+/* 每片一行：编号格子（就是勾选格，也是编号）+ 位置说明 + 定位截图；说明首行与格子居中对齐，长文折行时格子不跑。
+   行宽 ≥ 440px 时缩略图靠右固定宽（16:9），更窄（手机）时落到说明下方整宽；格子 ≥44px（手机）/ 40px（桌面） */
+.slate-place__notes { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; container-type: inline-size; container-name: slate-line; }
+.slate-place__notes li { display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: 12px; row-gap: 8px; align-items: start; }
+.slate-place__notes .cell { width: 44px; min-height: 44px; }
+.slate-place__txt { padding-top: 11px; font-size: 14px; line-height: 1.55; color: var(--text-2); }
+.slate-place__notes .slate-thumb { grid-column: 1 / -1; width: 100%; max-width: 360px; }
+@container slate-line (min-width: 440px) {
+  .slate-place__notes li { grid-template-columns: auto minmax(0, 1fr) clamp(168px, 36%, 224px); }
+  .slate-place__notes .slate-thumb { grid-column: auto; max-width: none; }
+}
+@media (min-width: 640px) {
+  .slate-place__cells .cell { width: 40px; min-height: 40px; }
+  .slate-place__notes .cell { width: 40px; min-height: 40px; }
+  .slate-place__txt { padding-top: 9px; }
+}
+/* 不支持容器查询的旧浏览器：按视口宽退回同样的排法（宽屏缩略图靠右、手机落下方） */
+@supports not (container-type: inline-size) {
+  @media (min-width: 760px) {
+    .slate-place__notes li { grid-template-columns: auto minmax(0, 1fr) clamp(168px, 36%, 224px); }
+    .slate-place__notes .slate-thumb { grid-column: auto; max-width: none; }
+  }
+  @media (min-width: 640px) {
+    .col-slate__notes li { grid-template-columns: auto minmax(0, 1fr) clamp(108px, 22%, 140px); }
+    .col-slate__notes .slate-thumb { grid-column: auto; max-width: none; }
+  }
+}
+/* 石板碎片定位图缩略图（.ph 图位机制；整块是按钮，点开由 .shot-lb 放大）：宽高比占位，图加载前后不跳 */
+.slate-thumb { padding: 0; cursor: zoom-in; border-color: var(--line); box-shadow: none; transition: border-color .15s ease-out; }
+.slate-thumb img { transition: filter .15s ease-out; }
 .slate-thumb:hover { border-color: var(--cyan); }
-.slate-thumb:hover img { transform: scale(1.03); }
-.slate-thumb:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+.slate-thumb:hover img { filter: brightness(1.08); }
+.slate-thumb:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; border-color: var(--cyan); }
 .slate-thumb .ph__credit { display: none; }
 .slate-thumb__ph { position: absolute; inset: 0; display: grid; place-items: center; color: var(--muted); }
-/* 定位图放大（<dialog>，原生 Esc 关闭；点击遮罩关闭；可缩放 / 拖动） */
+/* 定位图放大（<dialog>，原生 Esc 关闭；点遮罩关闭；可缩放 / 拖动）
+   结构：工具栏（固定在上）→ 舞台 + 说明。视口太矮时舞台让出高度（图在舞台里居中留边），说明区自己滚动，工具栏不会被滚走；
+   手机（<640）按钮 44px，桌面 40px；横屏矮窗口时说明放到舞台右侧 */
 html.shot-lb-open, html.shot-lb-open body { overflow: hidden; }
-.shot-lb { padding: 0; border: 1px solid var(--line-strong); border-radius: var(--r); background: var(--surface); color: var(--text); width: min(760px, calc(100vw - 24px)); max-width: none; max-height: calc(100vh - 24px); overflow: auto; overscroll-behavior: contain; box-shadow: 0 24px 80px rgba(0, 0, 0, .55); }
-.shot-lb::backdrop { background: rgba(4, 8, 20, .78); }
-.shot-lb__in { position: relative; display: grid; gap: 10px; padding: 10px 12px 12px; }
-.shot-lb__bar { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.shot-lb { padding: 0; border: 1px solid var(--line-strong); border-radius: var(--r); background: var(--surface); color: var(--text); width: min(760px, calc(100vw - 24px)); max-width: none; max-height: calc(100vh - 24px); max-height: calc(100dvh - 24px); overflow: hidden; box-shadow: var(--shadow-pop); }
+.shot-lb[open] { display: flex; flex-direction: column; }
+.shot-lb::backdrop { background: var(--backdrop); }
+.shot-lb__in { display: flex; flex-direction: column; flex: 1 1 auto; min-height: 0; gap: 12px; padding: 12px 14px 14px; }
+.shot-lb__bar { flex: none; display: flex; align-items: center; justify-content: space-between; gap: 10px; }
 .shot-lb__tools { display: flex; align-items: center; gap: 6px; }
-.shot-lb__zoom { min-width: 34px; height: 32px; padding: 0 9px; display: inline-grid; place-items: center; border: 1px solid var(--line-strong); border-radius: 6px; background: var(--surface-2); color: var(--text); font: 700 15px/1 var(--font-body); cursor: pointer; }
-.shot-lb__zoom--reset { font-size: 12px; font-weight: 500; padding: 0 10px; }
+.shot-lb__zoom { min-width: 40px; height: 40px; padding: 0 10px; display: inline-grid; place-items: center; border: 1px solid var(--line-strong); border-radius: var(--r); background: var(--surface-2); color: var(--text); font: 700 14px/1 var(--font-body); text-decoration: none; cursor: pointer; transition: border-color .15s ease-out, color .15s ease-out, background-color .15s ease-out; }
+.shot-lb__zoom .ico { width: 18px; height: 18px; }
+.shot-lb__zoom--reset, .shot-lb__zoom--orig { padding: 0 12px; font-size: var(--fs-small); font-weight: 500; }
+.shot-lb__zoom--orig { border-color: transparent; background: transparent; color: var(--cyan); }   /* 「原图」是链接不是缩放动作：做成文字链接样 */
 .shot-lb__zoom:hover:not(:disabled) { border-color: var(--cyan); color: var(--cyan); }
+.shot-lb__zoom--orig:hover { border-color: transparent; background: var(--surface-2); text-decoration: underline; text-underline-offset: 4px; }
 .shot-lb__zoom:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
 .shot-lb__zoom:disabled { opacity: .45; cursor: default; }
-.shot-lb__pct { min-width: 46px; text-align: center; font: 700 12px/1 var(--font-pixel); color: var(--text-2); font-variant-numeric: tabular-nums; }
-.shot-lb__x { width: 34px; height: 34px; flex: none; display: grid; place-items: center; padding: 0; border: 1px solid var(--line-strong); border-radius: 50%; background: var(--surface-2); color: var(--text); font: 400 22px/1 var(--font-body); cursor: pointer; }
+.shot-lb__pct { min-width: 3.4em; text-align: center; font: 400 16px/1 var(--font-pixel); color: var(--text-2); font-variant-numeric: tabular-nums; }   /* 固定宽防跳；像素字体在 12px 会糊，16px 才清楚 */
+.shot-lb__x { width: 40px; height: 40px; flex: none; display: grid; place-items: center; padding: 0; border: 1px solid var(--line-strong); border-radius: var(--r); background: var(--surface-2); color: var(--text); cursor: pointer; transition: border-color .15s ease-out, color .15s ease-out, background-color .15s ease-out; }
+.shot-lb__x .ico { width: 20px; height: 20px; }
 .shot-lb__x:hover { border-color: var(--cyan); color: var(--cyan); }
 .shot-lb__x:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
-.shot-lb__stage { position: relative; width: 100%; aspect-ratio: 16 / 9; overflow: hidden; border: 1px solid var(--line); border-radius: 6px; background: var(--surface-2); touch-action: none; user-select: none; -webkit-user-select: none; cursor: zoom-in; outline: none; }
+.shot-lb__body { display: flex; flex-direction: column; gap: 12px; flex: 1 1 auto; min-height: 0; }
+.shot-lb__stage { position: relative; flex: 0 1 auto; min-height: 0; width: 100%; aspect-ratio: 16 / 9; overflow: hidden; border: 1px solid var(--line-strong); border-radius: var(--r); background: var(--bg-2); touch-action: none; user-select: none; -webkit-user-select: none; cursor: zoom-in; outline: none; }
 .shot-lb__stage:focus-visible { border-color: var(--cyan); box-shadow: 0 0 0 2px var(--focus); }
 .shot-lb__stage.is-zoomed { cursor: grab; }
 .shot-lb__stage.is-dragging { cursor: grabbing; }
 .shot-lb__canvas { position: absolute; inset: 0; transform-origin: 0 0; will-change: transform; }
 .shot-lb__img { display: block; width: 100%; height: 100%; object-fit: contain; pointer-events: none; user-select: none; -webkit-user-drag: none; }
-.shot-lb__meta { display: grid; gap: 3px; padding: 0 2px; }
+.shot-lb__meta { flex: 0 0 auto; min-height: 0; max-height: min(36vh, 200px); max-height: min(36dvh, 200px); overflow: auto; overscroll-behavior: contain; display: grid; gap: 4px; padding: 0 2px; }
 .shot-lb__cap { margin: 0; font: 700 15px/1.4 var(--font-body); color: var(--text); }
-.shot-lb__note { margin: 0; font-size: 13px; line-height: 1.55; color: var(--text-2); }
-.shot-lb__src { margin: 0; font-size: 12px; line-height: 1.45; color: var(--muted); }
-.shot-lb__hint { margin: 2px 0 0; font-size: 12px; line-height: 1.45; color: var(--muted); }
+.shot-lb__note { margin: 0; font-size: 14px; line-height: 1.55; color: var(--text-2); }
+.shot-lb__src { margin: 0; font-size: var(--fs-small); line-height: 1.45; color: var(--muted); }
+.shot-lb__hint { margin: 2px 0 0; font-size: var(--fs-small); line-height: 1.45; color: var(--muted); }
+.shot-lb__hint-t { display: none; }
+/* 主输入是触屏（手机 / 平板）时换成触屏提示；带触屏的笔记本主指针仍是鼠标，照常显示鼠标提示 */
+@media (pointer: coarse), (hover: none) {
+  .shot-lb__hint-m { display: none; }
+  .shot-lb__hint-t { display: inline; }
+}
+@media (max-width: 639.98px) {
+  .shot-lb { width: calc(100vw - 16px); max-height: calc(100vh - 16px); max-height: calc(100dvh - 16px); }
+  .shot-lb__in { padding: 10px 10px 12px; gap: 10px; }
+  .shot-lb__body { gap: 10px; }
+  .shot-lb__zoom, .shot-lb__x { min-width: 44px; height: 44px; }
+  .shot-lb__zoom--reset, .shot-lb__zoom--orig { padding: 0 10px; }
+}
+@media (max-height: 480px) and (orientation: landscape) {
+  .shot-lb { width: min(960px, calc(100vw - 24px)); }
+  .shot-lb__body { flex-direction: row; align-items: stretch; }
+  .shot-lb__stage { flex: 1 1 auto; }
+  .shot-lb__meta { flex: 0 0 300px; width: 300px; max-height: none; }
+}
 .fold { margin-top: 16px; border: 1px solid var(--line); border-radius: var(--r); background: var(--surface); box-shadow: var(--shadow); }
 .fold[open] > .spoil__sum { border-bottom: 1px solid var(--line); }
 .fold[open] > .spoil__sum .spoil__chev { transform: rotate(180deg); }
@@ -2513,12 +2573,13 @@ html.shot-lb-open, html.shot-lb-open body { overflow: hidden; }
 .mag-ch__h { margin: 0 0 8px; font: 700 16px/1.4 var(--font-body); color: var(--text); }
 .mag-ch__h a { color: var(--text); text-decoration: none; }
 .mag-ch__h a:hover { color: var(--cyan); text-decoration: underline; }
-.mag-list { list-style: none; display: grid; gap: 6px; margin: 0; padding: 0; }
-.mag-item { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 10px; align-items: start; font-size: 14px; line-height: 1.55; color: var(--text-2); }
-.mag-item .tag { align-self: center; }
-.mag-item__body { display: grid; gap: 3px; min-width: 0; }
+/* 魔石来源：标签列定宽（最宽的是「竞技场首胜」），所有来源行的文字左缘对齐；走法 note 是来源行下的次级说明：14px、muted、与来源行留 4px */
+.mag-list { list-style: none; display: grid; gap: 10px; margin: 0; padding: 0; }
+.mag-item { display: grid; grid-template-columns: 5.6em minmax(0, 1fr); gap: 4px 12px; align-items: start; font-size: 14px; line-height: 1.6; color: var(--text-2); }
+.mag-item .tag { justify-self: start; align-self: start; margin-top: 1px; }
+.mag-item__body { display: grid; gap: 4px; min-width: 0; }
 .mag-item__text { color: var(--text); overflow-wrap: anywhere; }
-.mag-item__note { margin: 0; font-size: 13px; line-height: 1.55; color: var(--text-2); overflow-wrap: anywhere; }
+.mag-item__note { margin: 0; font-size: 14px; line-height: 1.6; color: var(--muted); overflow-wrap: anywhere; }
 .col-list li.is-warn::before { background: var(--danger); }
 .col-list li.is-warn > b { color: var(--danger); }
 #tab-magicite .col-card { margin-top: 16px; }
@@ -2565,14 +2626,13 @@ html.shot-lb-open, html.shot-lb-open body { overflow: hidden; }
   .chapter-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .howto-grid { grid-template-columns: minmax(0, 1fr); }
   .collect-grid--3 { grid-template-columns: minmax(0, 1fr); }
-  .col-slate { columns: 1; }
+  /* 640–999：进度条换到第二行；五个子项要逐个定位，否则箭头会掉到第三行（修前 640–999 的箭头孤零零挂在数字下面） */
   .slate-ch__sum { grid-template-columns: 28px minmax(0, 1fr) auto 20px; }
-  .slate-ch__bar { grid-column: 2 / -1; }
-  .slate-place { grid-template-columns: minmax(0, 1fr) auto; }
-  .slate-place__name { grid-column: 1; grid-row: 1; }
-  .slate-place__n { grid-column: 2; grid-row: 1; align-self: center; }
-  .slate-place__cells { grid-column: 1 / -1; grid-row: 2; }
-  .slate-place__notes { grid-column: 1 / -1; grid-row: 3; }
+  .slate-ch__sum .num { grid-column: 1; grid-row: 1; }
+  .slate-ch__t { grid-column: 2; grid-row: 1; min-width: 0; }
+  .slate-ch__n { grid-column: 3; grid-row: 1; justify-self: end; }
+  .slate-ch__chev { grid-column: 4; grid-row: 1; }
+  .slate-ch__bar { grid-column: 2 / -1; grid-row: 2; }
   .slate-ch__body { padding-left: 14px; }
 }
 /* 手机 */
@@ -2594,18 +2654,12 @@ html.shot-lb-open, html.shot-lb-open body { overflow: hidden; }
   .slate-ch__n { grid-column: 3; grid-row: 1; justify-self: end; }
   .slate-ch__chev { grid-column: 4; grid-row: 1; }
   .slate-ch__bar { grid-column: 2 / -1; grid-row: 2; }
-  .slate-ch__body { padding: 12px 10px 14px; }
-  .slate-place { grid-template-columns: minmax(0, 1fr) auto; column-gap: 10px; row-gap: 8px; padding: 10px; }
-  .slate-place__name { grid-column: 1; grid-row: 1; }
-  .slate-place__n { grid-column: 2; grid-row: 1; align-self: center; }
-  .slate-place__cells { grid-column: 1 / -1; grid-row: 2; }
-  .slate-place__notes { grid-column: 1 / -1; grid-row: 3; }
-  .slate-place__cells .cell { width: 38px; min-height: 40px; }
-  .slate-place__notes .slate-thumb { width: 84px; }
-  .col-slate__notes .slate-thumb { width: 80px; }
-  .shot-lb__in { padding: 8px 8px 10px; gap: 8px; }
-  .shot-lb__zoom { height: 34px; }
-  .shot-lb__x { width: 34px; height: 34px; }
+  .slate-ch__body { padding: 6px 10px 12px 12px; }
+  .slate-place__head { gap: 8px; }
+  .slate-place__txt { font-size: 14px; }
+  .col-slate__src { margin-top: 2px; }
+  .mag-item { grid-template-columns: minmax(0, 1fr); }
+  .mag-item .tag { margin-top: 0; }
   .chest-list { grid-template-columns: minmax(0, 1fr); }
   .pending-row { grid-template-columns: minmax(0, 1fr); }
   .pending-row > span:last-child { grid-column: 1; }
@@ -2977,6 +3031,11 @@ html.shot-lb-open, html.shot-lb-open body { overflow: hidden; }
 .table--endboss td:first-child { min-width: 9.5em; white-space: nowrap; }
 .table--endboss td:first-child small { display: block; white-space: nowrap; }
 .table--endboss td:last-child { min-width: 14em; }
+/* 通关页 · 密西迪亚雷达 13 处隐藏宝藏（#radar）：序号列定宽居中、等宽数字；宝藏名不折行；四列在 640px 内放得下，更窄时在容器里横滚 */
+.table--radar { min-width: 640px; }
+.table--radar th:first-child, .table--radar td:first-child { width: 3.4em; text-align: center; }
+.table--radar td:nth-child(2) { white-space: nowrap; }
+.table--radar td:last-child .tag { height: auto; min-height: 22px; white-space: normal; }
 
 /* =====================================================================
    20. 第五轮：怪物图鉴 / 能力索引 / 装备全表 / 数据口径

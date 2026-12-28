@@ -691,11 +691,15 @@ async function interactions(port, site) {
   await test('石板碎片逐片位置：清单 48 处 99 条说明（格子 title 带位置）+ 章节页卡逐片列出，390 宽单列不溢出', async () => {
     const p = await open('checklist.html', 1280, 900, false);
     try {
-      const s = await p.ev("(function () { var li = document.querySelectorAll('#slate-groups .slate-place__notes li'); var empty = 0; li.forEach(function (x) { if (!x.textContent.trim()) empty++; }); var cells = document.querySelectorAll('#slate-groups .slate-place .cell'); var t = cells[0] ? (cells[0].getAttribute('title') || '') : ''; var sr = cells[0] ? (cells[0].querySelector('.sr-only') || {}).textContent || '' : ''; var bad = 0; cells.forEach(function (c) { if (!/第 \\d 个：/.test(c.getAttribute('title') || '')) bad++; }); return JSON.stringify({ li: li.length, places: document.querySelectorAll('#slate-groups .slate-place').length, cells: cells.length, empty: empty, badTitle: bad, t: /商业区下层/.test(t), sr: /商业区下层/.test(sr) }); })()");
+      const s = await p.ev("(function () { var li = document.querySelectorAll('#slate-groups .slate-place__notes li'); var empty = 0; li.forEach(function (x) { if (!x.textContent.trim()) empty++; }); var cells = document.querySelectorAll('#slate-groups .slate-place .cell'); var t = cells[0] ? (cells[0].getAttribute('title') || '') : ''; var sr = cells[0] ? (cells[0].querySelector('.sr-only') || {}).textContent || '' : ''; var bad = 0; cells.forEach(function (c) { if (!/第 \\d 个：/.test(c.getAttribute('title') || '')) bad++; }); var inRow = 0, side = 0, square = 0; li.forEach(function (n) { var c = n.querySelector('.cell'), tx = n.querySelector('.slate-place__txt'), th = n.querySelector('.slate-thumb'); if (!c || !tx || !th) return; inRow++; var cr = c.getBoundingClientRect(), tr = tx.getBoundingClientRect(), hr = th.getBoundingClientRect(); if (cr.width >= 40 && cr.height >= 40 && Math.abs(cr.width - cr.height) < 1) square++; if (hr.left >= tr.right - 1 && hr.width >= 168 && Math.abs(hr.width / hr.height - 16 / 9) < 0.02 && Math.abs(hr.top - cr.top) < 2) side++; }); var idx = document.querySelectorAll('#slate-groups .slate-place__idx').length; var fs = li[0] ? parseFloat(getComputedStyle(li[0].querySelector('.slate-place__txt')).fontSize) : 0; var cellFs = li[0] ? parseFloat(getComputedStyle(li[0].querySelector('.cell__n')).fontSize) : 0; return JSON.stringify({ li: li.length, places: document.querySelectorAll('#slate-groups .slate-place').length, cells: cells.length, empty: empty, badTitle: bad, t: /商业区下层/.test(t), sr: /商业区下层/.test(sr), inRow: inRow, side: side, square: square, idx: idx, fs: fs, cellFs: cellFs }); })()");
       const v = JSON.parse(s);
       if (v.li !== 99 || v.places !== 48 || v.cells !== 99) throw new Error('数量不对：' + s);
       if (v.empty || v.badTitle) throw new Error('位置说明缺失 / 格子标题没带说明：' + s);
       if (!v.t || !v.sr) throw new Error('格子 title / 读屏文字没有位置：' + s);
+      /* 第十六轮：每片一行 = 编号格子 + 说明 + 右侧 16:9 缩略图；不再另加一层编号；说明 14px */
+      if (v.inRow !== 99 || v.side !== 99 || v.square !== 99) throw new Error('1280 宽每片应为「格子 + 说明 + 右侧 ≥168px 的 16:9 缩略图」一行，格子 ≥40px：' + s);
+      if (v.idx !== 0) throw new Error('不应再有单独的编号角标（格子就是编号）：' + s);
+      if (v.fs < 14 || v.cellFs < 12) throw new Error('说明应 ≥14px、格子编号 ≥12px：' + s);
       await p.ev("document.querySelector('#slate-groups .cell input').click()");
       await sleep(120);
       const ck = await p.ev("document.querySelector('[data-slate-ch=\"1\"]').textContent");
@@ -705,19 +709,24 @@ async function interactions(port, site) {
     } finally { await p.close(); }
     const p2 = await open('chapter-4.html', 1280, 900, false);
     try {
-      const c = await p2.ev("(function () { var li = document.querySelectorAll('.col-card--slate .col-slate__notes li'); var places = document.querySelectorAll('.col-card--slate .col-slate__place').length; var first = li[0] ? li[0].textContent : ''; return JSON.stringify({ li: li.length, places: places, first: /竞技场/.test(first) }); })()");
+      const c = await p2.ev("(function () { var li = document.querySelectorAll('.col-card--slate .col-slate__notes li'); var places = document.querySelectorAll('.col-card--slate .col-slate__place').length; var first = li[0] ? li[0].textContent : ''; var side = 0; li.forEach(function (n) { var t = n.querySelector('.col-slate__txt').getBoundingClientRect(), b = n.querySelector('.slate-thumb').getBoundingClientRect(); if (b.left >= t.right - 1 && b.width >= 108 && b.width <= 140 && Math.abs(b.width / b.height - 16 / 9) < 0.02 && Math.abs(b.top - n.querySelector('.col-slate__n').getBoundingClientRect().top) < 4) side++; }); var idx = li[0] ? parseFloat(getComputedStyle(li[0].querySelector('.col-slate__n')).fontSize) : 0; var fs = li[0] ? parseFloat(getComputedStyle(li[0].querySelector('.col-slate__txt')).fontSize) : 0; var badges = document.querySelectorAll('.col-card--slate .col-slate__n').length; return JSON.stringify({ li: li.length, places: places, first: /竞技场/.test(first), side: side, idx: idx, fs: fs, badges: badges }); })()");
       const cv = JSON.parse(c);
       if (cv.li !== 16 || cv.places !== 11 || !cv.first) throw new Error('第 4 章石板卡不对：' + c);
+      /* 第十六轮：单列，每片「编号 + 说明 + 右侧 108–140px 的 16:9 缩略图」一行；编号是元素（≥12px），不再是 10px 的计数器 */
+      if (cv.side !== 16 || cv.badges !== 16) throw new Error('1280 宽每片应为「编号 + 说明 + 右侧缩略图」一行：' + c);
+      if (cv.idx < 12 || cv.fs < 14) throw new Error('编号应 ≥12px、说明应 ≥14px：' + c);
       if (p2.errors.length) throw new Error(p2.errors.join('; '));
     } finally { await p2.close(); }
     const p3 = await open('chapter-4.html', 390, 844, true);
     try {
-      const m = await p3.ev("(function () { var li = document.querySelectorAll('.col-card--slate .col-slate__notes li'); var cs = getComputedStyle(document.querySelector('.col-card--slate .col-slate')); return JSON.stringify({ li: li.length, cols: cs.columnCount, sw: document.documentElement.scrollWidth }); })()");
+      const m = await p3.ev("(function () { var li = document.querySelectorAll('.col-card--slate .col-slate__notes li'); var places = Array.from(document.querySelectorAll('.col-card--slate .col-slate__place')).map(function (n) { return Math.round(n.getBoundingClientRect().left); }); var single = places.every(function (x) { return x === places[0]; }); var stacked = 0; li.forEach(function (n) { var t = n.querySelector('.col-slate__txt').getBoundingClientRect(), b = n.querySelector('.slate-thumb').getBoundingClientRect(); if (b.top >= t.bottom - 1 && b.width >= 108 && b.width <= 160 && t.width >= 200) stacked++; }); var fs = parseFloat(getComputedStyle(li[0].querySelector('.col-slate__txt')).fontSize); return JSON.stringify({ li: li.length, sw: document.documentElement.scrollWidth, single: single, stacked: stacked, fs: fs }); })()");
       const mv = JSON.parse(m);
       if (mv.li !== 16 || mv.sw > 390) throw new Error('390 宽章节页石板卡异常：' + m);
-      if (String(mv.cols) !== '1') throw new Error('390 宽应单列：' + mv.cols);
+      if (!mv.single) throw new Error('390 宽应单列（各地点左缘对齐）：' + m);
+      if (mv.stacked !== 16) throw new Error('390 宽缩略图应落到说明下方、说明不被挤窄（≥200px）：' + m);
+      if (mv.fs < 14) throw new Error('390 宽说明应 ≥14px：' + m);
       if (p3.errors.length) throw new Error(p3.errors.join('; '));
-      return '清单 48 处 99 条（title/读屏同步）；第 4 章卡 16 条；390 宽单列、scrollWidth ' + mv.sw + '；勾选仍正常';
+      return '清单 48 处 99 条（每片 = 格子 + 说明 + 右侧 16:9 缩略图一行，title/读屏同步）；第 4 章卡 16 条单列；390 宽单列、缩略图落说明下方、scrollWidth ' + mv.sw + '；勾选仍正常';
     } finally { await p3.close(); }
   });
 
@@ -839,6 +848,84 @@ async function interactions(port, site) {
       if (pm.errors.length) throw new Error(pm.errors.join('; '));
       return '原图 1920×1080 加载（先 640）；按钮 / 滚轮 / 双击 / 双指 / 拖动 clamp / 键盘 / Esc 重置 / 遮罩关闭；390 弹层 ' + m.w + 'px 不溢出';
     } finally { await pm.close(); }
+  });
+
+  /* 第十六轮：定位图弹层可用性（按钮尺寸 / 提示按输入方式 / 焦点回到缩略图 / 原图链接 / 还原禁用态 / 矮视口工具栏常驻 / 390 清单行） */
+  await test('定位图弹层可用性：桌面按钮 ≥40px、鼠标提示、原图链接、还原 100% 禁用且放大后可用、关闭后焦点回到缩略图；1280×520 工具栏与说明都在视口内、图居中；390：按钮 ≥44px、触屏提示、弹层不超出视口、清单格子 ≥44px、缩略图落在说明下方；魔石走法对齐与层级；雷达表 390 容器横滚 + 提示', async () => {
+    const openThumb = "(function(){ var t=document.querySelector('[role=tab][data-tab=slate]'); if (t) t.click(); var th=document.querySelector('#slate-groups .slate-thumb'); th.focus(); th.click(); return 1; })()";
+    const p = await open('checklist.html', 1280, 900, false);
+    try {
+      await p.ev(openThumb);
+      await sleep(500);
+      const d = JSON.parse(await p.ev("(function(){ var dl=document.getElementById('shot-lb'); function box(s){ var n=dl.querySelector(s); if(!n) return null; var r=n.getBoundingClientRect(); return [Math.round(r.width),Math.round(r.height)]; } var hints={m:getComputedStyle(dl.querySelector('.shot-lb__hint-m')).display, t:getComputedStyle(dl.querySelector('.shot-lb__hint-t')).display}; var orig=dl.querySelector('[data-zoom=\"orig\"]'); var pct=dl.querySelector('.shot-lb__pct'); return JSON.stringify({ open:dl.open, out:box('[data-zoom=\"out\"]'), in:box('[data-zoom=\"in\"]'), reset:box('[data-zoom=\"reset\"]'), x:box('.shot-lb__x'), hints:hints, origHref:orig.getAttribute('href'), origTarget:orig.getAttribute('target'), resetDis:dl.querySelector('[data-zoom=\"reset\"]').disabled, labels:Array.from(dl.querySelectorAll('button, a[aria-label]')).map(function(b){return b.getAttribute('aria-label')}).join('|'), focus:document.activeElement.className, pctFs:parseFloat(getComputedStyle(pct).fontSize), pctFw:getComputedStyle(pct).fontWeight, pctTxt:pct.textContent }); })()"));
+      if (!d.open) throw new Error('没打开');
+      if ([d.out, d.in, d.reset, d.x].some(b => !b || b[0] < 40 || b[1] < 40)) throw new Error('桌面按钮应 ≥40px：' + JSON.stringify(d));
+      if (d.hints.m === 'none' || d.hints.t !== 'none') throw new Error('桌面应显示鼠标提示、隐藏触屏提示：' + JSON.stringify(d.hints));
+      if (!/images\/external\/game8\/slate-1-1-1\.webp/.test(d.origHref || '') || d.origTarget !== '_blank') throw new Error('原图链接不对：' + d.origHref + ' ' + d.origTarget);
+      if (!d.resetDis) throw new Error('100% 时还原应禁用');
+      ['缩小', '放大', '还原缩放', '关闭', '查看原图'].forEach(l => { if (d.labels.indexOf(l) < 0) throw new Error('按钮 aria-label 缺「' + l + '」：' + d.labels); });
+      if (d.pctFs < 12 || d.pctTxt !== '100%') throw new Error('百分比字号 / 文案不对：' + d.pctFs + ' ' + d.pctTxt);
+      if (!/shot-lb__stage/.test(d.focus)) throw new Error('打开后焦点应在舞台（键盘可缩放）：' + d.focus);
+      await p.ev("document.querySelector('#shot-lb [data-zoom=\"in\"]').click(); 1");
+      const rdv = JSON.parse(await p.ev("(function(){ var dl=document.getElementById('shot-lb'); return JSON.stringify({s:dl.getAttribute('data-scale'), resetDis:dl.querySelector('[data-zoom=\"reset\"]').disabled, outDis:dl.querySelector('[data-zoom=\"out\"]').disabled}); })()"));
+      if (rdv.s !== '1.50' || rdv.resetDis || rdv.outDis) throw new Error('放大后还原 / 缩小应可用：' + JSON.stringify(rdv));
+      await p.ev("document.querySelector('#shot-lb .shot-lb__x').click(); 1");
+      await sleep(150);
+      const fkv = JSON.parse(await p.ev("(function(){ var a=document.activeElement; return JSON.stringify({open:document.getElementById('shot-lb').open, isThumb:!!a && !!a.classList && a.classList.contains('slate-thumb'), slot:a && a.getAttribute ? a.getAttribute('data-slot') : null}); })()"));
+      if (fkv.open || !fkv.isThumb || fkv.slot !== 'slate-shot-1-1-1') throw new Error('关闭后焦点应回到点开的缩略图：' + JSON.stringify(fkv));
+      if (p.errors.length) throw new Error(p.errors.join('; '));
+    } finally { await p.close(); }
+    /* 矮视口：弹层不超出视口；工具栏在上、说明完整可见、弹层不滚动；舞台让出高度后图居中留边 */
+    const ps = await open('checklist.html', 1280, 520, false);
+    try {
+      await ps.ev(openThumb);
+      await sleep(500);
+      const s = JSON.parse(await ps.ev("(function(){ var dl=document.getElementById('shot-lb'); var r=dl.getBoundingClientRect(), bar=dl.querySelector('.shot-lb__bar').getBoundingClientRect(), hint=dl.querySelector('.shot-lb__hint').getBoundingClientRect(), st=dl.querySelector('.shot-lb__stage').getBoundingClientRect(), im=dl.querySelector('.shot-lb__img').getBoundingClientRect(); return JSON.stringify({top:Math.round(r.top),bottom:Math.round(r.bottom),barTop:Math.round(bar.top),barBottom:Math.round(bar.bottom),hintBottom:Math.round(hint.bottom),stage:[Math.round(st.width),Math.round(st.height)],img:[Math.round(im.width),Math.round(im.height)],dlgScroll:dl.scrollHeight>dl.clientHeight+1}); })()"));
+      if (s.top < 0 || s.bottom > 520) throw new Error('矮视口弹层超出视口：' + JSON.stringify(s));
+      if (s.barTop - s.top > 16 || s.hintBottom > s.bottom + 1 || s.dlgScroll) throw new Error('矮视口应工具栏在上、说明完整可见、弹层不滚动：' + JSON.stringify(s));
+      if (s.stage[0] !== 730 || s.stage[1] >= 380 || s.stage[1] < 200) throw new Error('矮视口舞台应宽不变、高度让到 200–380px：' + JSON.stringify(s));
+      /* 留边状态下放大拖到四边：图的边正好贴到舞台边——既不越过图边露出空白，也不把图拖出舞台 */
+      const cl = JSON.parse(await ps.ev("(function(){ var dl=document.getElementById('shot-lb'); dl.querySelector('[data-zoom=\"in\"]').click(); dl.querySelector('[data-zoom=\"in\"]').click(); var st=dl.querySelector('.shot-lb__stage'), r=st.getBoundingClientRect(), x=r.left+r.width/2, y=r.top+r.height/2; function pe(t,px,py){ return new PointerEvent(t,{bubbles:true,pointerId:3,pointerType:'mouse',button:0,clientX:px,clientY:py}); } st.dispatchEvent(pe('pointerdown',x,y)); st.dispatchEvent(pe('pointermove',x-99999,y-99999)); st.dispatchEvent(pe('pointerup',x-99999,y-99999)); var p1=dl.getAttribute('data-pan').split(',').map(Number); st.dispatchEvent(pe('pointerdown',x,y)); st.dispatchEvent(pe('pointermove',x+99999,y+99999)); st.dispatchEvent(pe('pointerup',x+99999,y+99999)); var p2=dl.getAttribute('data-pan').split(',').map(Number); return JSON.stringify({w:r.width-2,h:r.height-2,p1:p1,p2:p2}); })()"));
+      /* 图在舞台里的位置：fw × fh 居中（ox, oy），平移 p、缩放 sc 后 = p + sc·(ox, oy)，尺寸 sc·(fw, fh) */
+      const pic = (p, sc, sw, sh) => { const fw = Math.min(sw, sh * 16 / 9), fh = fw * 9 / 16, ox = (sw - fw) / 2, oy = (sh - fh) / 2; return { l: p[0] + sc * ox, t: p[1] + sc * oy, r: p[0] + sc * ox + sc * fw, b: p[1] + sc * oy + sc * fh }; };
+      const q1 = pic(cl.p1, 2, cl.w, cl.h), q2 = pic(cl.p2, 2, cl.w, cl.h);
+      if (Math.abs(q1.r - cl.w) > 1 || Math.abs(q1.b - cl.h) > 1 || q1.l > 1 || q1.t > 1) throw new Error('拖到左上：图的上 / 左边不该越过舞台，右 / 下边该正好贴到舞台边：' + JSON.stringify({ cl, q1 }));
+      if (Math.abs(q2.l) > 1 || Math.abs(q2.t) > 1 || q2.r < cl.w - 1 || q2.b < cl.h - 1) throw new Error('拖到右下：图的左 / 上边该正好贴到舞台边：' + JSON.stringify({ cl, q2 }));
+      if (ps.errors.length) throw new Error(ps.errors.join('; '));
+    } finally { await ps.close(); }
+    /* 390：按钮 ≥44px、触屏提示、弹层不超出视口；清单每片：格子 ≥44px、缩略图落在说明下方且说明不被挤窄 */
+    const pm = await open('checklist.html', 390, 844, true);
+    try {
+      await pm.ev("(function(){ var t=document.querySelector('[role=tab][data-tab=slate]'); if (t) t.click(); var li=Array.from(document.querySelectorAll('#slate-groups .slate-place__notes li')); var ok=0, big=0; li.forEach(function(n){ var c=n.querySelector('.cell').getBoundingClientRect(), tx=n.querySelector('.slate-place__txt').getBoundingClientRect(), th=n.querySelector('.slate-thumb').getBoundingClientRect(); if (c.width>=44 && c.height>=44) big++; if (th.top>=tx.bottom-1 && th.width>=200 && tx.width>=200 && Math.abs(th.width/th.height-16/9)<0.02) ok++; }); window.__m390 = JSON.stringify({li: li.length, ok: ok, big: big}); document.querySelector('#slate-groups .slate-thumb').click(); return 1; })()");
+      await sleep(500);
+      const m3 = JSON.parse(await pm.ev("(function(){ var dl=document.getElementById('shot-lb'); var r=dl.getBoundingClientRect(); function box(s){ var n=dl.querySelector(s); var b=n.getBoundingClientRect(); return [Math.round(b.width),Math.round(b.height)]; } var hints={m:getComputedStyle(dl.querySelector('.shot-lb__hint-m')).display, t:getComputedStyle(dl.querySelector('.shot-lb__hint-t')).display}; var rows=JSON.parse(window.__m390); return JSON.stringify({open:dl.open, l:Math.round(r.left), rt:Math.round(r.right), top:Math.round(r.top), bottom:Math.round(r.bottom), out:box('[data-zoom=\"out\"]'), in:box('[data-zoom=\"in\"]'), reset:box('[data-zoom=\"reset\"]'), x:box('.shot-lb__x'), hints:hints, sw:document.documentElement.scrollWidth, rows:rows}); })()"));
+      if (!m3.open) throw new Error('390 未打开弹层');
+      if (m3.sw > 390 || m3.l < 0 || m3.rt > 390 || m3.top < 0 || m3.bottom > 844) throw new Error('390 弹层超出视口：' + JSON.stringify(m3));
+      if ([m3.out, m3.in, m3.reset, m3.x].some(b => b[0] < 44 || b[1] < 44)) throw new Error('390 按钮应 ≥44px：' + JSON.stringify(m3));
+      if (m3.hints.t === 'none' || m3.hints.m !== 'none') throw new Error('390 应显示触屏提示：' + JSON.stringify(m3.hints));
+      if (m3.rows.li !== 99 || m3.rows.ok !== 99 || m3.rows.big !== 99) throw new Error('390 清单每片应为「格子 ≥44px + 说明（≥200px 宽）+ 下方整宽 16:9 缩略图」：' + JSON.stringify(m3.rows));
+      if (pm.errors.length) throw new Error(pm.errors.join('; '));
+      return '桌面按钮 40px、焦点回缩略图、原图链接、还原禁用态；1280×520 不超出视口且图居中、拖动仍 clamp；390 按钮 44px、触屏提示、弹层 ' + (m3.rt - m3.l) + 'px、99 片格子 44px + 缩略图落说明下方';
+    } finally { await pm.close(); }
+    /* 魔石走法：标签列定宽（来源行左缘对齐）、走法 14px 且与来源行不同色；雷达表：390 在容器里横滚、有滑动提示、序号列居中 */
+    const pg = await open('checklist.html', 1280, 900, false);
+    try {
+      await pg.ev("document.querySelector('[role=tab][data-tab=magicite]').click(); 1");
+      await sleep(200);
+      const g = JSON.parse(await pg.ev("(function(){ var items=Array.from(document.querySelectorAll('#tab-magicite .mag-item')); var lefts=items.map(function(x){return Math.round(x.querySelector('.mag-item__text').getBoundingClientRect().left)}); var n=document.querySelector('#tab-magicite .mag-item__note'); var cs=getComputedStyle(n); var gap=n.getBoundingClientRect().top-n.previousElementSibling.getBoundingClientRect().bottom; return JSON.stringify({n:items.length, aligned:lefts.every(function(x){return x===lefts[0]}), fs:parseFloat(cs.fontSize), color:cs.color, txtColor:getComputedStyle(document.querySelector('#tab-magicite .mag-item__text')).color, style:cs.fontStyle, lh:cs.lineHeight, gap:Math.round(gap*10)/10}); })()"));
+      if (g.n !== 39 || !g.aligned) throw new Error('魔石来源行左缘应全部对齐：' + JSON.stringify(g));
+      if (g.fs < 13 || g.color === g.txtColor || g.style !== 'normal' || g.gap < 3 || g.gap > 8) throw new Error('走法应为 ≥13px、与来源行不同色、不斜体、留 3–8px：' + JSON.stringify(g));
+      if (pg.errors.length) throw new Error(pg.errors.join('; '));
+    } finally { await pg.close(); }
+    const pr = await open('endgame.html', 390, 844, true);
+    try {
+      const r = JSON.parse(await pr.ev("(function(){ var wrap=document.querySelector('#radar .table-wrap'), hint=document.querySelector('#radar .table-hint'); var th=document.querySelector('#radar thead th'); var rows=document.querySelectorAll('#radar-table tbody tr').length; var sec=document.getElementById('radar').getBoundingClientRect(); return JSON.stringify({rows:rows, sw:document.documentElement.scrollWidth, wrapScroll:wrap.scrollWidth>wrap.clientWidth+1, hintShown:!!hint && getComputedStyle(hint).display!=='none', hintTxt:hint?hint.textContent:'', thAlign:getComputedStyle(th).textAlign, thFs:parseFloat(getComputedStyle(th).fontSize), tdFs:parseFloat(getComputedStyle(document.querySelector('#radar-table tbody td:nth-child(3)')).fontSize)}); })()"));
+      if (r.rows !== 13 || r.sw > 390) throw new Error('雷达表 390：' + JSON.stringify(r));
+      if (!r.wrapScroll || !r.hintShown || !/左右滑动/.test(r.hintTxt)) throw new Error('390 雷达表应在容器里横滚并显示滑动提示：' + JSON.stringify(r));
+      if (r.thAlign !== 'center' || r.thFs < 12 || r.tdFs < 14) throw new Error('雷达表序号列应居中、表头 ≥12px、单元格 ≥14px：' + JSON.stringify(r));
+      if (pr.errors.length) throw new Error(pr.errors.join('; '));
+      return '；魔石 39 条走法左缘对齐、14px 次级色；雷达 390 容器横滚 + 提示';
+    } finally { await pr.close(); }
   });
 
   /* 幻兵图鉴：筛选与视图切换 */
