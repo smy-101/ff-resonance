@@ -1,0 +1,101 @@
+<div class="wrap">
+<header class="page-head">
+  <nav class="crumbs" aria-label="面包屑">
+    <ol>
+      <li><a href="index.html">首页</a></li>
+      <li>图鉴与资料</li>
+      <li aria-current="page">怪物图鉴</li>
+    </ol>
+  </nav>
+  <h1 class="page-head__title">怪物图鉴</h1>
+  <p class="page-head__alias">敌人 596 条记录 · 按名称合并为 413 种 · 同名变体展开</p>
+  <p class="page-head__lead">每种敌人一行：等级、HP、破防槽、种族、地区（对应章节）、弱点、是否首领。点开看变体、8 属性相性、17 项状态耐性、特性原文、经验 / 金币、掉落与偷窃、出现地点和技能。打首领仍以<a href="bosses.html">首领弱点表</a>为准，详情里两边并排对照。</p>
+  <ul class="page-head__meta">
+    <li class="chip"><span class="dot" aria-hidden="true"></span><span data-m-total>413</span> 种</li>
+    <li class="chip"><span class="dot" aria-hidden="true"></span>首领 <span data-m-boss>—</span> 种</li>
+    <li class="chip"><span class="dot" aria-hidden="true"></span>12 个种族</li>
+    <li class="chip chip--gold"><span class="dot dot--gold" aria-hidden="true"></span>掉落 / 偷窃反查</li>
+  </ul>
+</header>
+
+<div class="scope" id="scope">
+  <p class="scope__t">表里的数值都是<b>普通难度</b>的原值，几率类数字没有换算成百分比。<span data-m-pending></span> 条记录还没有地点，其中 <span data-m-infer>—</span>。</p>
+  <details class="more">
+    <summary>数据与来源</summary>
+    <div class="more__body">
+      <p>数值来自游戏内的配置数据（IndieTome 整理）。种族是暂定译名。状态耐性里的数字是配置里的耐性值，100 表示免疫。普通难度之外的两档可在顶栏切换，换算规则见顶栏的「换算说明」。</p>
+      <p><a href="library.html#db">数据来源与口径</a></p>
+    </div>
+  </details>
+</div>
+
+<section class="section" id="list" aria-labelledby="m-list-title">
+  <div class="section__head">
+    <h2 id="m-list-title">图鉴一览</h2>
+    <p class="section__sub">搜索匹配中 / 英 / 日名与掉落道具名。同名多等级 / 多地区的记录作为变体，点名称展开。</p>
+  </div>
+  <div class="controls controls--wrap" role="search" aria-label="图鉴筛选">
+    <div class="field field--grow">
+      <label class="sr-only" for="m-q">搜索敌人</label>
+      <svg class="ico field__ico" aria-hidden="true"><use href="#i-search"/></svg>
+      <input id="m-q" type="search" placeholder="搜索中 / 英 / 日名或道具名…" autocomplete="off">
+    </div>
+    <div class="select">
+      <label for="m-region">地区（章节）</label>
+      <select id="m-region"><option value="">全部地区</option></select>
+    </div>
+    <div class="select">
+      <label for="m-race">种族</label>
+      <select id="m-race"><option value="">全部种族</option></select>
+    </div>
+    <div class="select">
+      <label for="m-weak">弱点</label>
+      <select id="m-weak"><option value="">不限</option><option value="none">无弱点</option></select>
+    </div>
+    <div class="select">
+      <label for="m-boss">首领 / 普通</label>
+      <select id="m-boss"><option value="">全部</option><option value="boss">首领</option><option value="normal">普通</option></select>
+    </div>
+    <div class="field">
+      <label class="sr-only" for="m-skill">技能名</label>
+      <input id="m-skill" type="search" placeholder="按技能名筛…" autocomplete="off">
+    </div>
+    <p class="controls__count" aria-live="polite">显示 <b data-m-count>413</b> / <span data-m-total2>413</span> 种</p>
+    <button type="button" class="btn btn-text" id="m-clear" hidden>清除筛选</button>
+  </div>
+  <div class="table-wrap table-wrap--bestiary">
+    <table class="table table--bestiary" id="m-table">
+      <caption class="sr-only">怪物图鉴一览，可排序</caption>
+      <thead></thead>
+      <tbody></tbody>
+    </table>
+  </div>
+  <p class="table-hint">左右滑动查看完整表格</p>
+  <div class="empty" id="m-empty" hidden>
+    <p class="empty__t">没有匹配的敌人</p>
+    <p class="empty__d">换个关键词、地区或种族，或者清除筛选再看全部。</p>
+    <button type="button" class="btn btn-ghost" data-m-clear>清除筛选</button>
+  </div>
+</section>
+
+<section class="section" id="rev" aria-labelledby="m-rev-title">
+  <div class="section__head">
+    <h2 id="m-rev-title">掉落 / 偷窃反查</h2>
+    <p class="section__sub">输入道具名（中 / 英 / 日都可以），列出所有掉落或偷得到它的敌人，以及游戏数据里的原始几率。</p>
+  </div>
+  <div class="controls controls--wrap" role="search" aria-label="道具反查">
+    <div class="field field--grow">
+      <label class="sr-only" for="r-q">道具名</label>
+      <svg class="ico field__ico" aria-hidden="true"><use href="#i-search"/></svg>
+      <input id="r-q" type="search" placeholder="例如：魔石结晶、秘银炮、Potion…" autocomplete="off" list="r-items">
+      <datalist id="r-items"></datalist>
+    </div>
+    <div class="select">
+      <label for="r-type">来源类型</label>
+      <select id="r-type"><option value="">掉落与偷窃</option><option value="0">普通掉落</option><option value="1">稀有掉落</option><option value="2">普通偷窃</option><option value="3">稀有偷窃</option></select>
+    </div>
+    <button type="button" class="btn btn-text" id="r-clear" hidden>清除</button>
+  </div>
+  <div id="r-out" class="rev-out" aria-live="polite"></div>
+</section>
+</div>

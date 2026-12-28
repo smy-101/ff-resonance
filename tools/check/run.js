@@ -254,6 +254,18 @@ function checkForbiddenSource(problems) {
   else console.log('禁用来源检查：manifest / external 映射 / images/external 文件名均不含 ffresonance.wiki');
 }
 
+/* 页面源与产物（第十七轮）：根目录 *.html 由 tools/build-pages.js 生成，不该再有 ffrs 标记注释；
+   site.js 的每一页都要有正文片段 tools/shell/pages/<file>（磁盘与生成结果是否一致由 node tools/build-pages.js --check 负责） */
+function checkPageSources(problems, site) {
+  const bad = [];
+  fs.readdirSync(ROOT).filter(f => /\.html?$/i.test(f)).forEach(f => {
+    if (/<!--[\/]?ffrs:/.test(fs.readFileSync(path.join(ROOT, f), 'utf8'))) bad.push(f + '（仍有 ffrs 标记注释；根目录页面是生成产物，请重跑 node tools/build-pages.js）');
+  });
+  (site.pages || []).forEach(pg => { if (!fs.existsSync(path.join(ROOT, 'tools', 'shell', 'pages', pg.file))) bad.push(pg.file + '（缺正文片段 tools/shell/pages/' + pg.file + '）'); });
+  if (bad.length) { console.log('  页面源检查：' + bad.join('；')); problems.push('页面源 / 产物不一致：' + bad.join('；')); }
+  else console.log('页面源检查：' + (site.pages || []).length + ' 页都有正文片段，根目录页面里没有 ffrs 标记注释（生成产物是否最新见 node tools/build-pages.js --check）');
+}
+
 async function main() {
   const site = await loadSite();
   let pages = site.pages.map(p => p.file);
@@ -381,6 +393,7 @@ async function main() {
     await browser.close();
   }
   checkForbiddenSource(problems);
+  checkPageSources(problems, site);
   console.log('\n' + (problems.length ? '✗ 发现 ' + problems.length + ' 个问题：' : '✓ 全部页面在 ' + VIEWPORTS.map(v => v[0]).join(' / ') + ' 宽度下无横向滚动、无控制台报错。'));
   problems.forEach(p => console.log('  - ' + p));
   process.exitCode = problems.length ? 1 : 0;

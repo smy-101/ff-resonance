@@ -1,0 +1,107 @@
+<div class="wrap">
+<header class="page-head">
+  <nav class="crumbs" aria-label="面包屑">
+    <ol>
+      <li><a href="index.html">首页</a></li>
+      <li>图鉴与资料</li>
+      <li aria-current="page">能力索引</li>
+    </ol>
+  </nav>
+  <h1 class="page-head__title">能力索引</h1>
+  <p class="page-head__alias">主动 / 被动 / 指令 / 大师 / 极限技 · 敌方技能折叠在下方</p>
+  <p class="page-head__lead">游戏配置里的 1,652 条技能、被动、指令与大师能力记录。玩家可用的按种类、属性、习得幻兵筛选，中 / 日 / 英名搜索；每条列 MP、AP、破防值、倍率、段数、暴击、命中。说明文字优先用站内整理好的，没有的按参数生成一句。</p>
+  <ul class="page-head__meta">
+    <li class="chip"><span class="dot" aria-hidden="true"></span>玩家可用 <span data-ab-usable2>—</span> 条</li>
+    <li class="chip"><span class="dot" aria-hidden="true"></span>习得幻兵 <span data-ab-visions>—</span> 位</li>
+    <li class="chip"><span class="dot" aria-hidden="true"></span>极限技 16</li>
+    <li class="chip chip--gold"><span class="dot dot--gold" aria-hidden="true"></span>敌方技能 <span data-ab-enemy>—</span> 条（折叠）</li>
+  </ul>
+</header>
+
+<div class="scope" id="scope">
+  <p class="scope__t">数值是<b>普通难度</b>的原值；MP / AP 为 0 或空表示不消耗，几率类数字没有换算成百分比。</p>
+  <details class="more">
+    <summary>数据与来源</summary>
+    <div class="more__body" id="ab-scope"></div>
+  </details>
+</div>
+
+<section class="section" id="player" aria-labelledby="ab-title">
+  <div class="section__head">
+    <h2 id="ab-title">玩家可用能力</h2>
+    <p class="section__sub">按种类、属性、习得幻兵筛选，名字可用中 / 日 / 英文搜索。</p>
+  </div>
+  <div class="controls controls--wrap" role="search" aria-label="能力筛选">
+    <div class="field field--grow">
+      <label class="sr-only" for="ab-q">搜索能力</label>
+      <svg class="ico field__ico" aria-hidden="true"><use href="#i-search"/></svg>
+      <input id="ab-q" type="search" placeholder="搜索中 / 日 / 英名或说明…" autocomplete="off">
+    </div>
+    <div class="select">
+      <label for="ab-kind">种类</label>
+      <select id="ab-kind"><option value="">全部</option></select>
+    </div>
+    <div class="select">
+      <label for="ab-el">属性</label>
+      <select id="ab-el"><option value="">全部</option></select>
+    </div>
+    <div class="select">
+      <label for="ab-owner">习得 / 所属</label>
+      <select id="ab-owner"><option value="">全部</option></select>
+    </div>
+    <label class="switch switch--filter"><input type="checkbox" class="vh" id="ab-nodesc"><span class="switch__box" aria-hidden="true"><svg class="ico ico--sm"><use href="#i-check"/></svg></span>只看说明待补</label>
+    <p class="controls__count" aria-live="polite">显示 <b data-ab-count>0</b> / <span data-ab-total>0</span> 条</p>
+    <button type="button" class="btn btn-text" id="ab-clear" hidden>清除筛选</button>
+  </div>
+  <div class="table-wrap">
+    <table class="table table--ab" id="ab-table">
+      <caption class="sr-only">玩家可用能力，可排序</caption>
+      <thead></thead>
+      <tbody></tbody>
+    </table>
+  </div>
+  <p class="table-hint">左右滑动查看完整表格</p>
+  <div class="empty" id="ab-empty" hidden>
+    <p class="empty__t">没有匹配的能力</p>
+    <p class="empty__d">换个关键词、种类或幻兵，或者清除筛选再看全部。</p>
+    <button type="button" class="btn btn-ghost" data-ab-clear>清除筛选</button>
+  </div>
+</section>
+
+<details class="fold corner" id="enemy">
+  <summary class="fold__sum">
+    <span class="fold__t">敌方技能 / 道具效果 / 未归类<span class="fold__n" data-ab-other>—</span></span>
+    <span class="fold__hint">默认折叠；怪物图鉴的技能链接会跳到这里</span>
+    <svg class="ico fold__chev" aria-hidden="true"><use href="#i-chevron"/></svg>
+  </summary>
+  <div class="fold__body">
+    <p class="section__sub">敌人专用技能（<span data-ab-enemy2>—</span> 条）、道具效果（<span data-ab-item>—</span> 条）与未归类记录（<span data-ab-othercat>—</span> 条）。不可读的效果字段不展示。</p>
+    <div class="controls controls--wrap" role="search" aria-label="敌方技能筛选">
+      <div class="field field--grow">
+        <label class="sr-only" for="ab-oq">搜索</label>
+        <svg class="ico field__ico" aria-hidden="true"><use href="#i-search"/></svg>
+        <input id="ab-oq" type="search" placeholder="搜索中 / 日 / 英名…" autocomplete="off">
+      </div>
+      <div class="select">
+        <label for="ab-ocat">分类</label>
+        <select id="ab-ocat"><option value="">全部</option><option value="enemy">敌方技能</option><option value="item">道具效果</option><option value="other">未归类</option><option value="command">游戏内未使用</option></select>
+      </div>
+      <label class="switch switch--filter"><input type="checkbox" class="vh" id="ab-oused"><span class="switch__box" aria-hidden="true"><svg class="ico ico--sm"><use href="#i-check"/></svg></span>只看有敌人引用的</label>
+      <p class="controls__count" aria-live="polite">显示 <b data-ab-ocount>0</b> / <span data-ab-ototal>0</span> 条</p>
+      <button type="button" class="btn btn-text" id="ab-oclear" hidden>清除筛选</button>
+    </div>
+    <div class="table-wrap">
+      <table class="table table--ab" id="ab-other-table">
+        <caption class="sr-only">敌方技能、道具效果与未归类记录</caption>
+        <thead></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+    <p class="table-hint">左右滑动查看完整表格</p>
+    <div class="empty" id="ab-oempty" hidden>
+      <p class="empty__t">没有匹配的记录</p>
+      <button type="button" class="btn btn-ghost" data-ab-oclear>清除筛选</button>
+    </div>
+  </div>
+</details>
+</div>

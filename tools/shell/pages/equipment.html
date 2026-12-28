@@ -1,0 +1,243 @@
+<div class="wrap">
+<header class="page-head">
+  <nav class="crumbs" aria-label="面包屑">
+    <ol>
+      <li><a href="index.html">首页</a></li>
+      <li>图鉴与资料</li>
+      <li aria-current="page">装备与能力</li>
+    </ol>
+  </nav>
+  <h1 class="page-head__title">装备与能力</h1>
+  <p class="page-head__alias">游戏内菜单名「装备 &amp; 能力」 · 武器 · 防具 · 饰品 · 极限技 · 素材 · 能力</p>
+  <p class="page-head__lead">8 位英雄的最强武器与防具、十二武具 12 件、艾琳打造的 8 把武器与 8 个坚钢石位置、78 件推荐饰品（可按用途筛选与搜索）、极限技 Lv1 / Lv2 全表，以及极限技 / 共鸣 / 幻兽招式与少量其他能力。</p>
+  <ul class="page-head__meta">
+    <li class="chip"><span class="dot" aria-hidden="true"></span>最强武器防具 8 位英雄</li>
+    <li class="chip"><span class="dot" aria-hidden="true"></span>十二武具 12 件 · 三形态</li>
+    <li class="chip"><span class="dot" aria-hidden="true"></span>饰品 <span data-acc-total>78</span> 件 · 10 类用途</li>
+    <li class="chip chip--gold"><span class="dot dot--gold" aria-hidden="true"></span>极限技 16 · 能力 <span data-a-total>54</span> 条</li>
+  </ul>
+</header>
+
+<div class="tabs-wrap">
+  <div class="tabs" role="tablist" aria-label="装备与能力分类" data-tabs="items">
+    <button type="button" role="tab" id="tabbtn-gear" data-tab="gear" aria-selected="true" aria-controls="tab-gear" tabindex="0">武器与防具</button>
+    <button type="button" role="tab" id="tabbtn-all" data-tab="all" aria-selected="false" aria-controls="tab-all" tabindex="-1">全部装备<span class="tabs__n" data-g-total>456</span></button>
+    <button type="button" role="tab" id="tabbtn-items" data-tab="items" aria-selected="false" aria-controls="tab-items" tabindex="-1">道具<span class="tabs__n" data-i-total>107</span></button>
+    <button type="button" role="tab" id="tabbtn-acc" data-tab="acc" aria-selected="false" aria-controls="tab-acc" tabindex="-1">饰品<span class="tabs__n" data-acc-total>78</span></button>
+    <button type="button" role="tab" id="tabbtn-limit" data-tab="limit" aria-selected="false" aria-controls="tab-limit" tabindex="-1">极限技</button>
+    <button type="button" role="tab" id="tabbtn-material" data-tab="material" aria-selected="false" aria-controls="tab-material" tabindex="-1">素材</button>
+    <button type="button" role="tab" id="tabbtn-ability" data-tab="ability" aria-selected="false" aria-controls="tab-ability" tabindex="-1">能力</button>
+  </div>
+
+  <section class="tpanel" role="tabpanel" id="tab-gear" aria-labelledby="tabbtn-gear">
+    <header class="tpanel__head">
+      <h2 class="tpanel__title">武器与防具</h2>
+      <p class="tpanel__count">8 位英雄 · 十二武具 12 件 · 艾琳武器 8 把 · 坚钢石 8 处</p>
+    </header>
+    <figure class="shot shot--half" data-slot="equipment-menu" data-slot-static data-type="游戏截图位" data-size="16:9 · 960×540" data-cap="菜单「装备 &amp; 能力」：装备、幻兵、能力列表与可装备列表" data-alt="菜单「装备 &amp; 能力」：菲娜 Lv.40，ROLE 治疗者，状态、装备、幻兵、能力列表与可装备列表"></figure>
+
+    <h3 class="sub-h" id="best-gear">各英雄最强武器与防具<span class="sub-h__n">武器第 1 条为最强「改」形态（伤害上限 99,999）；装备「改」防具是该种类最强</span></h3>
+    <div class="controls" role="search" aria-label="最强装备筛选">
+      <div class="field field--grow">
+        <label class="sr-only" for="g-q">搜索英雄或装备</label>
+        <svg class="ico field__ico" aria-hidden="true"><use href="#i-search"/></svg>
+        <input id="g-q" type="search" placeholder="搜索英雄、武器或防具名…" autocomplete="off">
+      </div>
+      <button type="button" class="btn btn-text" id="g-clear" hidden>清除筛选</button>
+    </div>
+    <div id="best-gear-host"></div>
+    <div class="empty" id="g-empty" hidden>
+      <p class="empty__t">没有匹配的装备</p>
+      <p class="empty__d">换个关键词，或者清除筛选。</p>
+    </div>
+    <ul class="col-list" id="gear-notes"></ul>
+
+    <h3 class="sub-h" id="erin-gear">艾琳打造的武器<span class="sub-h__n">1 坚钢石 = 1 把，共 8 把 · 第 5 章支线「炼意者」→ 第 6 章起在飞空艇甲板打造</span></h3>
+    <div id="erin-host"></div>
+
+    <h3 class="sub-h" id="adamantite">坚钢石 8 处</h3>
+    <ul class="col-list" id="adamantite-host"></ul>
+
+    <h3 class="sub-h" id="twelve">十二武具<span class="sub-h__n">12 件，每件三形态：古老武具 → 试炼 Lv50 → 极致试炼 Lv75 觉醒为「改」</span></h3>
+    <div class="section__sub" id="twelve-intro"></div>
+    <div id="twelve-host"></div>
+
+    <details class="fold" id="other-items">
+      <summary class="spoil__sum"><span class="tag">其他</span><span class="spoil__t">资料里提到的其他道具与防具（卷轴、初始装备等）</span><svg class="ico spoil__chev" aria-hidden="true"><use href="#i-chevron"/></svg></summary>
+      <div class="spoil__body">
+        <div class="table-wrap">
+          <table class="table" id="misc-items-table">
+            <caption class="sr-only">其他道具与防具</caption>
+            <thead>
+              <tr>
+                <th scope="col">名称</th>
+                <th scope="col">种类</th>
+                <th scope="col">类型</th>
+                <th scope="col">出处</th>
+                <th scope="col">效果 / 备注</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+        <p class="table-hint">左右滑动查看完整表格</p>
+      </div>
+    </details>
+  </section>
+
+<section class="tpanel" role="tabpanel" id="tab-all" aria-labelledby="tabbtn-all" hidden>
+    <header class="tpanel__head">
+      <h2 class="tpanel__title">全部装备</h2>
+      <p class="tpanel__count">显示 <b data-g-count>456</b> / <span data-g-total>456</span> 件</p>
+    </header>
+    <p class="tpanel__note" id="g-note">数值是普通难度的原值；买卖价是基础买价 / 卖价。点表头可按任一数值列排序。</p>
+    <div class="controls controls--wrap" role="search" aria-label="全部装备筛选">
+      <div class="field field--grow">
+        <label class="sr-only" for="g-q">搜索装备</label>
+        <svg class="ico field__ico" aria-hidden="true"><use href="#i-search"/></svg>
+        <input id="g-q" type="search" placeholder="搜索中 / 日 / 英名、效果或获得地点…" autocomplete="off">
+      </div>
+      <div class="select">
+        <label for="g-slot">部位</label>
+        <select id="g-slot"><option value="">全部部位</option><option value="武器">武器</option><option value="防具">防具</option><option value="饰品">饰品</option></select>
+      </div>
+      <div class="select">
+        <label for="g-type">类型</label>
+        <select id="g-type"><option value="">全部类型</option></select>
+      </div>
+      <div class="select">
+        <label for="g-src">来源</label>
+        <select id="g-src"><option value="">全部来源</option></select>
+      </div>
+      <button type="button" class="btn btn-text" id="g-clear" hidden>清除筛选</button>
+    </div>
+    <div class="table-wrap">
+      <table class="table table--gear" id="g-table">
+        <caption class="sr-only">全部装备，可排序</caption>
+        <thead></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+    <p class="table-hint">左右滑动查看完整表格</p>
+    <div class="empty" id="g-empty" hidden>
+      <p class="empty__t">没有匹配的装备</p>
+      <p class="empty__d">换个关键词、部位或类型，或者清除筛选再看全部。</p>
+      <button type="button" class="btn btn-ghost" data-g-clear>清除筛选</button>
+    </div>
+  </section>
+
+  <section class="tpanel" role="tabpanel" id="tab-items" aria-labelledby="tabbtn-items" hidden>
+    <header class="tpanel__head">
+      <h2 class="tpanel__title">道具</h2>
+      <p class="tpanel__count">显示 <b data-i-count>107</b> / <span data-i-total>107</span> 件</p>
+    </header>
+    <p class="tpanel__note">非装备物品：消耗品 51（恢复药、以太、卷轴…）、贵重品 37（钥匙、魔石碎片等）、武具 19（神器）。效果 / 附带能力取自游戏数据里对应的技能（链到能力索引）；获得途径来自商店、掉落与地图获取。商店详情见 <a href="shops.html">商店</a> 页，来源敌人可到 <a href="monsters.html#rev">掉落 / 偷窃反查</a> 查。</p>
+    <div class="controls controls--wrap" role="search" aria-label="道具筛选">
+      <div class="field field--grow">
+        <label class="sr-only" for="i-q">搜索道具</label>
+        <svg class="ico field__ico" aria-hidden="true"><use href="#i-search"/></svg>
+        <input id="i-q" type="search" placeholder="搜索中 / 日 / 英名、效果、商店或地图…" autocomplete="off">
+      </div>
+      <div class="select">
+        <label for="i-kind">类别</label>
+        <select id="i-kind"><option value="">全部</option><option value="consumable">消耗品（51）</option><option value="valuable">贵重品（37）</option><option value="artifact">武具（19）</option></select>
+      </div>
+      <button type="button" class="btn btn-text" id="i-clear" hidden>清除筛选</button>
+    </div>
+    <div id="items-host"></div>
+    <div class="empty" id="i-empty" hidden>
+      <p class="empty__t">没有匹配的道具</p>
+      <p class="empty__d">换个关键词或类别，或者清除筛选。</p>
+      <button type="button" class="btn btn-ghost" data-i-clear>清除筛选</button>
+    </div>
+  </section>
+
+  <section class="tpanel" role="tabpanel" id="tab-acc" aria-labelledby="tabbtn-acc" hidden>
+    <header class="tpanel__head">
+      <h2 class="tpanel__title">推荐饰品</h2>
+      <p class="tpanel__count">显示 <b data-acc-count>78</b> / <span data-acc-total>78</span> 件 · 10 类用途</p>
+    </header>
+    <p class="tpanel__note">按用途分组。搜索可匹配饰品名、效果、获得方式与用途；同一个饰品可能只归在它最常被提到的用途下。</p>
+    <div class="controls controls--wrap" role="search" aria-label="饰品筛选">
+      <div class="field field--grow">
+        <label class="sr-only" for="ac-q">搜索饰品</label>
+        <svg class="ico field__ico" aria-hidden="true"><use href="#i-search"/></svg>
+        <input id="ac-q" type="search" placeholder="搜索饰品名、效果或获得方式（如 缎带、破防、竞技场）…" autocomplete="off">
+      </div>
+      <div class="select">
+        <label for="ac-use">用途</label>
+        <select id="ac-use"><option value="">全部用途</option></select>
+      </div>
+      <p class="controls__count" aria-live="polite">显示 <b data-acc-count>78</b> / <span data-acc-total>78</span> 件</p>
+      <button type="button" class="btn btn-text" id="ac-clear" hidden>清除筛选</button>
+    </div>
+    <div id="acc-table-host"></div>
+    <div class="empty" id="ac-empty" hidden>
+      <p class="empty__t">没有匹配的饰品</p>
+      <p class="empty__d">换个关键词，或者清除筛选再看全部。</p>
+    </div>
+    <ul class="col-list" id="acc-notes"></ul>
+  </section>
+
+  <section class="tpanel" role="tabpanel" id="tab-limit" aria-labelledby="tabbtn-limit" hidden>
+    <header class="tpanel__head">
+      <h2 class="tpanel__title">极限技</h2>
+      <p class="tpanel__count">8 位英雄 × Lv1（100%）/ Lv2（200%）</p>
+    </header>
+    <p class="tpanel__note">让敌人破防时槽 +25%，全面破防 +50%；受击也蓄槽。学会 Lv2 的英雄槽变 2 条、最多 200%，可攒满放 Lv2 或用 100% 放 Lv1。学会等级与槽规则见下方。</p>
+    <ul class="col-list" id="limit-rules"></ul>
+    <div id="limit-table-host"></div>
+  </section>
+
+  <section class="tpanel" role="tabpanel" id="tab-material" aria-labelledby="tabbtn-material" hidden>
+    <header class="tpanel__head">
+      <h2 class="tpanel__title">素材</h2>
+      <p class="tpanel__count">魔石、坚钢石与收集品</p>
+    </header>
+    <p class="tpanel__note">魔石的逐章来源在 <a href="checklist.html#tab-magicite">收集清单 · 魔石来源</a>；石板碎片的地点在 <a href="checklist.html#tab-slate">收集清单 · 石板碎片</a>；8 个坚钢石的位置见「武器与防具」页签。</p>
+    <div class="table-wrap">
+      <table class="table" id="material-table">
+        <caption class="sr-only">素材一览</caption>
+        <thead>
+          <tr>
+            <th scope="col">名称</th>
+            <th scope="col">英文 / 日文</th>
+            <th scope="col">用途</th>
+            <th scope="col">数量</th>
+            <th scope="col">来源</th>
+          </tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+    </div>
+    <p class="table-hint">左右滑动查看完整表格</p>
+  </section>
+
+  <section class="tpanel" role="tabpanel" id="tab-ability" aria-labelledby="tabbtn-ability" hidden>
+    <header class="tpanel__head">
+      <h2 class="tpanel__title">能力</h2>
+      <p class="tpanel__count">显示 <b data-a-count>54</b> / <span data-a-total>54</span> 条</p>
+    </header>
+    <p class="tpanel__note">极限技 16（8 位英雄 × Lv1 / Lv2）、共鸣 26（每具幻兵 1 招）、幻兽招式 9、其他 3。幻兵觉醒学会的能力与 MR 能力见 <a href="visions.html#awake">幻兵图鉴</a>；全部能力见 <a href="abilities.html">能力索引</a>。</p>
+    <div class="controls controls--wrap" role="search" aria-label="能力筛选">
+      <div class="field field--grow">
+        <label class="sr-only" for="a-q">搜索能力</label>
+        <svg class="ico field__ico" aria-hidden="true"><use href="#i-search"/></svg>
+        <input id="a-q" type="search" placeholder="搜索能力名、所属或效果…" autocomplete="off">
+      </div>
+      <div class="select">
+        <label for="a-kind">类别</label>
+        <select id="a-kind"><option value="">全部类别</option></select>
+      </div>
+      <p class="controls__count" aria-live="polite">显示 <b data-a-count>54</b> / <span data-a-total>54</span> 条</p>
+      <button type="button" class="btn btn-text" id="a-clear" hidden>清除筛选</button>
+    </div>
+    <div id="ability-table-host"></div>
+    <div class="empty" id="a-empty" hidden>
+      <p class="empty__t">没有匹配的能力</p>
+      <p class="empty__d">换个关键词，或者清除筛选。</p>
+      <button type="button" class="btn btn-ghost" data-clear="ability">清除筛选</button>
+    </div>
+  </section>
+</div>
+</div>

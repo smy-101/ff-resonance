@@ -1,0 +1,78 @@
+<div class="wrap">
+<header class="page-head">
+  <nav class="crumbs" aria-label="面包屑">
+    <ol>
+      <li><a href="index.html">首页</a></li>
+      <li>系统与养成</li>
+      <li aria-current="page">迷宫谜题与祠堂</li>
+    </ol>
+  </nav>
+  <h1 class="page-head__title">迷宫谜题与祠堂</h1>
+  <p class="page-head__alias">7 座迷宫的谜题 + 2 只幻兽的谜语 · 16 座光之祠堂</p>
+  <p class="page-head__lead">主线迷宫里 9 个会卡住去路的谜题：地点、解法摘要与报酬排成一张表，每个都能展开看具体步骤。水晶塔的隐形道路单独做成可勾选的 8 步清单，4 条死路另列（先走死路再进大厅）。光之祠堂的问答没有错误答案，只做说明。</p>
+  <ul class="page-head__meta">
+    <li class="chip"><span class="dot" aria-hidden="true"></span>9 个谜题</li>
+    <li class="chip"><span class="dot" aria-hidden="true"></span>2 件只能靠解谜拿到</li>
+    <li class="chip chip--gold"><span class="dot dot--gold" aria-hidden="true"></span>隐形道路 8 步 · 4 条死路</li>
+    <li class="chip"><span class="dot" aria-hidden="true"></span>祠堂问答无错误答案</li>
+  </ul>
+</header>
+
+<figure class="shot page-shot" data-slot="puzzles-overview" data-slot-static data-type="迷宫地图截图位" data-size="16:9 · 960×540" data-cap="地图示意 · 第 6 章 至圣殿区域地图" data-alt="地图示意：第 6 章 至圣殿区域地图（房间、首领、存档点与宝箱，game8 攻略截图）"></figure>
+
+<section class="section" id="list" aria-labelledby="pz-list-title">
+  <div class="section__head">
+    <h2 id="pz-list-title">谜题一览</h2>
+    <p class="section__sub">按章节顺序。点标题展开步骤；报酬里加粗的只能在解谜时拿到。章节页的「进入前提醒」会自动带出本章的谜题。</p>
+  </div>
+  <div id="pz-list"></div>
+</section>
+
+<section class="section" id="hidden" aria-labelledby="pz-hidden-title">
+  <div class="section__head">
+    <h2 id="pz-hidden-title">水晶塔 · 隐形道路</h2>
+    <p class="section__sub">第 8 章。65 格看不见的水晶地砖，踩上会亮。以进入时正前方为北，1 步 = 1 格。走完 8 步到达攀登尽头大厅；大厅是不归点，先把 4 条死路走完。</p>
+  </div>
+  <div class="hidden-grid">
+    <div class="panel corner hidden-main">
+      <h3 class="sub-h">走法<span class="sub-h__n">8 步 · 可勾选</span></h3>
+      <ol class="route-steps" id="pz-route" aria-label="隐形道路 8 步走法"></ol>
+      <p class="route-progress" aria-live="polite">已走 <b data-route-done>0</b> / 8 步 · 勾选只保存在本机</p>
+      <button type="button" class="btn btn-text btn-text--danger" id="pz-route-reset"><svg class="ico ico--sm" aria-hidden="true"><use href="#i-reset"/></svg>重置走法勾选</button>
+    </div>
+    <div class="panel corner hidden-side">
+      <h3 class="sub-h">4 条死路<span class="sub-h__n">无陷阱 · 各有 1 件报酬</span></h3>
+      <ul class="deadends" id="pz-dead"></ul>
+      <ul class="tips" id="pz-dead-extra"></ul>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="steles" aria-labelledby="pz-steles-title">
+  <div class="section__head">
+    <h2 id="pz-steles-title">至圣殿 6 块石碑</h2>
+    <p class="section__sub">第 6 章。每块石碑的谜语就是下一场战斗的打法。</p>
+  </div>
+  <div id="pz-steles"></div>
+</section>
+
+<section class="section" id="esper" aria-labelledby="pz-esper-title">
+  <div class="section__head">
+    <h2 id="pz-esper-title">两只幻兽的谜语</h2>
+  </div>
+  <div class="panel corner pz-detail" id="pz-carbuncle"></div>
+  <div class="panel corner pz-detail" id="pz-titan"></div>
+</section>
+
+<section class="section" id="shrine" aria-labelledby="pz-shrine-title">
+  <div class="section__head">
+    <h2 id="pz-shrine-title">光之祠堂问答</h2>
+    <p class="section__sub">16 座祠堂 × 3 问。怎么选都能得到幻兵。</p>
+  </div>
+  <ul class="col-list" id="pz-shrine"></ul>
+  <div class="notice" role="note">
+    <svg class="ico ico--sm" aria-hidden="true"><use href="#i-info"/></svg>
+    <p>祠堂的位置与对应幻兵见 <a href="visions.html#notes">幻兵图鉴</a>。问题全文含原作剧透，本站不搬运；介意剧透就随便选。</p>
+  </div>
+</section>
+</div>

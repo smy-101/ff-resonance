@@ -1,0 +1,197 @@
+<div class="wrap">
+<header class="page-head">
+  <nav class="crumbs" aria-label="面包屑">
+    <ol>
+      <li><a href="index.html">首页</a></li>
+      <li>图鉴与资料</li>
+      <li aria-current="page">资料库</li>
+    </ol>
+  </nav>
+  <h1 class="page-head__title">资料库</h1>
+  <p class="page-head__alias">资料来源 · 术语四语对照 · 更新记录 · 待采集清单</p>
+  <p class="page-head__lead">本站事实只取自 research/ 整理的资料，文字自写。外站链接新窗口打开；声明禁止转载的站点只做事实参考。</p>
+  <ul class="page-head__meta">
+    <li class="chip"><span class="dot" aria-hidden="true"></span>来源按简中 / 英文 / 日文分组</li>
+    <li class="chip chip--planned"><span class="dot" aria-hidden="true"></span>术语表繁中列待核</li>
+  </ul>
+  <nav class="jump-nav" aria-label="本页目录">
+    <a href="#game">基本信息</a>
+    <a href="#cite">转载规则</a>
+    <a href="#images">图片来源</a>
+    <a href="#sources">资料来源</a>
+    <a href="#glossary">术语对照</a>
+    <a href="#log">更新记录</a>
+    <a href="#pending">待采集</a>
+  </nav>
+  <p class="fine">图片只用官方公开素材、攻略站截图与自己截的图，逐张标注来源；逐张清单见仓库 docs/image-slots.md 与 docs/image-credits.md。</p>
+</header>
+
+<div class="lib">
+    <section class="section" id="game" aria-labelledby="game-title">
+      <div class="section__head">
+        <h2 id="game-title">游戏基本信息</h2>
+      </div>
+      <dl class="facts" id="game-info"></dl>
+    </section>
+
+    <section class="section" id="cite" aria-labelledby="cite-title">
+      <div class="section__head">
+        <h2 id="cite-title">转载与引用规则</h2>
+        <p class="section__sub">事实可以采，句子自己写，图用官方截图或自制，页面底部列出来源链接；中文与外网 wiki 互相核对，以游戏内实拍为最终准绳。</p>
+      </div>
+      <div class="table-wrap">
+        <table class="table" id="cite-table">
+          <caption class="sr-only">各来源的可用方式</caption>
+          <thead>
+            <tr>
+              <th scope="col">来源</th>
+              <th scope="col">可用方式</th>
+              <th scope="col">说明</th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+      <p class="table-hint">左右滑动查看完整表格</p>
+    </section>
+
+    <section class="section" id="images" aria-labelledby="images-title">
+      <div class="section__head">
+        <h2 id="images-title">图片来源</h2>
+        <p class="section__sub">站内图片分三类：官方公开素材（每张标注 © SQUARE ENIX，来源页见下）、攻略站截图（仅私人本地站使用、不分发；每张标注站点，逐张原始 URL 见仓库 docs/image-credits.md）与自己截的图（images/own/）。原图不动，页面用的是按图位尺寸压缩过的版本；全部图位见仓库 docs/image-slots.md。</p>
+      </div>
+      <div class="src-groups" id="lib-images"></div>
+    </section>
+
+    <section class="section" id="sources" aria-labelledby="sources-title">
+      <div class="section__head">
+        <h2 id="sources-title">资料来源</h2>
+        <p class="section__sub">按简中 / 英文 / 日文分组。标注「需浏览器」的页面有访问验证，直接打开链接即可。</p>
+      </div>
+      <div class="src-groups" id="lib-sources"></div>
+    </section>
+
+<section class="section" id="db" aria-labelledby="db-title">
+      <div class="section__head">
+        <h2 id="db-title">IndieTome 数据：来源与口径</h2>
+        <p class="section__sub">怪物图鉴、能力索引、装备全表三个大数据库用的是 IndieTome 资料库公开加载的结构化数据（抓取日期 2026-12-21），怪物图鉴另并入了 ffresonance.wiki 怪物图鉴的补录（data/derived/bestiary-fill.json）与 research/07 幻兽地点；这里记来源、口径、难度倍率与每次生成时的自检 / 交叉校验结果。</p>
+      </div>
+      <div class="db-grid">
+        <article class="panel corner db-card">
+          <h3 class="db-card__t">原始文件</h3>
+          <p class="db-card__p">来自 <code>https://indietome.com/assets/final-fantasy-resonance/</code>，存于仓库 <code>data/raw/indietome/</code>（只读）。站方注明整理自中日文游戏资料，即游戏内配置数据；本站只取名称与数值，说明文字自写或为游戏内原文。</p>
+          <ul class="col-list">
+            <li><b>06.enemies.json</b><span>敌人 596 条：数值、相性、耐性、掉落、偷窃、地点、技能</span></li>
+            <li><b>14.abilities.json</b><span>技能 / 被动 / 指令 / 大师能力 1,652 条</span></li>
+            <li><b>11.aliases.json</b><span>全站条目的日文别名与编号（物品 587 条等）</span></li>
+            <li><b>12 / 13</b><span>装备性能表 714 行、147 件装备的中日名与买卖价</span></li>
+            <li><b>20.boss-resists.json</b><span>首领属性相性 159 行</span></li>
+            <li><b>04.visions.json</b><span>幻兵 26 条概要（职能、属性、大师能力与 AP、共鸣）；用来核对幻兵页</span></li>
+            <li><b>05.items.json</b><span>物品 589 条（装备 454 + 消耗品 51 + 贵重品 37 + 武具 19）：类型细分、买卖价、能力值、技能、掉落、出售商店、地图获取；装备全表与道具页签以它为基础</span></li>
+            <li><b>07.shops.json</b><span>商店 105 个：地区、库存（售价、限购、条件）</span></li>
+            <li><b>09.tablets.json</b><span>石板 99 个（坐标不入站）与 25 个宝箱（碎片数 → 道具，与 research/07 §二·补 对照一致）</span></li>
+            <li><b>names.json / terms</b><span>多语言名称（英文与繁中 zh-TW）、日文 → 简中术语</span></li>
+          </ul>
+        </article>
+        <article class="panel corner db-card">
+          <h3 class="db-card__t">口径</h3>
+          <ul class="col-list">
+            <li><b>数值</b><span>一律是普通难度配置值；率类字段（几率 / 倍率 / 命中 / 暴击）是配置原值，没有换算成百分比或倍数。顶栏的「难度」切换（默认普通，记在本机）会按 research/22 §一的倍率换算 HP / 破防槽 / 速度并标「换算值」：轻松 ×0.6 / ×0.4 / ×0.8、专家 ×1.6 / ×1.6 / ×1.4；我方受伤 ×0.6 / ×1 / ×1.4、我方输出 ×1.1 / ×1 / ×0.8、MRP ×1 / ×1 / ×1.5；经验值 / 金币不变。</span></li>
+            <li><b>补录来源</b><span>怪物图鉴另并入 <code>data/derived/bestiary-fill.json</code>（ffresonance.wiki 怪物图鉴 120 页抽取，只取事实）：缺地点的补出现地点、缺掉落的补「无掉落 / 无偷窃」、首领 MRP 用变体值补；希瓦的地点按 research/07 补。详情里逐项标「配置值 / 图鉴补录 / 攻略补录」，两源不一致时并列显示（HP / 破防槽以配置为准，经验金币以攻略为准）。</span></li>
+            <li><b>名称</b><span>以简中为准；英文来自 names.json，日文来自配置名 / 别名表；对不上的保留原文并标待核。日文配置名可能是开发期内部名。</span></li>
+            <li><b>不可读字段</b><span>effects（效果 ID 与参数）不展示。</span></li>
+            <li><b>玩家可用能力</b><span>幻兵的技能与被动（visions 非空）、大师能力、指令菜单、角色固有技能（id 形如 40h0xx）、幻兽招式；其余归入敌方技能 / 道具效果 / 未归类。</span></li>
+            <li><b>首领打法</b><span>仍以 <a href="bosses.html">首领弱点表</a>（research/06，人工整理）为准；怪物图鉴详情里两边并排，对不上的标「两源不一致」。</span></li>
+            <li><b>章节推断</b><span>地区是「待关联」或无地区的记录，按 首领弱点表的章节 → 同名其他记录的地区 → 首领弱点表的地点 / 类别 → 竞技场名单 推断章节，页面上标「按…推断」。两条口径：竞技场按「第 4 章开放」归第 4 章；十二武具守护者（Lv50 / 75，通关后内容）不按类别推断章节。有地点记录的用 <code>tools/map-chapters.json</code>（地图名 → 章节，可手改）。</span></li>
+            <li><b>繁中</b><span>术语的繁中只认 research/00 的官方已确认项（破防 = 擊潰 等 7 项）；角色 / 幻兵 / 幻兽的繁中实体名取 names.json 的 zh-TW；其余繁中未核对，术语表标「待核」。</span></li>
+            <li><b>更新方法</b><span>整文件替换 <code>data/raw/indietome/</code> 里的数据并改 SOURCES.md 的日期，依次运行 <code>node tools/build-data.js</code> 与 <code>node tools/build-db.js</code>。</span></li>
+          </ul>
+        </article>
+      </div>
+      <div id="db-report"></div>
+      <span id="db-diff" class="anchor"></span>
+    </section>
+
+    <section class="section" id="tw-entities" aria-labelledby="tw-entities-title">
+      <div class="section__head">
+        <h2 id="tw-entities-title">繁中实体名（官方）</h2>
+        <p class="section__sub">角色 / 幻兵 / 幻兽的繁体中文名，取自 IndieTome names.json 的 zh-TW 列（SE 亚洲繁中页官方译名）；术语的繁中列见下面的术语表。</p>
+      </div>
+      <div id="tw-entities-host" class="tw-ents"></div>
+    </section>
+
+    <section class="section" id="glossary" aria-labelledby="glossary-title">
+      <div class="section__head">
+        <h2 id="glossary-title">术语四语对照</h2>
+        <p class="section__sub">拿游戏内名词去查外网 wiki 用。简中列是本站用词；繁中列的官方译名还没有采集，全部待核；英日两列只列已核实的。</p>
+      </div>
+      <div class="controls" role="search" aria-label="术语筛选">
+        <div class="field field--grow">
+          <label class="sr-only" for="gl-q">搜索术语</label>
+          <svg class="ico field__ico" aria-hidden="true"><use href="#i-search"/></svg>
+          <input id="gl-q" type="search" placeholder="搜索简中、英文或日文名…" autocomplete="off">
+        </div>
+        <div class="select">
+          <label for="gl-cat">分类</label>
+          <select id="gl-cat"><option value="">全部分类</option></select>
+        </div>
+        <p class="controls__count" aria-live="polite">显示 <b data-gl-count>26</b> 条</p>
+        <button type="button" class="btn btn-text" id="gl-clear" hidden>清除筛选</button>
+      </div>
+      <div class="table-wrap">
+        <table class="table table--gloss" id="glossary-table">
+          <caption class="sr-only">术语四语对照表</caption>
+          <thead>
+            <tr>
+              <th scope="col">简中（本站用）</th>
+              <th scope="col">繁中</th>
+              <th scope="col">英文</th>
+              <th scope="col">日文</th>
+              <th scope="col">备注</th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+      <p class="table-hint">左右滑动查看完整表格</p>
+      <div class="empty" id="gl-empty" hidden>
+        <p class="empty__t">没有匹配的术语</p>
+        <p class="empty__d">换个关键词，或者清除筛选。</p>
+        <button type="button" class="btn btn-ghost" data-clear="glossary">清除筛选</button>
+      </div>
+
+      <h3 class="sub-h" id="chapter-names-title">章节标题对照</h3>
+      <div class="table-wrap">
+        <table class="table" id="chapter-names">
+          <caption class="sr-only">章节标题四语对照</caption>
+          <thead>
+            <tr>
+              <th scope="col">章</th>
+              <th scope="col">简中</th>
+              <th scope="col">繁中</th>
+              <th scope="col">英文</th>
+              <th scope="col">日文</th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+      <p class="table-hint">左右滑动查看完整表格</p>
+    </section>
+
+    <section class="section" id="log" aria-labelledby="log-title">
+      <div class="section__head">
+        <h2 id="log-title">更新记录</h2>
+      </div>
+      <ul class="changelog" id="changelog-list"></ul>
+    </section>
+
+    <section class="section" id="pending" aria-labelledby="pending-title">
+      <div class="section__head">
+        <h2 id="pending-title">待采集清单</h2>
+        <p class="section__sub">资料缺口都在这里。标「已入库」的有数据，标「部分」的只有一部分，标「待采集」的页面留了位置。</p>
+      </div>
+      <ul class="pending-list" id="pending-list"></ul>
+    </section>
+  </div>
+</div>

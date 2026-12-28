@@ -873,7 +873,7 @@
     var root = document.documentElement;
     root.setAttribute('data-diff', DIFF_CUR);
 
-    /* 难度 UI 的结构由壳静态输出（tools/sync-shell.js 的 diffHtml / diffBarHtml：顶栏 #diff 与 #main 顶部的 #diff-bar），
+    /* 难度 UI 的结构由壳静态输出（tools/build-pages.js 的 diffHtml / diffBarHtml：顶栏 #diff 与 #main 顶部的 #diff-bar），
        head + 侧栏后的内联脚本已在首帧前按本机存储把选中状态 / 提示条显隐贴好；
        这里只取现有节点、绑事件、把状态对齐——不再新建可见元素（原先 initDifficulty 启动时插顶栏控件与 #diff-bar，
        会在首帧后再撑开一次顶栏 / 正文，产生 layout-shift） */

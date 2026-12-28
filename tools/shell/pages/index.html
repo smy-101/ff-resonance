@@ -1,0 +1,123 @@
+<section class="hero" aria-labelledby="hero-title">
+  <div class="hero__sky" aria-hidden="true"></div>
+  <svg class="hero__crystal" viewBox="0 0 14 13" aria-hidden="true" focusable="false"><use href="#i-crystal"/></svg>
+  <div class="wrap hero__in">
+    <div class="hero__text">
+      <h1 class="hero__title" id="hero-title">最终幻想：共鸣</h1>
+      <p class="hero__lead">拉比斯攻略手记——<span class="nowrap">卡在哪一步，就查哪一步。</span></p>
+      <div class="hero__actions">
+        <a class="btn btn-primary" href="chapter-1.html" data-cur-go>继续当前章节</a>
+        <a class="btn btn-ghost" href="checklist.html">收集清单</a>
+      </div>
+    </div>
+    <figure class="shot hero__fig" data-slot="home-hero" data-slot-static data-type="主视觉" data-size="16:9 · 1600×900" data-eager data-cap="官方主视觉" data-alt="原野战斗演出：火属性攻击命中敌方" data-src="© SQUARE ENIX"></figure>
+  </div>
+  <div class="dither" aria-hidden="true"></div>
+</section>
+<div class="wrap">
+  <section class="stats" aria-label="数字速览">
+    <dl class="stats__list">
+      <div class="stats__item"><dt><i class="dot dot--gold" aria-hidden="true"></i>主线章节</dt><dd>8</dd></div>
+      <div class="stats__item"><dt><i class="dot" aria-hidden="true"></i>可操作角色</dt><dd>8</dd></div>
+      <div class="stats__item"><dt><i class="dot dot--gold" aria-hidden="true"></i>幻兵</dt><dd>26</dd></div>
+      <div class="stats__item"><dt><i class="dot" aria-hidden="true"></i>幻兽</dt><dd>9</dd></div>
+      <div class="stats__item"><dt><i class="dot dot--gold" aria-hidden="true"></i>石板碎片</dt><dd>99</dd></div>
+      <div class="stats__item"><dt><i class="dot" aria-hidden="true"></i>首领数据</dt><dd data-boss-count>126</dd></div>
+    </dl>
+  </section>
+
+  <section class="section" aria-labelledby="start-title">
+    <div class="section__head">
+      <h2 id="start-title">从哪里开始</h2>
+      <p class="section__sub">四种情况，各走一个入口。</p>
+    </div>
+    <div class="guide-grid">
+      <a class="guide-card" href="chapter-1.html" data-cur-go>
+        <span class="guide-card__top"><svg class="ico guide-card__ico" aria-hidden="true"><use href="#i-flag"/></svg><span class="guide-card__when">卡关的时候</span></span>
+        <h3 class="guide-card__title">看下一步与首领打法</h3>
+        <p class="guide-card__desc">打开当前章节：顶部是本章首领弱点表，下面是目标时间线与首领卡。</p>
+      </a>
+      <a class="guide-card" href="visions.html">
+        <span class="guide-card__top"><svg class="ico guide-card__ico" aria-hidden="true"><use href="#i-team"/></svg><span class="guide-card__when">配队的时候</span></span>
+        <h3 class="guide-card__title">对比幻兵、角色与装备</h3>
+        <p class="guide-card__desc">26 具幻兵按职能、初始属性、获取方式筛选，含共鸣、觉醒 1–3 与大师能力 AP；8 名角色的极限技、推荐幻兵与最强武器一页看完。</p>
+      </a>
+      <a class="guide-card" href="checklist.html">
+        <span class="guide-card__top"><svg class="ico guide-card__ico" aria-hidden="true"><use href="#i-collect"/></svg><span class="guide-card__when">收集的时候</span></span>
+        <h3 class="guide-card__title">勾选收集进度</h3>
+        <p class="guide-card__desc">石板碎片 99（按地点分组）、幻兵 26、幻兽 9、成就 40；33 个支线在支线页勾选。勾一下就记下，关掉再开还在。</p>
+      </a>
+      <a class="guide-card" href="battle.html">
+        <span class="guide-card__top"><svg class="ico guide-card__ico" aria-hidden="true"><use href="#i-book"/></svg><span class="guide-card__when">刚上手的时候</span></span>
+        <h3 class="guide-card__title">看懂战斗循环</h3>
+        <p class="guide-card__desc">六步循环图解、职能六宫格、敌人特性表，以及第 1 章最容易犯的十个失误。</p>
+      </a>
+    </div>
+  </section>
+
+  <section class="section" id="chapters" aria-labelledby="chapters-title">
+    <div class="section__head">
+      <h2 id="chapters-title">八章主线</h2>
+      <p class="section__sub">每章都有首领弱点表、目标时间线（共 161 步）与本章收集。</p>
+    </div>
+    <div class="chapter-cards" id="chapter-cards"></div>
+  </section>
+
+  <section class="home-duo" aria-label="当前章节与收集进度">
+    <article class="panel corner corner--gold chapter-card" aria-labelledby="cc-title">
+      <div class="chapter-card__head">
+        <p class="chapter-card__label"><span class="tag tag-gold">当前</span><label for="cur-chapter">当前章节</label>
+          <span class="select select--inline"><select id="cur-chapter" aria-label="选择当前章节"></select></span>
+        </p>
+        <h2 class="chapter-card__title" id="cc-title" data-cur-title></h2>
+        <p class="chapter-card__alias" data-cur-alias></p>
+      </div>
+      <ul class="chapter-card__meta" data-cur-meta></ul>
+      <ol class="chapter-card__steps" data-cur-steps aria-label="精选步骤预览"></ol>
+      <div class="chapter-card__foot" data-cur-foot></div>
+    </article>
+    <article class="panel progress-card" aria-labelledby="cp-title">
+      <h2 class="progress-card__title" id="cp-title">收集进度<small>本机</small></h2>
+      <p class="progress-card__big"><b data-cp-done>0</b><span class="progress-card__sep" aria-hidden="true">/</span><span data-cp-total>174</span><span class="progress-card__pct"><span data-cp-pct>0</span>%</span></p>
+      <div class="bar" role="progressbar" aria-label="收集总进度" aria-valuemin="0" aria-valuemax="174" aria-valuenow="0" data-cp-bar><span class="bar__fill" style="width:0%"></span></div>
+      <ul class="progress-card__rows">
+        <li><a href="checklist.html#tab-slate"><span>石板碎片</span><span data-cp-slate>0 / 99</span></a></li>
+        <li><a href="checklist.html#tab-vision"><span>幻兵</span><span data-cp-vision>0 / 26</span></a></li>
+        <li><a href="checklist.html#tab-esper"><span>幻兽</span><span data-cp-esper>0 / 9</span></a></li>
+        <li><a href="checklist.html#tab-ach"><span>成就</span><span data-cp-ach>0 / 40</span></a></li>
+        <li><a href="quests.html"><span>支线任务（单独计）</span><span data-cp-quest>0 / 33</span></a></li>
+      </ul>
+      <p class="progress-card__empty" data-cp-empty>还没勾选过。到收集清单里勾一下，进度会自动保存在这台设备的浏览器里。</p>
+      <a class="btn btn-text" href="checklist.html">去勾选收集清单<svg class="ico ico--sm" aria-hidden="true"><use href="#i-chevron-r"/></svg></a>
+    </article>
+  </section>
+
+  <section class="section" id="overview" aria-labelledby="ov-title">
+    <div class="section__head">
+      <h2 id="ov-title">游戏概览</h2>
+      <p class="section__sub">系列首款 HD-2D 作品，故事底本来自手游《最终幻想：勇气启示录》第一季，面向主机平台完全重构。</p>
+    </div>
+    <div class="overview">
+      <ul class="features">
+        <li><h3>HD-2D 视觉</h3><p>温润像素 + 3DCG 立体感，过场有动态与震撼力。</p></li>
+        <li><h3>围绕水晶的故事</h3><p>多座元素水晶维系的拉比斯，跨越数百年的复仇与牵绊。</p></li>
+        <li><h3>进化的职能系统</h3><p>回合制指令战斗，加上破防与必杀技「共鸣」。</p></li>
+        <li><h3>历代主角以幻兵登场</h3><p>克劳德、蒂娜、克莱夫等，装备「幻兵水晶」习得能力，自由搭配。</p></li>
+      </ul>
+    <figure class="shot overview__fig" data-slot="home-overview" data-slot-static data-type="游戏画面截图" data-size="16:9 · 960×540" data-cap="世界地图" data-alt="世界地图：红色飞空艇飞越群岛" data-src="© SQUARE ENIX"></figure>
+    </div>
+    <div class="overview__foot">
+      <figure class="overview__logo" data-slot="home-logo" data-slot-static data-nocap data-quiet-credit data-type="游戏标志" data-size="16:9 · 640×373" data-alt="FINAL FANTASY RESONANCE 游戏标志（© SQUARE ENIX）"></figure>
+    <dl class="facts">
+      <div><dt>名称</dt><dd>最终幻想：共鸣<small>FINAL FANTASY RESONANCE</small></dd></div>
+      <div><dt>发售</dt><dd>2026-10-22<small>Steam 2026-10-23</small></dd></div>
+      <div><dt>开发 · 发行</dt><dd>Square Enix × Lancarse<small>Square Enix</small></dd></div>
+      <div><dt>类型</dt><dd>HD-2D 回合制指令 RPG</dd></div>
+      <div><dt>语言</dt><dd>简体中文界面与字幕<small>主线全语音</small></dd></div>
+      <div><dt>平台</dt><dd>Switch 2 / Switch / PS5 / Xbox Series X|S / Steam</dd></div>
+      <div><dt>主线时长</dt><dd>约 40 小时<small>主线 + 支线约 55 小时</small></dd></div>
+    </dl>
+    </div>
+    <p class="status-line">还有一部分资料在采集中：多数目标步骤的地点与备注、首领 HP 与掉落、全武器数值表。<a href="library.html#pending">看待采集清单</a></p>
+  </section>
+</div>

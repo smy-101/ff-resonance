@@ -1,0 +1,70 @@
+<div class="wrap">
+<header class="page-head">
+  <nav class="crumbs" aria-label="面包屑">
+    <ol>
+      <li><a href="index.html">首页</a></li>
+      <li>图鉴与资料</li>
+      <li aria-current="page">支线任务</li>
+    </ol>
+  </nav>
+  <h1 class="page-head__title">支线任务</h1>
+  <p class="page-head__alias">支线故事全 33 个 · 没有会错过的</p>
+  <p class="page-head__lead">33 个支线按章节分组，可按章节与关键词筛选、勾选完成。没有会错过的支线：一旦出现就一直等到你接；第 4 章没有支线。进度存在这台设备的浏览器里（和收集清单同一份本机存储），单独计。</p>
+  <ul class="page-head__meta">
+    <li class="chip"><span class="dot" aria-hidden="true"></span>33 个支线</li>
+    <li class="chip"><span class="dot" aria-hidden="true"></span>无一错过 · 第 4 章无支线</li>
+    <li class="chip"><span class="dot" aria-hidden="true"></span>8 个角色支线</li>
+    <li class="chip chip--planned"><span class="dot" aria-hidden="true"></span>2 个含剧透（默认模糊）</li>
+    <li class="chip chip--gold"><span class="dot dot--gold" aria-hidden="true"></span>本机保存</li>
+  </ul>
+</header>
+
+<div class="check-layout">
+  <aside class="check-summary" aria-label="支线进度">
+    <div class="panel corner summary">
+      <h2 class="summary__title">支线进度</h2>
+      <p class="summary__pct"><span data-q-pct>0</span><span class="summary__sign">%</span></p>
+      <div class="bar bar--lg" role="progressbar" aria-label="支线完成进度" aria-valuemin="0" aria-valuemax="33" aria-valuenow="0" data-q-bar><span class="bar__fill"></span></div>
+      <p class="summary__count">已完成 <b data-q-done>0</b> / <span data-q-total>33</span> 个支线</p>
+      <p class="summary__note">进度只保存在当前浏览器，与收集清单共用同一份存储，单独计，不计入收集清单的 174 项。</p>
+      <p class="summary__status" aria-live="polite" data-q-status></p>
+      <button type="button" class="btn btn-text btn-text--danger" id="q-reset"><svg class="ico ico--sm" aria-hidden="true"><use href="#i-reset"/></svg>重置支线勾选</button>
+      <p class="summary__note"><a href="checklist.html">去收集清单：石板 99 · 幻兵 26 · 幻兽 9 · 成就 40</a></p>
+    </div>
+  </aside>
+
+  <div class="check-main">
+    <div class="controls controls--wrap" role="search" aria-label="支线筛选">
+      <div class="field field--grow">
+        <label class="sr-only" for="q-q">搜索支线</label>
+        <svg class="ico field__ico" aria-hidden="true"><use href="#i-search"/></svg>
+        <input id="q-q" type="search" placeholder="搜索支线名、委托人、地点、报酬或前置…" autocomplete="off">
+      </div>
+      <div class="select">
+        <label for="q-ch">章节 / 解锁</label>
+        <select id="q-ch"><option value="">全部章节</option></select>
+      </div>
+      <label class="switch switch--filter"><input type="checkbox" class="vh" id="q-only"><span class="switch__box" aria-hidden="true"><svg class="ico ico--sm"><use href="#i-check"/></svg></span>只看未完成</label>
+      <p class="controls__count" aria-live="polite">显示 <b data-q-count>33</b> / 33 个</p>
+      <button type="button" class="btn btn-text" id="q-clear" hidden>清除筛选</button>
+    </div>
+    <div id="quest-list"></div>
+    <div class="empty" id="q-empty" hidden>
+      <p class="empty__t">没有匹配的支线</p>
+      <p class="empty__d">换个关键词或章节，或者清除筛选再看全部 33 个。</p>
+      <button type="button" class="btn btn-ghost" data-q-clear>清除筛选</button>
+    </div>
+  </div>
+</div>
+
+<section class="section" id="notes" aria-labelledby="quest-notes-title">
+  <div class="section__head">
+    <h2 id="quest-notes-title">要点</h2>
+  </div>
+  <ul class="col-list" id="quest-notes"></ul>
+  <div class="notice" role="note">
+    <svg class="ico ico--sm" aria-hidden="true"><use href="#i-info"/></svg>
+    <p>支线的报酬里有 7 具幻兵（艾琳、艾美利亚、卡米尔、维多利亚、维鲁赫鲁姆、彩花、夏洛特）、幻兽奥丁、8 位英雄各自的永久能力值奖励，以及魔石与金币。幻兵卡片见 <a href="visions.html">幻兵图鉴</a>，奖杯「重拾决心」见 <a href="endgame.html#trophies">通关与奖杯</a>。</p>
+  </div>
+</section>
+</div>

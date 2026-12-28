@@ -1,0 +1,151 @@
+  <div class="wrap">
+<header class="page-head">
+  <nav class="crumbs" aria-label="面包屑">
+    <ol>
+      <li><a href="index.html">首页</a></li>
+      <li>个人进度</li>
+      <li><a href="checklist.html" aria-current="page">收集清单</a></li>
+    </ol>
+  </nav>
+  <h1 class="page-head__title">收集清单</h1>
+  <p class="page-head__lead">勾一下就记下，进度自动保存在这台设备的浏览器里，不上传、不用登录。石板碎片按「章 → 地区 → 地点」分组，每个格子是一个碎片；成就是 40 个奖杯；33 个<a href="quests.html">支线任务</a>在单独的页面勾选，进度共用同一份本机存储。</p>
+  <ul class="page-head__meta">
+    <li class="chip"><span class="dot" aria-hidden="true"></span>可勾选 174 项</li>
+    <li class="chip"><span class="dot" aria-hidden="true"></span>石板 99 · 幻兵 26 · 幻兽 9 · 成就 40</li>
+    <li class="chip"><span class="dot" aria-hidden="true"></span>支线 33 · 单独计</li>
+    <li class="chip"><span class="dot" aria-hidden="true"></span>魔石来源 逐章可查</li>
+    <li class="chip chip--gold"><span class="dot dot--gold" aria-hidden="true"></span>本机保存</li>
+  </ul>
+</header>
+
+<div class="check-layout">
+  <aside class="check-summary" aria-label="进度摘要">
+    <div class="panel corner summary">
+      <h2 class="summary__title">总进度</h2>
+      <p class="summary__pct"><span data-sum-pct>0</span><span class="summary__sign">%</span></p>
+      <div class="bar bar--lg" role="progressbar" aria-label="收集总进度" aria-valuemin="0" aria-valuemax="189" aria-valuenow="0" data-sum-bar><span class="bar__fill"></span></div>
+      <p class="summary__count">已收集 <b data-sum-done>0</b> / <span data-sum-total>189</span> 项</p>
+      <ul class="summary__rows">
+        <li><button type="button" data-goto="slate"><span>石板碎片</span><span data-sum-slate>0 / 99</span></button></li>
+        <li><button type="button" data-goto="vision"><span>幻兵</span><span data-sum-vision>0 / 26</span></button></li>
+        <li><button type="button" data-goto="esper"><span>幻兽</span><span data-sum-esper>0 / 9</span></button></li>
+        <li><button type="button" data-goto="cave"><span>洞窟之主</span><span data-sum-cave>0 / 15</span></button></li>
+        <li><button type="button" data-goto="ach"><span>成就</span><span data-sum-ach>0 / 40</span></button></li>
+        <li class="summary__ext"><a href="quests.html"><span>支线任务（单独计）</span><span data-sum-quest>0 / 33</span></a></li>
+      </ul>
+      <p class="summary__note">进度只保存在当前浏览器；换设备或清缓存会丢失。</p>
+      <p class="summary__status" aria-live="polite" data-save-status></p>
+      <button type="button" class="btn btn-text btn-text--danger" id="ck-reset"><svg class="ico ico--sm" aria-hidden="true"><use href="#i-reset"/></svg>重置全部进度</button>
+    </div>
+  </aside>
+
+  <div class="check-main">
+    <div class="tabs" role="tablist" aria-label="收集类别">
+      <button type="button" role="tab" id="tabbtn-slate" data-tab="slate" aria-selected="true" aria-controls="tab-slate" tabindex="0">石板碎片<span class="tabs__n" data-tabn="slate">0/99</span></button>
+      <button type="button" role="tab" id="tabbtn-vision" data-tab="vision" aria-selected="false" aria-controls="tab-vision" tabindex="-1">幻兵<span class="tabs__n" data-tabn="vision">0/26</span></button>
+      <button type="button" role="tab" id="tabbtn-esper" data-tab="esper" aria-selected="false" aria-controls="tab-esper" tabindex="-1">幻兽<span class="tabs__n" data-tabn="esper">0/9</span></button>
+      <button type="button" role="tab" id="tabbtn-cave" data-tab="cave" aria-selected="false" aria-controls="tab-cave" tabindex="-1">洞窟之主<span class="tabs__n" data-tabn="cave">0/15</span></button>
+      <button type="button" role="tab" id="tabbtn-ach" data-tab="ach" aria-selected="false" aria-controls="tab-ach" tabindex="-1">成就<span class="tabs__n" data-tabn="ach">0/40</span></button>
+      <button type="button" role="tab" id="tabbtn-magicite" data-tab="magicite" aria-selected="false" aria-controls="tab-magicite" tabindex="-1">魔石来源</button>
+    </div>
+
+    <section class="tpanel" role="tabpanel" id="tab-slate" aria-labelledby="tabbtn-slate">
+      <header class="tpanel__head">
+        <h2 class="tpanel__title">石板碎片</h2>
+        <p class="tpanel__count">已勾选 <b data-ck="slate">0</b> / 99 · <span data-ckp="slate">0</span>%</p>
+        <div class="bar" role="progressbar" aria-label="石板碎片收集进度" aria-valuemin="0" aria-valuemax="99" aria-valuenow="0" data-ckb="slate"><span class="bar__fill"></span></div>
+      </header>
+      <p class="tpanel__note">共 99 个，分布在 48 处地点，按「章 → 地区 → 地点」分组。每个地点下每片一行：点编号格子勾选，旁边是这片的位置说明和定位截图（截图：game8.jp，日文界面），点截图可放大对照，图注里也写着走法。交给格兰珀特一带「忘却之宫」的失忆公主换宝箱；里程碑按累计个数计。</p>
+      <div class="miles" id="slate-miles" aria-label="里程碑"></div>
+      <div class="slate-chs" id="slate-groups"></div>
+      <details class="fold" id="slate-chests-wrap">
+        <summary class="spoil__sum"><span class="tag">奖励</span><span class="spoil__t">忘却之宫的宝箱、回忆节点与提示</span><svg class="ico spoil__chev" aria-hidden="true"><use href="#i-chevron"/></svg></summary>
+        <div class="spoil__body">
+          <ul class="chest-list" id="slate-chests"></ul>
+          <h3 class="sub-h" id="slate-chests25-h">忘却之宫 25 个宝箱<span class="sub-h__n">碎片数 → 房间 → 道具 · 随石板进度高亮</span></h3>
+          <div id="slate-chests25"></div>
+          <ul class="col-list" id="slate-notes"></ul>
+        </div>
+      </details>
+    </section>
+
+    <section class="tpanel" role="tabpanel" id="tab-vision" aria-labelledby="tabbtn-vision" hidden>
+      <header class="tpanel__head">
+        <h2 class="tpanel__title">幻兵</h2>
+        <p class="tpanel__count">已勾选 <b data-ck="vision">0</b> / 26 · <span data-ckp="vision">0</span>%</p>
+        <div class="bar" role="progressbar" aria-label="幻兵收集进度" aria-valuemin="0" aria-valuemax="26" aria-valuenow="0" data-ckb="vision"><span class="bar__fill"></span></div>
+        <label class="switch"><input type="checkbox" class="vh" data-only-open="vision"><span class="switch__box" aria-hidden="true"><svg class="ico ico--sm"><use href="#i-check"/></svg></span>只看未完成</label>
+      </header>
+      <p class="tpanel__note">按获取方式分组。资料与幻兵图鉴页一致。</p>
+      <div id="vision-check" data-only-list="vision"></div>
+      <a class="btn btn-text tpanel__more" href="visions.html">去幻兵图鉴看职能与共鸣技<svg class="ico ico--sm" aria-hidden="true"><use href="#i-chevron-r"/></svg></a>
+    </section>
+
+    <section class="tpanel" role="tabpanel" id="tab-esper" aria-labelledby="tabbtn-esper" hidden>
+      <header class="tpanel__head">
+        <h2 class="tpanel__title">幻兽</h2>
+        <p class="tpanel__count">已勾选 <b data-ck="esper">0</b> / 9 · <span data-ckp="esper">0</span>%</p>
+        <div class="bar" role="progressbar" aria-label="幻兽收集进度" aria-valuemin="0" aria-valuemax="9" aria-valuenow="0" data-ckb="esper"><span class="bar__fill"></span></div>
+        <label class="switch"><input type="checkbox" class="vh" data-only-open="esper"><span class="switch__box" aria-hidden="true"><svg class="ico ico--sm"><use href="#i-check"/></svg></span>只看未完成</label>
+      </header>
+      <p class="tpanel__note">取得流程：城镇传闻 → 地图上显示幻兽住处 → 前往挑战 → 缔结。另有「幻兽试炼」。</p>
+      <ul class="ck-list" id="esper-check" data-only-list="esper"></ul>
+    </section>
+
+    <section class="tpanel" role="tabpanel" id="tab-magicite" aria-labelledby="tabbtn-magicite" hidden>
+      <header class="tpanel__head">
+        <h2 class="tpanel__title">魔石来源</h2>
+        <p class="tpanel__count">碎片 27 · 魔石 30 · 结晶 29</p>
+      </header>
+      <p class="tpanel__note">用途是幻兵觉醒（觉醒 1 碎片 → 觉醒 2 魔石 → 觉醒 3 结晶）。按章节列出宝箱、事件、支线、BOSS 与击倒报酬；采集点与预购特典不计入合计（两处采集点位置见下方规则）。这一页只做查询，不需要勾选。</p>
+      <ul class="col-list" id="magicite-rules"></ul>
+      <div class="mag-chs" id="magicite-list"></div>
+      <div class="panel col-card">
+        <h3 class="col-card__title">坚钢石（精金）· 8 处</h3>
+        <ul class="col-list" id="adamantite"></ul>
+        <a class="btn btn-text" href="equipment.html#adamantite">装备与能力页看十二武具与艾琳的武器<svg class="ico ico--sm" aria-hidden="true"><use href="#i-chevron-r"/></svg></a>
+      </div>
+    </section>
+
+    <section class="tpanel" role="tabpanel" id="tab-cave" aria-labelledby="tabbtn-cave" hidden>
+      <header class="tpanel__head">
+        <h2 class="tpanel__title">洞窟之主</h2>
+        <p class="tpanel__count">已勾选 <b data-ck="cave">0</b> / 15 · <span data-ckp="cave">0</span>%</p>
+        <div class="bar" role="progressbar" aria-label="洞窟之主进度" aria-valuemin="0" aria-valuemax="15" aria-valuenow="0" data-ckb="cave"><span class="bar__fill"></span></div>
+        <label class="switch"><input type="checkbox" class="vh" data-only-open="cave"><span class="switch__box" aria-hidden="true"><svg class="ico ico--sm"><use href="#i-check"/></svg></span>只看未完成</label>
+      </header>
+      <p class="tpanel__note">15 个洞窟之主（每个洞窟一个房间、一场战斗，无宝箱无保存点）。勾选对应奖杯：魔石猎人（1）/ 以弱制强（5）/ 屠猎者（15）——进度也显示在 <a href="#tab-ach" data-goto="ach">成就</a> 页签的那三个奖杯旁。打法要点与数值见 <a href="bosses.html#caves15">首领弱点表 · 洞窟之主 15 个</a>。</p>
+      <div class="ck-list" data-only-list="cave" id="cave-list"></div>
+    </section>
+
+    <section class="tpanel" role="tabpanel" id="tab-ach" aria-labelledby="tabbtn-ach" hidden>
+      <header class="tpanel__head">
+        <h2 class="tpanel__title">成就</h2>
+        <p class="tpanel__count">已勾选 <b data-ck="ach">0</b> / 40 · <span data-ckp="ach">0</span>%</p>
+        <div class="bar" role="progressbar" aria-label="成就进度" aria-valuemin="0" aria-valuemax="40" aria-valuenow="0" data-ckb="ach"><span class="bar__fill"></span></div>
+        <label class="switch"><input type="checkbox" class="vh" data-only-open="ach"><span class="switch__box" aria-hidden="true"><svg class="ico ico--sm"><use href="#i-check"/></svg></span>只看未完成</label>
+      </header>
+      <p class="tpanel__note">共 40 个奖杯（章节 8 + 剧情 3 + 其它 29），无一可错过、没有难度与回答要求。章节奖杯的名称含剧透，默认收起。条件与参考页列在每项下面；白金路线与通关后内容见 <a href="endgame.html">通关与奖杯</a>。</p>
+      <div data-only-list="ach" class="ach-wrap">
+        <details class="fold" id="ach-chapter-fold">
+          <summary class="spoil__sum"><span class="tag tag-spoil">剧透</span><span class="spoil__t">章节奖杯 · 8 个（名称含剧透）</span><span class="fold__n" data-achg="chapter">0 / 8</span><svg class="ico spoil__chev" aria-hidden="true"><use href="#i-chevron"/></svg></summary>
+          <div class="spoil__body"><div class="ck-list" id="ach-chapter-list"></div></div>
+        </details>
+        <section class="ck-group" aria-labelledby="achg-story-h">
+          <h3 class="ck-group__h" id="achg-story-h"><span>剧情自动获得</span><span data-achg="story">0 / 3</span></h3>
+          <div class="ck-list ck-list--one" id="ach-story-list"></div>
+        </section>
+        <section class="ck-group" aria-labelledby="achg-other-h">
+          <h3 class="ck-group__h" id="achg-other-h"><span>其它</span><span data-achg="other">0 / 29</span></h3>
+          <div class="ck-list" id="ach-other-list"></div>
+        </section>
+      </div>
+      <details class="fold" id="ach-route-fold">
+        <summary class="spoil__sum"><span class="tag">参考</span><span class="spoil__t">白金路线要点</span><svg class="ico spoil__chev" aria-hidden="true"><use href="#i-chevron"/></svg></summary>
+        <div class="spoil__body"><ol class="route-tips" id="ach-route"></ol></div>
+      </details>
+    </section>
+  </div>
+</div>
+  </div>
+  

@@ -1,0 +1,86 @@
+<div class="wrap" data-chapter-page>
+  <div data-ch-head></div>
+
+  <details class="chapter-list" id="chapter-list">
+    <summary class="chapter-list__sum">
+      <span class="chapter-list__t">全部章节一览</span>
+      <span class="chapter-list__n" data-cur-label>当前章节</span>
+      <svg class="ico chapter-list__chev" aria-hidden="true"><use href="#i-chevron"/></svg>
+    </summary>
+    <div class="chapter-list__body">
+      <ol class="chapters" id="chapter-list-items"></ol>
+      <p class="chapter-list__note">八个章节页结构相同：顶部是本章首领弱点表，往下是目标时间线（游戏画面左上角的原文）、首领卡与本章收集。</p>
+    </div>
+  </details>
+
+  <section class="section" id="boss-table" aria-labelledby="boss-table-title">
+    <div class="section__head">
+      <h2 id="boss-table-title">本章首领弱点表</h2>
+      <p class="section__sub">普通难度数值。打弱点伤害 ×1.5、破防 ×3；耐性减半，吸收会给 BOSS 回血，无效完全打不动。两个等级表示两场战斗或两个形态。</p>
+    </div>
+    <div data-ch-table></div>
+    <ul class="table-notes" data-notes></ul>
+  </section>
+
+  <div class="chapter-grid">
+    <div class="chapter-main">
+      <section class="section" id="timeline" aria-labelledby="timeline-title">
+        <div class="section__head">
+          <h2 id="timeline-title">目标时间线</h2>
+          <p class="section__sub">按游戏内目标列表的顺序排列。点开一步，看地点、相关卡片与截图。</p>
+        </div>
+        <div data-ch-timeline></div>
+      </section>
+
+      <section class="section" id="bosses" aria-labelledby="bosses-title">
+        <div class="section__head">
+          <h2 id="bosses-title">本章首领与关键战</h2>
+          <p class="section__sub">首领截图是官方公开的画面。等级、弱点、破防槽与危险行动来自首领弱点表；HP 只在核实时填写，地点与打法没记录到的标「待采」。</p>
+        </div>
+        <div data-legend></div>
+        <div class="boss-grid" id="boss-grid"></div>
+      </section>
+
+      <section class="section" id="collectibles" aria-labelledby="col-title">
+        <div class="section__head">
+          <h2 id="col-title">收集与支线触发点</h2>
+        </div>
+        <div class="collect-grid">
+          <article class="panel col-card" aria-labelledby="col-chest-t">
+            <h3 class="col-card__title" id="col-chest-t">宝箱与收集品</h3>
+            <ul class="col-list">
+              <li><b>卷轴提示弱点</b><span>各 BOSS 前的宝箱给火遁 / 冰遁 / 雷遁卷轴——拿到什么卷轴，就是在提示它怕什么。</span></li>
+              <li><b>石板碎片</b><span>全游戏共 99 个。第 1 章共 12 个，分布在格兰谢尔特商业区、柯尔村、港都格兰珀特、塞壬之塔、剑之洞窟、纳夏特镇与克罗伯斯遗迹，明细见下方「本章收集」。</span></li>
+              <li><b>魔石碎片 / 魔石 / 魔石结晶</b><span>幻兵觉醒素材，出自宝箱、特殊敌人与任务，数量稀少。</span></li>
+              <li><b>幻兵觉醒</b><span>第 1 章后回格兰珀特，找光之莫古力觉醒。</span></li>
+              <li><b>存档点</b><span>城堡大厅左侧地面的紫色魔法阵，是第 1 个存档点。</span></li>
+            </ul>
+          </article>
+          <article class="panel col-card" aria-labelledby="col-event-t">
+            <h3 class="col-card__title" id="col-event-t">支线与事件触发点</h3>
+            <ol class="event-list">
+              <li><a href="#step-02"><span class="tag">对话选项</span><b>雷因</b><span>土之神殿：力量 +3 / 体力 +3 二选一，永久生效，没有错选。</span></a></li>
+              <li><a href="#step-17"><span class="tag">对话选项</span><b>菲娜</b><span>塞壬之塔之后，同样永久加能力值。</span></a></li>
+              <li><a href="#step-03"><span class="tag tag-cyan">幻兵</span><b>特伦 / 莉亚</b><span>米特拉镇剧情加入。</span></a></li>
+              <li><a href="#step-12"><span class="tag">事件</span><b>借陆行鸟</b><span>柯尔村。骑乘可以绕开格兰珀特岛的蚁狮伏击。</span></a></li>
+              <li><a href="#b-antlion"><span class="tag tag-gold">首领</span><b>蚁狮伏击</b><span>柯尔村南侧陷坑 / 格兰珀特岛，Lv20，只在步行时触发。</span></a></li>
+              <li><a href="#boss-table"><span class="tag tag-gold">首领</span><b>序章</b><span>操作魔人菲娜，反复用暴雷，提示时召唤巴哈姆特。资料另记有一场无法获胜的剧情战（序章 / 中段）。</span></a></li>
+            </ol>
+          </article>
+        </div>
+        <details class="spoil" id="spoiler">
+          <summary class="spoil__sum"><span class="tag tag-spoil">剧透</span><span class="spoil__t">第 1 章剧情梗概</span><svg class="ico spoil__chev" aria-hidden="true"><use href="#i-chevron"/></svg></summary>
+          <div class="spoil__body">
+            <p>开场是一场无法获胜的剧情战。格兰谢尔特的土之水晶被身穿铠甲的「常暗之维利亚斯」摧毁，骑士雷因与拉斯韦尔在土之神殿遇见从水晶中出现的失忆少女菲娜，三人踏上守护其余水晶的旅程。</p>
+            <p>一行人回到王都救出国王，借陆行鸟穿过格兰珀特，在塞壬之塔击败塞壬之后，从港都乘船前往迪尔纳特。</p>
+          </div>
+        </details>
+        <div class="section--sub" data-ch-collect></div>
+      </section>
+    </div>
+
+    <aside class="chapter-aside" aria-label="本章速查">
+      <div class="panel quick-ref corner" data-ch-aside></div>
+    </aside>
+  </div>
+  </div>

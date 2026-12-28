@@ -1,0 +1,72 @@
+<div class="wrap">
+<header class="page-head">
+  <nav class="crumbs" aria-label="面包屑">
+    <ol>
+      <li><a href="index.html">首页</a></li>
+      <li>图鉴与资料</li>
+      <li aria-current="page">商店</li>
+    </ol>
+  </nav>
+  <h1 class="page-head__title">商店</h1>
+  <p class="page-head__alias">105 个商店 · 按章节 → 城镇列出库存 · 可搜「哪里能买 X」</p>
+  <p class="page-head__lead">游戏里所有商店的库存：道具名、售价、限购与出售条件，按<b>地区和城镇</b>分组。想买什么直接在上面的搜索框输入名字，下面会列出哪些商店有卖、多少钱、限购几件。</p>
+  <ul class="page-head__meta">
+    <li class="chip"><span class="dot" aria-hidden="true"></span><span data-sh-total>105</span> 个商店</li>
+    <li class="chip"><span class="dot" aria-hidden="true"></span><span data-sh-lines>701</span> 行库存</li>
+    <li class="chip"><span class="dot" aria-hidden="true"></span>限购 <span data-sh-limited>—</span> 行</li>
+    <li class="chip chip--gold"><span class="dot dot--gold" aria-hidden="true"></span>哪里能买 X</li>
+  </ul>
+</header>
+
+<div class="notice" role="note">
+  <svg class="ico ico--sm" aria-hidden="true"><use href="#i-info"/></svg>
+  <p>售价是普通难度的售价；限购是每家店每次可买的件数（不限购的显示「—」），条件写的是需要的通关证书等。飞空艇上的 13 家按所在章节归到各章。数据来源与口径见 <a href="library.html#db">资料库</a>。</p>
+</div>
+
+<section class="section" id="find" aria-labelledby="sh-find-title">
+  <div class="section__head">
+    <h2 id="sh-find-title">哪里能买 X</h2>
+    <p class="section__sub">输入道具名（中 / 日 / 英都可以，如「恢复药」「Potion」「魔石结晶」），列出哪些商店有卖、售价、限购与条件。</p>
+  </div>
+  <div class="controls controls--wrap" role="search" aria-label="哪里能买">
+    <div class="field field--grow">
+      <label class="sr-only" for="sh-q">道具名</label>
+      <svg class="ico field__ico" aria-hidden="true"><use href="#i-search"/></svg>
+      <input id="sh-q" type="search" placeholder="输入道具名：哪里能买…" autocomplete="off" list="sh-items">
+      <datalist id="sh-items"></datalist>
+    </div>
+    <button type="button" class="btn btn-text" id="sh-q-clear" hidden>清除</button>
+  </div>
+  <div id="sh-find-out" class="rev-out" aria-live="polite"></div>
+</section>
+
+<section class="section" id="list" aria-labelledby="sh-list-title">
+  <div class="section__head">
+    <h2 id="sh-list-title">按章节与城镇</h2>
+    <p class="section__sub">点道具名到 <a href="equipment.html#tab-all">全部装备</a> 或 <a href="equipment.html#tab-items">道具</a> 页签；「反查」到 <a href="monsters.html#rev">掉落 / 偷窃反查</a>。</p>
+  </div>
+  <div class="controls controls--wrap" role="search" aria-label="商店筛选">
+    <div class="select">
+      <label for="sh-ch">章节</label>
+      <select id="sh-ch"><option value="">全部章节</option></select>
+    </div>
+    <div class="select">
+      <label for="sh-place">城镇 / 地点</label>
+      <select id="sh-place"><option value="">全部地点</option></select>
+    </div>
+    <div class="select">
+      <label for="sh-kind">商店类型</label>
+      <select id="sh-kind"><option value="">全部类型</option></select>
+    </div>
+    <label class="switch switch--filter"><input type="checkbox" class="vh" id="sh-cond"><span class="switch__box" aria-hidden="true"><svg class="ico ico--sm"><use href="#i-check"/></svg></span>只看有限购 / 条件</label>
+    <p class="controls__count" aria-live="polite">显示 <b data-sh-count>105</b> / <span data-sh-total2>105</span> 家</p>
+    <button type="button" class="btn btn-text" id="sh-clear" hidden>清除筛选</button>
+  </div>
+  <div id="shop-list"></div>
+  <div class="empty" id="sh-empty" hidden>
+    <p class="empty__t">没有匹配的商店</p>
+    <p class="empty__d">换个章节、城镇或类型，或者清除筛选。</p>
+    <button type="button" class="btn btn-ghost" data-sh-clear>清除筛选</button>
+  </div>
+</section>
+</div>

@@ -1,0 +1,57 @@
+<div class="wrap" data-chapter-page>
+  <div data-ch-head></div>
+
+  <details class="chapter-list" id="chapter-list">
+    <summary class="chapter-list__sum">
+      <span class="chapter-list__t">全部章节一览</span>
+      <span class="chapter-list__n" data-cur-label>当前章节</span>
+      <svg class="ico chapter-list__chev" aria-hidden="true"><use href="#i-chevron"/></svg>
+    </summary>
+    <div class="chapter-list__body">
+      <ol class="chapters" id="chapter-list-items"></ol>
+      <p class="chapter-list__note">八个章节页结构相同：顶部是本章首领弱点表，往下是目标时间线（游戏画面左上角的原文）、首领卡与本章收集。</p>
+    </div>
+  </details>
+
+  <section class="section" id="boss-table" aria-labelledby="boss-table-title">
+    <div class="section__head">
+      <h2 id="boss-table-title">本章首领弱点表</h2>
+      <p class="section__sub">普通难度数值。打弱点伤害 ×1.5、破防 ×3；耐性减半，吸收会给 BOSS 回血，无效完全打不动。两个等级表示两场战斗或两个形态。</p>
+    </div>
+    <div data-ch-table></div>
+    <ul class="table-notes" data-notes></ul>
+  </section>
+
+  <div class="chapter-grid">
+    <div class="chapter-main">
+      <section class="section" id="timeline" aria-labelledby="timeline-title">
+        <div class="section__head">
+          <h2 id="timeline-title">目标时间线</h2>
+          <p class="section__sub">按游戏内目标列表的顺序排列。点开一步，看地点、相关卡片与截图。</p>
+        </div>
+        <div data-ch-timeline></div>
+      </section>
+
+      <section class="section" id="bosses" aria-labelledby="bosses-title">
+        <div class="section__head">
+          <h2 id="bosses-title">本章首领与关键战</h2>
+          <p class="section__sub">首领截图是官方公开的画面。等级、弱点、破防槽与危险行动来自首领弱点表；HP 只在核实时填写，地点与打法没记录到的标「待采」。</p>
+        </div>
+        <div data-legend></div>
+        <div class="boss-grid" id="boss-grid"></div>
+      </section>
+
+      <section class="section" id="collectibles" aria-labelledby="col-title">
+        <div class="section__head">
+          <h2 id="col-title">收集与支线触发点</h2>
+        </div>
+
+        <div class="section--sub" data-ch-collect></div>
+      </section>
+    </div>
+
+    <aside class="chapter-aside" aria-label="本章速查">
+      <div class="panel quick-ref corner" data-ch-aside></div>
+    </aside>
+  </div>
+  </div>

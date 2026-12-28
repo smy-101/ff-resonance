@@ -1,0 +1,152 @@
+<div class="wrap">
+<header class="page-head">
+  <nav class="crumbs" aria-label="面包屑">
+    <ol>
+      <li><a href="index.html">首页</a></li>
+      <li>图鉴与资料</li>
+      <li aria-current="page">首领弱点表</li>
+    </ol>
+  </nav>
+  <h1 class="page-head__title">首领弱点表</h1>
+  <p class="page-head__alias">BOSS 与怪物 · 弱点 · 耐性 / 吸收 / 无效 · 破防槽 · 危险行动</p>
+  <p class="page-head__lead">全部首领的弱点总表：主线 8 章、幻兽试炼、竞技场、终盘 BOSS、十二武具的守护者、洞窟之主、原野稀有 BOSS、支线故事 BOSS 与瓮。数值为普通难度。普通敌人的 HP、掉落与偷窃见 <a href="monsters.html">怪物图鉴</a>。</p>
+  <ul class="page-head__meta">
+    <li class="chip"><span class="dot" aria-hidden="true"></span><span data-b-total>125</span> 条首领数据</li>
+    <li class="chip chip--gold"><span class="dot dot--gold" aria-hidden="true"></span>弱点 / 耐性 / 破防槽已整理</li>
+    <li class="chip"><span class="dot" aria-hidden="true"></span>HP / 掉落 / 偷窃见<a href="monsters.html">怪物图鉴</a></li>
+  </ul>
+  <nav class="jump-nav" aria-label="按类别跳转">
+    <a href="#howto">读法</a>
+    <a href="#cat-story">主线</a>
+    <a href="#cat-esper-trial">幻兽试炼</a>
+    <a href="#cat-arena">竞技场</a>
+    <a href="#cat-endgame">终盘 BOSS</a>
+    <a href="#cat-twelve">十二武具</a>
+    <a href="#cat-cave">洞窟之主</a>
+    <a href="#caves15">洞窟之主 15</a>
+    <a href="#tips-note">打法要点</a>
+    <a href="#tips19">要点全文</a>
+    <a href="#cat-field">原野稀有</a>
+    <a href="#cat-side">支线</a>
+    <a href="#cat-urn">瓮</a>
+    <a href="#monsters">怪物</a>
+  </nav>
+</header>
+
+<div class="notice" role="note" id="tips-note">
+  <svg class="ico ico--sm" aria-hidden="true"><use href="#i-info"/></svg>
+  <p id="tips-note-p"></p>
+</div>
+
+<section class="section" id="howto" aria-labelledby="howto-title">
+  <div class="section__head">
+    <h2 id="howto-title">怎么读这张表</h2>
+    <p class="section__sub">打弱点削破防槽最快；打耐性属性破防槽不降，甚至可能回升；打吸收属性等于给 BOSS 回血。</p>
+  </div>
+  <div class="howto-grid">
+    <article class="panel howto-card">
+      <h3 class="howto-card__title">伤害与破防倍率</h3>
+      <div id="mult-table"></div>
+    </article>
+    <article class="panel howto-card">
+      <h3 class="howto-card__title">标记</h3>
+      <div data-legend></div>
+      <ul class="col-list">
+        <li><b>两个等级</b><span>如「11 / 40 / 45」表示三场战斗或三个形态，数值依次对应。</span></li>
+        <li><b>随形态变化</b><span>弱点或耐性在不同形态下不同，表里只列出资料记录到的那几种。</span></li>
+        <li><b>无弱点</b><span>任何属性都打不出弱点，靠等级、破防槽与危险行动应对。</span></li>
+        <li><b>危险行动</b><span>首领的强力招式。出招前要么破防打断，要么防御。</span></li>
+      </ul>
+    </article>
+  </div>
+</section>
+
+<div class="controls controls--wrap boss-controls" role="search" aria-label="首领筛选">
+  <div class="field field--grow">
+    <label class="sr-only" for="b-q">搜索首领</label>
+    <svg class="ico field__ico" aria-hidden="true"><use href="#i-search"/></svg>
+    <input id="b-q" type="search" placeholder="搜索首领名、别名或地点…" autocomplete="off">
+  </div>
+  <div class="select">
+    <label for="b-cat">类别</label>
+    <select id="b-cat"><option value="">全部类别</option></select>
+  </div>
+  <label class="switch switch--filter"><input type="checkbox" class="vh" id="b-varies"><span class="switch__box" aria-hidden="true"><svg class="ico ico--sm"><use href="#i-check"/></svg></span>只看随形态变化</label>
+  <p class="controls__count" aria-live="polite">显示 <b data-b-count>125</b> / <span data-b-total>125</span> 条</p>
+  <button type="button" class="btn btn-text" id="b-clear" hidden>清除筛选</button>
+</div>
+
+<div id="boss-cats"></div>
+
+<section class="section" id="caves15" aria-labelledby="caves15-title">
+  <div class="section__head">
+    <h2 id="caves15-title">洞窟之主 15 个</h2>
+    <p class="section__sub">每个洞窟只有一个房间、一场战斗，无宝箱无保存点；危险度 = 洞窟之主等级。每个除掉落外还给 1 个魔石：前 3 个魔石碎片、中 6 个魔石、后 6 个魔石结晶。奖杯：魔石猎人（1）/ 以弱制强（5）/ 屠猎者（15）——勾选在 <a href="checklist.html#tab-cave">收集清单 · 洞窟之主</a>。上面「洞窟之主」分类表里有 14 个，这里多出第 1 章的劫掠者，共 15 个。</p>
+  </div>
+  <ul class="col-list" id="caves15-general"></ul>
+  <div id="caves15-host"></div>
+</section>
+
+<section class="section" id="tips19" aria-labelledby="tips19-title">
+  <div class="section__head">
+    <h2 id="tips19-title">打法要点全文</h2>
+    <p class="section__sub">51 篇首领打法页的自写要点，按文中的分组与写法排列（合并条目如「饿鬼 / 饿鬼 Ver2」、再战等照原文）。每张首领卡下面也带同一份要点；竞技场超上级、幻兽试炼与终盘 BOSS 的「要点」链接跳到对应条目。</p>
+  </div>
+  <div id="tips19-host"></div>
+</section>
+
+<div class="empty" id="b-empty" hidden>
+  <p class="empty__t">没有匹配的首领</p>
+  <p class="empty__d">换个关键词，或者清除筛选再看全表。</p>
+  <button type="button" class="btn btn-ghost" data-clear="bosses">清除筛选</button>
+</div>
+
+<section class="section" id="monsters" aria-labelledby="monsters-title">
+  <div class="section__head">
+    <h2 id="monsters-title">怪物</h2>
+    <p class="section__sub">怪物图鉴共 409 条，完整资料待采集。先放第 1 章常见敌人的特性（来自图鉴说明）。</p>
+  </div>
+  <div data-traits>
+    <div class="controls" role="search" aria-label="敌人特性筛选">
+      <div class="field field--grow">
+        <label class="sr-only" for="m-q">搜索特性或示例敌人</label>
+        <svg class="ico field__ico" aria-hidden="true"><use href="#i-search"/></svg>
+        <input id="m-q" class="t-q" type="search" placeholder="搜索特性或示例敌人…" autocomplete="off">
+      </div>
+      <div class="select">
+        <label for="m-cat">分类</label>
+        <select id="m-cat" class="t-cat">
+          <option value="">全部分类</option>
+          <option value="easy">易破防</option>
+          <option value="risk">高危报酬</option>
+          <option value="type">属性 / 物魔选择</option>
+          <option value="timing">行动时机 / 破防</option>
+          <option value="level">等级压制</option>
+        </select>
+      </div>
+      <p class="controls__count" aria-live="polite">显示 <b data-t-count>9</b> / 9 条</p>
+      <button type="button" class="btn btn-text t-clear" hidden>清除筛选</button>
+    </div>
+    <div class="table-wrap">
+      <table class="table">
+        <caption class="sr-only">第 1 章敌人特性表</caption>
+        <thead>
+          <tr>
+            <th scope="col" data-key="trait" aria-sort="none"><button type="button" class="th-sort">特性<svg class="ico ico--sm th-sort__u" aria-hidden="true"><use href="#i-sort-up"/></svg><svg class="ico ico--sm th-sort__d" aria-hidden="true"><use href="#i-sort-down"/></svg></button></th>
+            <th scope="col" data-key="enemy" aria-sort="none"><button type="button" class="th-sort">示例敌人<svg class="ico ico--sm th-sort__u" aria-hidden="true"><use href="#i-sort-up"/></svg><svg class="ico ico--sm th-sort__d" aria-hidden="true"><use href="#i-sort-down"/></svg></button></th>
+            <th scope="col" data-key="counter" aria-sort="none"><button type="button" class="th-sort">应对<svg class="ico ico--sm th-sort__u" aria-hidden="true"><use href="#i-sort-up"/></svg><svg class="ico ico--sm th-sort__d" aria-hidden="true"><use href="#i-sort-down"/></svg></button></th>
+            <th scope="col" data-key="cat" aria-sort="none"><button type="button" class="th-sort">分类<svg class="ico ico--sm th-sort__u" aria-hidden="true"><use href="#i-sort-up"/></svg><svg class="ico ico--sm th-sort__d" aria-hidden="true"><use href="#i-sort-down"/></svg></button></th>
+          </tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+    </div>
+    <p class="table-hint">左右滑动查看完整表格</p>
+    <div class="empty t-empty" hidden>
+      <p class="empty__t">没有匹配的特性</p>
+      <p class="empty__d">换个关键词，或者清除筛选再看全表。</p>
+      <button type="button" class="btn btn-ghost" data-clear="traits">清除筛选</button>
+    </div>
+  </div>
+</section>
+</div>

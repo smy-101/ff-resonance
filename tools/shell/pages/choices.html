@@ -1,0 +1,67 @@
+<div class="wrap">
+<header class="page-head">
+  <nav class="crumbs" aria-label="面包屑">
+    <ol>
+      <li><a href="index.html">首页</a></li>
+      <li>系统与养成</li>
+      <li aria-current="page">对话选项</li>
+    </ol>
+  </nav>
+  <h1 class="page-head__title">对话选项</h1>
+  <p class="page-head__alias">8 处剧情三选一 · 3 处剧透选项 · 8 条支线奖励</p>
+  <p class="page-head__lead">剧情里有 8 处三选一的回答，无论选哪项都会<b>永久提升</b>该角色一项能力值（没有错选）；另有 3 处涉及剧透的选项单独折叠。8 位角色各自的支线故事结尾给更大的加成。勾选你选了哪项，<a href="characters.html#permanent">角色页</a>会显示该角色已获得的永久加成合计。</p>
+  <ul class="page-head__meta">
+    <li class="chip"><span class="dot" aria-hidden="true"></span>8 处剧情选项</li>
+    <li class="chip"><span class="dot" aria-hidden="true"></span>3 处剧透（折叠）</li>
+    <li class="chip"><span class="dot" aria-hidden="true"></span>8 条支线奖励</li>
+    <li class="chip chip--gold"><span class="dot dot--gold" aria-hidden="true"></span>本机保存 · 没有错选</li>
+  </ul>
+</header>
+
+<div class="notice" role="note">
+  <svg class="ico ico--sm" aria-hidden="true"><use href="#i-info"/></svg>
+  <p>每处三选一无论选哪项都只有加成、不会扣别的属性；加成是永久的。勾选状态只保存在这台设备的浏览器里（独立于收集清单），用来在角色页算已获得的永久加成合计。<a href="library.html#sources">来源</a>见 ffresonance.wiki 的「提升能力值的对话选项」。</p>
+</div>
+
+<section class="section" id="choices" aria-labelledby="ch-title">
+  <div class="section__head">
+    <h2 id="ch-title">剧情对话选项（无剧透）</h2>
+    <p class="section__sub">按章节顺序。每处选一项：点选项就是「已选这项」。</p>
+  </div>
+  <div id="choice-list" class="choice-list"></div>
+</section>
+
+<details class="fold corner" id="spoiler-choices">
+  <summary class="fold__sum">
+    <span class="fold__t">涉及剧情核心的选项（3 处）</span>
+    <span class="fold__hint">折叠 · 点开看选项与加成</span>
+    <svg class="ico fold__chev" aria-hidden="true"><use href="#i-chevron"/></svg>
+  </summary>
+  <div class="fold__body">
+    <div id="choice-spoiler" class="choice-list"></div>
+  </div>
+</details>
+
+<section class="section" id="quests" aria-labelledby="qs-title">
+  <div class="section__head">
+    <h2 id="qs-title">角色支线故事的结尾奖励</h2>
+    <p class="section__sub">固定加成，无需选择；做完该角色的支线故事就得到。勾选「已做」后也会计入角色页的合计。</p>
+  </div>
+  <div id="quest-bonus"></div>
+</section>
+
+<section class="section" id="permanent" aria-labelledby="pm-title">
+  <div class="section__head">
+    <h2 id="pm-title">永久加成合计</h2>
+    <p class="section__sub">按上面的勾选实时计算；<a href="characters.html#permanent">角色页</a>显示同一张表。</p>
+  </div>
+  <div id="bonus-summary"></div>
+</section>
+
+<section class="section" id="advice" aria-labelledby="ad-title">
+  <div class="section__head">
+    <h2 id="ad-title">选择建议</h2>
+  </div>
+  <ul class="col-list" id="choice-advice"></ul>
+</section>
+</div>

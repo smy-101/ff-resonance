@@ -1,0 +1,86 @@
+<div class="wrap">
+<header class="page-head">
+  <nav class="crumbs" aria-label="面包屑">
+    <ol>
+      <li><a href="index.html">首页</a></li>
+      <li>系统与养成</li>
+      <li aria-current="page">幻兽</li>
+    </ol>
+  </nav>
+  <h1 class="page-head__title">幻兽</h1>
+  <p class="page-head__alias">Esper / 幻獣</p>
+  <p class="page-head__lead">9 只幻兽，全部不会错过。在城镇听到传闻后，地图会显示幻兽的活动区域；前往挑战，胜利即为菲娜所用。</p>
+  <ul class="page-head__meta">
+    <li class="chip"><span class="dot" aria-hidden="true"></span>9 只</li>
+    <li class="chip"><span class="dot" aria-hidden="true"></span>一场战斗只能召唤一只 · 50 MP · 停留 3 回合</li>
+    <li class="chip chip--gold"><span class="dot dot--gold" aria-hidden="true"></span>9 只全部整理</li>
+  </ul>
+</header>
+
+<section class="section" id="rules" aria-labelledby="rules-title">
+  <div class="section__head">
+    <h2 id="rules-title">规则与奖杯</h2>
+  </div>
+  <ul class="note-grid" id="esper-rules"></ul>
+</section>
+
+<section class="section" id="espers" aria-labelledby="espers-title">
+  <div class="section__head">
+    <h2 id="espers-title">全部幻兽</h2>
+    <p class="section__sub">按可获得顺序排列。头像位留给官网的幻兽立绘；等级与 HP 是试炼战斗的数据。</p>
+  </div>
+  <div class="controls controls--wrap" role="search" aria-label="幻兽筛选">
+    <div class="field field--grow">
+      <label class="sr-only" for="e-q">搜索幻兽</label>
+      <svg class="ico field__ico" aria-hidden="true"><use href="#i-search"/></svg>
+      <input id="e-q" type="search" placeholder="搜索幻兽名、地点或招式…" autocomplete="off">
+    </div>
+    <div class="select">
+      <label for="e-since">可获得章节</label>
+      <select id="e-since"><option value="">全部章节</option></select>
+    </div>
+    <div class="view-switch" role="group" aria-label="切换视图">
+      <button type="button" data-view="grid" aria-pressed="true"><svg class="ico ico--sm" aria-hidden="true"><use href="#i-list-grid"/></svg>卡片</button>
+      <button type="button" data-view="table" aria-pressed="false"><svg class="ico ico--sm" aria-hidden="true"><use href="#i-list"/></svg>表格</button>
+    </div>
+    <p class="controls__count" aria-live="polite">显示 <b data-e-count>9</b> / 9 只</p>
+    <button type="button" class="btn btn-text" id="e-clear" hidden>清除筛选</button>
+  </div>
+
+  <div class="esper-grid" id="esper-grid"></div>
+
+  <div class="table-wrap" id="esper-table-wrap" hidden>
+    <table class="table table--espers" id="esper-table">
+      <caption class="sr-only">幻兽一览表，可排序</caption>
+      <thead>
+        <tr>
+          <th scope="col" data-key="name" aria-sort="none"><button type="button" class="th-sort">幻兽<svg class="ico ico--sm th-sort__u" aria-hidden="true"><use href="#i-sort-up"/></svg><svg class="ico ico--sm th-sort__d" aria-hidden="true"><use href="#i-sort-down"/></svg></button></th>
+          <th scope="col">属性</th>
+          <th scope="col">地点</th>
+          <th scope="col">获得方法</th>
+          <th scope="col" data-key="lv" aria-sort="none" class="num-col"><button type="button" class="th-sort">等级<svg class="ico ico--sm th-sort__u" aria-hidden="true"><use href="#i-sort-up"/></svg><svg class="ico ico--sm th-sort__d" aria-hidden="true"><use href="#i-sort-down"/></svg></button></th>
+          <th scope="col" data-key="hp" aria-sort="none" class="num-col"><button type="button" class="th-sort">HP<svg class="ico ico--sm th-sort__u" aria-hidden="true"><use href="#i-sort-up"/></svg><svg class="ico ico--sm th-sort__d" aria-hidden="true"><use href="#i-sort-down"/></svg></button></th>
+          <th scope="col">代表招式</th>
+        </tr>
+      </thead>
+      <tbody></tbody>
+    </table>
+  </div>
+  <p class="table-hint" data-table-hint hidden>左右滑动查看完整表格</p>
+
+  <div class="empty" id="e-empty" hidden>
+    <p class="empty__t">没有匹配的幻兽</p>
+    <p class="empty__d">换个关键词，或者清除筛选再看全部 9 只。</p>
+    <button type="button" class="btn btn-ghost" data-clear="espers">清除筛选</button>
+  </div>
+</section>
+
+<section class="section" id="trials" aria-labelledby="trials-title">
+  <div class="section__head">
+    <h2 id="trials-title">试炼战斗数据</h2>
+    <p class="section__sub">塞壬在主线第 1 章，其馀幻兽的试炼数值来自首领弱点表。点名字跳到 <a href="bosses.html">BOSS 与怪物</a> 的完整条目。</p>
+  </div>
+  <div data-legend></div>
+  <div id="esper-trials"></div>
+</section>
+</div>

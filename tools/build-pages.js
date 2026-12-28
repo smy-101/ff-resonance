@@ -1,27 +1,31 @@
 #!/usr/bin/env node
 /* =====================================================================
-   tools/sync-shell.js —— 同步各页面的「壳」（零依赖，只需要 Node）
+   tools/build-pages.js —— 生成根目录的 27 个页面（零依赖，只需要 Node ≥ 18）
    ---------------------------------------------------------------------
-   站点本身不需要构建：这个脚本只维护每个 HTML 页面里由标记注释包起来的
-   三个壳区块，页面正文（标记之外的部分）始终是手写的、直接改即可。
+   根目录的 *.html 是产物，不要手改。源是三样东西：
+     assets/data/site.js            nav（侧栏）、pages（标题 / 面包屑 / 当前导航项 / 页脚来源 / 页面脚本）、sources
+     tools/shell/*.html             壳模板：head.html（<head>）、shell-open.html（skip link、图标精灵、侧栏、topbar、<main> 开始）、
+                                    shell-close.html（</main>、页脚、收尾标签）；变量 {{title}} {{desc}} {{crumb}} {{nav}} {{sources}} …
+     tools/shell/pages/<file>.html  每页的正文片段 = <main> 里面的内容（手写）。正文全由 pages.js 渲染的页，片段就是一份空骨架。
+   页面专属的大数据文件在 site.js 的 pages[].scripts 里声明，只写进该页面的 <head>（通用数据之后、app.js 之前）。
+   27 页都没有页面专属的 <head> 内容（2026-12-28 迁移时逐页核对：正文区没有 <style> / <script> / <link>，<main> 之外没有元素），
+   所以片段只放正文；以后某页真要有专属 head 内容，走 pages[].scripts（脚本）或在本脚本里加显式字段，不要回到标记注释。
 
-     <!--ffrs:head--> … <!--/ffrs:head-->        <head> 里的 title / 字体 / 样式 / 脚本
-     <!--ffrs:shell--> … <!--/ffrs:shell-->      skip link、图标精灵、侧栏、topbar、<main> 开始
-     <!--ffrs:close--> … <!--/ffrs:close-->      </main>、页脚、收尾标签
-   页面专属的大数据文件在 site.js 的 pages[].scripts 里声明，只写进该页面的 <head>（按需加载）
-
-   壳的内容来自：
-     assets/data/site.js      nav（侧栏）、pages（标题 / 面包屑 / 当前导航项 / 页脚来源）、sources
-     tools/shell/*.html       模板（{{title}} {{desc}} {{crumb}} {{nav}} {{sources}} …）
+   改前的做法：页面里三块壳由 <!--ffrs:head--> / <!--ffrs:shell--> / <!--ffrs:close--> 标记注释包着，由 sync-shell.js 原地替换；
+   现在整页由本脚本产出（生成的页面里不再有标记注释），正文挪到 tools/shell/pages/。
 
    什么时候运行：
-     - 改了 site.js 里的 nav / pages / sources 之后：node tools/sync-shell.js
-     - 新增页面：先在 site.js 的 pages 里加一条，运行本脚本会生成只含壳的骨架，
-       然后直接编辑那个 HTML 的正文。
+     - 改了 tools/shell/pages/<file>.html（正文）、tools/shell/*.html（壳）或 site.js 的 nav / pages / sources 之后：node tools/build-pages.js
+     - 新增页面：先在 site.js 的 pages 里加一条，运行本脚本会新建一个空的正文片段并生成只含壳的页面；
+       然后编辑 tools/shell/pages/<file>.html，再运行一次。
+     - 提交前 / 审查后：node tools/build-pages.js --check（只校验，不写文件）
 
    用法：
-     node tools/sync-shell.js            写入有变化的页面，并列出校验结果
-     node tools/sync-shell.js --check    只校验、不写（CI / 提交前用）
+     node tools/build-pages.js                  写入有变化的页面，并列出校验结果
+     node tools/build-pages.js --check          只校验：与生成结果不一致 / 缺片段 / 多余页面 → 退出码 1
+     node tools/build-pages.js --only=index,chapter-1
+                                                只处理这几页（先小样本验证再全量；--check 同样适用）
+   迭代上限：按 site.js 的 pages 逐页各生成一次（27 页），没有循环等待。
    ===================================================================== */
 'use strict';
 
@@ -31,7 +35,10 @@ const vm = require('vm');
 
 const ROOT = path.resolve(__dirname, '..');
 const SHELL = path.join(__dirname, 'shell');
+const PAGES_DIR = path.join(SHELL, 'pages');
 const CHECK_ONLY = process.argv.includes('--check');
+const ONLY = (process.argv.find(a => a.startsWith('--only=')) || '').slice('--only='.length).split(',').map(x => x.trim()).filter(Boolean);
+const pageName = file => file.replace(/\.html?$/, '');
 
 /* ---------- 读数据：assets/data 下所有脚本按文件名顺序在沙盒里执行 ---------- */
 function loadData() {
@@ -52,9 +59,6 @@ function loadData() {
 /* ---------- 小工具 ---------- */
 const esc = s => String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;');
 const rel = p => path.relative(ROOT, p).split(path.sep).join('/');
-const BLOCK = { head: ['<!--ffrs:head-->', '<!--/ffrs:head-->'], shell: ['<!--ffrs:shell-->', '<!--/ffrs:shell-->'], close: ['<!--ffrs:close-->', '<!--/ffrs:close-->'] };
-const BLOCK_RE = {};
-Object.keys(BLOCK).forEach(k => { BLOCK_RE[k] = new RegExp(BLOCK[k][0].replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '[\\s\\S]*?' + BLOCK[k][1].replace(/[.*+?^${}()|[\]\\]/g, '\\$&')); });
 
 /* ---------- 壳的各个片段 ---------- */
 function navHtml(D, current) {
@@ -153,18 +157,12 @@ function buildPage(D, scripts, page, content) {
   return `<!DOCTYPE html>
 <html lang="zh-CN" data-theme="dark">
 <head>
-${BLOCK.head[0]}
 ${head.trim()}
-${BLOCK.head[1]}
 </head>
 <body${bodyAttrs}>
-${BLOCK.shell[0]}
 ${shell.trim()}
-${BLOCK.shell[1]}
-${content.replace(/^\n+|\n+$/g, '')}
-${BLOCK.close[0]}
+${content}
 ${close.trim()}
-${BLOCK.close[1]}
 </body>
 </html>
 `;
@@ -202,39 +200,50 @@ function main() {
   /* 页面专属数据（pages[].scripts，如大数据库的 gen/db-*.js）只在该页面的 <head> 里引入，放在通用数据之后、app.js 之前 */
   /* 页面专属数据：大数据库的 db-*（db-index 除外）与 research/17–20 的 choices17 / mr18 / tips19 / caves20 / chests07 / tw00，只写进声明了它的页面 */
   const common = files.filter(f => f.startsWith('assets/data/') && !/\/(db-(enemies|abilities|gear|report|shops)|choices17|mr18|tips19|caves20|chests07|tw00)\.js$/.test(f));
-  const problems2 = [];
   D.pages.forEach(page => (page.scripts || []).forEach(f => {
-    if (!fs.existsSync(path.join(ROOT, f))) problems2.push(page.file + '：pages.scripts 指向不存在的文件 ' + f);
+    if (!fs.existsSync(path.join(ROOT, f))) problems.push(page.file + '：pages.scripts 指向不存在的文件 ' + f);
   }));
-  problems.push(...problems2);
-  const written = [], unchanged = [];
-  D.pages.forEach(page => {
+  /* --only：只处理列出的页面（先小样本验证再全量）；名字必须是 site.js 里的页面 */
+  ONLY.forEach(n => { if (!D.pages.some(p => pageName(p.file) === n)) problems.push('--only 里的页面不在 site.js 的 pages 里：' + n); });
+  const pages = D.pages.filter(p => !ONLY.length || ONLY.includes(pageName(p.file)));
+  const written = [], same = [], stale = [], created = [];
+  pages.forEach(page => {
     const file = path.join(ROOT, page.file);
-    const exists = fs.existsSync(file);
+    const frag = path.join(PAGES_DIR, page.file);
+    const onDisk = fs.existsSync(file);
     let content = '';
-    if (exists) {
-      const old = fs.readFileSync(file, 'utf8');
-      if (!Object.keys(BLOCK_RE).every(k => BLOCK_RE[k].test(old))) {
-        problems.push(page.file + '：缺少 ffrs 标记注释，跳过（为避免覆盖手写内容）');
-        return;
-      }
-      const a = old.indexOf(BLOCK.shell[1]), b = old.indexOf(BLOCK.close[0]);
-      if (a < 0 || b < 0 || b < a) { problems.push(page.file + '：标记顺序不对，跳过'); return; }
-      content = old.slice(a + BLOCK.shell[1].length, b);
+    if (fs.existsSync(frag)) {
+      content = fs.readFileSync(frag, 'utf8').replace(/^\n+|\n+$/g, '');
+    } else if (!onDisk && !CHECK_ONLY) {
+      /* 新增页面：先建一个空片段，页面只含壳；正文去 tools/shell/pages/<file>.html 里写，再运行一次 */
+      fs.mkdirSync(PAGES_DIR, { recursive: true });
+      fs.writeFileSync(frag, '');
+      created.push(page.file);
+    } else {
+      /* 磁盘上已有页面却缺片段：多半是片段被误删。为避免把正文清空，这里不覆盖，报错让人先补回片段 */
+      problems.push(page.file + '：缺正文片段 tools/shell/pages/' + page.file + (onDisk ? '（磁盘上已有页面，为避免清空正文不覆盖）' : ''));
+      return;
     }
     const scripts = common.concat(page.scripts || [], ['assets/app.js', 'assets/pages.js']);
     const out = buildPage(D, scripts, page, content);
-    if (exists && fs.readFileSync(file, 'utf8') === out) { unchanged.push(page.file); return; }
-    if (!CHECK_ONLY) fs.writeFileSync(file, out);
-    written.push((exists ? '更新 ' : '生成 ') + page.file);
+    const disk = onDisk ? fs.readFileSync(file, 'utf8') : null;
+    if (disk === out) { same.push(page.file); return; }
+    if (CHECK_ONLY) { stale.push(page.file); return; }
+    fs.writeFileSync(file, out);
+    written.push((disk == null ? '生成 ' : '更新 ') + page.file);
   });
   written.forEach(w => console.log('  ' + w));
-  console.log((CHECK_ONLY ? '校验' : '同步') + '：' + D.pages.length + ' 个页面，' + (CHECK_ONLY ? '需要更新 ' : '已写入 ') + written.length + '，未变化 ' + unchanged.length);
-  if (problems.length) {
-    problems.forEach(p => console.error('✗ ' + p));
-    process.exitCode = 1;
-  } else {
-    console.log('✓ 校验通过：导航与搜索入口都指向存在的页面，页脚来源 id 齐全。');
+  created.forEach(c => console.log('  新建空片段 tools/shell/pages/' + c + '（正文请写在这里，然后重新运行）'));
+  if (!ONLY.length) {
+    /* 多余的产物 / 片段：不在 site.js 的 pages 里 */
+    const known = new Set(D.pages.map(p => p.file));
+    fs.readdirSync(ROOT).filter(f => /\.html?$/i.test(f) && !known.has(f)).forEach(f => problems.push('多余的页面（不在 site.js 的 pages 里）：' + f));
+    if (fs.existsSync(PAGES_DIR)) fs.readdirSync(PAGES_DIR).filter(f => /\.html?$/i.test(f) && !known.has(f)).forEach(f => problems.push('多余的正文片段（site.js 的 pages 里没有这一页）：tools/shell/pages/' + f));
   }
+  console.log((CHECK_ONLY ? '校验' : '生成') + '：' + pages.length + ' 个页面' + (ONLY.length ? '（--only ' + ONLY.join(',') + '）' : '') + '，' + (CHECK_ONLY ? '不一致 ' + stale.length + '，' : '') + (CHECK_ONLY ? '' : '已写入 ' + written.length + '，') + '未变化 ' + same.length);
+  if (CHECK_ONLY) stale.forEach(f => console.error('✗ 与生成结果不一致：' + f + '（请重跑 node tools/build-pages.js）'));
+  problems.forEach(p => console.error('✗ ' + p));
+  if (problems.length || (CHECK_ONLY && stale.length)) process.exitCode = 1;
+  else console.log('✓ 校验通过：导航与搜索入口都指向存在的页面，页脚来源 id 齐全' + (CHECK_ONLY ? '，磁盘上的页面与生成结果一致。' : '。'));
 }
 main();
