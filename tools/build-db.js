@@ -18,8 +18,9 @@
      db-report.js    自检与交叉校验结果（资料库页展示待核清单）
      db-index.js     全站搜索用的轻量索引（每页都加载）
 
-   零依赖，只需要 Node ≥ 22。用法：node tools/build-db.js
+   零依赖，只需要 Node ≥ 22。用法：node tools/build-db.js [--check]
    自检不过时退出码为 1（文件照常生成，方便看页面再修数据）。
+   --check：只读校验——不写文件，把要生成的内容与磁盘上的 gen 文件比对，不一致时列出差异文件并退出码 1。
    ===================================================================== */
 'use strict';
 
@@ -30,6 +31,7 @@ const vm = require('vm');
 const ROOT = path.resolve(__dirname, '..');
 const RAW = path.join(ROOT, 'data', 'raw', 'indietome');
 const OUT = path.join(ROOT, 'assets', 'data', 'gen');
+const CHECK_ONLY = process.argv.includes('--check'); /* 只读：不写文件，只比对生成结果与磁盘 */
 const read = f => fs.readFileSync(f, 'utf8');
 const json = f => JSON.parse(read(path.join(RAW, f)));
 let problems = 0;
@@ -999,9 +1001,20 @@ function h_weaponType(D, hero) { const h = ((D.gear10 || {}).bestGear || []).fil
 /* =====================================================================
    四、输出
    ===================================================================== */
+let emitted = 0;
+const diffs = []; /* --check：与磁盘不一致的生成文件 */
 function emitCompact(file, name, value, notes) {
   const body = '/* 自动生成，请勿手改 —— node tools/build-db.js\n' + notes.map(l => ' * ' + l).join('\n') + '\n */\nwindow.FFRS_DATA = window.FFRS_DATA || {};\nwindow.FFRS_DATA.' + name + ' = ' + JSON.stringify(value, (k, v) => (v === null || v === '' || v === false) ? undefined : v) + ';\n';
-  fs.writeFileSync(path.join(OUT, file), body);
+  const dst = path.join(OUT, file);
+  emitted++;
+  if (CHECK_ONLY) {
+    const cur = fs.existsSync(dst) ? fs.readFileSync(dst, 'utf8') : null;
+    if (cur === body) { console.log('  ✓ assets/data/gen/' + file); return; }
+    diffs.push(file + (cur == null ? '（磁盘上没有）' : '（与生成不一致）'));
+    console.error('  ✗ assets/data/gen/' + file + (cur == null ? '：磁盘上没有' : '：与生成结果不一致'));
+    return;
+  }
+  fs.writeFileSync(dst, body);
   console.log('  → assets/data/gen/' + file + '（' + (Buffer.byteLength(body) / 1024).toFixed(1) + ' KB）');
 }
 
@@ -1054,8 +1067,16 @@ function main() {
   emitCompact('db-index.js', 'dbIndex', idx, ['全站搜索用的轻量索引（怪物图鉴 / 能力索引 / 装备全表）', 'monsters[] = [中, 英, 日, 锚点 m-*, 摘要]；abilities[] = [中, 日, 英, 锚点 a-*, 摘要]；gear[] = [中, 日, 英, 锚点 g-*, 类型]', '真正的大数据文件只在对应页面加载（见 site.js 的 pages[].scripts）']);
   const total = idx.monsters.length + idx.abilities.length + idx.gear.length;
   console.log('\n搜索索引：怪物 ' + idx.monsters.length + '、能力 ' + idx.abilities.length + '、装备 ' + idx.gear.length + '，共 ' + total + ' 条');
-  if (problems) { console.error('\n✗ 自检未通过（见上）。文件已生成，但请先核对 data/raw/indietome/ 与 research/16。'); process.exitCode = 1; }
+  if (problems) { console.error('\n✗ 自检未通过（见上）。' + (CHECK_ONLY ? '未写入任何文件（--check）；请先核对 data/raw/indietome/ 与 research/16。' : '文件已生成，但请先核对 data/raw/indietome/ 与 research/16。')); process.exitCode = 1; }
   else console.log('\n✓ 自检通过：敌人 ' + EN.counts.records + ' 条 / ' + EN.counts.names + ' 名，能力 ' + AB.list.length + ' 条（玩家可用 ' + AB.counts.usable + '），装备 ' + GE.list.length + ' 件 + 道具 ' + GE.items.length + ' 件，商店 ' + SH.list.length + ' 个');
+  if (CHECK_ONLY) {
+    if (diffs.length) {
+      process.exitCode = 1;
+      console.error('✗ --check：' + diffs.length + ' / ' + emitted + ' 个生成文件与磁盘不一致（未写入）：' + diffs.join('、') + ' —— 运行 node tools/build-db.js 重新生成。');
+    } else if (!process.exitCode) {
+      console.log('✓ --check 一致：' + emitted + ' 个生成文件与磁盘相同（只读校验，未写入）');
+    }
+  }
 }
 function lvRange(g) { const lvs = g.vs.map(v => v.lv); return Math.min.apply(null, lvs) === Math.max.apply(null, lvs) ? String(lvs[0]) : Math.min.apply(null, lvs) + '–' + Math.max.apply(null, lvs); }
 function lvRace(g) { return (RACE[g.r] || g.r) + (g.vs.length > 1 ? ' · ' + g.vs.length + ' 个变体' : ''); }

@@ -66,9 +66,9 @@ images/
   own/                        主人自己截的图放这里，文件名 = 图位 key；说明见 images/own/README.md
   dist/                       按图位尺寸压缩过的版本（自动生成，页面用的是这里）
 tools/
-  build-data.js               从 research/00、06–15、17–20、23–24 的 Markdown 表格生成 assets/data/gen/（带条数 / 小计 / 步数 / 交叉核对校验；research/23 提供 99 个石板碎片逐片位置 notes，research/24 提供魔石来源逐条走法 notes 与雷达 13 处隐藏宝藏）
+  build-data.js               从 research/00、06–15、17–20、23–24 的 Markdown 表格生成 assets/data/gen/（带条数 / 小计 / 步数 / 交叉核对校验；research/23 提供 99 个石板碎片逐片位置 notes，research/24 提供魔石来源逐条走法 notes 与雷达 13 处隐藏宝藏）；--check 只读校验：不写文件，把生成结果与磁盘比对，不一致列出差异文件并退出码 1
   fetch-images.js             从官方 / 攻略站抓原图到 images/external/ 并更新 tools/images.external.json（规则在 tools/image-match.json；--only=slateshots 抓 99 张石板定位图）
-  build-db.js                  从 data/raw/indietome/ 的结构化数据生成三个大数据库（怪物图鉴 / 能力索引 / 装备全表 + 道具）与商店、搜索索引，带自检与交叉校验；要先跑 build-data.js
+  build-db.js                  从 data/raw/indietome/ 的结构化数据生成三个大数据库（怪物图鉴 / 能力索引 / 装备全表 + 道具）与商店、搜索索引，带自检与交叉校验；要先跑 build-data.js；--check 同 build-data.js（只读比对，不写文件）
   map-chapters.json            地图名 → 章节（可手改）：给地区是「待关联 / 无地区」但还有地点记录的敌人推断章节用；通用地图不指定章节，没把握的不填；口径：竞技场 = 第 4 章开放、十二武具守护者不按类别给章节（写在 _note）
 data/raw/indietome/           IndieTome 资料库公开加载的结构化数据（只读；说明见同目录 SOURCES.md 与 research/16）
 data/derived/                 在原始数据之上整理的派生数据：ability-desc-zh / ja（玩家可用能力的中文说明与日文原文，game8.jp）
@@ -77,7 +77,7 @@ data/derived/                 在原始数据之上整理的派生数据：abili
   build-pages.js              生成根目录 27 个页面：site.js 的 pages（标题 / 面包屑 / 当前导航项 / 页脚来源 / 页面脚本）+ shell 模板 + shell/pages/<file>.html 正文片段 → 根目录 *.html（旧名 sync-shell.js；生成结果里不再有标记注释）。--check 只校验磁盘与生成一致；--only=a,b 只处理几页
   shell/                      壳的模板（head.html、shell-open.html、shell-close.html）。注意三处首帧前生效的东西别删：① head.html 在 <head> 里同步读 localStorage（主题；侧栏分组收起 → html[data-nav-collapsed] + .nav-boot 关过渡；难度 → html[data-diff]），并带一段由 build-pages.js 生成的 html[data-nav-collapsed~=key] 折叠 CSS（解析器在侧栏与脚本之间让出一帧时也已是收起的）；② shell-open.html 紧跟侧栏后同步贴 is-collapsed / aria-expanded，<main> 开头是静态输出的难度 UI（顶栏 #diff / 页面顶部 #diff-bar + 同步 #diff 选中与提示条的脚本）；③ 字体样式表是非阻塞加载（media="print" + onload 切 all + noscript 兜底 + display=swap）——删了或改回阻塞会在慢网把首帧推迟到几秒；难度控件的结构与文案由 tools/build-pages.js 的 diffHtml / diffBarHtml 生成，app.js 的 initDifficulty 只绑事件与同步状态
   shell/pages/                27 个正文片段 <file>.html = 该页 <main> 里面的 HTML（手写；正文全由 pages.js 渲染的页就是一份空骨架）。改正文改这里，不要改根目录产物
-  check-data.js               数据自检入口：按顺序跑 build-data.js → build-db.js（两步自带自检，任一步失败退出码 1）；给 npm run check / check:data 用
+  check-data.js               数据只读自检入口：按顺序以 --check 跑 build-data.js → build-db.js（不写文件；自检不过或生成结果与磁盘不一致退出码 1）；给 npm run check / check:data 用
   lib/chrome.js               启动自己的无头 Chrome（独立配置目录、只按 PID 关自己的进程），自检与缩图共用
   check/run.js                无头 Chrome 自检：横向滚动、控制台报错、图片加载与版权标注、页面源检查（每页有片段、产物无旧标记注释）、交互测试、截图、导出图位清单
 package.json                  只有 scripts 与 engines（node >= 22），没有 dependencies —— 零 npm 依赖；不用 npm install，命令对照见「常用命令」
@@ -102,7 +102,7 @@ research/  design/            只读：资料与设计稿
    - `15` 终盘 BOSS 表 / 古老武具位置表 / 石板宝箱表 / 商船表 / 状态异常表；「谁会施加」那行按首领弱点表里的名字切成 首领 / 招式 / 几率（名字对不上会报错）
    - IndieTome 的结构化数据不放 research：整文件替换 `data/raw/indietome/`（只读目录，字段见 research/16），改同目录 SOURCES.md 里的抓取日期
    - 能力说明的中文 / 日文在 `data/derived/ability-desc-zh.json` / `-ja.json`（passive 按 id、master 模板、commandZh / commandRules / commandDefault、autoRules 正则）；地图名 → 章节在 `tools/map-chapters.json`
-2. **重跑数据**：`node tools/build-data.js`，然后 `node tools/build-db.js`（怪物图鉴 / 能力索引 / 装备全表）；`node tools/check-data.js`（或 `npm run check:data`）把这两步按顺序串起来跑。build-db 的自检：敌人 596 / 413、resists 取值、drops 四类、locations 类型、每条有名称 / 等级 / HP / 破防槽；技能 kind 计数与玩家可用数；13 的 147 件合并到 12、缺数值与类型覆盖率；首领相性 20 与首领弱点表 / 图鉴的交叉校验（只报告，不阻断，结果同时写进资料库页）。
+2. **重跑数据**：`node tools/build-data.js`，然后 `node tools/build-db.js`（怪物图鉴 / 能力索引 / 装备全表）。只校验不写：`node tools/build-data.js --check`、`node tools/build-db.js --check`（把要生成的内容与磁盘上的 `assets/data/gen/` 比对，不一致时列出差异文件并退出码 1）；`node tools/check-data.js`（或 `npm run check:data`）按顺序用 `--check` 跑这两步（不重写 gen）。build-db 的自检：敌人 596 / 413、resists 取值、drops 四类、locations 类型、每条有名称 / 等级 / HP / 破防槽；技能 kind 计数与玩家可用数；13 的 147 件合并到 12、缺数值与类型覆盖率；首领相性 20 与首领弱点表 / 图鉴的交叉校验（只报告，不阻断，结果同时写进资料库页）。
    - 已知的 research 内部不一致会被打印出来并写进页面标「待核」，不阻断生成。当前没有：初始属性分布表（09 §三）与 26 具总表（09 §二）2026-12-20 已核对一致，机制保留。research/14「只能偷到的装备」按标题里的「N 行（去重 M 件）」核对：解析到的件数必须等于去重数，否则报错；「谁会施加」里的首领名必须与首领弱点表一致，对不上时报错。
 3. **手写补充**：`assets/data/meta.js`（首领别名 / 地点 / 打法 / HP / 击倒报酬 / 固定锚点）、`steps-meta.js`（某一步的地点 / 备注 / 相关卡片）、`visions.js`（幻兵 slug / 英文日文名 / 前置备注）、`characters.js`（角色加入 / 身份 / 性格 / 角色支线编号 / 备注）。键必须和 research 里的名字一致，脚本会检查。
 4. **其它数据**：`core.js`（章节、职能顺序与配色、敌人特性、魔石规则与采集点、难度倍率 `F.difficulty`、收集清单提示 `slateNotes`）——石板逐片位置、魔石逐条走法、雷达 13 处隐藏宝藏、古老武具走法都在 research/（23、24、15）由 build-data 生成、`data/derived/bestiary-fill.json`（ffresonance.wiki 怪物图鉴 120 页抽取的补录事实，由 build-db 并入怪物图鉴）、`items.js`（素材、其他道具与能力）、`site.js`（导航、页面清单、来源、术语、更新记录、待采集、搜索词条、图位规格）。字段缺失就写 `null`，页面自动显示「待采集」。
@@ -129,7 +129,7 @@ research/  design/            只读：资料与设计稿
 | `npm run build:pages` | `node tools/build-pages.js`（27 页全量生成） |
 | `npm run build:images` | `node tools/build-images.js`（加图后重出 `images/dist/` 与图位清单） |
 | `npm run check` | 全站自检：`check:data` → `check:pages` → `check:site` |
-| `npm run check:data` | `node tools/check-data.js`（build-data + build-db 的自检） |
+| `npm run check:data` | `node tools/check-data.js`（以 `--check` 只读校验 build-data + build-db：不写文件，不一致退出 1） |
 | `npm run check:pages` | `node tools/build-pages.js --check`（只校验，不写文件） |
 | `npm run check:site` | `node tools/check/run.js`（无头 Chrome 自检；要传参数如 `-- --light`） |
 

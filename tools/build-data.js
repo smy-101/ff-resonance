@@ -28,6 +28,8 @@
 
    用法：
      node tools/build-data.js            生成并自检（条数、小计、步数、交叉核对）
+     node tools/build-data.js --check    只读校验：不写文件，把要生成的内容与磁盘上的 gen 文件比对，
+                                         不一致时列出差异文件并退出码 1（自检不过同样退出码 1）
    ===================================================================== */
 'use strict';
 
@@ -55,6 +57,7 @@ const R23 = path.join(ROOT, 'research', '23-收集点位置.md');
 const R24 = path.join(ROOT, 'research', '24-收集点位置图片与魔石来源.md');
 const META = path.join(ROOT, 'assets', 'data', 'meta.js');
 const OUT = path.join(ROOT, 'assets', 'data', 'gen');
+const CHECK_ONLY = process.argv.includes('--check'); /* 只读：不写文件，只比对生成结果与磁盘 */
 
 /* ---------- 小工具 ---------- */
 function read(file) { return fs.readFileSync(file, 'utf8'); }
@@ -1442,9 +1445,21 @@ function js(value, indent) {
   }
   return JSON.stringify(value);
 }
+let emitted = 0;
+const diffs = []; /* --check：与磁盘不一致的生成文件 */
 function emit(file, name, value, lines) {
   const body = 'window.FFRS_DATA = window.FFRS_DATA || {};\nwindow.FFRS_DATA.' + name + ' = ' + js(value, 0) + ';\n';
-  fs.writeFileSync(path.join(OUT, file), banner(...lines) + '\n(function () {\n  \'use strict\';\n' + body.trimEnd() + '\n})();\n');
+  const text = banner(...lines) + '\n(function () {\n  \'use strict\';\n' + body.trimEnd() + '\n})();\n';
+  const dst = path.join(OUT, file);
+  emitted++;
+  if (CHECK_ONLY) {
+    const cur = fs.existsSync(dst) ? fs.readFileSync(dst, 'utf8') : null;
+    if (cur === text) { console.log('  ✓ assets/data/gen/' + file); return; }
+    diffs.push(file + (cur == null ? '（磁盘上没有）' : '（与生成不一致）'));
+    console.error('  ✗ assets/data/gen/' + file + (cur == null ? '：磁盘上没有' : '：与生成结果不一致'));
+    return;
+  }
+  fs.writeFileSync(dst, text);
   console.log('  → assets/data/gen/' + file + '（' + (Buffer.byteLength(body) / 1024).toFixed(1) + ' KB）');
 }
 
@@ -1456,7 +1471,7 @@ const main = () => {
   const ds = {};
   [R06, R07, R08, R09, R10, R11, R12, R13, R14, R15, R17, R18, R19, R20, R23, R24].forEach(f => { ds[path.basename(f)] = dated(fs.existsSync(f) ? read(f) : ''); });
   console.log('读取 research/' + Object.keys(ds).map(k => k.slice(0, 2) + '（' + ds[k] + '）').join('、') + '、assets/data/meta.js');
-  if (!fs.existsSync(OUT)) fs.mkdirSync(OUT, { recursive: true });
+  if (!CHECK_ONLY && !fs.existsSync(OUT)) fs.mkdirSync(OUT, { recursive: true });
 
   console.log('首领：');
   const B = buildBosses(meta.bossesMeta || {});
@@ -1683,7 +1698,15 @@ const main = () => {
     '来源：research/00-来源与术语.md 繁中（官方，SE 亚洲繁中页已确认）小节',
     'pairs[] = {zh, tw}：官方已确认的繁中术语；其余未核对，站内标「—」'
   ]);
-  if (process.exitCode) console.error('\n✗ 自检未通过（见上）。文件已生成，但请先核对 research/ 与本脚本。');
+  if (process.exitCode) console.error('\n✗ 自检未通过（见上）。' + (CHECK_ONLY ? '未写入任何文件（--check）；请先核对 research/ 与本脚本。' : '文件已生成，但请先核对 research/ 与本脚本。'));
   else console.log('\n✓ 自检通过：首领 ' + B.bosses.length + ' 条，幻兽 ' + espers.length + ' 只，石板 ' + slate.placeCount + ' 处地点 / ' + slate.total + ' 个，魔石 ' + magicite.length + ' 组，瓮 ' + urns.length + ' 个，目标 ' + ST.total + ' 步，幻兵 ' + V9.visions.length + ' 具，极限技 ' + L10.limits.length * 2 + ' 个，饰品 ' + G10.accCount + ' 件，支线 ' + Q11.quests.length + ' 个，奖杯 ' + T12.trophies.length + ' 个，谜题 ' + P13.puzzles.length + ' 个，竞技场 ' + A14.battles.length + ' 场，只能偷到的装备 ' + A14.gearCount.rows + ' 行 / ' + A14.gearCount.items + ' 件，终盘 BOSS ' + E15.bosses.length + ' 场，状态异常 ' + E15.status.length + ' 种');
+  if (CHECK_ONLY) {
+    if (diffs.length) {
+      process.exitCode = 1;
+      console.error('✗ --check：' + diffs.length + ' / ' + emitted + ' 个生成文件与磁盘不一致（未写入）：' + diffs.join('、') + ' —— 运行 node tools/build-data.js 重新生成。');
+    } else if (!process.exitCode) {
+      console.log('✓ --check 一致：' + emitted + ' 个生成文件与磁盘相同（只读校验，未写入）');
+    }
+  }
 };
 main();
