@@ -722,7 +722,7 @@ async function interactions(port, site) {
   });
 
   /* 第十四轮：石板定位图（懒加载 / 点开 dialog 放大）、魔石逐条走法、雷达 13 处隐藏宝藏 */
-  await test('石板定位图：清单 99 张 + 章节页 12 张缩略图（loading=lazy、320 变体）；点开 dialog 放大到 640；魔石 39 条走法；雷达 13 行', async () => {
+  await test('石板定位图：清单 99 张 + 章节页 12 张缩略图（loading=lazy、320 变体）；点开 dialog 先 640 再换原图；魔石 39 条走法；雷达 13 行', async () => {
     const p = await open('checklist.html', 1280, 900, false);
     try {
       await p.ev("(function(){ var t=document.querySelector('[role=tab][data-tab=slate]'); if (t) t.click(); })()");
@@ -732,12 +732,11 @@ async function interactions(port, site) {
       if (v.th !== 99 || v.imgs !== 99) throw new Error('缩略图数量不对：' + s);
       if (v.lazy !== 99 || v.small !== 99) throw new Error('应全部 lazy + 320 变体：' + s);
       if (v.loaded >= 99) throw new Error('首屏不应把 99 张缩略图全部加载：' + s);
-      await p.ev("document.querySelector('#slate-groups .slate-thumb').click()");
-      await sleep(500);
-      const d = await p.ev("(function(){ var dl=document.getElementById('shot-lb'); var im=dl.querySelector('.shot-lb__img'); return JSON.stringify({open: dl.open, w: im.naturalWidth, src: im.getAttribute('src'), cap: dl.querySelector('.shot-lb__cap').textContent, srcTxt: dl.querySelector('.shot-lb__src').textContent}); })()");
+      const d = await p.ev("(function(){ document.querySelector('#slate-groups .slate-thumb').click(); var dl=document.getElementById('shot-lb'); var im=dl.querySelector('.shot-lb__img'); var initial=im.getAttribute('src'); return new Promise(function(res){ var t0=Date.now(); function ok(){ return dl.getAttribute('data-hires')==='1' && im.complete && im.naturalWidth>0; } function done(){ res(JSON.stringify({open:dl.open, initial:initial, w:im.naturalWidth, src:im.getAttribute('src'), cap:dl.querySelector('.shot-lb__cap').textContent, srcTxt:dl.querySelector('.shot-lb__src').textContent})); } if(ok()) return done(); var t=setInterval(function(){ if(ok()||Date.now()-t0>5000){ clearInterval(t); done(); } },50); }); })()");
       const dv = JSON.parse(d);
       if (!dv.open) throw new Error('点缩略图没打开放大 dialog：' + d);
-      if (!/640x360/.test(dv.src) || dv.w < 630) throw new Error('放大图不是 640 变体：' + d);
+      if (!/-640x360\./.test(dv.initial || '')) throw new Error('打开时首图不是 640 变体：' + d);
+      if (!/images\/external\/game8\/slate-1-1-1\.webp/.test(dv.src) || dv.w < 1000) throw new Error('放大图没有换成原图：' + d);
       if (!/石板碎片/.test(dv.cap) || !/game8\.jp（日文界面）/.test(dv.srcTxt)) throw new Error('图注 / 来源不对：' + d);
       await p.ev("document.querySelector('#shot-lb .shot-lb__x').click()");
       await sleep(150);
@@ -764,8 +763,82 @@ async function interactions(port, site) {
       if (rv.n !== 13) throw new Error('雷达表行数：' + r);
       if (!/坚钢石/.test(rv.first) || !/精通坠饰/.test(rv.last) || !/魔导天线/.test(rv.first) || !/高输出发电机/.test(rv.last)) throw new Error('雷达表内容不对：' + r);
       if (p3.errors.length) throw new Error(p3.errors.join('; '));
-      return '清单 99 张 lazy（首屏只加载可见几张）+ dialog 640 放大与来源；章节页 12 张；魔石 39 条走法；雷达 13 行';
+      return '清单 99 张 lazy（首屏只加载可见几张）+ dialog 先 640 再原图 1920 与来源；章节页 12 张；魔石 39 条走法；雷达 13 行';
     } finally { await p3.close(); }
+  });
+
+  /* 第十五轮：定位图弹层缩放（按钮 / 滚轮 / 双击 / 双指 / 拖动 clamp / 键盘 / Esc 重置 / 遮罩 / 390） */
+  await test('定位图弹层缩放：原图 1920 加载、＋/－/还原、滚轮、双击切 1×↔2×、双指捏合、拖动 clamp、键盘 +/−/0、Esc 重置、遮罩关闭、390 不溢出', async () => {
+    const p = await open('checklist.html', 1280, 900, false);
+    try {
+      await p.ev("(function(){ var t=document.querySelector('[role=tab][data-tab=slate]'); if (t) t.click(); var d=document.querySelector('.slate-ch[data-ch=\"1\"]'); if (d) d.open=true; document.querySelector('#slate-groups .slate-thumb').click(); return 1; })()");
+      const hiOk = await p.ev("new Promise(function(res){ var t0=Date.now(); var dl=document.getElementById('shot-lb'); function ok(){ var im=dl.querySelector('.shot-lb__img'); return dl.open && dl.getAttribute('data-hires')==='1' && im.complete && im.naturalWidth>0; } if(ok()) return res(1); var t=setInterval(function(){ if(ok()||Date.now()-t0>5000){ clearInterval(t); res(ok()?1:0); } },50); })");
+      if (!hiOk) throw new Error('弹层原图没有加载（data-hires）');
+      const st1 = JSON.parse(await p.ev("(function(){var dl=document.getElementById('shot-lb'); var im=dl.querySelector('.shot-lb__img'); return JSON.stringify({open:dl.open, scale:dl.getAttribute('data-scale'), pct:dl.querySelector('.shot-lb__pct').textContent, w:im.naturalWidth, h:im.naturalHeight, src:im.getAttribute('src'), ov:getComputedStyle(document.documentElement).overflow, outDis:dl.querySelector('[data-zoom=\"out\"]').disabled, resetDis:dl.querySelector('[data-zoom=\"reset\"]').disabled, cap:dl.querySelector('.shot-lb__cap').textContent, note:dl.querySelector('.shot-lb__note').textContent, meta:dl.querySelector('.shot-lb__src').textContent});})()"));
+      if (!/images\/external\/game8\/slate-1-1-1\.webp/.test(st1.src)) throw new Error('原图路径不对：' + st1.src);
+      if (st1.w < 1000 || st1.h < 500) throw new Error('原图尺寸不对：' + st1.w + 'x' + st1.h);
+      if (st1.scale !== '1.00' || st1.pct !== '100%') throw new Error('初始缩放不对：' + JSON.stringify(st1));
+      if (!st1.outDis || !st1.resetDis) throw new Error('fit 时 − / 还原应禁用');
+      if (st1.ov !== 'hidden') throw new Error('打开时背景未锁滚动：' + st1.ov);
+      if (!/石板碎片/.test(st1.cap) || !/商业区/.test(st1.note) || !/game8\.jp（日文界面）/.test(st1.meta)) throw new Error('图注 / 走法 / 来源缺失');
+      await p.ev("document.querySelector('.shot-lb__zoom[data-zoom=\"in\"]').click(); document.querySelector('.shot-lb__zoom[data-zoom=\"in\"]').click(); 1");
+      let st = JSON.parse(await p.ev("(function(){var dl=document.getElementById('shot-lb'); return JSON.stringify({s:dl.getAttribute('data-scale'), pct:dl.querySelector('.shot-lb__pct').textContent, pan:dl.getAttribute('data-pan')});})()"));
+      if (st.s !== '2.00' || st.pct !== '200%') throw new Error('＋ 按钮没有到 200%：' + JSON.stringify(st));
+      const dragRes = JSON.parse(await p.ev("(function(){ var st=document.querySelector('.shot-lb__stage'); var r=st.getBoundingClientRect(); var x=r.left+r.width/2, y=r.top+r.height/2; function pe(t,px,py){ return new PointerEvent(t,{bubbles:true,pointerId:1,pointerType:'mouse',button:0,clientX:px,clientY:py}); } st.dispatchEvent(pe('pointerdown',x,y)); st.dispatchEvent(pe('pointermove',x-99999,y-99999)); st.dispatchEvent(pe('pointerup',x-99999,y-99999)); var dl=document.getElementById('shot-lb'); var p1=dl.getAttribute('data-pan').split(',').map(Number); st.dispatchEvent(pe('pointerdown',x,y)); st.dispatchEvent(pe('pointermove',x+99999,y+99999)); st.dispatchEvent(pe('pointerup',x+99999,y+99999)); var p2=dl.getAttribute('data-pan').split(',').map(Number); return JSON.stringify({w:st.clientWidth, h:st.clientHeight, p1:p1, p2:p2, open:dl.open}); })()"));
+      if (!dragRes.open) throw new Error('拖动后弹层意外关闭');
+      if (dragRes.p1[0] !== -dragRes.w || dragRes.p1[1] !== -dragRes.h) throw new Error('拖到左上界未 clamp：' + JSON.stringify(dragRes));
+      if (dragRes.p2[0] !== 0 || dragRes.p2[1] !== 0) throw new Error('拖到右下界未 clamp：' + JSON.stringify(dragRes));
+      await p.ev("document.querySelector('.shot-lb__zoom[data-zoom=\"reset\"]').click(); 1");
+      st = JSON.parse(await p.ev("(function(){var dl=document.getElementById('shot-lb'); return JSON.stringify({s:dl.getAttribute('data-scale'), pan:dl.getAttribute('data-pan')});})()"));
+      if (st.s !== '1.00' || st.pan !== '0,0') throw new Error('还原按钮无效：' + JSON.stringify(st));
+      const rc = JSON.parse(await p.ev("(function(){var r=document.querySelector('.shot-lb__stage').getBoundingClientRect(); return JSON.stringify({x:Math.round(r.left+r.width/2), y:Math.round(r.top+r.height/2)});})()"));
+      await p.cdp.send('Input.dispatchMouseEvent', { type: 'mouseWheel', x: rc.x, y: rc.y, deltaX: 0, deltaY: -240 });
+      await sleep(150);
+      st = JSON.parse(await p.ev("(function(){var dl=document.getElementById('shot-lb'); return JSON.stringify({s:dl.getAttribute('data-scale'), pct:dl.querySelector('.shot-lb__pct').textContent});})()"));
+      if (!(parseFloat(st.s) > 1.3)) throw new Error('滚轮放大无效：' + JSON.stringify(st));
+      await p.ev("(function(){var st=document.querySelector('.shot-lb__stage'); var r=st.getBoundingClientRect(); st.dispatchEvent(new MouseEvent('dblclick',{bubbles:true,clientX:r.left+r.width/2,clientY:r.top+r.height/2})); return 1;})()");
+      let sc = await p.ev("document.getElementById('shot-lb').getAttribute('data-scale')");
+      if (sc !== '1.00') throw new Error('双击未恢复适应 1×：' + sc);
+      await p.ev("(function(){var st=document.querySelector('.shot-lb__stage'); var r=st.getBoundingClientRect(); st.dispatchEvent(new MouseEvent('dblclick',{bubbles:true,clientX:r.left+r.width/2,clientY:r.top+r.height/2})); return 1;})()");
+      sc = await p.ev("document.getElementById('shot-lb').getAttribute('data-scale')");
+      if (sc !== '2.00') throw new Error('双击未放大到 2×：' + sc);
+      await p.ev("(function(){var st=document.querySelector('.shot-lb__stage'); var r=st.getBoundingClientRect(); var cx=r.left+r.width/2, cy=r.top+r.height/2; function pe(t,id,x,y){ return new PointerEvent(t,{bubbles:true,pointerId:id,pointerType:'touch',clientX:x,clientY:y}); } st.dispatchEvent(pe('pointerdown',11,cx-40,cy)); st.dispatchEvent(pe('pointerdown',12,cx+40,cy)); st.dispatchEvent(pe('pointermove',11,cx-200,cy)); st.dispatchEvent(pe('pointermove',12,cx+200,cy)); st.dispatchEvent(pe('pointerup',11,cx-200,cy)); st.dispatchEvent(pe('pointerup',12,cx+200,cy)); return 1;})()");
+      sc = await p.ev("document.getElementById('shot-lb').getAttribute('data-scale')");
+      if (!(parseFloat(sc) > 2.1) || parseFloat(sc) > 4.0001) throw new Error('双指捏合缩放不对：' + sc);
+      await p.ev("(function(){var dl=document.getElementById('shot-lb'); dl.dispatchEvent(new KeyboardEvent('keydown',{key:'0',bubbles:true})); dl.dispatchEvent(new KeyboardEvent('keydown',{key:'+',bubbles:true})); dl.dispatchEvent(new KeyboardEvent('keydown',{key:'+',bubbles:true})); return 1;})()");
+      sc = await p.ev("document.getElementById('shot-lb').getAttribute('data-scale')");
+      if (sc !== '2.00') throw new Error('键盘 + 放大不对：' + sc);
+      await p.ev("document.getElementById('shot-lb').dispatchEvent(new KeyboardEvent('keydown',{key:'-',bubbles:true}))");
+      sc = await p.ev("document.getElementById('shot-lb').getAttribute('data-scale')");
+      if (sc !== '1.50') throw new Error('键盘 - 缩小不对：' + sc);
+      await p.cdp.send('Input.dispatchKeyEvent', { type: 'keyDown', key: 'Escape', code: 'Escape', windowsVirtualKeyCode: 27, nativeVirtualKeyCode: 27 });
+      await p.cdp.send('Input.dispatchKeyEvent', { type: 'keyUp', key: 'Escape', code: 'Escape', windowsVirtualKeyCode: 27, nativeVirtualKeyCode: 27 });
+      await sleep(200);
+      const closed = JSON.parse(await p.ev("(function(){var dl=document.getElementById('shot-lb'); return JSON.stringify({open:dl.open, s:dl.getAttribute('data-scale'), ov:getComputedStyle(document.documentElement).overflow});})()"));
+      if (closed.open) throw new Error('Esc 未关闭弹层');
+      if (closed.s !== '1.00' || closed.ov === 'hidden') throw new Error('关闭后未重置 / 背景锁未解除：' + JSON.stringify(closed));
+      await p.ev("document.querySelector('#slate-groups .slate-thumb').click(); 1");
+      await sleep(200);
+      st = JSON.parse(await p.ev("(function(){var dl=document.getElementById('shot-lb'); return JSON.stringify({open:dl.open, s:dl.getAttribute('data-scale'), pan:dl.getAttribute('data-pan')});})()"));
+      if (!st.open || st.s !== '1.00' || st.pan !== '0,0') throw new Error('重新打开未重置适应大小：' + JSON.stringify(st));
+      await p.ev("document.querySelector('.shot-lb__zoom[data-zoom=\"in\"]').click(); (function(){var st=document.querySelector('.shot-lb__stage'); var r=st.getBoundingClientRect(); var x=r.left+r.width/2, y=r.top+r.height/2; function pe(t,px,py){ return new PointerEvent(t,{bubbles:true,pointerId:2,pointerType:'mouse',button:0,clientX:px,clientY:py}); } st.dispatchEvent(pe('pointerdown',x,y)); st.dispatchEvent(pe('pointermove',x-80,y-40)); st.dispatchEvent(pe('pointerup',x-80,y-40)); })(); 1");
+      if (!(await p.ev("document.getElementById('shot-lb').open"))) throw new Error('拖动把弹层误关了');
+      await p.ev("document.getElementById('shot-lb').dispatchEvent(new MouseEvent('click',{bubbles:true})); 1");
+      await sleep(150);
+      if (await p.ev("document.getElementById('shot-lb').open")) throw new Error('点遮罩未关闭');
+      if (p.errors.length) throw new Error(p.errors.join('; '));
+    } finally { await p.close(); }
+    const pm = await open('checklist.html', 390, 844, true);
+    try {
+      await pm.ev("(function(){ var t=document.querySelector('[role=tab][data-tab=slate]'); if (t) t.click(); var d=document.querySelector('.slate-ch[data-ch=\"1\"]'); if (d) d.open=true; document.querySelector('#slate-groups .slate-thumb').click(); return 1; })()");
+      await sleep(600);
+      const m = JSON.parse(await pm.ev("(function(){var dl=document.getElementById('shot-lb'); var r=dl.getBoundingClientRect(); var st=dl.querySelector('.shot-lb__stage').getBoundingClientRect(); var inB=dl.querySelector('.shot-lb__zoom[data-zoom=\"in\"]').getBoundingClientRect(); return JSON.stringify({open:dl.open, sw:document.documentElement.scrollWidth, l:Math.round(r.left), r:Math.round(r.right), w:Math.round(r.width), s:Math.round(st.width), btnR:Math.round(inB.right), out:dl.querySelector('.shot-lb__zoom[data-zoom=\"out\"]').getBoundingClientRect().left>=0});})()"));
+      if (!m.open) throw new Error('390 未打开弹层');
+      if (m.sw > 390 || m.l < 0 || m.r > 390 || m.btnR > 390) throw new Error('390 弹层横向溢出：' + JSON.stringify(m));
+      if (!m.out) throw new Error('390 缩放按钮不可见：' + JSON.stringify(m));
+      if (pm.errors.length) throw new Error(pm.errors.join('; '));
+      return '原图 1920×1080 加载（先 640）；按钮 / 滚轮 / 双击 / 双指 / 拖动 clamp / 键盘 / Esc 重置 / 遮罩关闭；390 弹层 ' + m.w + 'px 不溢出';
+    } finally { await pm.close(); }
   });
 
   /* 幻兵图鉴：筛选与视图切换 */

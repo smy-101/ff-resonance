@@ -52,43 +52,213 @@
   }
 
   /* ---------- 石板碎片定位图（research/24）：game8.jp 每片 1 张游戏截图（日文界面） ----------
-     缩略图 loading=lazy、只取 320 变体；点开用 <dialog> 放大到 640 并显示图注 / 走法 / 来源。
+     缩略图 loading=lazy、只取 320 变体；点开 <dialog>：先 640 变体，再按需换 1920×1080 / 1000×562 原图。
+     弹层可缩放（fit 1× – 4×）：＋ / − / 还原按钮、滚轮、双击（适应 ↔ 2×）、双指捏合、放大后拖动平移（clamp 到图边）、
+     键盘 + / - / 0（放大后方向键平移）、Esc 关闭；关闭时重置缩放与平移。
      图位 key = slate-shot-<碎片 key>（如 slate-shot-1-3-1），清单与章节页共用同一批图。 */
   function slateShotSlot(key) { return 'slate-shot-' + String(key).replace(/^slate-/, ''); }
   var SHOT_LB = null;
+  var SHOT_Z = { s: 1, x: 0, y: 0, min: 1, max: 4, step: 0.5, pointers: {}, drag: null, pinch: null, hires: 0 };
   function shotLightbox() {
     if (SHOT_LB) return SHOT_LB;
     var dlg = el('dialog', { class: 'shot-lb', id: 'shot-lb', 'aria-label': '石板碎片定位图放大' });
     var close = el('button', { type: 'button', class: 'shot-lb__x', 'aria-label': '关闭大图' }, ['×']);
-    var img = el('img', { class: 'shot-lb__img', alt: '' });
+    var outBtn = el('button', { type: 'button', class: 'shot-lb__zoom', 'data-zoom': 'out', 'aria-label': '缩小（- 键）' }, ['−']);
+    var pct = el('output', { class: 'shot-lb__pct', 'aria-live': 'polite', 'aria-label': '当前缩放比例' }, ['100%']);
+    var inBtn = el('button', { type: 'button', class: 'shot-lb__zoom', 'data-zoom': 'in', 'aria-label': '放大（+ 键）' }, ['＋']);
+    var resetBtn = el('button', { type: 'button', class: 'shot-lb__zoom shot-lb__zoom--reset', 'data-zoom': 'reset', 'aria-label': '还原为适应大小（0 键）' }, ['还原']);
+    var toolbar = el('div', { class: 'shot-lb__bar' }, [
+      el('div', { class: 'shot-lb__tools', role: 'group', 'aria-label': '缩放' }, [outBtn, pct, inBtn, resetBtn]),
+      close
+    ]);
+    var img = el('img', { class: 'shot-lb__img', alt: '', draggable: 'false' });
+    var canvas = el('div', { class: 'shot-lb__canvas' }, [img]);
+    var stage = el('div', { class: 'shot-lb__stage', tabindex: '0', role: 'group', 'aria-label': '定位图；可滚轮、双击或双指缩放，放大后拖动平移' }, [canvas]);
     var meta = el('div', { class: 'shot-lb__meta' }, [
       el('p', { class: 'shot-lb__cap' }),
       el('p', { class: 'shot-lb__note' }),
-      el('p', { class: 'shot-lb__src' })
+      el('p', { class: 'shot-lb__src' }),
+      el('p', { class: 'shot-lb__hint' }, ['滚轮 / 双击 / 双指捏合缩放 · 放大后拖动平移 · 点图外或按 Esc 关闭'])
     ]);
-    dlg.appendChild(el('div', { class: 'shot-lb__in' }, [close, img, meta]));
+    dlg.appendChild(el('div', { class: 'shot-lb__in' }, [toolbar, stage, meta]));
     close.addEventListener('click', function () { dlg.close(); });
     dlg.addEventListener('click', function (e) { if (e.target === dlg) dlg.close(); });
+    dlg.addEventListener('keydown', shotKey);
+    dlg.addEventListener('close', shotClosed);
+    outBtn.addEventListener('click', function () { shotZoomTo(SHOT_Z.s - SHOT_Z.step); });
+    inBtn.addEventListener('click', function () { shotZoomTo(SHOT_Z.s + SHOT_Z.step); });
+    resetBtn.addEventListener('click', function () { shotReset(); });
+    stage.addEventListener('wheel', shotWheel, { passive: false });
+    stage.addEventListener('dblclick', shotDblClick);
+    stage.addEventListener('pointerdown', shotPointerDown);
+    stage.addEventListener('pointermove', shotPointerMove);
+    stage.addEventListener('pointerup', shotPointerEnd);
+    stage.addEventListener('pointercancel', shotPointerEnd);
+    window.addEventListener('resize', function () { if (dlg.open) { shotClamp(); shotRender(); } });
     document.body.appendChild(dlg);
     SHOT_LB = dlg;
     return dlg;
+  }
+  function shotBits() {
+    var dlg = SHOT_LB;
+    return { dlg: dlg, stage: dlg.querySelector('.shot-lb__stage'), canvas: dlg.querySelector('.shot-lb__canvas'), img: dlg.querySelector('.shot-lb__img') };
+  }
+  function shotClamp() {
+    var b = shotBits(); var sw = b.stage.clientWidth, sh = b.stage.clientHeight;
+    if (!sw || !sh) return;
+    var maxX = (SHOT_Z.s - 1) * sw, maxY = (SHOT_Z.s - 1) * sh;
+    SHOT_Z.x = Math.max(-maxX, Math.min(0, SHOT_Z.x));
+    SHOT_Z.y = Math.max(-maxY, Math.min(0, SHOT_Z.y));
+  }
+  function shotRender() {
+    if (!SHOT_LB) return;
+    var b = shotBits();
+    b.canvas.style.transform = 'translate3d(' + SHOT_Z.x.toFixed(1) + 'px,' + SHOT_Z.y.toFixed(1) + 'px,0) scale(' + SHOT_Z.s.toFixed(3) + ')';
+    b.stage.classList.toggle('is-zoomed', SHOT_Z.s > 1.005);
+    b.dlg.setAttribute('data-scale', SHOT_Z.s.toFixed(2));
+    b.dlg.setAttribute('data-pan', Math.round(SHOT_Z.x) + ',' + Math.round(SHOT_Z.y));
+    b.dlg.querySelector('.shot-lb__pct').textContent = Math.round(SHOT_Z.s * 100) + '%';
+    var outBtn = b.dlg.querySelector('[data-zoom="out"]'), inBtn = b.dlg.querySelector('[data-zoom="in"]'), resetBtn = b.dlg.querySelector('[data-zoom="reset"]');
+    outBtn.disabled = SHOT_Z.s <= SHOT_Z.min + 0.001;
+    resetBtn.disabled = SHOT_Z.s <= SHOT_Z.min + 0.001 && Math.abs(SHOT_Z.x) < 0.5 && Math.abs(SHOT_Z.y) < 0.5;
+    inBtn.disabled = SHOT_Z.s >= SHOT_Z.max - 0.001;
+  }
+  function shotZoomTo(ns, pt) {
+    var b = shotBits(); var sw = b.stage.clientWidth || 1, sh = b.stage.clientHeight || 1;
+    ns = Math.max(SHOT_Z.min, Math.min(SHOT_Z.max, ns));
+    var ax = pt ? pt.x : sw / 2, ay = pt ? pt.y : sh / 2;
+    var wx = (ax - SHOT_Z.x) / SHOT_Z.s, wy = (ay - SHOT_Z.y) / SHOT_Z.s;
+    SHOT_Z.s = ns;
+    SHOT_Z.x = ax - wx * ns; SHOT_Z.y = ay - wy * ns;
+    shotClamp(); shotRender();
+  }
+  function shotReset() { SHOT_Z.s = SHOT_Z.min; SHOT_Z.x = 0; SHOT_Z.y = 0; shotClamp(); shotRender(); }
+  function shotLocal(e) {
+    var r = shotBits().stage.getBoundingClientRect();
+    return { x: e.clientX - r.left, y: e.clientY - r.top };
+  }
+  function shotPointerDown(e) {
+    if (e.pointerType === 'mouse' && e.button !== 0) return;
+    var b = shotBits(); var p = shotLocal(e);
+    SHOT_Z.pointers[e.pointerId] = p;
+    var ids = Object.keys(SHOT_Z.pointers);
+    if (ids.length === 1) {
+      SHOT_Z.drag = { id: e.pointerId, x: p.x, y: p.y, ox: SHOT_Z.x, oy: SHOT_Z.y, moved: false };
+      SHOT_Z.pinch = null;
+      if (SHOT_Z.s > 1.005) b.stage.classList.add('is-dragging');
+    } else if (ids.length === 2) {
+      SHOT_Z.drag = null; b.stage.classList.remove('is-dragging');
+      var a = SHOT_Z.pointers[ids[0]], c = SHOT_Z.pointers[ids[1]];
+      var mid = { x: (a.x + c.x) / 2, y: (a.y + c.y) / 2 };
+      SHOT_Z.pinch = { d0: Math.max(1, Math.hypot(a.x - c.x, a.y - c.y)), s0: SHOT_Z.s, wx: (mid.x - SHOT_Z.x) / SHOT_Z.s, wy: (mid.y - SHOT_Z.y) / SHOT_Z.s };
+    }
+    var isTouch = e.pointerType === 'touch' || e.pointerType === 'pen';
+    if (ids.length > 1 || SHOT_Z.s > 1.005 || isTouch) { try { b.stage.setPointerCapture(e.pointerId); } catch (err) { /* 合成事件没有指针捕获 */ } }
+    if (ids.length > 1) e.preventDefault();
+  }
+  function shotPointerMove(e) {
+    if (!SHOT_Z.pointers || !Object.prototype.hasOwnProperty.call(SHOT_Z.pointers, e.pointerId)) return;
+    var p = shotLocal(e);
+    SHOT_Z.pointers[e.pointerId] = p;
+    var ids = Object.keys(SHOT_Z.pointers);
+    if (ids.length === 2 && SHOT_Z.pinch) {
+      var a = SHOT_Z.pointers[ids[0]], c = SHOT_Z.pointers[ids[1]];
+      var d = Math.max(1, Math.hypot(a.x - c.x, a.y - c.y));
+      var mid = { x: (a.x + c.x) / 2, y: (a.y + c.y) / 2 };
+      var ns = Math.max(SHOT_Z.min, Math.min(SHOT_Z.max, SHOT_Z.pinch.s0 * d / SHOT_Z.pinch.d0));
+      SHOT_Z.s = ns; SHOT_Z.x = mid.x - SHOT_Z.pinch.wx * ns; SHOT_Z.y = mid.y - SHOT_Z.pinch.wy * ns;
+      shotClamp(); shotRender(); e.preventDefault(); return;
+    }
+    if (SHOT_Z.drag && SHOT_Z.drag.id === e.pointerId) {
+      var dx = p.x - SHOT_Z.drag.x, dy = p.y - SHOT_Z.drag.y;
+      if (Math.hypot(dx, dy) > 3) SHOT_Z.drag.moved = true;
+      if (SHOT_Z.drag.moved && SHOT_Z.s > 1.005) {
+        SHOT_Z.x = SHOT_Z.drag.ox + dx; SHOT_Z.y = SHOT_Z.drag.oy + dy;
+        shotClamp(); shotRender(); e.preventDefault();
+      }
+    }
+  }
+  function shotPointerEnd(e) {
+    if (!Object.prototype.hasOwnProperty.call(SHOT_Z.pointers, e.pointerId)) return;
+    delete SHOT_Z.pointers[e.pointerId];
+    var b = shotBits();
+    try { b.stage.releasePointerCapture(e.pointerId); } catch (err) {}
+    var ids = Object.keys(SHOT_Z.pointers);
+    if (ids.length < 2) SHOT_Z.pinch = null;
+    if (ids.length === 0) { SHOT_Z.drag = null; b.stage.classList.remove('is-dragging'); }
+    else if (ids.length === 1) {
+      var rest = SHOT_Z.pointers[ids[0]];
+      SHOT_Z.drag = { id: +ids[0], x: rest.x, y: rest.y, ox: SHOT_Z.x, oy: SHOT_Z.y, moved: true };
+    }
+  }
+  function shotDblClick(e) {
+    var p = shotLocal(e);
+    if (SHOT_Z.s > 1.005) shotReset(); else shotZoomTo(2, p);
+  }
+  function shotWheel(e) {
+    e.preventDefault();
+    if (!e.deltaY) return;
+    var dy = e.deltaY * (e.deltaMode === 1 ? 16 : 1);
+    shotZoomTo(SHOT_Z.s * Math.exp(-dy * 0.002), shotLocal(e));
+  }
+  function shotKey(e) {
+    if (e.altKey || e.ctrlKey || e.metaKey) return;
+    var k = e.key;
+    if (k === '+' || k === '=' || k === 'Add') { e.preventDefault(); shotZoomTo(SHOT_Z.s + SHOT_Z.step); }
+    else if (k === '-' || k === '_' || k === 'Subtract') { e.preventDefault(); shotZoomTo(SHOT_Z.s - SHOT_Z.step); }
+    else if (k === '0') { e.preventDefault(); shotReset(); }
+    else if (k === 'ArrowLeft' || k === 'ArrowRight' || k === 'ArrowUp' || k === 'ArrowDown') {
+      if (SHOT_Z.s > 1.005) {
+        e.preventDefault();
+        var d = e.shiftKey ? 120 : 40;
+        if (k === 'ArrowLeft') SHOT_Z.x += d; else if (k === 'ArrowRight') SHOT_Z.x -= d;
+        else if (k === 'ArrowUp') SHOT_Z.y += d; else SHOT_Z.y -= d;
+        shotClamp(); shotRender();
+      }
+    }
+  }
+  function shotClosed() {
+    SHOT_Z.hires++;
+    SHOT_Z.s = 1; SHOT_Z.x = 0; SHOT_Z.y = 0; SHOT_Z.pointers = {}; SHOT_Z.drag = null; SHOT_Z.pinch = null;
+    document.documentElement.classList.remove('shot-lb-open');
+    var b = shotBits();
+    b.stage.classList.remove('is-zoomed', 'is-dragging');
+    b.canvas.style.transform = '';
+    b.img.removeAttribute('src'); b.img.removeAttribute('srcset'); b.img.removeAttribute('data-hires');
+    b.dlg.removeAttribute('data-hires'); b.dlg.setAttribute('data-scale', '1.00'); b.dlg.setAttribute('data-pan', '0,0');
+    b.dlg.querySelector('.shot-lb__pct').textContent = '100%';
   }
   function openSlateShot(key, label, note) {
     var im = A.imageFor(slateShotSlot(key));
     if (!im) return;
     var dlg = shotLightbox();
-    var img = dlg.querySelector('.shot-lb__img');
-    img.src = im.src;
-    img.alt = label + ' 的定位图（日文界面）';
-    var ss = [im.src + ' ' + im.w + 'w'].concat((im.srcset || []).map(function (v) { return v[0] + ' ' + v[1] + 'w'; }));
-    img.setAttribute('srcset', ss.join(', '));
-    img.setAttribute('sizes', '(max-width: 720px) 90vw, 680px');
-    img.setAttribute('width', String(im.w)); img.setAttribute('height', String(im.h));
-    dlg.querySelector('.shot-lb__cap').textContent = label;
-    dlg.querySelector('.shot-lb__note').textContent = note || '';
-    dlg.querySelector('.shot-lb__src').textContent = (im.credit || '截图：game8.jp（日文界面）') + ' · 点图外或按 Esc 关闭';
+    var b = shotBits();
+    var token = ++SHOT_Z.hires;
+    b.img.alt = label + ' 的定位图（日文界面）';
+    b.img.removeAttribute('srcset'); b.img.removeAttribute('data-hires');
+    b.dlg.removeAttribute('data-hires');
+    b.img.src = im.src;
+    b.img.setAttribute('width', String(im.w)); b.img.setAttribute('height', String(im.h));
+    b.dlg.querySelector('.shot-lb__cap').textContent = label;
+    b.dlg.querySelector('.shot-lb__note').textContent = note || '';
+    b.dlg.querySelector('.shot-lb__src').textContent = im.credit || '截图：game8.jp（日文界面）';
+    SHOT_Z.s = 1; SHOT_Z.x = 0; SHOT_Z.y = 0; SHOT_Z.pointers = {}; SHOT_Z.drag = null; SHOT_Z.pinch = null;
+    document.documentElement.classList.add('shot-lb-open');
     if (dlg.showModal) { if (!dlg.open) dlg.showModal(); } else dlg.setAttribute('open', '');
-    dlg.querySelector('.shot-lb__x').focus();
+    shotRender();
+    b.stage.focus();
+    if (im.orig) {
+      var hi = new Image();
+      hi.onload = function () {
+        if (token !== SHOT_Z.hires || !dlg.open) return;
+        b.img.src = im.orig;
+        b.img.setAttribute('width', String(hi.naturalWidth || im.w));
+        b.img.setAttribute('height', String(hi.naturalHeight || im.h));
+        dlg.setAttribute('data-hires', '1');
+      };
+      hi.onerror = function () {};
+      hi.src = im.orig;
+    }
   }
   function slateThumbEl(key, label, note) {
     var slot = slateShotSlot(key);
