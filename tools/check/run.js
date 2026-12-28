@@ -1191,27 +1191,49 @@ async function interactions(port, site) {
     } finally { await s.close(); }
   });
 
-  await test('第十二轮 · 难度切换（默认普通、记住选择）与怪物图鉴补录：倍率换算、换算值标注、图鉴补录与来源', async () => {
+  await test('第十二轮 · 难度切换（默认普通、记住选择；普通不显示提示条，换算说明收起可查；手机顶栏折叠成菜单）与怪物图鉴补录：倍率换算、换算值标注、图鉴补录与来源', async () => {
     const p = await open('monsters.html', 1280, 900, false);
     try {
-      const d0 = await p.ev("({ cur: document.querySelector('.diff-switch__btn.is-cur').textContent, bar: document.getElementById('diff-bar').textContent, hpHead: document.querySelector('#m-table th[data-key=hp]').textContent })");
-      if (d0.cur !== '普通' || !/难度：普通/.test(d0.bar) || !/我方受伤 ×1 · 我方输出 ×1 · MRP ×1/.test(d0.bar) || /换算值/.test(d0.hpHead)) throw new Error('默认应是普通难度且不标换算值：' + JSON.stringify(d0));
+      const d0 = await p.ev("({ cur: document.querySelector('.diff-switch__btn.is-cur').textContent, barHidden: document.getElementById('diff-bar').hidden, helpHidden: document.getElementById('diff-help').hidden, hpHead: document.querySelector('#m-table th[data-key=hp]').textContent, desk: getComputedStyle(document.getElementById('diff-cur')).display, seg: getComputedStyle(document.getElementById('diff-switch')).display })");
+      if (d0.cur !== '普通' || !d0.barHidden || !d0.helpHidden || /换算值/.test(d0.hpHead)) throw new Error('默认应是普通难度：不标换算值、不显示提示条、换算说明收起：' + JSON.stringify(d0));
+      if (d0.desk !== 'none' || d0.seg === 'none') throw new Error('1280 宽应显示分段控件、不显示折叠按钮：' + JSON.stringify(d0));
+      /* 换算说明：点「换算说明」打开，三档倍率齐全；Esc 收起 */
+      await p.ev("document.getElementById('diff-help-btn').click()");
+      const h1 = await p.ev("(function(){ var h=document.getElementById('diff-help'); var r=h.getBoundingClientRect(); return { hidden: h.hidden, exp: document.getElementById('diff-help-btn').getAttribute('aria-expanded'), txt: h.textContent, right: r.right, vw: document.documentElement.clientWidth }; })()");
+      if (h1.hidden || h1.exp !== 'true' || h1.right > h1.vw) throw new Error('换算说明没有打开或超出视口：' + JSON.stringify(h1).slice(0, 200));
+      if (!/敌人 HP×0\.6×1×1\.6/.test(h1.txt) || !/破防槽×0\.4×1×1\.6/.test(h1.txt) || !/速度×0\.8×1×1\.4/.test(h1.txt) || !/我方受到的伤害×0\.6×1×1\.4/.test(h1.txt) || !/我方造成的伤害×1\.1×1×0\.8/.test(h1.txt) || !/精通点数 MRP×1×1×1\.5/.test(h1.txt) || !/经验值 \/ 金币×1×1×1/.test(h1.txt) || !/普通难度是基准/.test(h1.txt)) throw new Error('换算说明里的倍率表不对：' + h1.txt.slice(0, 260));
+      await p.ev("document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true }))");
+      await sleep(60);
+      const h2 = await p.ev("({ hidden: document.getElementById('diff-help').hidden, exp: document.getElementById('diff-help-btn').getAttribute('aria-expanded') })");
+      if (!h2.hidden || h2.exp !== 'false') throw new Error('Esc 后换算说明应收起：' + JSON.stringify(h2));
       const bm = await p.ev("(function(){ var q=document.getElementById('m-q'); q.value='贝尔摩达'; q.dispatchEvent(new Event('input',{bubbles:true})); var tr=document.querySelector('#m-table tbody tr[data-m]:not([hidden])'); return { hp: tr.children[2].textContent, br: tr.children[3].textContent, n: document.querySelectorAll('#m-table tbody tr[data-m]:not([hidden])').length }; })()");
       if (bm.n !== 1 || bm.hp !== '2,000' || bm.br !== '145') throw new Error('普通难度贝尔摩达应 HP 2,000 / 破防槽 145：' + JSON.stringify(bm));
       await p.ev("document.querySelector('.diff-switch__btn[data-diff=hard]').click()");
-      const d1 = await p.ev("(function(){ var tr=document.querySelector('#m-table tbody tr[data-m]:not([hidden])'); var bar=document.getElementById('diff-bar').textContent; return { hp: tr.children[2].textContent, br: tr.children[3].textContent, bar: bar, cur: document.querySelector('.diff-switch__btn.is-cur').textContent, ls: localStorage.getItem('ffrs-difficulty'), head: document.querySelector('#m-table th[data-key=hp]').textContent, dataDiff: document.documentElement.getAttribute('data-diff') }; })()");
+      const d1 = await p.ev("(function(){ var tr=document.querySelector('#m-table tbody tr[data-m]:not([hidden])'); var bar=document.getElementById('diff-bar').textContent; return { barHidden: document.getElementById('diff-bar').hidden, barLines: Math.round(document.querySelector('#diff-bar .diff-bar__t').getBoundingClientRect().height), hp: tr.children[2].textContent, br: tr.children[3].textContent, bar: bar, cur: document.querySelector('.diff-switch__btn.is-cur').textContent, ls: localStorage.getItem('ffrs-difficulty'), head: document.querySelector('#m-table th[data-key=hp]').textContent, dataDiff: document.documentElement.getAttribute('data-diff') }; })()");
       if (d1.cur !== '专家' || d1.ls !== 'hard' || d1.dataDiff !== 'hard') throw new Error('切专家后选择没写本机：' + JSON.stringify(d1));
       if (d1.hp !== '3,200（换算值）' || d1.br !== '232（换算值）' || d1.head !== 'HP（换算值）') throw new Error('专家难度换算应 3,200 / 232 并标换算值：' + JSON.stringify(d1));
-      if (!/难度：专家/.test(d1.bar) || !/HP ×1.6 · 破防槽 ×1.6 · 速度 ×1.4/.test(d1.bar) || !/我方受伤 ×1.4 · 我方输出 ×0.8 · MRP ×1.5/.test(d1.bar)) throw new Error('专家倍率提示不对：' + d1.bar);
+      if (d1.barHidden || !/专家难度/.test(d1.bar) || !/换算/.test(d1.bar) || d1.barLines > 30) throw new Error('专家难度应在顶部显示一行短提示（不超过一行）：' + JSON.stringify(d1).slice(0, 200));
       await p.ev("document.querySelector('#m-table tbody tr[data-m]:not([hidden])').click()");
       const dt = await p.ev("(function(){ var d=document.querySelector('tr.m-detail:not([hidden])'); var dd=Array.from(d.querySelectorAll('.m-stats div')).map(function(x){return x.textContent;}); return { stats: dd.join(' | '), xd: d.textContent.indexOf('两源不一致')>=0 }; })()");
       if (!/HP3,200换算值/.test(dt.stats.replace(/\s+/g,'')) || !/破防槽232换算值/.test(dt.stats.replace(/\s+/g,'')) || !/速度\d+换算值/.test(dt.stats.replace(/\s+/g,''))) throw new Error('详情数值没换算：' + dt.stats.slice(0, 260));
       await p.ev("document.querySelector('.diff-switch__btn[data-diff=easy]').click()");
-      const d2 = await p.ev("(function(){ var tr=document.querySelector('#m-table tbody tr[data-m]:not([hidden])'); return { hp: tr.children[2].textContent, br: tr.children[3].textContent, bar: document.getElementById('diff-bar').textContent }; })()");
-      if (d2.hp !== '1,200（换算值）' || d2.br !== '58（换算值）' || !/我方受伤 ×0.6 · 我方输出 ×1.1 · MRP ×1/.test(d2.bar)) throw new Error('轻松难度换算应 1,200 / 58：' + JSON.stringify(d2));
+      const d2 = await p.ev("(function(){ var tr=document.querySelector('#m-table tbody tr[data-m]:not([hidden])'); return { hp: tr.children[2].textContent, br: tr.children[3].textContent, bar: document.getElementById('diff-bar').textContent, barHidden: document.getElementById('diff-bar').hidden }; })()");
+      if (d2.hp !== '1,200（换算值）' || d2.br !== '58（换算值）' || d2.barHidden || !/轻松难度/.test(d2.bar)) throw new Error('轻松难度换算应 1,200 / 58 并显示短提示：' + JSON.stringify(d2));
       await p.ev("document.querySelector('.diff-switch__btn[data-diff=normal]').click()");
-      const d3 = await p.ev("(function(){ var tr=document.querySelector('#m-table tbody tr[data-m]:not([hidden])'); return { hp: tr.children[2].textContent, br: tr.children[3].textContent, bar: document.getElementById('diff-bar').textContent }; })()");
-      if (d3.hp !== '2,000' || d3.br !== '145' || /换算值/.test(d3.hp) || !/难度：普通/.test(d3.bar)) throw new Error('切回普通应恢复原值：' + JSON.stringify(d3));
+      const d3 = await p.ev("(function(){ var tr=document.querySelector('#m-table tbody tr[data-m]:not([hidden])'); return { hp: tr.children[2].textContent, br: tr.children[3].textContent, barHidden: document.getElementById('diff-bar').hidden }; })()");
+      if (d3.hp !== '2,000' || d3.br !== '145' || /换算值/.test(d3.hp) || !d3.barHidden) throw new Error('切回普通应恢复原值并收起提示条：' + JSON.stringify(d3));
+      /* 提示条里的「换算说明」与「关闭」 */
+      await p.ev("document.querySelector('.diff-switch__btn[data-diff=hard]').click()");
+      await p.ev("document.getElementById('diff-bar-help').click()");
+      const hb = await p.ev("document.getElementById('diff-help').hidden");
+      if (hb) throw new Error('提示条里的「换算说明」没有打开说明');
+      await p.ev("document.getElementById('diff-help-close').click()");
+      await p.ev("document.getElementById('diff-bar-close').click()");
+      const bc = await p.ev("({ barHidden: document.getElementById('diff-bar').hidden, hp: document.querySelector('#m-table tbody tr[data-m]:not([hidden])').children[2].textContent, helpHidden: document.getElementById('diff-help').hidden })");
+      if (!bc.barHidden || !bc.helpHidden || !/换算值/.test(bc.hp)) throw new Error('关闭提示条后应只收起提示，换算继续：' + JSON.stringify(bc));
+      await p.ev("document.querySelector('.diff-switch__btn[data-diff=normal]').click()");
+      const bn = await p.ev("({ hp: document.querySelector('#m-table tbody tr[data-m]:not([hidden])').children[2].textContent, barHidden: document.getElementById('diff-bar').hidden })");
+      if (bn.hp !== '2,000' || !bn.barHidden) throw new Error('再切回普通应恢复原值：' + JSON.stringify(bn));
       /* 图鉴补录：希瓦地点（攻略补录）、赫斯精锐士兵待补（图鉴无同名条目）、萨菲罗斯两源不一致、无掉落补「无」 */
       const openDetail = name => p.ev("(function(){ var q=document.getElementById('m-q'); q.value=" + JSON.stringify(name) + "; q.dispatchEvent(new Event('input',{bubbles:true})); var r=document.querySelector('#m-table tbody tr[data-m]:not([hidden])'); r.click(); var d=r.nextElementSibling && r.nextElementSibling.classList.contains('m-detail') ? r.nextElementSibling : document.getElementById(r.getAttribute('data-m')+'-d'); return d ? d.textContent : ''; })()");
       const fx = await openDetail('希瓦');
@@ -1265,10 +1287,47 @@ async function interactions(port, site) {
       if (!l.anchor || !/难度倍率（research\/22 §一）/.test(l.txt) || !/HP 一致 57\/57/.test(l.txt) || !/缺地点的种 54 → 6/.test(l.txt) || !/图鉴补录（data\/derived\/bestiary-fill\.json）/.test(l.txt) || !/首领 MRP（精通点数）：图鉴变体值补 65 种 \/ 95 条/.test(l.txt)) throw new Error('资料库难度倍率 / 补录区块文字不对：' + l.txt.slice(-400));
       if (p7.errors.length) throw new Error(p7.errors.join('; '));
     } finally { await p7.close(); }
+    /* 手机（390）：分段控件收进弹层，顶栏只留「难度 普通 ▾」；选档、关闭提示条、弹层里的换算说明 */
+    const pm = await open('monsters.html', 390, 844, true);
+    try {
+      const v0 = await pm.ev("(function(){ var c=document.getElementById('diff-cur'); return { cur: getComputedStyle(c).display, sheet: getComputedStyle(document.getElementById('diff-sheet')).display, t: document.querySelector('.diff__cur-t').textContent, bar: document.getElementById('diff-bar').hidden, sw: document.documentElement.scrollWidth, cw: document.documentElement.clientWidth, topH: document.querySelector('.topbar').getBoundingClientRect().height }; })()");
+      /* 上一页（终盘 / 资料库那段）把本机难度留在了专家：折叠按钮应显示「专家」并有提示条 */
+      if (v0.cur === 'none' || v0.sheet !== 'none' || v0.t !== '专家' || v0.bar) throw new Error('手机顶栏的难度折叠态不对（应显示上一页留下的专家）：' + JSON.stringify(v0));
+      if (v0.sw > v0.cw + 1 || v0.topH > 60) throw new Error('手机顶栏横向溢出或被撑高：' + JSON.stringify(v0));
+      await pm.ev("document.getElementById('diff-cur').click()");
+      const v1 = await pm.ev("(function(){ var sh=document.getElementById('diff-sheet').getBoundingClientRect(); return { open: document.getElementById('diff').classList.contains('is-open'), exp: document.getElementById('diff-cur').getAttribute('aria-expanded'), sheet: getComputedStyle(document.getElementById('diff-sheet')).display, right: sh.right, left: sh.left, top: sh.top, btns: document.querySelectorAll('#diff-switch .diff-switch__btn').length }; })()");
+      if (!v1.open || v1.exp !== 'true' || v1.sheet === 'none' || v1.btns !== 3 || v1.right > 390 || v1.left < 0) throw new Error('点开难度菜单后弹层应出现且在视口内：' + JSON.stringify(v1));
+      /* 选「普通」：菜单收起、提示条消失、原值恢复 */
+      await pm.ev("document.querySelector('.diff-switch__btn[data-diff=normal]').click()");
+      await sleep(60);
+      const vN = await pm.ev("(function(){ var tr=document.querySelector('#m-table tbody tr[data-m]:not([hidden])'); return { open: document.getElementById('diff').classList.contains('is-open'), sheet: getComputedStyle(document.getElementById('diff-sheet')).display, t: document.querySelector('.diff__cur-t').textContent, cur: document.querySelector('.diff-switch__btn.is-cur').textContent, bar: document.getElementById('diff-bar').hidden, ls: localStorage.getItem('ffrs-difficulty'), diff: document.documentElement.getAttribute('data-diff') }; })()");
+      if (vN.open || vN.sheet !== 'none' || vN.t !== '普通' || vN.cur !== '普通' || !vN.bar || vN.ls !== 'normal' || vN.diff !== 'normal') throw new Error('手机选「普通」后菜单应收起、提示条消失：' + JSON.stringify(vN));
+      /* 再点开 → 选「专家」 */
+      await pm.ev("document.getElementById('diff-cur').click()");
+      await pm.ev("document.querySelector('.diff-switch__btn[data-diff=hard]').click()");
+      await sleep(60);
+      const v2 = await pm.ev("(function(){ var bar=document.getElementById('diff-bar'); var r=bar.querySelector('.diff-bar__t').getBoundingClientRect(); return { open: document.getElementById('diff').classList.contains('is-open'), exp: document.getElementById('diff-cur').getAttribute('aria-expanded'), sheet: getComputedStyle(document.getElementById('diff-sheet')).display, t: document.querySelector('.diff__cur-t').textContent, cur: document.querySelector('.diff-switch__btn.is-cur').textContent, bar: bar.hidden, barText: bar.textContent, barH: r.height, ls: localStorage.getItem('ffrs-difficulty'), diff: document.documentElement.getAttribute('data-diff'), hp: (function(){ var q=document.getElementById('m-q'); q.value='贝尔摩达'; q.dispatchEvent(new Event('input',{bubbles:true})); return document.querySelector('#m-table tbody tr[data-m]:not([hidden])').children[2].textContent; })(), sw: document.documentElement.scrollWidth, cw: document.documentElement.clientWidth }; })()");
+      if (v2.open || v2.exp !== 'false' || v2.sheet !== 'none' || v2.t !== '专家' || v2.cur !== '专家' || v2.ls !== 'hard' || v2.diff !== 'hard') throw new Error('手机选「专家」后菜单应收起、状态写本机：' + JSON.stringify(v2).slice(0, 220));
+      if (v2.bar || !/专家难度/.test(v2.barText) || !/换算/.test(v2.barText) || v2.barH > 30) throw new Error('手机下专家难度应显示一行短提示：' + JSON.stringify(v2).slice(0, 220));
+      if (v2.hp !== '3,200（换算值）') throw new Error('手机下表格也应换算（贝尔摩达 3,200）：' + v2.hp);
+      if (v2.sw > v2.cw + 1) throw new Error('手机下页面横向溢出：' + v2.sw + '/' + v2.cw);
+      await pm.ev("document.getElementById('diff-bar-close').click()");
+      const v3 = await pm.ev("document.getElementById('diff-bar').hidden");
+      if (!v3) throw new Error('关闭后提示条应隐藏');
+      await pm.ev("document.getElementById('diff-cur').click()");
+      await pm.ev("document.getElementById('diff-help-btn').click()");
+      const v4 = await pm.ev("(function(){ var h=document.getElementById('diff-help').getBoundingClientRect(); return { sheet: getComputedStyle(document.getElementById('diff-sheet')).display, help: !document.getElementById('diff-help').hidden, left: h.left, right: h.right, top: h.top, txt: document.getElementById('diff-help').textContent }; })()");
+      if (v4.sheet !== 'none' || !v4.help || v4.left < 0 || v4.right > 390 || v4.top < 50 || !/×1\.6/.test(v4.txt)) throw new Error('手机弹层里的「换算说明」应全宽打开：' + JSON.stringify(v4).slice(0, 200));
+      await pm.ev("document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true }))");
+      await sleep(60);
+      const v5 = await pm.ev("({ helpHidden: document.getElementById('diff-help').hidden, sw: document.documentElement.scrollWidth, cw: document.documentElement.clientWidth })");
+      if (!v5.helpHidden || v5.sw > v5.cw + 1) throw new Error('Esc 后说明应收起且无横向溢出：' + JSON.stringify(v5));
+      if (pm.errors.length) throw new Error(pm.errors.join('; '));
+    } finally { await pm.close(); }
     /* 复位本机选择，别影响后面的测试 */
     const pr = await open('index.html', 1280, 900, false);
     try { await pr.ev("localStorage.setItem('ffrs-difficulty','normal')"); } finally { await pr.close(); }
-    return '普通→专家 3,200/232→轻松 1,200/58；首领表 / 首领卡 / 幻兽 / 终盘 / 洞窟之主换算；补录与两源不一致显示';
+    return '普通→专家 3,200/232→轻松 1,200/58；普通无提示条、换算说明按需展开；手机折叠菜单；首领表 / 首领卡 / 幻兽 / 终盘 / 洞窟之主换算；补录与两源不一致显示';
   });
 
   return fails;

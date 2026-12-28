@@ -343,7 +343,7 @@
     var cid = 'b-' + b.id;
     var card = el('article', { class: 'boss-card corner', id: cid, 'aria-labelledby': cid + '-title' });
     card.appendChild(el('figure', { class: 'boss-card__fig' }, [
-      A.phEl({ key: 'boss-' + b.id, type: '首领头图位', size: '16:9 · 800×450', label: BOSS_ALT[b.id] || (b.name + '（首领头图位，比例 16:9，尺寸 800×450）'), alt: BOSS_ALT[b.id] || b.name })
+      A.phEl({ key: 'boss-' + b.id, type: '首领截图待补', size: '16:9 · 800×450', label: BOSS_ALT[b.id] || (b.name + ' 首领截图'), alt: BOSS_ALT[b.id] || b.name })
     ]));
     var body = el('div', { class: 'boss-card__body' });
     var h3 = el('h3', { class: 'boss-card__name', id: cid + '-title' });
@@ -377,7 +377,7 @@
     var t19 = ((D.tips19 || {}).byBoss || {})[b.id];
     if (t19) {
       var tb = el('div', { class: 'boss-tips', id: 'b-' + b.id + '-tips' });
-      tb.appendChild(el('h4', { class: 'boss-tips__h' }, [el('span', null, ['打法要点']), t19.meta ? el('small', null, [t19.meta]) : null, el('span', { class: 'tag tag-cyan', title: 'research/19 的分组（按文中的写法）' }, [t19.group])]));
+      tb.appendChild(el('h4', { class: 'boss-tips__h' }, [el('span', null, ['打法要点']), t19.meta ? el('small', null, [t19.meta]) : null, el('span', { class: 'tag tag-cyan', title: '要点的分组，按原文的写法' }, [t19.group])]));
       tb.appendChild(el('ul', { class: 'boss-tips__list' }, t19.tips.map(function (t) { return el('li', null, [t]); })));
       body.appendChild(tb);
     }
@@ -418,14 +418,13 @@
     return el('li', { class: 'chip' + (cls ? ' ' + cls : '') }, [el('span', { class: 'dot' + (goldDot ? ' dot--gold' : ''), 'aria-hidden': 'true' }), text]);
   }
   function sectionHead(id, title, sub, extra) {
-    var h = el('h2', { id: id }, [svg('dia', 'px-diamond', '0 0 7 7'), title]);
+    var h = el('h2', { id: id }, [title]);
     return el('div', { class: 'section__head' }, [h, sub ? el('p', { class: 'section__sub' }, [sub]) : null, extra || null]);
   }
   function pageHead(o) {
     var page = thisPage();
     var h = el('header', { class: 'page-head' });
     if (page) h.appendChild(crumbsEl(page, o.crumbs));
-    h.appendChild(el('p', { class: 'eyebrow' }, [o.eyebrow]));
     h.appendChild(el('h1', { class: 'page-head__title' }, [o.title]));
     h.appendChild(el('p', { class: 'page-head__alias' }, [o.alias]));
     if (o.lead) h.appendChild(el('p', { class: 'page-head__lead' }, [o.lead]));
@@ -492,7 +491,6 @@
     if (c.n < CHAPTERS.length) actions.push(el('a', { class: 'btn btn-text', href: CHAPTER[c.n + 1].page }, ['下一章 · ' + CHAPTER[c.n + 1].title, ico('i-arrow', 'ico ico--sm')]));
     host.appendChild(pageHead({
       crumbs: ['流程攻略', chapterTitle(c)],
-      eyebrow: 'CHAPTER ' + pad2(c.n) + ' · WALKTHROUGH',
       title: chapterTitle(c),
       alias: [c.en || '英文名待核', c.ja].join(' / '),
       lead: c.route + '。',
@@ -656,8 +654,8 @@
       /* 个别步骤用官方世界地图气氛示意（不是该步骤的实机截图），图注写明 */
       var stepNote = STEP_SHOT_NOTE[c.n + '-' + num] || '';
       detail.appendChild(A.shotEl({
-        key: 'step-' + c.n + '-' + num, type: info.shot || '步骤截图位', size: '16:9 · 960×540',
-        label: '第 ' + (idx + 1) + ' 步「' + bare + '」（步骤截图位，比例 16:9，尺寸 960×540）',
+        key: 'step-' + c.n + '-' + num, type: info.shot || '步骤截图待补', size: '16:9 · 960×540',
+        label: '第 ' + (idx + 1) + ' 步「' + bare + '」的游戏画面',
         alt: stepNote || ('第 ' + c.n + ' 章第 ' + (idx + 1) + ' 步「' + bare + '」的游戏画面截图'),
         cap: '第 ' + num + ' 步 · ' + bare + (s.part ? '（' + s.part + '）' : '') + (stepNote ? ' · ' + stepNote : '')
       }));
@@ -763,10 +761,10 @@
     panel.appendChild(el('p', { class: 'quick-ref__tip' }, [ico('i-info', 'ico ico--sm'), el('span', null, ['卡 BOSS 可以先把难度调低：轻松 / 普通 / 专家随时切换，内容相同。等级不够时破防槽很难削动。'])]));
     var fig = el('figure', { class: 'shot quick-ref__map' });
     var routeIm = A.imageFor('chapter-' + c.n + '-route');
-    fig.appendChild(A.phEl({ key: 'chapter-' + c.n + '-route', type: '章节场景位', size: '16:9 · 1200×675', icon: 'i-map', label: '第 ' + c.n + ' 章章节场景（' + (routeIm ? routeIm.title || routeIm.source : '路线示意图位') + '）', alt: routeIm ? (routeIm.alt || ('第 ' + c.n + ' 章章节场景')) : ('第 ' + c.n + ' 章路线示意图') }));
+    fig.appendChild(A.phEl({ key: 'chapter-' + c.n + '-route', type: '章节场景待补', size: '16:9 · 1200×675', icon: 'i-map', label: '第 ' + c.n + ' 章章节场景' + (routeIm ? '（' + (routeIm.title || routeIm.source) + '）' : ''), alt: routeIm ? (routeIm.alt || ('第 ' + c.n + ' 章章节场景')) : ('第 ' + c.n + ' 章路线示意图') }));
     /* 有图（攻略站章节场景）时图注写来源；没图才保留「自制示意图待绘制」的占位说明 */
     if (routeIm) fig.appendChild(el('figcaption', null, [el('span', { class: 'shot__cap' }, ['第 ' + c.n + ' 章 · 章节场景']), el('span', { class: 'shot__src' }, [routeIm.credit && routeIm.source && routeIm.credit.indexOf(routeIm.source) >= 0 ? routeIm.credit : [routeIm.credit, routeIm.source].filter(Boolean).join(' · ')])]));
-    else fig.appendChild(el('figcaption', null, [el('span', { class: 'shot__cap' }, ['第 ' + c.n + ' 章路线示意图位']), el('span', { class: 'shot__src' }, ['来源：自制示意图（待绘制）'])]));
+    else fig.appendChild(el('figcaption', null, [el('span', { class: 'shot__cap' }, ['第 ' + c.n + ' 章章节场景']), el('span', { class: 'shot__src' }, ['截图待补'])]));
     panel.appendChild(fig);
     host.appendChild(panel);
     initSpy(nav);
@@ -824,23 +822,18 @@
       cards.textContent = '';
       CHAPTERS.forEach(function (c) {
         var cur = A.getCurrentChapter() === c.n;
-        var bosses = bossOfChapter(c.n).length;
         var a = el('a', { class: 'ch-card' + (cur ? ' is-current' : ''), href: c.page });
+        /* 章节场景图：来源不压在图上（资料库「图片来源」逐张列出），DOM 里仍留 data-credit */
         a.appendChild(el('div', { class: 'ch-card__fig' }, [
-          A.phEl({ key: 'chapter-' + c.n, type: '章节缩略图位', size: '16:9 · 640×360', label: chapterTitle(c) + '（章节缩略图位，比例 16:9，尺寸 640×360）', alt: chapterTitle(c) + ' 章节缩略图', eager: true })
+          A.phEl({ key: 'chapter-' + c.n, type: '章节截图待补', size: '16:9 · 640×360', label: chapterTitle(c) + ' 章节场景', alt: chapterTitle(c) + ' 章节场景', eager: true, quietCredit: true })
         ]));
         var body = el('div', { class: 'ch-card__body' });
         body.appendChild(el('div', { class: 'ch-card__top' }, [
           el('b', { class: 'num ch-card__no', 'aria-hidden': 'true' }, [pad2(c.n)]),
-          el('span', { class: 'ch-card__tags' }, [
-            cur ? el('span', { class: 'tag tag-gold' }, ['当前']) : null,
-            el('span', { class: 'tag tag-cyan' }, ['目标 ' + stepCount(c.n) + ' 步'])
-          ])
+          cur ? el('span', { class: 'tag tag-gold ch-card__cur' }, ['当前']) : null
         ]));
         body.appendChild(el('div', { class: 'ch-card__title' }, [c.title]));
-        body.appendChild(el('div', { class: 'ch-card__alias' }, [[c.en, c.ja].filter(Boolean).join(' / ') || '英文名待核']));
-        body.appendChild(el('div', { class: 'ch-card__meta' }, ['推荐 ' + c.lv + ' · ' + bosses + ' 场首领 · 石板 ' + (SLATE_SUB[c.n] || 0)]));
-        body.appendChild(el('span', { class: 'ch-card__link' }, ['打开本章', ico('i-chevron-r', 'ico ico--sm')]));
+        body.appendChild(el('div', { class: 'ch-card__meta' }, ['推荐 Lv.' + c.lv + ' · 目标 ' + stepCount(c.n) + ' 步']));
         a.appendChild(body);
         cards.appendChild(a);
       });
@@ -1093,7 +1086,7 @@
         mb.appendChild(el('tr', { class: 'mr9-row mr9--' + r.t }, [el('td', { class: 'tn' }, [el('b', null, ['MR' + r.mr])]), el('td', { class: 'tn' }, [fmt(r.mrp)]), gain]));
       });
       mt.appendChild(mb);
-      body.appendChild(el('h4', { class: 'mr9-h' }, ['精通等级 MR1–9', el('small', null, ['MRP 门槛与每级获得（research/18）；MR4 与 MR9 各 +8 AP，MR9 另得大师能力'])]));
+      body.appendChild(el('h4', { class: 'mr9-h' }, ['精通等级 MR1–9', el('small', null, ['MRP 门槛与每级获得；MR4 与 MR9 各 +8 AP，MR9 另得大师能力'])]));
       body.appendChild(el('div', { class: 'table-wrap' }, [mt]));
       body.appendChild(el('p', { class: 'table-hint' }, ['左右滑动查看完整表格']));
     }
@@ -1184,7 +1177,7 @@
     var table = null, body = null;
     if (tableWrap) {
       table = el('table', { class: 'table table--visions09', id: 'vision-table' });
-      table.appendChild(el('caption', { class: 'sr-only' }, ['幻兵一览表（research/09），可排序']));
+      table.appendChild(el('caption', { class: 'sr-only' }, ['幻兵一览表，可排序']));
       var hr = el('tr');
       hr.appendChild(A.sortTh('幻兵', 'name'));
       hr.appendChild(A.sortTh('原作', 'origin'));
@@ -1786,8 +1779,8 @@
           t.rows.forEach(function (r) { allRows.push(r); });
           if (cg.id === 'endgame') {
             sec.appendChild(el('div', { class: 'boss-shot' }, [A.shotEl({
-              key: 'boss-gilgamesh', type: '首领截图位', size: '16:9 · 800×450',
-              label: '吉尔伽美什登场过场截图位，比例 16:9，尺寸 800×450', alt: '过场：大厅里的吉尔伽美什「驾到！」，队伍与幻兵列阵',
+              key: 'boss-gilgamesh', type: '首领截图待补', size: '16:9 · 800×450',
+              label: '吉尔伽美什登场过场', alt: '过场：大厅里的吉尔伽美什「驾到！」，队伍与幻兵列阵',
               cap: '吉尔伽美什「驾到！」：初战（Lv11）打不赢，会偷走源氏护手离开'
             })]));
           }
@@ -2957,7 +2950,7 @@
     return out;
   }
   function statusTags(list) {
-    return list.map(function (s) { return el('span', { class: 'tag tag-status tag-status--' + s, title: 'research/15 §七：最早施加该异常的首领' }, [STATUS_NAME[s] || s]); });
+    return list.map(function (s) { return el('span', { class: 'tag tag-status tag-status--' + s, title: '最早施加这个异常的首领（状态异常速查）' }, [STATUS_NAME[s] || s]); });
   }
 
   A.addBoot(function initPuzzles() {
@@ -3461,7 +3454,7 @@
     if (sub && ST.gearCount) {
       var kinds = {};
       gear.forEach(function (g) { kinds[g.kind] = (kinds[g.kind] || 0) + 1; });
-      sub.textContent = '商店、宝箱、任务、掉落都没有——只能偷。按饰品 / 武器 / 防具分组，可搜索。' + (GC.rows ? 'research/14 列了 ' + GC.rows + ' 行来源（饰品 ' + (GC.itemsByKind || {})['饰品'] + ' + 武器 ' + (GC.rowsByKind || {})['武器'] + ' 行 + 防具 ' + (GC.itemsByKind || {})['防具'] + '），符文射手有恐鹤、迷失搜寻者两处来源，去重后 ' + GC.items + ' 件（' : '共 ' + gear.length + ' 件（') + KINDS.filter(function (k) { return kinds[k]; }).map(function (k) { return k + ' ' + kinds[k]; }).join(' · ') + '）。';
+      sub.textContent = '商店、宝箱、任务、掉落都没有——只能偷。按饰品 / 武器 / 防具分组，可搜索。' + (GC.rows ? '共 ' + GC.rows + ' 行来源（饰品 ' + (GC.itemsByKind || {})['饰品'] + ' + 武器 ' + (GC.rowsByKind || {})['武器'] + ' 行 + 防具 ' + (GC.itemsByKind || {})['防具'] + '），符文射手有恐鹤、迷失搜寻者两处来源，去重后 ' + GC.items + ' 件（' : '共 ' + gear.length + ' 件（') + KINDS.filter(function (k) { return kinds[k]; }).map(function (k) { return k + ' ' + kinds[k]; }).join(' · ') + '）。';
     }
   });
 
@@ -3952,7 +3945,7 @@
       var box = el('div', { class: 'm-cmp' });
       var site = g.site;
       if (!site || !site.rows.length) {
-        box.appendChild(el('h4', { class: 'm-sub' }, ['首领弱点表（research/06）']));
+        box.appendChild(el('h4', { class: 'm-sub' }, ['首领弱点表']));
         var p0 = el('p', { class: 'mute' }, ['这张表里没有这个敌人' + (g.b ? '（可能是剧情战或未列入的 BOSS）' : '（普通敌人）') + '。打法的权威表仍是']);
         p0.appendChild(el('a', { href: 'bosses.html' }, ['首领弱点表']));
         box.appendChild(p0);
@@ -3961,7 +3954,7 @@
       var stTxt = { same: '一致', varies: '弱点随形态变化', partial: '部分变体一致', merged: '弱点表合并了多个形态', diff: '两源不一致', nodata: '弱点表无数据' }[site.st] || site.st;
       var d = site.diff[cur[g.k]] || [];
       var merged = site.st === 'merged';
-      box.appendChild(el('h4', { class: 'm-sub' }, ['首领弱点表（research/06）并排', el('span', { class: 'tag ' + (d.length ? (merged ? 'tag-gold' : 'tag-spoil') : site.st === 'same' ? 'tag-cyan' : 'tag-gold'), id: g.k + '-cmp' }, [d.length ? (merged ? '弱点表合并多形态 · 本形态有差异' : '两源不一致') : stTxt])]));
+      box.appendChild(el('h4', { class: 'm-sub' }, ['首领弱点表并排对照', el('span', { class: 'tag ' + (d.length ? (merged ? 'tag-gold' : 'tag-spoil') : site.st === 'same' ? 'tag-cyan' : 'tag-gold'), id: g.k + '-cmp' }, [d.length ? (merged ? '弱点表合并多形态 · 本形态有差异' : '两源不一致') : stTxt])]));
       var t = el('table', { class: 'table table--cmp' });
       var h = el('tr'); ['来源', '等级', '破防槽', 'HP', '弱点', '耐性 / 吸收 / 无效'].forEach(function (x) { h.appendChild(el('th', { scope: 'col' }, [x])); });
       t.appendChild(el('thead', null, [h]));
@@ -4178,7 +4171,7 @@
         td.appendChild(el('span', null, [r.d]));
         var src;
         if (r.ds === 'research') src = el('span', { class: 'tag tag-cyan', title: '来自站内 research 的说明' }, [r.dsrc || 'research']);
-        else if (r.ds === 'derived') src = el('span', { class: 'tag tag-cyan', title: '中文为自译（data/derived），日文原文来自 game8.jp' }, ['自译说明']);
+        else if (r.ds === 'derived') src = el('span', { class: 'tag tag-cyan', title: '中文为自译，日文原文来自 game8.jp' }, ['自译说明']);
         else src = el('span', { class: 'tag', title: r.dsrc === 'autoRules' ? '按日文名的规则生成' : '按配置参数生成' }, [r.dsrc === 'autoRules' ? '按规则生成' : '按参数生成']);
         td.appendChild(src);
         if (r.link && r.ds === 'research') td.appendChild(el('a', { class: 'lnk lnk--sm', href: r.link }, ['来源页']));
@@ -4219,13 +4212,14 @@
       tr.appendChild(descCell(r));
       return tr;
     }
-    var H = [
-      [A.sortTh('名称', 'name'), A.sortTh('种类', 'kind'), A.sortTh('属性', 'el'), el('th', { scope: 'col' }, ['物理 / 魔法']), el('th', { scope: 'col' }, ['目标']),
-      A.sortTh('MP', 'mp', true), A.sortTh('AP', 'ap', true), A.sortTh('破防', 'brk', true), A.sortTh('倍率', 'mult', true), A.sortTh('段数', 'hits', true), A.sortTh('暴击', 'crit', true), A.sortTh('命中', 'hit', true)]
-    ];
-    var hr = el('tr'); H[0].forEach(function (h) { hr.appendChild(h); }); hr.appendChild(el('th', { scope: 'col' }, ['习得 / 所属'])); hr.appendChild(el('th', { scope: 'col' }, ['说明']));
+    /* 两张表（玩家可用 / 敌方等）各自一套表头：同一个节点不能同时挂在两个 <tr> 里，所以每次新建 */
+    function headCells() {
+      return [A.sortTh('名称', 'name'), A.sortTh('种类', 'kind'), A.sortTh('属性', 'el'), el('th', { scope: 'col' }, ['物理 / 魔法']), el('th', { scope: 'col' }, ['目标']),
+        A.sortTh('MP', 'mp', true), A.sortTh('AP', 'ap', true), A.sortTh('破防', 'brk', true), A.sortTh('倍率', 'mult', true), A.sortTh('段数', 'hits', true), A.sortTh('暴击', 'crit', true), A.sortTh('命中', 'hit', true)];
+    }
+    var hr = el('tr'); headCells().forEach(function (h) { hr.appendChild(h); }); hr.appendChild(el('th', { scope: 'col' }, ['习得 / 所属'])); hr.appendChild(el('th', { scope: 'col' }, ['说明']));
     table.tHead.appendChild(hr);
-    var hr2 = el('tr'); H[0].forEach(function (h) { hr2.appendChild(h); }); hr2.appendChild(el('th', { scope: 'col' }, ['引用敌人数'])); hr2.appendChild(el('th', { scope: 'col' }, ['说明']));
+    var hr2 = el('tr'); headCells().forEach(function (h) { hr2.appendChild(h); }); hr2.appendChild(el('th', { scope: 'col' }, ['引用敌人数'])); hr2.appendChild(el('th', { scope: 'col' }, ['说明']));
     var table2 = byId('ab-other-table'); if (table2) table2.tHead.appendChild(hr2);
 
     var rows = usable.map(function (r) {
@@ -4325,12 +4319,12 @@
     var G = D.dbGear || {};
     var list = G.list || [], items = G.items || [], rep = G.report || {};
     var fmtN = function (n) { return n == null ? '—' : fmt(Number(n)); };
-    var SRC_ZH = { '05': '配置值', '最强装备': '最强装备', '十二武具': '十二武具', '艾琳武器': '艾琳武器', '饰品': '饰品表', '道具表': '道具表', 'site': '站内数据' };
+    var SRC_ZH = { '05': '游戏数据', '最强装备': '最强装备', '十二武具': '十二武具', '艾琳武器': '艾琳武器', '饰品': '饰品表', '道具表': '道具表', 'site': '站内数据' };
     var note = byId('g-note');
     if (note) {
       var it = rep.items || {};
       note.textContent = '';
-      note.appendChild(el('span', null, ['以 IndieTome 05.items.json 为基础：装备 ' + rep.indietome + ' 件（武器 ' + (rep.kinds ? ['GreatSowrd', 'Katana', 'Bow', 'Hammer', 'Grimoire', 'Whip', 'Gun', 'Rod'].reduce(function (n, k) { return n + (rep.kinds[k] || 0); }, 0) : '—') + ' / 防具 ' + rep.armorTotal + ' / 饰品 ' + (rep.indietome - rep.armorTotal - 250) + '）并入站内的最强装备、十二武具、艾琳武器、饰品表与道具表，共 ' + list.length + ' 件；' + rep.withStats + ' 件有配置值（饰品 15 件也有数值；含速度 ' + list.filter(function (g) { return g.p && g.p.spd != null; }).length + ' · HP ' + list.filter(function (g) { return g.p && g.p.hp != null; }).length + ' · MP ' + list.filter(function (g) { return g.p && g.p.mp != null; }).length + ' · 神圣力 ' + list.filter(function (g) { return g.p && g.p.div != null; }).length + '），' + rep.withPrice + ' 件有买卖价，' + rep.withEn + ' 件有英文名；获得途径：出售商店 ' + rep.shopsCover + ' / 掉落 ' + rep.loot + ' / 地图获取 ' + rep.mapCover + '，来源待补 ' + (rep.noSource || []).length + ' 件。下方还有「道具」页签：消耗品 ' + (it.consumable || 0) + '、贵重品 ' + (it.valuable || 0) + '、武具 ' + (it.artifact || 0) + '。']));
+      note.appendChild(el('span', null, ['共 ' + list.length + ' 件：以 IndieTome 的物品清单为基础（装备 ' + rep.indietome + ' 件：武器 ' + (rep.kinds ? ['GreatSowrd', 'Katana', 'Bow', 'Hammer', 'Grimoire', 'Whip', 'Gun', 'Rod'].reduce(function (n, k) { return n + (rep.kinds[k] || 0); }, 0) : '—') + ' / 防具 ' + rep.armorTotal + ' / 饰品 ' + (rep.indietome - rep.armorTotal - 250) + '），并入站内的最强装备、十二武具、艾琳武器、饰品表与道具表。' + rep.withStats + ' 件有数值（含速度 ' + list.filter(function (g) { return g.p && g.p.spd != null; }).length + ' · HP ' + list.filter(function (g) { return g.p && g.p.hp != null; }).length + ' · MP ' + list.filter(function (g) { return g.p && g.p.mp != null; }).length + ' · 神圣力 ' + list.filter(function (g) { return g.p && g.p.div != null; }).length + '），' + rep.withPrice + ' 件有买卖价，' + rep.withEn + ' 件有英文名；获得途径：商店 ' + rep.shopsCover + ' / 掉落 ' + rep.loot + ' / 地图获取 ' + rep.mapCover + '，来源待补 ' + (rep.noSource || []).length + ' 件。数值是普通难度的原值，点表头可按任一数值列排序。下方「道具」页签：消耗品 ' + (it.consumable || 0) + '、贵重品 ' + (it.valuable || 0) + '、武具 ' + (it.artifact || 0) + '。']));
     }
     A.setText('[data-g-total]', String(list.length));
     function acqNode(g) {
@@ -4621,7 +4615,7 @@
       xblock('难度倍率（research/22 §一）', bad.length ? warn() : ok(), [
         el('div', { class: 'table-wrap db-diff-table' }, [t]),
         el('p', null, ['普通 = ×1 为基准；三种难度可随时在游戏「选项 → 游戏设置 → 更改战斗难度」切换，任何难度都能玩到全部内容、没有奖杯要求难度。只改数值，不改招式 / 掉落 / 属性相性 / 出现地点。等效战斗时长：专家 ≈ 普通的 2 倍（敌人 1.6 倍 HP × 我方 0.8 倍输出），轻松 ≈ 一半多一点。']),
-        el('p', { class: 'db-x__small' }, ['站内做法：顶栏的「难度」切换（默认普通，选择记在本机 localStorage）：怪物图鉴（列表 + 详情）、首领弱点表、首领卡、幻兽 / 终盘 / 洞窟之主 / 竞技场首领表里的 HP / 破防槽 / 速度按上表换算并四舍五入取整，非普通难度时标「换算值」；页面顶部提示条显示当前的我方受伤 / 输出 / MRP 倍率（经验值 / 金币不变）。换算前的原值仍是普通难度配置值，排序不变。']),
+        el('p', { class: 'db-x__small' }, ['站内做法：顶栏的「难度」切换（默认普通，选择记在本机 localStorage）：怪物图鉴（列表 + 详情）、首领弱点表、首领卡、幻兽 / 终盘 / 洞窟之主 / 竞技场首领表里的 HP / 破防槽 / 速度按上表换算并四舍五入取整，非普通难度时标「换算值」，页面顶部出现一行可关闭的提示；我方受伤 / 输出 / MRP 倍率（经验值 / 金币不变）在顶栏的「换算说明」里按需查看。换算前的原值仍是普通难度配置值，排序不变。']),
         el('p', { class: 'db-x__small' }, ['核对：bestiary-fill.json 里 ' + (DC.pages || 0) + ' 页的 diff 字段有逐难度原值（' + (DC.lvs || 0) + ' 个等级）：HP 一致 ' + ((DC.hp || {}).ok || 0) + '/' + ((DC.hp || {}).n || 0) + '（图鉴缺 ' + ((DC.missing || {}).hp || 0) + ' 格）、破防槽一致 ' + ((DC.br || {}).ok || 0) + '/' + ((DC.br || {}).n || 0) + '（缺 ' + ((DC.missing || {}).br || 0) + ' 格）、速度一致 ' + ((DC.spd || {}).ok || 0) + '/' + ((DC.spd || {}).n || 0) + '（缺 ' + ((DC.missing || {}).spd || 0) + ' 格，逐难度原值可反推普通速度）；轻松 ×0.6/0.4/0.8、专家 ×1.6/1.6/1.4 全部落在 ±1 取整误差内' + (bad.length ? '；不一致：' + bad.join('；') : '，不一致 0 格') + '。']),
         el('p', { class: 'db-x__small' }, ['核对例：塞壬 普通 20,000 / 550 → 轻松 12,000 / 220 → 专家 32,000 / 880；贝尔摩达 2,000 / 145 → 1,200 / 58 → 3,200 / 232；地狱骑士 4,000 / 200 → 2,400 / 80 → 6,400 / 320。'])
       ]);
@@ -4800,9 +4794,9 @@
     var T = D.tips19 || {};
     var np = byId('tips-note-p');
     if (np && T.difficulty) {
-      np.appendChild(el('b', null, ['手册的难度与数值：']));
+      np.appendChild(el('b', null, ['难度与数值：']));
       np.appendChild(el('span', null, [T.difficulty]));
-      np.appendChild(el('span', { class: 'mute' }, [' 首领卡下面的「打法要点」来自 research/19 的 51 篇自写要点（合并条目与再战按文中的写法显示）。']));
+      np.appendChild(el('span', { class: 'mute' }, [' 首领卡下面的「打法要点」是手写要点；合并条目与再战按原文的写法显示。']));
     }
     /* 打法要点全文（research/19）：每条一个块，id = b-<首个首领 id>-tips；同一条覆盖的其他首领挂空锚点 */
     var thost = byId('tips19-host');

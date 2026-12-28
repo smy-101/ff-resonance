@@ -122,7 +122,7 @@
       }
       if (im.fit === 'contain') { img.classList.add('img--contain'); box.classList.add('ph--alpha'); }
       box.appendChild(img);
-      if (im.credit) box.appendChild(el('span', { class: 'ph__credit', 'aria-hidden': 'true' }, [im.credit]));
+      if (im.credit) box.appendChild(el('span', { class: 'ph__credit' + (o.quietCredit ? ' sr-only' : ''), 'aria-hidden': 'true' }, [im.credit]));
       return box;
     }
     box.appendChild(el('span', { class: 'ph__in', 'aria-hidden': 'true' }, [
@@ -145,18 +145,21 @@
   }
   function shotEl(o) {
     var im = imageFor(o.key);
-    /* 图注：官方图「© SQUARE ENIX · 来源页」；攻略站截图用「截图：<站点>」（credit 里已含站点名，不再重复拼 source） */
-    var src = im ? (im.credit && im.source && im.credit.indexOf(im.source) >= 0 ? im.credit : [im.credit, im.source].filter(Boolean).join(' · ')) : (o.src || '来源：官方截图（待置入）');
+    /* 图注：官方图「© SQUARE ENIX · 来源页」；攻略站截图用「截图：<站点>」（credit 里已含站点名，不再重复拼 source）。
+       页面给了 data-src 就按它写（首页主视觉只写 © SQUARE ENIX，来源页在资料库）；图注已经写了来源，图上那枚 © 小条就只留给 DOM（屏幕上看不见）。 */
+    var src = im ? (o.src || (im.credit && im.source && im.credit.indexOf(im.source) >= 0 ? im.credit : [im.credit, im.source].filter(Boolean).join(' · '))) : (o.src || '截图待补');
+    if (o.quietCredit == null) o.quietCredit = !o.noCap && !!(im && im.credit && src);
     return el('figure', { class: 'shot' }, [
       phEl(o),
-      el('figcaption', null, [
+      o.noCap ? null : el('figcaption', null, [
         el('span', { class: 'shot__cap' }, [o.cap]),
         src ? el('span', { class: 'shot__src' }, [src]) : null
       ])
     ]);
   }
   /* 手写页面里的图位：<figure class="shot" data-slot="key" data-slot-static data-cap="…" data-alt="…" data-size="16:9 · 960×540" data-type="…"></figure>
-     有 data-slot-static 的空容器由这里填入占位框或图片 */
+     有 data-slot-static 的空容器由这里填入占位框或图片。data-nocap：不放图注（如首页的游戏标志）；
+     data-quiet-credit：图上的 © 小条不显示（来源写在别处） */
   function fillStaticSlots(root) {
     $$('[data-slot-static]', root || document).forEach(function (host) {
       if (host.getAttribute('data-slot-done')) return;
@@ -165,8 +168,9 @@
       ['slot', 'type', 'size', 'cap', 'alt', 'src', 'sizes'].forEach(function (k) { d[k] = host.getAttribute('data-' + k); });
       d.eager = host.hasAttribute('data-eager');
       var o = {
-        key: d.slot, type: d.type || '截图位', size: d.size || '', label: d.alt || d.cap || d.slot,
-        alt: d.alt || '', cap: d.cap || '', src: d.src || '', eager: 'eager' in d, sizes: d.sizes || null
+        key: d.slot, type: d.type || '截图待补', size: d.size || '', label: d.alt || d.cap || d.slot,
+        alt: d.alt || '', cap: d.cap || '', src: d.src || '', eager: 'eager' in d, sizes: d.sizes || null,
+        noCap: host.hasAttribute('data-nocap'), quietCredit: host.hasAttribute('data-quiet-credit') ? true : null
       };
       var isFigure = host.tagName === 'FIGURE';
       host.appendChild(isFigure ? shotEl(o) : phEl(o));
@@ -817,8 +821,13 @@
   /* ---------------------------------------------------------------------
      7c. 难度切换（全站通用；倍率表在 assets/data/core.js 的 F.difficulty，
          research/22 §一）：默认普通，选择记在 localStorage；切换时
-         HP / 破防槽 / 速度按倍率换算（页面自己注册 diffOn 刷新），
-         页面顶部提示条显示我方受伤 / 输出 / MRP 倍率。
+         HP / 破防槽 / 速度按倍率换算（页面自己注册 diffOn 刷新）。
+         界面：
+           顶栏  桌面 = 分段控件（轻松 / 普通 / 专家）+「换算说明」；
+                 手机（<640）= 一个「普通 ▾」按钮，点开是难度列表 +「换算说明」
+           弹层  #diff-help 换算说明（默认收起）
+           提示  #diff-bar 只在难度不是普通时出现的一行短提示（可关闭）；
+                 普通难度是基准，不再常驻说明
      --------------------------------------------------------------------- */
   var DIFF_LISTENERS = [];
   var DIFF_CUR = 'normal';
@@ -843,6 +852,8 @@
     if (diffIsNormal(k)) return null;
     return el('small', { class: 'diff-tag', title: '按当前难度（' + diffName(k) + '）换算：普通难度的基准值 ×倍率，四舍五入取整' }, ['换算值']);
   }
+  /* 换算说明弹层里的行：倍率表的键 → 玩家看得懂的名称（经验 / 金币并作一行） */
+  var DIFF_ROWS = [['hp', '敌人 HP'], ['br', '破防槽'], ['spd', '速度'], ['taken', '我方受到的伤害'], ['dealt', '我方造成的伤害'], ['mrp', '精通点数 MRP'], [['exp', 'gil'], '经验值 / 金币']];
   function initDifficulty() {
     var cfg = diffCfg();
     if (!cfg) return;
@@ -853,54 +864,143 @@
     var root = document.documentElement;
     root.setAttribute('data-diff', DIFF_CUR);
 
-    /* 顶栏切换（三个按钮） */
-    var actions = $('.topbar__actions');
     var btns = {};
+    var box = null, curBtn = null, curText = null, sheet = null, helpBtn = null, help = null, helpCloser = null;
+    var bar = null, dismissed = false;
+
+    /* ---------- 顶栏 ---------- */
+    var actions = $('.topbar__actions');
     if (actions) {
-      var box = el('div', { class: 'diff-switch', role: 'group', 'aria-label': '难度切换（换算值随难度更新）' });
-      box.appendChild(el('span', { class: 'diff-switch__lbl', 'aria-hidden': 'true' }, ['难度']));
+      box = el('div', { class: 'diff', id: 'diff' });
+      curText = el('span', { class: 'diff__cur-t' }, [diffName()]);
+      curBtn = el('button', { type: 'button', class: 'diff__cur', id: 'diff-cur', 'aria-haspopup': 'true', 'aria-expanded': 'false', 'aria-controls': 'diff-sheet' }, [
+        el('span', { class: 'diff__cur-lbl', 'aria-hidden': 'true' }, ['难度']),
+        curText,
+        ico('i-chevron', 'ico ico--sm diff__chev')
+      ]);
+      box.appendChild(curBtn);
+      sheet = el('div', { class: 'diff__sheet', id: 'diff-sheet' });
+      var sw = el('div', { class: 'diff-switch', role: 'group', 'aria-label': '难度切换', id: 'diff-switch' });
+      sw.appendChild(el('span', { class: 'diff-switch__lbl', 'aria-hidden': 'true' }, ['难度']));
       keys.forEach(function (k) {
         var b = el('button', { type: 'button', class: 'diff-switch__btn', 'data-diff': k, 'aria-pressed': 'false', title: (cfg.names || {})[k] || k }, [diffName(k)]);
-        b.addEventListener('click', function () { setDifficulty(k); });
-        btns[k] = b; box.appendChild(b);
+        b.addEventListener('click', function () { setDifficulty(k); setSheet(false); });
+        btns[k] = b; sw.appendChild(b);
       });
+      sheet.appendChild(sw);
+      helpBtn = el('button', { type: 'button', class: 'diff__help-btn', id: 'diff-help-btn', 'aria-expanded': 'false', 'aria-controls': 'diff-help' }, [ico('i-info', 'ico ico--sm'), '换算说明']);
+      sheet.appendChild(helpBtn);
+      box.appendChild(sheet);
       actions.insertBefore(box, actions.firstChild);
-    }
 
-    /* 页面顶部提示条 */
+      /* ---------- 换算说明弹层（挂在 body 下，避开 topbar 的 backdrop-filter；默认收起） ---------- */
+      help = el('div', { class: 'diff-help', id: 'diff-help', role: 'dialog', 'aria-modal': 'false', 'aria-labelledby': 'diff-help-title', hidden: true });
+      helpCloser = el('button', { type: 'button', class: 'icon-btn diff-help__close', id: 'diff-help-close', 'aria-label': '关闭换算说明' }, [ico('i-close')]);
+      help.appendChild(el('div', { class: 'diff-help__head' }, [el('h2', { class: 'diff-help__title', id: 'diff-help-title' }, ['难度换算说明']), helpCloser]));
+      help.appendChild(el('p', { class: 'diff-help__lead' }, ['普通难度是基准（×1）。切到轻松或专家后，表里的敌人 HP、破防槽、速度按下面的倍率换算，并标「换算值」（四舍五入取整）。']));
+      var tbl = el('table', { class: 'table table--mini diff-help__table' });
+      var hr = el('tr');
+      hr.appendChild(el('th', { scope: 'col' }, ['项目']));
+      keys.forEach(function (k) { hr.appendChild(el('th', { scope: 'col', class: 'tn' }, [diffName(k)])); });
+      tbl.appendChild(el('thead', null, [hr]));
+      var tb = el('tbody');
+      DIFF_ROWS.forEach(function (row) {
+        var kinds = Array.isArray(row[0]) ? row[0] : [row[0]];
+        var tr = el('tr');
+        tr.appendChild(el('th', { scope: 'row' }, [row[1]]));
+        keys.forEach(function (k) {
+          var vals = kinds.map(function (kind) { return diffMult(kind, k); });
+          /* 经验值 / 金币并作一行：两列倍率相同时只写一个 */
+          var shown = vals.every(function (v) { return v === vals[0]; }) ? '×' + String(vals[0]) : vals.map(function (v) { return '×' + String(v); }).join(' / ');
+          tr.appendChild(el('td', { class: 'tn' }, [shown]));
+        });
+        tb.appendChild(tr);
+      });
+      tbl.appendChild(tb);
+      help.appendChild(el('div', { class: 'diff-help__table-wrap' }, [tbl]));
+      help.appendChild(el('p', { class: 'diff-help__note' }, ['只改数值，不改招式、掉落、属性相性和出现地点。' + (cfg.note || '')]));
+      document.body.appendChild(help);
+      helpBtn.addEventListener('click', function () { setHelp(help.hidden); });
+      helpCloser.addEventListener('click', function () { setHelp(false); if (helpBtn) helpBtn.focus(); });
+      /* 点外面 / Esc 收起；打开抽屉或搜索时也收起 */
+      document.addEventListener('mousedown', function (e) {
+        if (!box) return;
+        if (e.target.closest && e.target.closest('#diff, #diff-help')) return;
+        setSheet(false); setHelp(false);
+      });
+      document.addEventListener('keydown', function (e) {
+        if (e.key !== 'Escape') return;
+        var changed = false;
+        if (box && box.classList.contains('is-open')) { setSheet(false); changed = true; if (curBtn) curBtn.focus(); }
+        if (help && !help.hidden) { setHelp(false); changed = true; if (helpBtn) helpBtn.focus(); }
+        if (changed) e.stopPropagation();
+      }, true);
+      if (window.MutationObserver) {
+        new MutationObserver(function () { if (root.classList.contains('nav-open') || root.classList.contains('search-open')) { setSheet(false); setHelp(false); } })
+          .observe(root, { attributes: true, attributeFilter: ['class'] });
+      }
+    }
+    function setSheet(open) {
+      if (!box || !curBtn) return;
+      box.classList.toggle('is-open', !!open);
+      curBtn.setAttribute('aria-expanded', String(!!open));
+      if (open) setHelp(false);
+    }
+    function setHelp(open) {
+      if (!help) return;
+      open = !!open;
+      if (open) setSheet(false);
+      if (help.hidden === !open) return;
+      help.hidden = !open;
+      if (helpBtn) helpBtn.setAttribute('aria-expanded', String(open));
+      if (open) { var c = $('.diff-help__close', help); if (c) c.focus(); }
+    }
+    if (curBtn) curBtn.addEventListener('click', function () { setSheet(!box.classList.contains('is-open')); });
+
+    /* ---------- 页面顶部的一行短提示：只在难度不是普通时出现，可关闭 ---------- */
     var main = byId('main');
-    var bar = null;
     if (main) {
-      bar = el('div', { class: 'diff-bar', id: 'diff-bar', role: 'status', 'aria-live': 'polite', 'aria-label': '当前难度与倍率' });
+      bar = el('div', { class: 'diff-bar', id: 'diff-bar', role: 'status', 'aria-live': 'polite', 'aria-label': '当前难度', hidden: true });
       main.insertBefore(bar, main.firstChild);
     }
-    function nm(x) { return String(x); }
-    function paintBar(flash) {
+    function paint(flash) {
       Object.keys(btns).forEach(function (k) {
         btns[k].setAttribute('aria-pressed', String(k === DIFF_CUR));
         btns[k].classList.toggle('is-cur', k === DIFF_CUR);
       });
+      if (curText) { curText.textContent = diffName(); }
+      if (curBtn) curBtn.setAttribute('aria-label', '难度：' + diffName() + '，点开切换');
       if (!bar) return;
-      var m = cfg.mult || {};
-      function mm(kind) { return m[kind] ? m[kind][DIFF_CUR] : 1; }
+      var show = !diffIsNormal() && !dismissed;
+      bar.hidden = !show;
+      if (!show) return;
       bar.textContent = '';
-      bar.appendChild(el('b', { class: 'diff-bar__name' }, ['难度：' + diffName()]));
-      bar.appendChild(el('span', { class: 'diff-bar__grp' }, ['敌人 HP ×' + nm(mm('hp')) + ' · 破防槽 ×' + nm(mm('br')) + ' · 速度 ×' + nm(mm('spd'))]));
-      bar.appendChild(el('span', { class: 'diff-bar__grp' }, ['我方受伤 ×' + nm(mm('taken')) + ' · 我方输出 ×' + nm(mm('dealt')) + ' · MRP ×' + nm(mm('mrp'))]));
-      bar.appendChild(el('span', { class: 'diff-bar__note' }, [diffIsNormal() ? '普通难度是基准（×1），经验值 / 金币不变。切换难度后表里的 HP / 破防槽 / 速度会换算并标「换算值」。' : '已按倍率换算表格里的 HP / 破防槽 / 速度并标「换算值」（四舍五入取整）；不改招式 / 掉落 / 相性 / 地点；经验值 / 金币不变。']));
-      bar.classList.toggle('is-active', !diffIsNormal());
+      bar.appendChild(ico('i-info', 'ico ico--sm diff-bar__ico'));
+      bar.appendChild(el('p', { class: 'diff-bar__t' }, [
+        el('b', null, [diffName() + '难度']),
+        el('span', { class: 'diff-bar__long' }, ['：表里的敌人 HP / 破防槽 / 速度已按倍率换算，并标「换算值」。']),
+        el('span', { class: 'diff-bar__short' }, ['：HP / 破防槽 / 速度已换算。']),
+        el('span', { class: 'diff-bar__tiny' }, ['：数值已换算。'])
+      ]));
+      var hb = el('button', { type: 'button', class: 'diff-bar__link', id: 'diff-bar-help' }, ['换算说明']);
+      hb.addEventListener('click', function () { setHelp(true); });
+      bar.appendChild(hb);
+      var cb = el('button', { type: 'button', class: 'icon-btn diff-bar__close', id: 'diff-bar-close', 'aria-label': '关闭这条提示' }, [ico('i-close')]);
+      cb.addEventListener('click', function () { dismissed = true; paint(false); });
+      bar.appendChild(cb);
       if (flash && !reducedMotion()) { bar.classList.remove('is-flash'); void bar.offsetWidth; bar.classList.add('is-flash'); }
     }
     function setDifficulty(k) {
       if (keys.indexOf(k) < 0) return;
-      if (k === DIFF_CUR) { paintBar(false); return; }
+      if (k === DIFF_CUR) { paint(false); return; }
       DIFF_CUR = k;
+      dismissed = false;
       store.write(key, k);
       root.setAttribute('data-diff', k);
-      paintBar(true);
+      paint(true);
       DIFF_LISTENERS.forEach(function (fn) { try { fn(k); } catch (e) { if (window.console && console.error) console.error('[ffrs] diff refresh failed:', e); } });
     }
-    paintBar(false);
+    paint(false);
     window.__ffrsSetDifficulty = setDifficulty;
   }
 
@@ -919,6 +1019,14 @@
     });
     try { fillStaticSlots(); }
     catch (e) { if (window.console && console.error) console.error('[ffrs] init failed: fillStaticSlots', e); }
+    /* 行数很多的大表（≥ 40 行）：给滚动容器加 .table-wrap--sticky，宽屏下限高 + 表头吸顶（样式见 styles.css） */
+    try {
+      $$('.table-wrap > table').forEach(function (t) {
+        var rows = t.tBodies && t.tBodies[0] ? t.tBodies[0].rows.length : 0;
+        if (rows >= 40 && !t.classList.contains('table--mini')) t.parentElement.classList.add('table-wrap--sticky');
+      });
+    }
+    catch (e) { if (window.console && console.error) console.error('[ffrs] init failed: sticky tables', e); }
   }
   function run() {
     if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot, { once: true });
