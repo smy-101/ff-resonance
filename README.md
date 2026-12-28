@@ -74,6 +74,7 @@ data/raw/indietome/           IndieTome 资料库公开加载的结构化数据�
 data/derived/                 在原始数据之上整理的派生数据：ability-desc-zh / ja（玩家可用能力的中文说明与日文原文，game8.jp）
   build-images.js             把 official / own 里的图按图位 key 接进站点：用无头 Chrome 缩放到 images/dist，写 gen/images.js
   images.config.js            官方素材 → 图位 的对应表（含从头像 / 立绘里裁切的区域）
+  sync-shell.js               兼容入口（旧命令）：打印一句「已由 build-pages.js 取代」并把参数（含 --check / --only / --help）原样转给 build-pages.js；新脚本与文档直接用 build-pages.js
   build-pages.js              生成根目录 27 个页面：site.js 的 pages（标题 / 面包屑 / 当前导航项 / 页脚来源 / 页面脚本）+ shell 模板 + shell/pages/<file>.html 正文片段 → 根目录 *.html（旧名 sync-shell.js；生成结果里不再有标记注释）。--check 只校验磁盘与生成一致；--only=a,b 只处理几页
   shell/                      壳的模板（head.html、shell-open.html、shell-close.html）。注意三处首帧前生效的东西别删：① head.html 在 <head> 里同步读 localStorage（主题；侧栏分组收起 → html[data-nav-collapsed] + .nav-boot 关过渡；难度 → html[data-diff]），并带一段由 build-pages.js 生成的 html[data-nav-collapsed~=key] 折叠 CSS（解析器在侧栏与脚本之间让出一帧时也已是收起的）；② shell-open.html 紧跟侧栏后同步贴 is-collapsed / aria-expanded，<main> 开头是静态输出的难度 UI（顶栏 #diff / 页面顶部 #diff-bar + 同步 #diff 选中与提示条的脚本）；③ 字体样式表是非阻塞加载（media="print" + onload 切 all + noscript 兜底 + display=swap）——删了或改回阻塞会在慢网把首帧推迟到几秒；难度控件的结构与文案由 tools/build-pages.js 的 diffHtml / diffBarHtml 生成，app.js 的 initDifficulty 只绑事件与同步状态
   shell/pages/                27 个正文片段 <file>.html = 该页 <main> 里面的 HTML（手写；正文全由 pages.js 渲染的页就是一份空骨架）。改正文改这里，不要改根目录产物
@@ -113,7 +114,8 @@ research/  design/            只读：资料与设计稿
    - 只处理几页：`node tools/build-pages.js --only=index,chapter-1`；
    - 校验：`node tools/build-pages.js --check`（与生成结果不一致、缺片段、多余页面 / 多余片段 → 退出码 1）；
    - 页面专属的 head 内容目前 27 页都没有（正文片段只放正文）；以后需要时走 `pages[].scripts`（脚本）或在 `build-pages.js` 里加显式字段；
-   - 美化助手审查的是根目录产物（渲染后的页面）；需要改时改到片段 / 壳模板 / `site.js`，再运行生成。
+   - 美化助手审查的是根目录产物（渲染后的页面）；需要改时改到片段 / 壳模板 / `site.js`，再运行生成；
+   - 旧命令 `node tools/sync-shell.js` 仍可用（兼容入口，参数原样转给 `build-pages.js`）；新笔记 / 新脚本请直接写 `node tools/build-pages.js`。
 6. **加图**：把图放进 `images/own/`（文件名 = 图位 key，见 `images/own/README.md`），运行 `node tools/build-images.js`。官方图的对应关系在 `tools/images.config.js`，攻略站截图在 `tools/images.external.json`（由 `node tools/fetch-images.js` 按 `tools/image-match.json` 生成；99 张石板定位图是 `slateShots` 步骤）。新增了图位的话先运行 `node tools/check/run.js --slots` 重新导出清单。
 7. **难度切换**：顶栏「难度」（轻松 / 普通 / 专家，默认普通，localStorage 键 `ffrs-difficulty`）的 HTML 由 `tools/build-pages.js`（`diffHtml` / `diffBarHtml`）静态输出到每页（`#diff` 在顶栏、`#diff-bar` 在 `<main>` 顶部，首帧前由内联脚本按本机存储同步）；`assets/app.js` 的 `initDifficulty` 只取现有节点、绑事件与同步状态（不新建可见元素，否则首帧后会撑开顶栏 / 正文产生 layout-shift）；页面自己用 `A.diffConv` / `A.diffTag` / `A.diffOn` 换算 HP / 破防槽 / 速度并标「换算值」，切换时就地重画，顶部提示条显示我方受伤 / 输出 / MRP 倍率。倍率表在 `assets/data/core.js` 的 `F.difficulty`，`tools/build-db.js` 用同一张表校验 `bestiary-fill.json` 的 diff。
 8. **自检**：`node tools/check/run.js`（可加 `--shots` 截图、`--slots` 导出图位清单、`--light` 浅色主题、`--only=a,b` 只查几页）。它会用自己的独立配置目录启动一个无头 Chrome，结束时只关自己启动的那个实例。一条命令全套：`npm run check`（= `check:data` → `check:pages` → `check:site`，见下「常用命令」）。
