@@ -19,11 +19,13 @@
 ## 线上地址与发布
 
 - **线上地址**：<https://smy-101.github.io/ff-resonance/>（GitHub 项目页；仓库 <https://github.com/smy-101/ff-resonance>，整个仓库公开：research/、data/、design/ 一并公开）。
-- **推送后自动发布**：`.github/workflows/pages.yml`——推送到 `main`（或手动 workflow_dispatch）时，GitHub Actions 依次：
-  1. `node tools/publish-prepare.js --out _site`：把站点运行时需要的文件整理到 `_site/`（27 个页面 + 404.html、`assets/`、`images/dist/`、`images/own/`、被引用的 `images/external/game8/` 原图、`.nojekyll`；不带 research/ data/ design/ docs/ tools/ 与其它原图）；
-  2. `npm run check:ci`：数据自检 → 页面与生成结果一致 → 全站自检（CI 上关掉加载性能阈值 `--perf=off`，Chrome 加 `--no-sandbox`）；再对 `_site/` 以 file:// 逐页跑一遍，确认发布产物自包含（没有任何请求落到 `_site/` 之外）；
-  3. `actions/configure-pages@v5`（首次运行自动开启 Pages）→ `actions/upload-pages-artifact@v3`（`_site`）→ `actions/deploy-pages@v4`。
-  任一步失败就不会发布，线上保留上一次的版本；同一时刻只跑最新一次推送（旧任务自动取消）。
+- **推送后自动发布**：`.github/workflows/pages.yml`——推送到 `main`（或手动 workflow_dispatch）时，GitHub Actions 跑两个 job：
+  - `build`（自检不过就不会碰线上，线上保留上一次的版本；同一时刻只跑最新一次推送，旧任务自动取消）：
+    1. `node tools/publish-prepare.js --out _site`：把站点运行时需要的文件整理到 `_site/`（27 个页面 + 404.html、`assets/`、`images/dist/`、`images/own/`、被引用的 `images/external/game8/` 原图、`.nojekyll`；不带 research/ data/ design/ docs/ tools/ 与其它原图）；
+    2. 本地 `npm run check:ci` 的检查，拆成 Check data / Check pages / Check site / Check published copy 四个步骤（哪步失败一目了然；最后一步是对发布产物的复核，只在 CI 上跑）：数据自检 → 页面与生成结果一致 → 全站自检（CI 上关掉加载性能阈值 `--perf=off`，Chrome 加 `--no-sandbox`）→ 再对 `_site/` 以 file:// 逐页跑一遍，确认发布产物自包含（没有任何请求落到 `_site/` 之外）。失败摘要会写进步骤摘要与 `::error::` 注解——公开仓库的注解不用登录也能读（`/repos/smy-101/ff-resonance/check-runs/<job_id>/annotations`），Actions 日志本身要登录才能看；
+    3. `actions/upload-pages-artifact@v3`（`_site`）。
+  - `deploy`（环境 `github-pages`）：`actions/configure-pages@v5` → `actions/deploy-pages@v4`。
+- **首次发布要先启用 Pages（只需一次，仓库主人操作）**：仓库 Settings → Pages → Build and deployment → Source 选「GitHub Actions」，然后 Actions → Pages → Run workflow（或再推一次）。`GITHUB_TOKEN` 按安全限制不能代替你启用（`configure-pages` 的 `enablement` 只对另外传入的 PAT 有效，所以工作流里不用它）；没启用时 `deploy` job 会以「GitHub Pages 尚未启用」明确报出来，并在步骤摘要里写上这三步。
 - **本地预览发布产物**：`node tools/publish-prepare.js`（默认输出 `_site/`，已加进 `.gitignore`；`--check` 只校验不写）→ `node tools/check/run.js --root _site --no-interact`。发布后核对线上：`node tools/check/run.js --url https://smy-101.github.io/ff-resonance/ --no-interact --perf=off`（27 页 + 404：失败的请求 / 横向滚动 / 控制台报错）。
 - **404.html**：GitHub Pages 对任何丢错的地址都返回它。走同一套壳（标题「页面不存在」，回首页 + 搜索资料 + 几个常去入口），在 site.js 的 pages 里 `nav: null`、不写 `search`——不进导航、不进搜索索引、不进更新记录。发布版会在 `<head>` 开头多一段小脚本：线上访问且当前地址不是它自己的地址（`/ff-resonance/404.html`）时先跳到自己的地址（否则页面里的相对路径会相对丢错的那个目录解析，样式与链接全断）；file:// 双击预览不跳转。要改它就改 `tools/shell/pages/404.html` 再 `node tools/build-pages.js`。
 - **换路径 / 换域名**：项目页的根路径是 `/ff-resonance/`（`publish-prepare.js --base`，同时用于 404 的跳转地址）；用户页或自定义域名把 workflow 里的参数改成 `--base /`。

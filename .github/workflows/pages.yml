@@ -2,6 +2,12 @@
 # 跑一遍全站自检，再作为 Pages 产物上传并部署。线上地址：https://smy-101.github.io/ff-resonance/
 # 零 npm 依赖：不需要 npm install；只需要 Node（tools/ 下的脚本）与 runner 自带的 google-chrome（自检用）。
 #
+# 两个 job：build（整理 + 自检 + 上传产物）→ deploy（配置 Pages + 部署）。自检失败不会碰线上；线上保留上一次的版本。
+#
+# 首次使用要先启用 Pages（只需一次，仓库主人操作）：仓库 Settings → Pages → Build and deployment → Source 选「GitHub Actions」。
+# GITHUB_TOKEN 按安全限制不能代替你启用（actions/configure-pages 的 enablement 只对另外传入的 PAT 有效），所以本工作流不做这步；
+# 没启用时 deploy job 会明确报出来（见下面的「GitHub Pages 尚未启用」）。
+#
 # 排错：公开仓库的 Actions 日志要登录才能看，所以每个检查步骤都把失败摘要写进步骤摘要（$GITHUB_STEP_SUMMARY）
 # 并以 ::error:: 注解输出——注解可以用匿名 API 读到（/repos/<owner>/<repo>/check-runs/<job_id>/annotations）。
 name: Pages
@@ -36,7 +42,7 @@ jobs:
       - name: Prepare site
         run: node tools/publish-prepare.js --out _site
 
-      # 下面四步与本地 npm run check 相同（数据自检 → 页面与生成结果一致 → 全站自检 → 发布产物自包含）。
+      # 下面四步与本地 npm run check 相同（数据自检 → 页面与生成结果一致 → 全站自检 → 发布产物自包含），拆成四步便于定位。
       # 全站自检关掉加载性能阈值（--perf=off）：那组阈值是按本机无头 Chrome 定的，CI 机器上没有可比性；
       # 功能性检查（横向滚动、控制台报错、失败的网络请求、图片、39 项交互）照常。
       # ubuntu runner 上无头 Chrome 需要 --no-sandbox（AppArmor 限制非特权用户命名空间）。
@@ -83,15 +89,37 @@ jobs:
           test "$rc" = 0 || { { echo "## Check published copy（退出码 $rc）"; echo; echo '```'; grep -E '✗|^  - ' "$FFRS_CHECK_LOG" | tail -80; echo '```'; } >> "$GITHUB_STEP_SUMMARY" || true; grep -E '✗|^  - ' "$FFRS_CHECK_LOG" | tail -12 | while IFS= read -r line; do echo "::error title=Check published copy 失败摘要::${line//%/%25}"; done; }
           exit "$rc"
 
-      - name: Configure Pages
-        uses: actions/configure-pages@v5
-        with:
-          enablement: true
-
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
         with:
           path: _site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      # 读取仓库的 Pages 配置（站点不存在时这一步会失败，交给下一步说明）
+      - name: Configure Pages
+        id: pages
+        continue-on-error: true
+        uses: actions/configure-pages@v5
+
+      - name: Report if Pages is not enabled
+        if: steps.pages.outcome != 'success'
+        run: |
+          echo "::error title=GitHub Pages 尚未启用::这个仓库还没启用 GitHub Pages（或工作流没有 pages: write 权限）。只需一次：仓库 Settings → Pages → Build and deployment → Source 选「GitHub Actions」，然后在 Actions → Pages → Run workflow 重跑（或再推一次）。GITHUB_TOKEN 按安全限制不能代替你启用。"
+          echo "## GitHub Pages 尚未启用" >> "$GITHUB_STEP_SUMMARY"
+          echo "" >> "$GITHUB_STEP_SUMMARY"
+          echo "站点产物已通过全部自检并上传，只差仓库里启用 Pages（只需一次）：" >> "$GITHUB_STEP_SUMMARY"
+          echo "" >> "$GITHUB_STEP_SUMMARY"
+          echo "1. 打开 <https://github.com/smy-101/ff-resonance/settings/pages>" >> "$GITHUB_STEP_SUMMARY"
+          echo "2. Build and deployment → Source 选 **GitHub Actions**" >> "$GITHUB_STEP_SUMMARY"
+          echo "3. 回到 <https://github.com/smy-101/ff-resonance/actions/workflows/pages.yml> → Run workflow（或再推一次）" >> "$GITHUB_STEP_SUMMARY"
+          exit 1
 
       - name: Deploy to GitHub Pages
         id: deployment
