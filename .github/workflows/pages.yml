@@ -1,6 +1,9 @@
 # 发布到 GitHub Pages：推送到 main（或手动触发）时，把站点运行时需要的文件整理成 _site/，
 # 跑一遍全站自检，再作为 Pages 产物上传并部署。线上地址：https://smy-101.github.io/ff-resonance/
 # 零 npm 依赖：不需要 npm install；只需要 Node（tools/ 下的脚本）与 runner 自带的 google-chrome（自检用）。
+#
+# 排错：公开仓库的 Actions 日志要登录才能看，所以每个检查步骤都把失败摘要写进步骤摘要（$GITHUB_STEP_SUMMARY）
+# 并以 ::error:: 注解输出——注解可以用匿名 API 读到（/repos/<owner>/<repo>/check-runs/<job_id>/annotations）。
 name: Pages
 
 on:
@@ -33,23 +36,52 @@ jobs:
       - name: Prepare site
         run: node tools/publish-prepare.js --out _site
 
-      # 与本地 npm run check 相同的三步（数据自检 → 页面与生成结果一致 → 全站自检）。
+      # 下面四步与本地 npm run check 相同（数据自检 → 页面与生成结果一致 → 全站自检 → 发布产物自包含）。
       # 全站自检关掉加载性能阈值（--perf=off）：那组阈值是按本机无头 Chrome 定的，CI 机器上没有可比性；
       # 功能性检查（横向滚动、控制台报错、失败的网络请求、图片、39 项交互）照常。
       # ubuntu runner 上无头 Chrome 需要 --no-sandbox（AppArmor 限制非特权用户命名空间）。
-      - name: Check
+      # 每步失败时把摘要（✗ 开头与「  - 」开头的行）写进步骤摘要与注解，见文件头的排错说明。
+      - name: Check data
+        env:
+          FFRS_CHECK_LOG: check-data.log
+        run: |
+          set +e
+          npm run check:data 2>&1 | tee "$FFRS_CHECK_LOG"
+          rc=${PIPESTATUS[0]}
+          test "$rc" = 0 || { grep -E '✗' "$FFRS_CHECK_LOG" | tail -40 >> "$GITHUB_STEP_SUMMARY" || true; grep -E '✗' "$FFRS_CHECK_LOG" | tail -12 | while IFS= read -r line; do echo "::error title=Check data 失败摘要::${line//%/%25}"; done; }
+          exit "$rc"
+
+      - name: Check pages
+        env:
+          FFRS_CHECK_LOG: check-pages.log
+        run: |
+          set +e
+          npm run check:pages 2>&1 | tee "$FFRS_CHECK_LOG"
+          rc=${PIPESTATUS[0]}
+          test "$rc" = 0 || { grep -E '✗' "$FFRS_CHECK_LOG" | tail -40 >> "$GITHUB_STEP_SUMMARY" || true; grep -E '✗' "$FFRS_CHECK_LOG" | tail -12 | while IFS= read -r line; do echo "::error title=Check pages 失败摘要::${line//%/%25}"; done; }
+          exit "$rc"
+
+      - name: Check site
         env:
           FFRS_CHROME_ARGS: --no-sandbox --disable-dev-shm-usage
+          FFRS_CHECK_LOG: check-site.log
         run: |
-          npm run check:data
-          npm run check:pages
-          node tools/check/run.js --perf=off
+          set +e
+          node tools/check/run.js --perf=off 2>&1 | tee "$FFRS_CHECK_LOG"
+          rc=${PIPESTATUS[0]}
+          test "$rc" = 0 || { { echo "## Check site（退出码 $rc）"; echo; echo '```'; grep -E '✗|^  - ' "$FFRS_CHECK_LOG" | tail -80; echo '```'; } >> "$GITHUB_STEP_SUMMARY" || true; grep -E '✗|^  - ' "$FFRS_CHECK_LOG" | tail -12 | while IFS= read -r line; do echo "::error title=Check site 失败摘要::${line//%/%25}"; done; }
+          exit "$rc"
 
-      # 发布产物自包含：对 _site/ 以 file:// 逐页跑，任何请求落到 _site/ 之外、失败的网络请求都判失败
       - name: Check published copy
         env:
           FFRS_CHROME_ARGS: --no-sandbox --disable-dev-shm-usage
-        run: node tools/check/run.js --root _site --no-interact --perf=off
+          FFRS_CHECK_LOG: check-copy.log
+        run: |
+          set +e
+          node tools/check/run.js --root _site --no-interact --perf=off 2>&1 | tee "$FFRS_CHECK_LOG"
+          rc=${PIPESTATUS[0]}
+          test "$rc" = 0 || { { echo "## Check published copy（退出码 $rc）"; echo; echo '```'; grep -E '✗|^  - ' "$FFRS_CHECK_LOG" | tail -80; echo '```'; } >> "$GITHUB_STEP_SUMMARY" || true; grep -E '✗|^  - ' "$FFRS_CHECK_LOG" | tail -12 | while IFS= read -r line; do echo "::error title=Check published copy 失败摘要::${line//%/%25}"; done; }
+          exit "$rc"
 
       - name: Configure Pages
         uses: actions/configure-pages@v5
