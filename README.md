@@ -16,7 +16,21 @@
 - 联网时会加载 Google Fonts（Noto Serif SC / Noto Sans SC / Silkscreen）；断网自动降级到系统字体，版面不塌。
 - 收集进度、支线完成、主题、侧栏折叠、首页「当前章节」都存在浏览器 localStorage，换浏览器或清缓存会丢。
 
-## 页面（27 个，都在 ff-resonance/ 目录）
+## 线上地址与发布
+
+- **线上地址**：<https://smy-101.github.io/ff-resonance/>（GitHub 项目页；仓库 <https://github.com/smy-101/ff-resonance>，整个仓库公开：research/、data/、design/ 一并公开）。
+- **推送后自动发布**：`.github/workflows/pages.yml`——推送到 `main`（或手动 workflow_dispatch）时，GitHub Actions 依次：
+  1. `node tools/publish-prepare.js --out _site`：把站点运行时需要的文件整理到 `_site/`（27 个页面 + 404.html、`assets/`、`images/dist/`、`images/own/`、被引用的 `images/external/game8/` 原图、`.nojekyll`；不带 research/ data/ design/ docs/ tools/ 与其它原图）；
+  2. `npm run check:ci`：数据自检 → 页面与生成结果一致 → 全站自检（CI 上关掉加载性能阈值 `--perf=off`，Chrome 加 `--no-sandbox`）；再对 `_site/` 以 file:// 逐页跑一遍，确认发布产物自包含（没有任何请求落到 `_site/` 之外）；
+  3. `actions/configure-pages@v5`（首次运行自动开启 Pages）→ `actions/upload-pages-artifact@v3`（`_site`）→ `actions/deploy-pages@v4`。
+  任一步失败就不会发布，线上保留上一次的版本；同一时刻只跑最新一次推送（旧任务自动取消）。
+- **本地预览发布产物**：`node tools/publish-prepare.js`（默认输出 `_site/`，已加进 `.gitignore`；`--check` 只校验不写）→ `node tools/check/run.js --root _site --no-interact`。发布后核对线上：`node tools/check/run.js --url https://smy-101.github.io/ff-resonance/ --no-interact --perf=off`（27 页 + 404：失败的请求 / 横向滚动 / 控制台报错）。
+- **404.html**：GitHub Pages 对任何丢错的地址都返回它。走同一套壳（标题「页面不存在」，回首页 + 搜索资料 + 几个常去入口），在 site.js 的 pages 里 `nav: null`、不写 `search`——不进导航、不进搜索索引、不进更新记录。发布版会在 `<head>` 开头多一段小脚本：线上访问且当前地址不是它自己的地址（`/ff-resonance/404.html`）时先跳到自己的地址（否则页面里的相对路径会相对丢错的那个目录解析，样式与链接全断）；file:// 双击预览不跳转。要改它就改 `tools/shell/pages/404.html` 再 `node tools/build-pages.js`。
+- **换路径 / 换域名**：项目页的根路径是 `/ff-resonance/`（`publish-prepare.js --base`，同时用于 404 的跳转地址）；用户页或自定义域名把 workflow 里的参数改成 `--base /`。
+
+## 页面（27 个 + 404.html，都在 ff-resonance/ 目录）
+
+下表是 27 个内容页；另有 `404.html`（GitHub Pages 的 404 页，不进导航 / 搜索，见「线上地址与发布」）。
 
 | 页面 | 内容 | 数据状态 |
 | --- | --- | --- |
@@ -46,7 +60,7 @@
 ## 目录结构
 
 ```
-index.html … library.html     27 个页面（ff-resonance/ 目录内，入口 index.html；★ 全部是 tools/build-pages.js 的产物，不要手改）
+index.html … library.html     27 个页面 + 404.html（ff-resonance/ 目录内，入口 index.html；★ 全部是 tools/build-pages.js 的产物，不要手改）
 assets/
   styles.css                  全站样式：tokens（深 / 浅两套）+ 组件 + 响应式；文件头有分节目录，16–21 节是正式站新增
   app.js                      共享：主题、侧栏抽屉（分组折叠状态首帧生效，见下）、全局搜索、可排序表格、标签页、勾选存储、当前章节、图位（有图用图 / 无图占位）、难度切换
@@ -75,12 +89,15 @@ data/derived/                 在原始数据之上整理的派生数据：abili
   build-images.js             把 official / own 里的图按图位 key 接进站点：用无头 Chrome 缩放到 images/dist，写 gen/images.js
   images.config.js            官方素材 → 图位 的对应表（含从头像 / 立绘里裁切的区域）
   sync-shell.js               兼容入口（旧命令）：打印一句「已由 build-pages.js 取代」并把参数（含 --check / --only / --help）原样转给 build-pages.js；新脚本与文档直接用 build-pages.js
-  build-pages.js              生成根目录 27 个页面：site.js 的 pages（标题 / 面包屑 / 当前导航项 / 页脚来源 / 页面脚本）+ shell 模板 + shell/pages/<file>.html 正文片段 → 根目录 *.html（旧名 sync-shell.js；生成结果里不再有标记注释）。--check 只校验磁盘与生成一致；--only=a,b 只处理几页
+  build-pages.js              生成根目录 27 个页面 + 404.html：site.js 的 pages（标题 / 面包屑 / 当前导航项 / 页脚来源 / 页面脚本）+ shell 模板 + shell/pages/<file>.html 正文片段 → 根目录 *.html（旧名 sync-shell.js；生成结果里不再有标记注释）。--check 只校验磁盘与生成一致；--only=a,b 只处理几页
+  publish-prepare.js          发布准备：把运行时需要的文件（*.html、assets/**、images/dist/**、images/own/**、被引用的 images/external/game8/ 原图、.nojekyll）复制到 _site/（先清空再复制；--check 只校验；--base 站点根路径，给 404 的跳转脚本用）
   shell/                      壳的模板（head.html、shell-open.html、shell-close.html）。注意三处首帧前生效的东西别删：① head.html 在 <head> 里同步读 localStorage（主题；侧栏分组收起 → html[data-nav-collapsed] + .nav-boot 关过渡；难度 → html[data-diff]），并带一段由 build-pages.js 生成的 html[data-nav-collapsed~=key] 折叠 CSS（解析器在侧栏与脚本之间让出一帧时也已是收起的）；② shell-open.html 紧跟侧栏后同步贴 is-collapsed / aria-expanded，<main> 开头是静态输出的难度 UI（顶栏 #diff / 页面顶部 #diff-bar + 同步 #diff 选中与提示条的脚本）；③ 字体样式表是非阻塞加载（media="print" + onload 切 all + noscript 兜底 + display=swap）——删了或改回阻塞会在慢网把首帧推迟到几秒；难度控件的结构与文案由 tools/build-pages.js 的 diffHtml / diffBarHtml 生成，app.js 的 initDifficulty 只绑事件与同步状态
-  shell/pages/                27 个正文片段 <file>.html = 该页 <main> 里面的 HTML（手写；正文全由 pages.js 渲染的页就是一份空骨架）。改正文改这里，不要改根目录产物
+  shell/pages/                28 个正文片段 <file>.html（27 页 + 404）= 该页 <main> 里面的 HTML（手写；正文全由 pages.js 渲染的页就是一份空骨架）。改正文改这里，不要改根目录产物
   check-data.js               数据只读自检入口：按顺序以 --check 跑 build-data.js → build-db.js（不写文件；自检不过或生成结果与磁盘不一致退出码 1）；给 npm run check / check:data 用
   lib/chrome.js               启动自己的无头 Chrome（独立配置目录、只按 PID 关自己的进程），自检与缩图共用
-  check/run.js                无头 Chrome 自检：横向滚动、控制台报错、图片加载与版权标注、页面源检查（每页有片段、产物无旧标记注释）、交互测试、截图、导出图位清单
+  check/run.js                无头 Chrome 自检：横向滚动、控制台报错、失败的网络请求、图片加载与版权标注、页面源检查（每页有片段、产物无旧标记注释）、交互测试、截图、导出图位清单；--root <dir> 对发布目录以 file:// 跑、--url <前缀> 对线上地址跑、--perf=off 关性能阈值
+.github/workflows/pages.yml  发布：推送到 main 时整理 _site/ → 自检 → 部署到 GitHub Pages（见「线上地址与发布」）
+_site/                       发布产物（git 忽略）：node tools/publish-prepare.js 生成，GitHub Actions 每次重新生成
 package.json                  只有 scripts 与 engines（node >= 22），没有 dependencies —— 零 npm 依赖；不用 npm install，命令对照见「常用命令」
 docs/image-slots.md           图位清单（页面 / 尺寸 / 位置 / 图注 / 现在用的图 / 放图用的文件名；当前 494 处 / 395 个 key），由自检脚本导出
 docs/image-slots.json         同一份清单的机器可读版，给 build-images.js 核对 key
@@ -113,14 +130,14 @@ research/  design/            只读：资料与设计稿
    - 新增页面：在 `site.js` 的 `pages` 里加一条 → 运行 `node tools/build-pages.js`（会新建一个空的正文片段并生成只含壳的页面）→ 编辑 `tools/shell/pages/<file>.html` → 再运行一次；
    - 只处理几页：`node tools/build-pages.js --only=index,chapter-1`；
    - 校验：`node tools/build-pages.js --check`（与生成结果不一致、缺片段、多余页面 / 多余片段 → 退出码 1）；
-   - 页面专属的 head 内容目前 27 页都没有（正文片段只放正文）；以后需要时走 `pages[].scripts`（脚本）或在 `build-pages.js` 里加显式字段；
+   - 页面专属的 head 内容目前 28 页（27 页 + 404）都没有（正文片段只放正文）；以后需要时走 `pages[].scripts`（脚本）或在 `build-pages.js` 里加显式字段；
    - 美化助手审查的是根目录产物（渲染后的页面）；需要改时改到片段 / 壳模板 / `site.js`，再运行生成；
    - 旧命令 `node tools/sync-shell.js` 仍可用（兼容入口，参数原样转给 `build-pages.js`）；新笔记 / 新脚本请直接写 `node tools/build-pages.js`。
 6. **加图**：把图放进 `images/own/`（文件名 = 图位 key，见 `images/own/README.md`），运行 `node tools/build-images.js`。官方图的对应关系在 `tools/images.config.js`，攻略站截图在 `tools/images.external.json`（由 `node tools/fetch-images.js` 按 `tools/image-match.json` 生成；99 张石板定位图是 `slateShots` 步骤）。新增了图位的话先运行 `node tools/check/run.js --slots` 重新导出清单。
 7. **难度切换**：顶栏「难度」（轻松 / 普通 / 专家，默认普通，localStorage 键 `ffrs-difficulty`）的 HTML 由 `tools/build-pages.js`（`diffHtml` / `diffBarHtml`）静态输出到每页（`#diff` 在顶栏、`#diff-bar` 在 `<main>` 顶部，首帧前由内联脚本按本机存储同步）；`assets/app.js` 的 `initDifficulty` 只取现有节点、绑事件与同步状态（不新建可见元素，否则首帧后会撑开顶栏 / 正文产生 layout-shift）；页面自己用 `A.diffConv` / `A.diffTag` / `A.diffOn` 换算 HP / 破防槽 / 速度并标「换算值」，切换时就地重画，顶部提示条显示我方受伤 / 输出 / MRP 倍率。倍率表在 `assets/data/core.js` 的 `F.difficulty`，`tools/build-db.js` 用同一张表校验 `bestiary-fill.json` 的 diff。
 8. **自检**：`node tools/check/run.js`（可加 `--shots` 截图、`--slots` 导出图位清单、`--light` 浅色主题、`--only=a,b` 只查几页）。它会用自己的独立配置目录启动一个无头 Chrome，结束时只关自己启动的那个实例。一条命令全套：`npm run check`（= `check:data` → `check:pages` → `check:site`，见下「常用命令」）。
 9. 大数据库的三个文件只在对应页面加载：在 `site.js` 的 `pages[].scripts` 里声明（如 `assets/data/gen/db-enemies.js`），`build-pages.js` 会把它写进该页的 `<head>`（通用数据之后、app.js 之前）；全站搜索用每页都加载的轻量索引 `db-index.js`。
-10. 提交到 `main`。
+10. 提交到 `main`（推送后 GitHub Actions 会自动发布到 GitHub Pages，见「线上地址与发布」）。
 
 ## 常用命令（package.json · 零 npm 依赖，不需要 npm install）
 
@@ -128,12 +145,15 @@ research/  design/            只读：资料与设计稿
 | --- | --- |
 | `npm run build` | 数据 + 页面：`build:data` → `build:pages` |
 | `npm run build:data` | `node tools/build-data.js` → `node tools/build-db.js`（重出 `assets/data/gen/`） |
-| `npm run build:pages` | `node tools/build-pages.js`（27 页全量生成） |
+| `npm run build:pages` | `node tools/build-pages.js`（27 页 + 404.html 全量生成） |
 | `npm run build:images` | `node tools/build-images.js`（加图后重出 `images/dist/` 与图位清单） |
 | `npm run check` | 全站自检：`check:data` → `check:pages` → `check:site` |
 | `npm run check:data` | `node tools/check-data.js`（以 `--check` 只读校验 build-data + build-db：不写文件，不一致退出 1） |
 | `npm run check:pages` | `node tools/build-pages.js --check`（只校验，不写文件） |
 | `npm run check:site` | `node tools/check/run.js`（无头 Chrome 自检；要传参数如 `-- --light`） |
+| `npm run check:ci` | CI 用：`check:data` → `check:pages` → `check/run.js --perf=off`（功能检查照常，关掉按本机定的加载性能阈值） |
+
+发布相关（不在 npm scripts 里，直接跑）：`node tools/publish-prepare.js`（生成 `_site/`；`--check` 只校验）、`node tools/check/run.js --root _site --no-interact`（发布产物自包含）、`node tools/check/run.js --url https://smy-101.github.io/ff-resonance/ --no-interact --perf=off`（发布后核对线上）。
 
 脚本本身不依赖任何包，`.gitignore` 仍忽略 `node_modules/` 与 `package-lock.json`（防止日后有人误装）。
 
@@ -145,8 +165,9 @@ research/  design/            只读：资料与设计稿
 
 ## 自检覆盖了什么
 
-`node tools/check/run.js` 在 `file://` 下逐页打开 27 个页面，在 1280 与 390 两种宽度检查：无横向滚动（并列出溢出元素）、无控制台报错 / 未捕获异常 / 文件加载失败、图片全部加载成功、官方图都有 © 标注、图位声明的尺寸与规格表一致、关键渲染数量；另有静态检查：禁用来源（ffresonance.wiki）、页面源（27 页都有正文片段、根目录产物里没有旧的 ffrs 标记注释）。另有 39 项交互测试（含石板碎片逐片位置、石板定位图缩略图懒加载、弹层缩放 / 拖动 clamp / 键盘 / Esc 重置、定位图弹层可用性、魔石逐条走法、雷达 13 行、可见文案不带 research/NN）：手机抽屉开关、全局搜索（中英日别名）、搜索索引 2,178 条的锚点是否都存在、主题切换、收集清单勾选写入本机与重置、成就折叠与总进度 174、支线筛选 / 勾选 / 跨页读取 / 重置、幻兵职能 / 属性筛选与排序与觉醒展开与觉醒表搜索、角色极限技与支援者、装备页饰品搜索与用途筛选与能力 / 极限技 / 最强武器表、首领表筛选、设为当前章节联动、剧透名与剧透立绘的折叠、第四轮的谜题展开与隐形道路勾选（独立键）、章节页谜题提醒卡、竞技场购物清单（勾选 / 只看未买 / 证书筛选 / 重置，独立键）、偷窃装备搜索与种类筛选、刷资源与能力值表、终盘 / 古老武具 / 商船表、装备页「古老武具在哪」列、首领卡与弱点总表的「会施加的异常」标签、欧米茄与吉尔伽美什的 HP。
+`node tools/check/run.js` 在 `file://` 下逐页打开 27 个页面 + 404.html，在 1280 与 390 两种宽度检查：无横向滚动（并列出溢出元素）、无控制台报错 / 未捕获异常、无失败的网络请求（CDP Network 的 loadingFailed，取消的除外；任何 ≥ 400 或 < 200 的响应）、没有请求落到站点目录之外（file: 下站点目录之外、或 `--url` 前缀之外；只放行 Google Fonts 两个域名与 data:/blob:）、图片全部加载成功、官方图都有 © 标注、图位声明的尺寸与规格表一致、关键渲染数量；交互测试过程中出现的同类网络请求问题也会汇总判失败；另有静态检查：禁用来源（ffresonance.wiki）、页面源（27 页都有正文片段、根目录产物里没有旧的 ffrs 标记注释）。另有 39 项交互测试（含石板碎片逐片位置、石板定位图缩略图懒加载、弹层缩放 / 拖动 clamp / 键盘 / Esc 重置、定位图弹层可用性、魔石逐条走法、雷达 13 行、可见文案不带 research/NN）：手机抽屉开关、全局搜索（中英日别名）、搜索索引 2,178 条的锚点是否都存在、主题切换、收集清单勾选写入本机与重置、成就折叠与总进度 174、支线筛选 / 勾选 / 跨页读取 / 重置、幻兵职能 / 属性筛选与排序与觉醒展开与觉醒表搜索、角色极限技与支援者、装备页饰品搜索与用途筛选与能力 / 极限技 / 最强武器表、首领表筛选、设为当前章节联动、剧透名与剧透立绘的折叠、第四轮的谜题展开与隐形道路勾选（独立键）、章节页谜题提醒卡、竞技场购物清单（勾选 / 只看未买 / 证书筛选 / 重置，独立键）、偷窃装备搜索与种类筛选、刷资源与能力值表、终盘 / 古老武具 / 商船表、装备页「古老武具在哪」列、首领卡与弱点总表的「会施加的异常」标签、欧米茄与吉尔伽美什的 HP。
 
+`--root <dir>` 把站点文件换成另一个目录（对 `_site/` 以 file:// 逐页跑，确认发布产物自包含），`--url <前缀>` 对线上地址跑（每页 = 前缀 + 文件名），两者互斥且都不导出图位清单；`--perf=off` 关掉下面的加载性能阈值（CI 与线上核对用）。
 加载性能阈值（`tools/check/run.js` 的 `OPT`：`loadMax` / `taskMax` / `taskSumMax`，只看 `file://` 下无头 Chrome 的加载窗口）：`load ≤ 6000 ms`、加载窗口内单次最长任务 `≤ 400 ms`、长任务合计 `≤ 800 ms`，超出按问题计。单次最长任务阈值 2026-12-28 由 300 ms 放宽到 400 ms：最重的 abilities / library / bosses 页正常就在 273–280 ms，离 300 只差约 20 ms，机器稍有抖动（WSL 文件读取、GC 等）就偶发 304–318 ms 的误报，改前基线也测到过 280 ms；放宽后正常波动不再触发，真变慢（比正常多出约 120 ms 以上）仍会报。口径：所有页面共用一个统一阈值，不给个别重页单开例外（免得例外表越维护越长、也免得其它页面变慢被漏报）；这只是无头 Chrome 的加载性能口径，与页面交互 / 可访问性无关。
 
 ## 约定
@@ -159,5 +180,5 @@ research/  design/            只读：资料与设计稿
 
 ## 已验证 / 未验证
 
-已验证（无头 Chrome 159，Windows，`file://`，Node 26 / v26.13.1）：27 页 × 1280 / 390 无横向滚动、无控制台报错，图片全部加载，交互测试全部通过；浅色主题全部页面；`node tools/build-pages.js --check` 27 页与生成结果一致。
+已验证（无头 Chrome 159，Windows，`file://`，Node 26 / v26.13.1）：27 页 + 404.html × 1280 / 390 无横向滚动、无控制台报错、无失败的网络请求，图片全部加载，交互测试全部通过；浅色主题全部页面；`node tools/build-pages.js --check` 28 页与生成结果一致；发布产物 `_site/` 以 file://（`--root`）与本地 HTTP 模拟的项目站（`--url`，含 `/ff-resonance/` 前缀与 404 回退）各跑一遍通过——没有任何请求落到站点目录之外，丢错的嵌套地址会先跳到 `/ff-resonance/404.html` 再正常显示。
 未验证：真机 iOS Safari / Firefox 的实际表现；Windows Chrome 通过 `\\wsl.localhost` 路径打开，其它系统的 `file://` 行为应一致但没有逐一试过。
