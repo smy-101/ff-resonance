@@ -64,9 +64,9 @@
 
   /* ---------------------------------------------------------------------
      页面清单：title 用于 <title>；desc 是 meta description；
-     crumb 是 topbar 与页面头共用的面包屑；nav = 当前导航项；
+     crumb 是 topbar 与页面头共用的面包屑；nav = 当前导航项（404 页写 null：不进导航、不高亮）；
      sources = 页脚列出的来源 id（见下面的 sources）；
-     search = 全局搜索「页面」类的别名
+     search = 全局搜索「页面」类的别名（不写 search 的页面不进搜索索引，如 404）
      --------------------------------------------------------------------- */
   var W = '流程攻略';
   F.pages = [
@@ -179,7 +179,12 @@
     { file: 'library.html', title: '资料库', nav: 'library', crumb: ['图鉴与资料', '资料库'], scripts: ['assets/data/gen/db-report.js', 'assets/data/gen/tw00.js'],
       desc: '《最终幻想：共鸣》资料库：资料来源（简中 / 英文 / 日文）、IndieTome 数据来源与口径、大数据库自检与待核清单、术语四语对照表、更新记录与待采集清单。',
       sources: ['se-jp', 'ffwiki-zh', 'indietome', 'indietome-db', 'game8-jp'],
-      search: ['来源', '术语', '术语表', '更新记录', '待采集', '链接', 'glossary'] }
+      search: ['来源', '术语', '术语表', '更新记录', '待采集', '链接', 'glossary'] },
+    /* 404：GitHub Pages 的自定义 404 页（第十八轮发布时加）。走同一套壳；不进导航（nav: null）、不进搜索索引（不写 search）、不进章节 / 更新记录。
+       正文片段 tools/shell/pages/404.html：回首页 + 搜索入口（data-search-open）+ 几个常去入口。 */
+    { file: '404.html', title: '页面不存在', nav: null, crumb: ['共鸣攻略手记', '页面不存在'],
+      desc: '《最终幻想：共鸣》攻略站的 404 页：这个地址没有对应的页面，可以回首页或直接搜索。',
+      sources: ['ffwiki-zh-guides'] }
   ];
 
   /* 全局搜索里额外的页面入口（带锚点） */

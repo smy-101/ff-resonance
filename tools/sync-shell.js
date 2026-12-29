@@ -8,7 +8,7 @@
    ===================================================================== */
 'use strict';
 if (process.argv.includes('--help') || process.argv.includes('-h')) {
-  console.log('node tools/build-pages.js            生成根目录 27 个页面（只写有变化的）\nnode tools/build-pages.js --check    只校验磁盘与生成结果一致\nnode tools/build-pages.js --only=a,b 只处理列出的页面\n（sync-shell.js 是兼容入口，参数原样透传给 build-pages.js）');
+  console.log('node tools/build-pages.js            生成根目录 27 个页面 + 404.html（只写有变化的）\nnode tools/build-pages.js --check    只校验磁盘与生成结果一致\nnode tools/build-pages.js --only=a,b 只处理列出的页面\n（sync-shell.js 是兼容入口，参数原样透传给 build-pages.js）');
   process.exit(0);
 }
 console.log('（sync-shell.js 已由 build-pages.js 取代，本次按原参数执行）');

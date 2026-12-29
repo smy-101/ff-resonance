@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /* =====================================================================
-   tools/build-pages.js —— 生成根目录的 27 个页面（零依赖，只需要 Node ≥ 22）
+   tools/build-pages.js —— 生成根目录的 27 个页面 + 404.html（零依赖，只需要 Node ≥ 22）
    ---------------------------------------------------------------------
    根目录的 *.html 是产物，不要手改。源是三样东西：
      assets/data/site.js            nav（侧栏）、pages（标题 / 面包屑 / 当前导航项 / 页脚来源 / 页面脚本）、sources
@@ -25,7 +25,7 @@
      node tools/build-pages.js --check          只校验：与生成结果不一致 / 缺片段 / 多余页面 → 退出码 1
      node tools/build-pages.js --only=index,chapter-1
                                                 只处理这几页（先小样本验证再全量；--check 同样适用）
-   迭代上限：按 site.js 的 pages 逐页各生成一次（27 页），没有循环等待。
+   迭代上限：按 site.js 的 pages 逐页各生成一次（27 页 + 404.html），没有循环等待。
    ===================================================================== */
 'use strict';
 
@@ -175,7 +175,7 @@ function validate(D) {
   const files = new Set(D.pages.map(p => p.file));
   const navKeys = new Set();
   D.nav.forEach(g => g.items.forEach(it => { if (!it.soft) navKeys.add(it.key); }));
-  D.pages.forEach(p => { if (!navKeys.has(p.nav)) problems.push(p.file + '：pages.nav="' + p.nav + '" 不在 nav 里'); });
+  D.pages.forEach(p => { if (p.nav != null && !navKeys.has(p.nav)) problems.push(p.file + '：pages.nav="' + p.nav + '" 不在 nav 里'); }); /* nav: null = 不进导航的页（404） */
   const walkNav = (items, where) => items.forEach(it => {
     const f = it.href.split('#')[0];
     if (f && !files.has(f)) problems.push('导航「' + it.label + '」指向不存在的页面 ' + f);
