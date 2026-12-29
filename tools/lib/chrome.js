@@ -11,6 +11,9 @@
    - 结束时先 Browser.close；之后无论关没关掉，都按 PID 清一遍「命令行里带本次
      TAG」的 chrome 进程（Windows 侧的 chrome.exe 不一定随 WSL 侧的启动器退出）。
    - 绝不按进程名结束 chrome：只按 PID，而且只结束命令行里带本次 TAG 的那些。
+   - 找不到 Chrome 时用环境变量 FFRS_CHROME=/路径/to/chrome 指定；需要额外启动参数时用
+     FFRS_CHROME_ARGS="--no-sandbox --disable-dev-shm-usage"（空格分隔；GitHub Actions 的 ubuntu runner 上
+     无头 Chrome 常因 AppArmor 限制起不来，需要 --no-sandbox）。以 root 身份运行时自动加 --no-sandbox。
    ===================================================================== */
 'use strict';
 
@@ -112,8 +115,11 @@ const WIN = CHROME.toLowerCase().endsWith('.exe');
 async function launch(tagPrefix) {
   const TAG = (tagPrefix || 'ffrs-tool-') + process.pid;
   const profile = WIN ? path.win32.join(winTemp(), TAG) : fs.mkdtempSync(path.join(os.tmpdir(), TAG + '-'));
-  const baseArgs = ['--headless=new', '--disable-gpu', '--no-first-run', '--no-default-browser-check', '--disable-extensions', '--disable-background-networking',
+  let baseArgs = ['--headless=new', '--disable-gpu', '--no-first-run', '--no-default-browser-check', '--disable-extensions', '--disable-background-networking',
     '--user-data-dir=' + profile, 'about:blank'];
+  const extra = String(process.env.FFRS_CHROME_ARGS || '').trim();
+  if (extra) baseArgs = baseArgs.concat(extra.split(/\s+/).filter(Boolean));
+  if (!WIN && typeof process.getuid === 'function' && process.getuid() === 0 && !baseArgs.includes('--no-sandbox')) baseArgs.push('--no-sandbox'); /* root 下 Chrome 沙箱起不来 */
   let child = null, port = 0, ver = null;
   /* 端口被占时换一个重来，最多 6 次。镜像网络下 Windows 侧有不少端口绑不上，
      所以一看到 Chrome 报 bind() 失败就立刻换端口，不干等。 */

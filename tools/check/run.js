@@ -15,6 +15,12 @@
      --slots            从渲染后的 DOM 导出图位清单到 docs/image-slots.md
      --only=a,b,c       只检查这些页面（文件名，不带 .html）
      --width=1280,390   只检查这些宽度
+     --root _site       站点文件换成另一个目录（默认本目录；对 _site/ 以 file:// 逐页跑，确认发布产物自包含）
+     --url https://用户.github.io/ff-resonance/
+                        对线上地址跑（每页 = 该前缀 + 文件名；用于发布后核对）
+     --perf=off         关掉加载性能阈值（CI / 线上跑用：阈值是按本机无头 Chrome 定的，见 README）
+   网络请求（第十八轮）：每页记录 CDP Network 的 loadingFailed（非取消）与非 2xx/3xx 响应，出现即判失败；
+   另外任何请求都不能落到站点目录（--root 的目录 / --url 的前缀）之外——只放行 data:/blob:/about: 与 Google Fonts 两个域名。
 
    进程安全：只用一个独立的 --user-data-dir 启动自己的 Chrome 实例，结束时通过
    CDP 的 Browser.close 关闭它；万一关不掉，只按「自己启动的子进程 PID」或
@@ -36,14 +42,23 @@ const { CDP, sleep } = LIB;
 const ROOT = path.resolve(__dirname, '..', '..');
 const OUT = path.join(__dirname, 'out');
 /* 加载性能阈值（2026-12-28 起单次最长任务 300 → 400 ms：最重的 abilities / library / bosses 正常就在 273–280 ms，300 离太近会抖；口径见 README「自检覆盖了什么」） */
-const OPT = { shots: false, slots: false, only: null, widths: null, slices: null, light: false, interact: true, loadMax: 6000, taskMax: 400, taskSumMax: 800 };
-process.argv.slice(2).forEach(a => {
+const OPT = { shots: false, slots: false, only: null, widths: null, slices: null, light: false, interact: true, perf: true, root: null, url: null, loadMax: 6000, taskMax: 400, taskSumMax: 800 };
+/* --root / --url 两种写法都认：--root=_site 或 --root _site */
+const RAW = process.argv.slice(2);
+const optVal = name => { const i = RAW.indexOf(name); if (i >= 0) { const nx = RAW[i + 1]; return (nx != null && !nx.startsWith('--')) ? nx : null; } const a = RAW.find(x => x.startsWith(name + '=')); return a ? a.slice(name.length + 1) : undefined; };
+const RAW_VALUES = new Set();
+RAW.forEach((a, i) => { if (a === '--root' || a === '--url') { const nx = RAW[i + 1]; if (nx != null && !nx.startsWith('--')) RAW_VALUES.add(nx); } });
+RAW.forEach(a => {
   if (a === '--shots') OPT.shots = true;
   else if (a === '--slots') OPT.slots = true;
   else if (a.startsWith('--only=')) OPT.only = a.slice(7).split(',').map(s => s.trim()).filter(Boolean);
   else if (a.startsWith('--width=')) OPT.widths = a.slice(8).split(',').map(Number);
   else if (a.startsWith('--slices=')) OPT.slices = a.slice(9).split(',').map(x => x.trim()).filter(Boolean);
   else if (a === '--light') OPT.light = true;
+  else if (a === '--perf=off') OPT.perf = false;
+  else if (RAW_VALUES.has(a)) { /* --root / --url 的值，已在下面读取 */ }
+  else if (a === '--root' || a === '--url') { /* 值在下一个参数 */ }
+  else if (a.startsWith('--root=') || a.startsWith('--url=')) { /* 已由 optVal 读取 */ }
   else if (a === '--no-interact') OPT.interact = false;
   else if (a === '-h' || a === '--help') { console.log('用法见文件头注释'); process.exit(0); }
   else { console.error('未知参数：' + a); process.exit(2); }
@@ -51,7 +66,39 @@ process.argv.slice(2).forEach(a => {
 /* [宽, 高, 是否手机] */
 const VIEWPORTS = (OPT.widths || [1280, 390]).map(w => (w <= 600 ? [w, 844, true] : [w, 900, false]));
 
-const fileUrl = rel => LIB.fileUrl(path.join(ROOT, rel));
+/* --root / --url：站点文件所在目录（SITE_ROOT）与每页的地址。静态检查（页面源、禁用来源、图位导出）始终看仓库源（ROOT）。 */
+OPT.root = optVal('--root') != null ? optVal('--root') : null;
+OPT.url = optVal('--url') != null ? optVal('--url') : null;
+if (OPT.root != null && OPT.url != null) { console.error('--root 与 --url 只能给一个'); process.exit(2); }
+if (OPT.root != null) {
+  OPT.root = path.resolve(OPT.root);
+  if (!fs.existsSync(OPT.root) || !fs.statSync(OPT.root).isDirectory()) { console.error('--root 不是目录：' + OPT.root); process.exit(2); }
+}
+if (OPT.url != null) {
+  if (!/^https?:\/\//.test(OPT.url)) { console.error('--url 要以 http:// 或 https:// 开头：' + OPT.url); process.exit(2); }
+  if (!OPT.url.endsWith('/')) OPT.url += '/';
+}
+const SITE_ROOT = OPT.root || ROOT;
+/* 每页地址：file://（相对 SITE_ROOT）或 --url 前缀 + 文件名；带 #锚点 的原样接在后面 */
+const fileUrl = rel => {
+  const i = rel.indexOf('#');
+  const f = i > 0 ? rel.slice(0, i) : rel;
+  const u = OPT.url ? OPT.url + f : LIB.fileUrl(path.join(SITE_ROOT, f));
+  return i > 0 ? u + rel.slice(i) : u;
+};
+/* 站点根的 URL 前缀（file:// 下是 SITE_ROOT/）：所有 file:/同源 请求都必须落在它下面 */
+const ROOT_URL = OPT.url || LIB.fileUrl(path.join(SITE_ROOT, 'x')).replace(/x$/, '');
+const SITE_LABEL = OPT.url ? OPT.url : ((path.relative(ROOT, SITE_ROOT) || '.').split(path.sep).join('/') + '/（file://）');
+/* 站点允许的唯一站外请求：Google Fonts（字体样式表与字体文件，非阻塞加载）；data:/blob:/about: 不算网络请求 */
+const EXTERNAL_OK = [/^https:\/\/fonts\.googleapis\.com\//, /^https:\/\/fonts\.gstatic\.com\//];
+const LOCAL_SCHEMES = /^(data|blob|about):/i;
+function outsideSite(u) {
+  if (LOCAL_SCHEMES.test(u)) return false;
+  if (u.startsWith(ROOT_URL)) return false;
+  if (EXTERNAL_OK.some(re => re.test(u))) return false;
+  return true;
+}
+function shortUrl(u) { return String(u).replace(ROOT_URL, '').slice(0, 160); }
 
 /* 报错文本里的长路径缩掉，启动器的几帧调用栈去掉，只留页面脚本里的位置 */
 function clean(s) {
@@ -272,7 +319,9 @@ async function main() {
   const site = await loadSite();
   let pages = site.pages.map(p => p.file);
   if (OPT.only) pages = pages.filter(f => OPT.only.includes(f.replace(/\.html?$/, '')));
+  if (OPT.slots && (OPT.root || OPT.url)) { OPT.slots = false; console.log('（提示）--root / --url 模式下不导出图位清单（docs/ 以仓库源为准），只做页面检查'); }
   if (OPT.slots) fs.mkdirSync(OUT, { recursive: true });
+  console.log('站点文件：' + SITE_LABEL + (OPT.perf ? '' : '；加载性能阈值已关（--perf=off）'));
 
   const browser = await LIB.launch('ffrs-check-');
   const port = browser.port;
@@ -286,7 +335,7 @@ async function main() {
       for (const file of pages) {
         const target = await (await fetch('http://127.0.0.1:' + port + '/json/new?about:blank', { method: 'PUT' })).json();
         const cdp = await CDP.connect(target.webSocketDebuggerUrl);
-        const errors = [], warns = [], failed = [];
+        const errors = [], warns = [], failed = [], badStatus = [];
         const reqUrl = {};
         cdp.on(m => {
           if (m.method === 'Runtime.consoleAPICalled') {
@@ -301,6 +350,10 @@ async function main() {
             if (e.level === 'error') errors.push((e.source || 'log') + ': ' + clean(e.text + (e.url ? ' (' + e.url + ')' : '')));
           } else if (m.method === 'Network.requestWillBeSent') {
             reqUrl[m.params.requestId] = m.params.request.url;
+          } else if (m.method === 'Network.responseReceived') {
+            const rs = m.params.response;
+            /* file:// 与 data: 的 status 分别是 200 / 0；3xx 是站点自己的跳转（如 index.html → 目录地址），不算失败 */
+            if (rs.status > 0 && (rs.status < 200 || rs.status >= 400) && !LOCAL_SCHEMES.test(rs.url)) badStatus.push({ url: rs.url, status: rs.status });
           } else if (m.method === 'Network.loadingFailed') {
             const u = reqUrl[m.params.requestId] || '';
             failed.push({ url: u, err: m.params.errorText, canceled: !!m.params.canceled });
@@ -330,14 +383,14 @@ async function main() {
         /* 首屏加载：load 时长 / 首次内容绘制 / 加载期间的长任务（> 50ms 的主线程任务） */
         const perfRes = await cdp.send('Runtime.evaluate', { expression: PERF_READ, returnByValue: true });
         const perf = perfRes.result.value || { dcl: 0, load: 0, fcp: null, longN: 0, longMax: 0, longSum: 0 };
-        const slow = perf.load > OPT.loadMax || perf.longMax > OPT.taskMax || perf.longSum > OPT.taskSumMax;
+        const slow = OPT.perf && (perf.load > OPT.loadMax || perf.longMax > OPT.taskMax || perf.longSum > OPT.taskSumMax);
         if (slow) { problems.push(file + ' @' + w + '：首屏加载卡顿（load ' + perf.load + ' ms，最长任务 ' + perf.longMax + ' ms，长任务合计 ' + perf.longSum + ' ms）'); }
         console.log('      加载：load ' + perf.load + ' ms · FCP ' + (perf.fcp == null ? '—' : perf.fcp + ' ms') + ' · 长任务 ' + perf.longN + ' 个（最长 ' + perf.longMax + ' ms，合计 ' + perf.longSum + ' ms）' + (slow ? '  ← 超过阈值' : ''));
-        const fontFail = failed.filter(f => /fonts\.g/.test(f.url) && !f.canceled);
-        const fileFail = failed.filter(f => /^file:/.test(f.url) && !f.canceled);
-        const otherFail = failed.filter(f => !/fonts\.g/.test(f.url) && !/^file:/.test(f.url) && !f.canceled);
+        /* 网络请求：任何 loadingFailed（取消的除外，那是页面关掉时的正常中止）、任何 ≥400 / <200 的响应、任何落到站点目录之外的请求都算失败 */
+        const netFail = failed.filter(f => !f.canceled);
+        const outside = Array.from(new Set(Object.values(reqUrl))).filter(outsideSite);
         const overflow = p.scrollW > p.clientW + 1 || p.bodyScrollW > p.clientW + 1;
-        const bad = overflow || errors.length || fileFail.length;
+        const bad = overflow || errors.length || netFail.length || badStatus.length || outside.length;
         const mark = bad ? '✗' : '✓';
         const counts = Object.keys(p.counts).filter(k => p.counts[k]).map(k => k + '=' + p.counts[k]).join(' ') + (imgState.count ? ' imgs=' + imgState.count : '');
         console.log('  ' + mark + ' ' + file.padEnd(16) + ' scrollW ' + p.scrollW + ' / clientW ' + p.clientW + (overflow ? '  ← 横向滚动' : '') + '   ' + counts);
@@ -347,10 +400,10 @@ async function main() {
         if (p.noCredit) { console.log('      有 ' + p.noCredit + ' 张图缺 © 标注'); problems.push(file + ' @' + w + '：' + p.noCredit + ' 张图缺 © 标注'); }
         if (p.unmarked && p.unmarked.length) { console.log('      官方图没有标注版权：' + p.unmarked.join('、')); problems.push(file + ' @' + w + '：官方图没有标注版权 ' + p.unmarked.join('、')); }
         if (p.sizeMismatch && p.sizeMismatch.length) { console.log('      图位声明的尺寸与 slotSpecs 不一致：' + p.sizeMismatch.join('、')); problems.push(file + ' @' + w + '：图位尺寸与 slotSpecs 不一致 ' + p.sizeMismatch.join('、')); }
-        fileFail.forEach(f => { console.log('      文件加载失败：' + f.url + ' ' + f.err); problems.push(file + ' @' + w + '：文件加载失败 ' + f.url); });
-        otherFail.forEach(f => console.log('      其他请求失败：' + f.url + ' ' + f.err));
+        netFail.forEach(f => { console.log('      网络请求失败：' + shortUrl(f.url) + ' ' + f.err); problems.push(file + ' @' + w + '：网络请求失败 ' + f.url + ' ' + f.err); });
+        badStatus.forEach(r => { console.log('      响应不是 2xx / 3xx：' + r.status + ' ' + shortUrl(r.url)); problems.push(file + ' @' + w + '：响应 HTTP ' + r.status + ' ' + r.url); });
+        outside.forEach(u => { console.log('      请求落到站点目录之外：' + u.slice(0, 200)); problems.push(file + ' @' + w + '：请求落到站点目录之外 ' + u); });
         warns.forEach(e => console.log('      （警告）' + e));
-        if (fontFail.length) console.log('      （提示）Google Fonts 加载失败 ' + fontFail.length + ' 个请求——断网时自动降级到系统字体');
         if (OPT.shots) {
           fs.mkdirSync(OUT, { recursive: true });
           const m = await cdp.send('Page.getLayoutMetrics');
@@ -396,7 +449,7 @@ async function main() {
   }
   checkForbiddenSource(problems);
   checkPageSources(problems, site);
-  console.log('\n' + (problems.length ? '✗ 发现 ' + problems.length + ' 个问题：' : '✓ 全部页面在 ' + VIEWPORTS.map(v => v[0]).join(' / ') + ' 宽度下无横向滚动、无控制台报错。'));
+  console.log('\n' + (problems.length ? '✗ 发现 ' + problems.length + ' 个问题：' : '✓ 全部页面在 ' + VIEWPORTS.map(v => v[0]).join(' / ') + ' 宽度下无横向滚动、无控制台报错、无失败的网络请求、没有请求落到站点目录之外' + (OPT.root || OPT.url ? '（' + SITE_LABEL + '）' : '') + '。'));
   problems.forEach(p => console.log('  - ' + p));
   process.exitCode = problems.length ? 1 : 0;
 }
@@ -404,25 +457,33 @@ async function main() {
 /* ---------- 交互测试：在真实页面里点一遍关键操作，读回状态 ---------- */
 async function interactions(port, site) {
   const fails = [];
+  const NET_ISSUES = []; /* 交互过程中出现的网络请求失败 / 非 2xx、3xx 响应 / 落到站点目录之外的请求（节流与离线模拟的那次不计） */
   /* pre：在文档开始前执行的脚本（预置 localStorage、装首帧探针），通过 addScriptToEvaluateOnNewDocument 注入 */
   async function open(file, w, h, mobile, pre, net) {
     const target = await (await fetch('http://127.0.0.1:' + port + '/json/new?about:blank', { method: 'PUT' })).json();
     const cdp = await CDP.connect(target.webSocketDebuggerUrl);
     const errors = [];
+    const reqUrl = {};
     cdp.on(m => {
       if (m.method === 'Runtime.consoleAPICalled' && m.params.type === 'error') errors.push((m.params.args || []).map(a => a.value !== undefined ? String(a.value) : (a.description || '')).join(' '));
       if (m.method === 'Runtime.exceptionThrown') errors.push('未捕获异常: ' + (m.params.exceptionDetails.exception && m.params.exceptionDetails.exception.description || m.params.exceptionDetails.text));
+      if (net) return; /* 人为节流 / 断网的那次：字体等请求失败是预期 */
+      if (m.method === 'Network.requestWillBeSent') {
+        reqUrl[m.params.requestId] = m.params.request.url;
+        if (outsideSite(m.params.request.url)) NET_ISSUES.push(file + '：请求落到站点目录之外 ' + m.params.request.url);
+      } else if (m.method === 'Network.loadingFailed' && !m.params.canceled) NET_ISSUES.push(file + '：网络请求失败 ' + (reqUrl[m.params.requestId] || '?') + ' ' + m.params.errorText);
+      else if (m.method === 'Network.responseReceived') { const rs = m.params.response; if (rs.status > 0 && (rs.status < 200 || rs.status >= 400) && !LOCAL_SCHEMES.test(rs.url)) NET_ISSUES.push(file + '：响应 HTTP ' + rs.status + ' ' + rs.url); }
     });
     await cdp.send('Page.enable');
     await cdp.send('Runtime.enable');
     await cdp.send('Emulation.setDeviceMetricsOverride', { width: w, height: h, deviceScaleFactor: 1, mobile });
     await cdp.send('Emulation.setTouchEmulationEnabled', { enabled: mobile });
     if (pre) await cdp.send('Page.addScriptToEvaluateOnNewDocument', { source: pre });
-    if (net) { await cdp.send('Network.enable'); await cdp.send('Network.setCacheDisabled', { cacheDisabled: true }); await cdp.send('Network.emulateNetworkConditions', net); }
+    await cdp.send('Network.enable');
+    if (net) { await cdp.send('Network.setCacheDisabled', { cacheDisabled: true }); await cdp.send('Network.emulateNetworkConditions', net); }
     let loaded = false;
     cdp.on(m => { if (m.method === 'Page.loadEventFired') loaded = true; });
-    const navUrl = file.indexOf('#') > 0 ? fileUrl(file.split('#')[0]) + '#' + file.slice(file.indexOf('#') + 1) : fileUrl(file);
-    await cdp.send('Page.navigate', { url: navUrl });
+    await cdp.send('Page.navigate', { url: fileUrl(file) });
     const t0 = Date.now();
     while (!loaded && Date.now() - t0 < 15000) await sleep(100);
     await sleep(300);
@@ -484,10 +545,12 @@ async function interactions(port, site) {
     let index;
     try { index = await p.ev('window.FFRS.searchIndex()'); } finally { await p.close(); }
     const files = new Set(site.pages.map(x => x.file));
+    const noIndex = site.pages.filter(x => !x.search).map(x => x.file);
     const byFile = {};
     index.forEach(e => {
       const f = e.href.split('#')[0], id = e.href.split('#')[1];
       if (!files.has(f)) throw new Error('搜索条目「' + e.title + '」指向不存在的页面 ' + f);
+      if (noIndex.includes(f)) throw new Error('搜索条目「' + e.title + '」指向不进搜索索引的页面 ' + f);
       (byFile[f] = byFile[f] || []).push(id);
     });
     const bad = [];
@@ -647,7 +710,7 @@ async function interactions(port, site) {
       return !fm || !/media="print"/.test(fm[0]) || !/onload="this\.media='all'"/.test(fm[0]) || !/display=swap/.test(fm[0]) || !/<noscript><link rel="stylesheet" href="https:\/\/fonts\.googleapis\.com\/css2[^>]*"><\/noscript>/.test(src);
     });
     if (badFont.length) throw new Error('这些页面的字体样式表不是非阻塞写法（media=print + onload + noscript）：' + badFont.join('、'));
-    return note + '；27 页静态源码都有难度 UI，字体样式表非阻塞';
+    return note + '；' + files.length + ' 页静态源码都有难度 UI，字体样式表非阻塞';
   });
 
   /* 字体非阻塞：节流 400ms / 40KB/s 下首帧不再被 Google Fonts CSS 阻塞；离线时用系统字体栈、不报错 */
@@ -1848,6 +1911,12 @@ async function interactions(port, site) {
     return '锚点展开 details 不写本机；无 hash 保持收起；全站 localStorage 只有主题 / 侧栏折叠 / 收集勾选 / 当前章节 / 难度 / 对话选项 / 谜题隐形道路 / 竞技场购物清单 8 个键，没有页内折叠记忆';
   });
 
+  if (NET_ISSUES.length) {
+    const uniq = Array.from(new Set(NET_ISSUES));
+    uniq.slice(0, 20).forEach(x => console.log('  ✗ 网络请求：' + x));
+    if (uniq.length > 20) console.log('  ✗ 网络请求：…另有 ' + (uniq.length - 20) + ' 处');
+    fails.push('交互：网络请求（loadingFailed / 非 2xx、3xx / 落到站点目录之外）—— 共 ' + uniq.length + ' 处，例如 ' + uniq[0]);
+  }
   return fails;
 }
 
