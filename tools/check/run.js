@@ -152,12 +152,15 @@ const NAV_PROBE_INSTALL = `(function () {
 /* 难度 UI 首帧探针（文档开始时注入）：逐帧量 #diff / #diff-bar 的存在、高度、显隐、当前难度文字，
    并用 layout-shift 抓「来源在 #diff / #diff-bar / .topbar__actions」的条目（难度 UI 首帧后才注入时会有） */
 const DIFF_PROBE = `(function () {
-  var out = window.__diffProbe = { first: null, dcl: null, load: null, last: null, maxBarH: 0, ls: [] };
+  var out = window.__diffProbe = { first: null, dcl: null, load: null, last: null, maxBarH: 0, ls: [], fontSwap: 0 };
+  /* 网页字体（Noto Sans SC 等）在首帧之后才换上时，文字宽度会变：记下换字次数与各时刻 document.fonts.status，宽度断言据此放行 */
+  try { document.fonts.addEventListener('loadingdone', function (e) { out.fontSwap += (e.fonts || []).length; }); } catch (err) {}
   function snap(tag) {
     var d = document.getElementById('diff'), bar = document.getElementById('diff-bar');
     if (!d || !bar) return;
     var ct = d.querySelector('.diff__cur-t'), barName = bar.querySelector('.diff-bar__t b'), act = document.querySelector('#diff-switch .diff-switch__btn.is-cur');
     var o = { tag: tag || '', t: Math.round(performance.now()), diffW: Math.round(d.getBoundingClientRect().width), barHidden: !!bar.hidden, barH: Math.round(bar.getBoundingClientRect().height), cur: ct ? ct.textContent : '', barName: barName ? barName.textContent : '', curKey: act ? act.getAttribute('data-diff') : '', attr: document.documentElement.getAttribute('data-diff') };
+    o.fo = document.fonts ? document.fonts.status : '?';
     if (!out.first) out.first = o;
     if (tag) out[tag] = o;
     out.last = o;
@@ -660,7 +663,9 @@ async function interactions(port, site) {
     if (!dk) throw new Error('读不到难度存储键（FFRS.D.difficulty.key）');
     const K = JSON.stringify(dk);
     const CLEAR = 'try{localStorage.removeItem(' + K + ')}catch(e){}';
-    const fmt = r => '首帧 ' + (r.first ? 'attr=' + r.first.attr + ' 当前=' + r.first.cur + ' 选中=' + r.first.curKey + ' 提示条' + (r.first.barHidden ? '隐藏' : '显示 h=' + r.first.barH) + '「' + r.first.barName + '」' : '—') + ' · DCL 提示条' + (r.dcl && r.dcl.barHidden ? '隐藏' : '显示 h=' + (r.dcl ? r.dcl.barH : '?')) + ' · 提示条最高 h=' + r.maxBarH + ' · 难度/顶栏 layout-shift ' + r.ls.length + (r.ls.length ? '(' + JSON.stringify(r.ls) + ')' : '');
+    const fmt = r => '首帧 ' + (r.first ? 'attr=' + r.first.attr + ' 当前=' + r.first.cur + ' 选中=' + r.first.curKey + ' 提示条' + (r.first.barHidden ? '隐藏' : '显示 h=' + r.first.barH) + '「' + r.first.barName + '」' : '—') + ' · DCL 提示条' + (r.dcl && r.dcl.barHidden ? '隐藏' : '显示 h=' + (r.dcl ? r.dcl.barH : '?')) + ' · 提示条最高 h=' + r.maxBarH + ' · 难度/顶栏 layout-shift ' + r.ls.length + (r.ls.length ? '(' + JSON.stringify(r.ls) + ')' : '') + (r.fontSwap && r.first && r.last && r.first.diffW !== r.last.diffW ? ' · 网页字体加载中换上 ' + r.fontSwap + ' 个，控件宽 ' + r.first.diffW + '→' + r.last.diffW + '（字体换字，不计）' : '');
+    /* 控件在首帧就在（first.diffW ≥ 100）是硬要求；宽度首尾不同只在「期间没有网页字体换字」时才算问题 */
+    const widthStable = r => !!r.last && (r.last.diffW === r.first.diffW || r.fontSwap > 0 || r.first.fo !== r.last.fo);
     /* A. 无存（普通）：提示条首帧隐藏、控件在 DOM、无难度来源的偏移 */
     const pa = await open('bosses.html', 1280, 900, false, CLEAR + DIFF_PROBE);
     try {
@@ -669,7 +674,7 @@ async function interactions(port, site) {
       if (!a.first || a.first.attr !== 'normal' || a.first.cur !== '普通' || a.first.curKey !== 'normal' || !a.first.barHidden || a.first.barH !== 0 || a.first.diffW < 100) throw new Error('普通首帧不对：' + fmt(a));
       if (!a.dcl || !a.dcl.barHidden || a.maxBarH !== 0) throw new Error('普通加载期提示条不应出现：' + fmt(a));
       if (a.ls.length) throw new Error('难度 UI 自己有 layout-shift：' + JSON.stringify(a.ls));
-      if (!a.last || a.last.diffW !== a.first.diffW) throw new Error('顶栏难度控件宽度在加载中变了：' + a.first.diffW + ' → ' + (a.last && a.last.diffW));
+      if (!widthStable(a)) throw new Error('顶栏难度控件宽度在加载中变了：' + a.first.diffW + ' → ' + (a.last && a.last.diffW) + ' ' + fmt(a));
       if (pa.errors.length) throw new Error(pa.errors.join('; '));
     } finally { await pa.close(); }
     /* B. 预置「专家」：提示条首帧就在、高度稳定、文字 / 选中首帧正确、无难度来源偏移；切换持久化 */
@@ -681,7 +686,7 @@ async function interactions(port, site) {
       if (!b.first || b.first.attr !== 'hard' || b.first.cur !== '专家' || b.first.curKey !== 'hard' || b.first.barHidden || b.first.barH < 20 || b.first.barName !== '专家难度') throw new Error('专家首帧不对：' + fmt(b));
       if (!b.dcl || b.dcl.barH !== b.first.barH || b.maxBarH !== b.first.barH) throw new Error('提示条高度不稳定：' + fmt(b));
       if (b.ls.length) throw new Error('难度 UI 自己有 layout-shift：' + JSON.stringify(b.ls));
-      if (!b.last || b.last.diffW !== b.first.diffW) throw new Error('顶栏难度控件宽度在加载中变了：' + b.first.diffW + ' → ' + (b.last && b.last.diffW));
+      if (!widthStable(b)) throw new Error('顶栏难度控件宽度在加载中变了：' + b.first.diffW + ' → ' + (b.last && b.last.diffW) + ' ' + fmt(b));
       if (pb.errors.length) throw new Error(pb.errors.join('; '));
       /* 切换：点「普通」→ 提示条收起、写本机 normal；点「轻松」→ 提示条显示「轻松难度」、写 easy；再回「专家」→ 写 hard */
       await pb.ev("document.querySelector('#diff-switch .diff-switch__btn[data-diff=\"normal\"]').click()");
@@ -935,10 +940,11 @@ async function interactions(port, site) {
     try {
       await p.ev(openThumb);
       await sleep(500);
-      const d = JSON.parse(await p.ev("(function(){ var dl=document.getElementById('shot-lb'); function box(s){ var n=dl.querySelector(s); if(!n) return null; var r=n.getBoundingClientRect(); return [Math.round(r.width),Math.round(r.height)]; } var hints={m:getComputedStyle(dl.querySelector('.shot-lb__hint-m')).display, t:getComputedStyle(dl.querySelector('.shot-lb__hint-t')).display}; var orig=dl.querySelector('[data-zoom=\"orig\"]'); var pct=dl.querySelector('.shot-lb__pct'); return JSON.stringify({ open:dl.open, out:box('[data-zoom=\"out\"]'), in:box('[data-zoom=\"in\"]'), reset:box('[data-zoom=\"reset\"]'), x:box('.shot-lb__x'), hints:hints, origHref:orig.getAttribute('href'), origTarget:orig.getAttribute('target'), resetDis:dl.querySelector('[data-zoom=\"reset\"]').disabled, labels:Array.from(dl.querySelectorAll('button, a[aria-label]')).map(function(b){return b.getAttribute('aria-label')}).join('|'), focus:document.activeElement.className, pctFs:parseFloat(getComputedStyle(pct).fontSize), pctFw:getComputedStyle(pct).fontWeight, pctTxt:pct.textContent }); })()"));
+      const d = JSON.parse(await p.ev("(function(){ var dl=document.getElementById('shot-lb'); function box(s){ var n=dl.querySelector(s); if(!n) return null; var r=n.getBoundingClientRect(); return [Math.round(r.width),Math.round(r.height)]; } var hints={m:getComputedStyle(dl.querySelector('.shot-lb__hint-m')).display, t:getComputedStyle(dl.querySelector('.shot-lb__hint-t')).display}; var mq=window.matchMedia('(pointer: coarse), (hover: none)').matches; var orig=dl.querySelector('[data-zoom=\"orig\"]'); var pct=dl.querySelector('.shot-lb__pct'); return JSON.stringify({ mq:mq, open:dl.open, out:box('[data-zoom=\"out\"]'), in:box('[data-zoom=\"in\"]'), reset:box('[data-zoom=\"reset\"]'), x:box('.shot-lb__x'), hints:hints, origHref:orig.getAttribute('href'), origTarget:orig.getAttribute('target'), resetDis:dl.querySelector('[data-zoom=\"reset\"]').disabled, labels:Array.from(dl.querySelectorAll('button, a[aria-label]')).map(function(b){return b.getAttribute('aria-label')}).join('|'), focus:document.activeElement.className, pctFs:parseFloat(getComputedStyle(pct).fontSize), pctFw:getComputedStyle(pct).fontWeight, pctTxt:pct.textContent }); })()"));
       if (!d.open) throw new Error('没打开');
       if ([d.out, d.in, d.reset, d.x].some(b => !b || b[0] < 40 || b[1] < 40)) throw new Error('桌面按钮应 ≥40px：' + JSON.stringify(d));
-      if (d.hints.m === 'none' || d.hints.t !== 'none') throw new Error('桌面应显示鼠标提示、隐藏触屏提示：' + JSON.stringify(d.hints));
+      /* 该显示哪条提示由页面的媒体查询决定：有鼠标的机器显示鼠标提示；(pointer: coarse) / (hover: none) 的机器（触屏，或 CI 的无头 Linux）显示触屏提示 */
+      if (d.mq ? (d.hints.t === 'none' || d.hints.m !== 'none') : (d.hints.m === 'none' || d.hints.t !== 'none')) throw new Error((d.mq ? '本机媒体查询判为触屏 / 无悬停（pointer: coarse 或 hover: none），应显示触屏提示、隐藏鼠标提示' : '桌面应显示鼠标提示、隐藏触屏提示') + '：' + JSON.stringify(d.hints) + ' mq=' + d.mq);
       if (!/images\/external\/game8\/slate-1-1-1\.webp/.test(d.origHref || '') || d.origTarget !== '_blank') throw new Error('原图链接不对：' + d.origHref + ' ' + d.origTarget);
       if (!d.resetDis) throw new Error('100% 时还原应禁用');
       ['缩小', '放大', '还原缩放', '关闭', '查看原图'].forEach(l => { if (d.labels.indexOf(l) < 0) throw new Error('按钮 aria-label 缺「' + l + '」：' + d.labels); });
@@ -976,11 +982,11 @@ async function interactions(port, site) {
     try {
       await pm.ev("(function(){ var t=document.querySelector('[role=tab][data-tab=slate]'); if (t) t.click(); var li=Array.from(document.querySelectorAll('#slate-groups .slate-place__notes li')); var ok=0, big=0; li.forEach(function(n){ var c=n.querySelector('.cell').getBoundingClientRect(), tx=n.querySelector('.slate-place__txt').getBoundingClientRect(), th=n.querySelector('.slate-thumb').getBoundingClientRect(); if (c.width>=44 && c.height>=44) big++; if (th.top>=tx.bottom-1 && th.width>=200 && tx.width>=200 && Math.abs(th.width/th.height-16/9)<0.02) ok++; }); window.__m390 = JSON.stringify({li: li.length, ok: ok, big: big}); document.querySelector('#slate-groups .slate-thumb').click(); return 1; })()");
       await sleep(500);
-      const m3 = JSON.parse(await pm.ev("(function(){ var dl=document.getElementById('shot-lb'); var r=dl.getBoundingClientRect(); function box(s){ var n=dl.querySelector(s); var b=n.getBoundingClientRect(); return [Math.round(b.width),Math.round(b.height)]; } var hints={m:getComputedStyle(dl.querySelector('.shot-lb__hint-m')).display, t:getComputedStyle(dl.querySelector('.shot-lb__hint-t')).display}; var rows=JSON.parse(window.__m390); return JSON.stringify({open:dl.open, l:Math.round(r.left), rt:Math.round(r.right), top:Math.round(r.top), bottom:Math.round(r.bottom), out:box('[data-zoom=\"out\"]'), in:box('[data-zoom=\"in\"]'), reset:box('[data-zoom=\"reset\"]'), x:box('.shot-lb__x'), hints:hints, sw:document.documentElement.scrollWidth, rows:rows}); })()"));
+      const m3 = JSON.parse(await pm.ev("(function(){ var dl=document.getElementById('shot-lb'); var r=dl.getBoundingClientRect(); function box(s){ var n=dl.querySelector(s); var b=n.getBoundingClientRect(); return [Math.round(b.width),Math.round(b.height)]; } var hints={m:getComputedStyle(dl.querySelector('.shot-lb__hint-m')).display, t:getComputedStyle(dl.querySelector('.shot-lb__hint-t')).display}; var mq=window.matchMedia('(pointer: coarse), (hover: none)').matches; var rows=JSON.parse(window.__m390); return JSON.stringify({open:dl.open, l:Math.round(r.left), rt:Math.round(r.right), top:Math.round(r.top), bottom:Math.round(r.bottom), out:box('[data-zoom=\"out\"]'), in:box('[data-zoom=\"in\"]'), reset:box('[data-zoom=\"reset\"]'), x:box('.shot-lb__x'), hints:hints, sw:document.documentElement.scrollWidth, rows:rows}); })()"));
       if (!m3.open) throw new Error('390 未打开弹层');
       if (m3.sw > 390 || m3.l < 0 || m3.rt > 390 || m3.top < 0 || m3.bottom > 844) throw new Error('390 弹层超出视口：' + JSON.stringify(m3));
       if ([m3.out, m3.in, m3.reset, m3.x].some(b => b[0] < 44 || b[1] < 44)) throw new Error('390 按钮应 ≥44px：' + JSON.stringify(m3));
-      if (m3.hints.t === 'none' || m3.hints.m !== 'none') throw new Error('390 应显示触屏提示：' + JSON.stringify(m3.hints));
+      if (m3.hints.t === 'none' || m3.hints.m !== 'none') throw new Error('390 应显示触屏提示：' + JSON.stringify(m3.hints) + ' mq=' + m3.mq);
       if (m3.rows.li !== 99 || m3.rows.ok !== 99 || m3.rows.big !== 99) throw new Error('390 清单每片应为「格子 ≥44px + 说明（≥200px 宽）+ 下方整宽 16:9 缩略图」：' + JSON.stringify(m3.rows));
       if (pm.errors.length) throw new Error(pm.errors.join('; '));
       return '桌面按钮 40px、焦点回缩略图、原图链接、还原禁用态；1280×520 不超出视口且图居中、拖动仍 clamp；390 按钮 44px、触屏提示、弹层 ' + (m3.rt - m3.l) + 'px、99 片格子 44px + 缩略图落说明下方';
