@@ -260,7 +260,7 @@ function writeManifest(manifest) {
    自动生成，请勿手改 —— node tools/build-images.js
    图位 key → 压缩版图片（images/dist/）。有图的图位页面显示图片，其余显示占位框。
    原图在 images/official/（官方公开素材，© SQUARE ENIX）、images/own/（自己截的图）
-   或 images/external/（攻略站截图，仅私人本地使用，逐张来源见 docs/image-credits.md）；
+   或 images/external/（攻略站截图：随站点公开上线、署名 + 侵删，逐张来源见 docs/image-credits.md）；
    对应关系见 tools/images.config.js、tools/images.external.json 与 docs/image-slots.md
    --------------------------------------------------------------------- */
 (function () {

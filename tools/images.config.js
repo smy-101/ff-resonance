@@ -31,21 +31,21 @@ module.exports = {
   },
 
   /* 外部攻略站截图（第十轮）：原图在 images/external/<目录>/，映射由 tools/fetch-images.js 生成到
-     tools/images.external.json。仅私人本地使用，不进公网、不分发；ffresonance.wiki 图片禁用。
+     tools/images.external.json。攻略站截图随站点公开上线（2026-12-28 主人决定）：署名 + 侵删，口径见 research/00 §一；ffresonance.wiki 图片禁用。
      每个站点：source 资料来源库分组名（要在上面 sources 里有来源页）、credit 页面角标与图注前缀、
      license 许可 / 使用范围（写进 docs/image-credits.md）。 */
   externalSites: {
-    'se-char': { source: 'SE 日本官网 角色页', credit: '© SQUARE ENIX', license: 'Square Enix 官方公开素材（角色页立绘）；私人本地使用',
+    'se-char': { source: 'SE 日本官网 角色页', credit: '© SQUARE ENIX', license: 'Square Enix 官方公开素材（角色页立绘）；版权归原作者所有 © SQUARE ENIX',
       url: 'https://www.jp.square-enix.com/FFRS/character/', label: 'SE 日本官网 角色页' },
-    'fextralife': { source: 'Fextralife（英文界面）', credit: '截图：Fextralife（英文界面）', license: 'Fextralife 攻略站截图；仅私人本地站使用（不进公网、不分发）',
+    'fextralife': { source: 'Fextralife（英文界面）', credit: '截图：Fextralife（英文界面）', license: 'Fextralife 攻略站截图；公开站含各攻略站截图，版权归原作者所有，如有侵权请联系删除',
       url: 'https://finalfantasyresonance.wiki.fextralife.com/Walkthrough', label: 'Fextralife Walkthrough' },
-    'game8': { source: 'game8.jp（日文界面）', credit: '截图：game8.jp（日文界面）', license: 'game8.jp 攻略站截图；仅私人本地站使用（不进公网、不分发）',
+    'game8': { source: 'game8.jp（日文界面）', credit: '截图：game8.jp（日文界面）', license: 'game8.jp 攻略站截图；公开站含各攻略站截图，版权归原作者所有，如有侵权请联系删除',
       url: 'https://game8.jp/ffrs', label: 'game8.jp 攻略站' },
-    'ps': { source: 'PS Store HK（官方截图）', credit: '© SQUARE ENIX', license: 'Square Enix 官方公开素材（PS Store 官方截图，3840×2160）；私人本地使用',
+    'ps': { source: 'PS Store HK（官方截图）', credit: '© SQUARE ENIX', license: 'Square Enix 官方公开素材（PS Store 官方截图，3840×2160）；版权归原作者所有 © SQUARE ENIX',
       url: 'https://www.playstation.com/zh-hans-hk/games/final-fantasy-resonance/', label: 'PS Store HK 官方截图' },
-    'gamersky': { source: '游民星空（英文界面）', credit: '截图：游民星空（英文界面）', license: '游民星空攻略站截图（《最终幻想共鸣》全流程图文攻略，英文界面）；仅私人本地站使用（不进公网、不分发）',
+    'gamersky': { source: '游民星空（英文界面）', credit: '截图：游民星空（英文界面）', license: '游民星空攻略站截图（《最终幻想共鸣》全流程图文攻略，英文界面）；公开站含各攻略站截图，版权归原作者所有，如有侵权请联系删除',
       url: 'https://www.gamersky.com/handbook/202610/2234220.shtml', label: '游民星空全流程图文攻略' },
-    'game8co': { source: 'Game8（英文界面）', credit: '截图：Game8（英文界面）', license: 'Game8（game8.co）攻略站截图（英文界面）；仅私人本地站使用（不进公网、不分发）',
+    'game8co': { source: 'Game8（英文界面）', credit: '截图：Game8（英文界面）', license: 'Game8（game8.co）攻略站截图（英文界面）；公开站含各攻略站截图，版权归原作者所有，如有侵权请联系删除',
       url: 'https://game8.co/games/Final-Fantasy-Resonance', label: 'Game8 英文站' }
   },
   external: require('./images.external.json').entries,

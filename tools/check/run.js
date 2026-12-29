@@ -1994,7 +1994,7 @@ function renderCredits(keys) {
   L.push('# 图片来源与许可（image-credits）');
   L.push('');
   L.push('> 由 `node tools/check/run.js --slots` 自动生成，不要手改。逐张记录：图位 key → 原图 → 来源站 / 原始 URL → 用在哪些页面。');
-  L.push('> 许可口径见 research/00-来源与术语.md §一（2026-12-21 更新）：官方公开素材 © SQUARE ENIX；攻略站截图仅私人本地站使用（不进公网、不分发），逐张注明来源；ffresonance.wiki 图片禁用（站内不含该站图片）。');
+  L.push('> 许可口径见 research/00-来源与术语.md §一（2026-12-28 更新）：官方公开素材 © SQUARE ENIX，版权归原作者所有；攻略站截图随站点公开上线、按原样公开，署名 + 侵删（如有侵权请联系删除：https://github.com/smy-101/ff-resonance/issues），逐张注明来源；ffresonance.wiki 图片禁用（站内不含该站图片）。');
   L.push('> 原图在 `images/official/`、`images/external/`（PS Store 官方截图 54 张的原始 URL 见 `images/external/ps/ps-urls.json`，编号总览 `images/external/ps/contact-sheet-*.png`）；页面用的是 `images/dist/` 压缩版。');
   L.push('');
   L.push('## 汇总');
@@ -2007,7 +2007,7 @@ function renderCredits(keys) {
     const [cat, site] = gk.split('|');
     const one = groups[gk][0].im;
     const st = site && sites[site] ? sites[site] : null;
-    const lic = one.license || (cat === '自己截的图' ? '主人自己截的图' : 'Square Enix 官方公开素材 © SQUARE ENIX；私人本地站使用');
+    const lic = one.license || (cat === '自己截的图' ? '主人自己截的图' : 'Square Enix 官方公开素材 © SQUARE ENIX；版权归原作者所有');
     const url = (st && st.url) || one.sourceUrl || '';
     L.push('| ' + cat + ' | ' + (cat === '官方公开素材' ? (one.source || '官方公开素材') : st ? st.label : cat === '自己截的图' ? '—' : site) + ' | ' + groups[gk].length + ' | ' + lic + ' | ' + (url ? '<' + url + '>' : '—') + ' |');
   });
@@ -2030,7 +2030,7 @@ function renderCredits(keys) {
   L.push('');
   L.push(...table(byCat.official || []));
   L.push('');
-  L.push('## 攻略站截图（仅私人本地站使用，不进公网、不分发）');
+  L.push('## 攻略站截图（公开站含各攻略站截图，版权归原作者所有，如有侵权请联系删除）');
   Object.keys(sites).forEach(sk => {
     const arr = (byCat.external || []).filter(x => x.im.site === sk);
     if (!arr.length) return;

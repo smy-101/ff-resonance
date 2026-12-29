@@ -2,7 +2,7 @@
    自动生成，请勿手改 —— node tools/build-images.js
    图位 key → 压缩版图片（images/dist/）。有图的图位页面显示图片，其余显示占位框。
    原图在 images/official/（官方公开素材，© SQUARE ENIX）、images/own/（自己截的图）
-   或 images/external/（攻略站截图，仅私人本地使用，逐张来源见 docs/image-credits.md）；
+   或 images/external/（攻略站截图：随站点公开上线、署名 + 侵删，逐张来源见 docs/image-credits.md）；
    对应关系见 tools/images.config.js、tools/images.external.json 与 docs/image-slots.md
    --------------------------------------------------------------------- */
 (function () {
@@ -72,7 +72,7 @@
       "page": "",
       "imgUrl": "https://image.api.playstation.com/vulcan/ap/rnd/202604/2403/1af875fbb13076583dd21bd5082d27bb54ae09f02e37df06.jpg",
       "title": "官方截图（简中）· 全面破防横幅「完全破击」，队伍 雷因 / 拉斯韦尔 / 尼科尔 / 杰科",
-      "license": "Square Enix 官方公开素材（PS Store 官方截图，3840×2160）；私人本地使用"
+      "license": "Square Enix 官方公开素材（PS Store 官方截图，3840×2160）；版权归原作者所有 © SQUARE ENIX"
     },
     "battle-ui": {
       "src": "images/dist/battle-ui-960x540.jpg",
@@ -92,7 +92,7 @@
       "page": "",
       "imgUrl": "https://image.api.playstation.com/vulcan/ap/rnd/202606/1810/1bc4542b0a310e5707fdc5e6f14e48e474ab2c2379603f4f.jpg",
       "title": "官方截图（简中）· 战斗指令菜单：战斗 / 招式 / 提达的招式 / 防御 / 道具 / 逃走",
-      "license": "Square Enix 官方公开素材（PS Store 官方截图，3840×2160）；私人本地使用"
+      "license": "Square Enix 官方公开素材（PS Store 官方截图，3840×2160）；版权归原作者所有 © SQUARE ENIX"
     },
     "boss-antlion": {
       "src": "images/dist/boss-antlion-800x450.jpg",
@@ -110,7 +110,7 @@
       "page": "https://game8.jp/ffrs/821514",
       "imgUrl": "https://img.game8.jp/13092330/43a6af86e67a796037bd3cee7e69d2df.webp/show",
       "title": "蚁狮（アリジゴク）· 首领页",
-      "license": "game8.jp 攻略站截图；仅私人本地站使用（不进公网、不分发）"
+      "license": "game8.jp 攻略站截图；公开站含各攻略站截图，版权归原作者所有，如有侵权请联系删除"
     },
     "boss-belmodar": {
       "src": "images/dist/boss-belmodar-800x450.jpg",
@@ -128,7 +128,7 @@
       "page": "https://game8.jp/ffrs/821514",
       "imgUrl": "https://img.game8.jp/13092339/d686e8216e4dfc89996a8eaf0de5734e.webp/show",
       "title": "贝尔摩达（ベルモーダー）· 首领页",
-      "license": "game8.jp 攻略站截图；仅私人本地站使用（不进公网、不分发）"
+      "license": "game8.jp 攻略站截图；公开站含各攻略站截图，版权归原作者所有，如有侵权请联系删除"
     },
     "boss-ch2-1": {
       "src": "images/dist/boss-ch2-1-800x450.jpg",
@@ -146,7 +146,7 @@
       "page": "https://game8.jp/ffrs/821514",
       "imgUrl": "https://img.game8.jp/13116442/c3ad41a3a11a07c94fb1df366bdf6536.webp/show",
       "title": "液态雷电（リクイドサンダー）· 首领页",
-      "license": "game8.jp 攻略站截图；仅私人本地站使用（不进公网、不分发）"
+      "license": "game8.jp 攻略站截图；公开站含各攻略站截图，版权归原作者所有，如有侵权请联系删除"
     },
     "boss-ch2-2": {
       "src": "images/dist/boss-ch2-2-800x450.jpg",
@@ -164,7 +164,7 @@
       "page": "https://game8.jp/ffrs/821514",
       "imgUrl": "https://img.game8.jp/13116752/4c1782efbc4681f7fbb92cf62cc917b6.webp/show",
       "title": "炸弹之母（マザーボム）· 首领页",
-      "license": "game8.jp 攻略站截图；仅私人本地站使用（不进公网、不分发）"
+      "license": "game8.jp 攻略站截图；公开站含各攻略站截图，版权归原作者所有，如有侵权请联系删除"
     },
     "boss-ch2-3": {
       "src": "images/dist/boss-ch2-3-800x450.jpg",
@@ -182,7 +182,7 @@
       "page": "https://game8.jp/ffrs/821514",
       "imgUrl": "https://img.game8.jp/13117302/9a241a0e45c86a047a03dadb4b8ba486.webp/show",
       "title": "阿德剌斯特亚（アドラステア）· 首领页",
-      "license": "game8.jp 攻略站截图；仅私人本地站使用（不进公网、不分发）"
+      "license": "game8.jp 攻略站截图；公开站含各攻略站截图，版权归原作者所有，如有侵权请联系删除"
     },
     "boss-ch2-4": {
       "src": "images/dist/boss-ch2-4-800x450.jpg",
@@ -200,7 +200,7 @@
       "page": "https://www.gamersky.com/handbook/202610/2234220_16.shtml",
       "imgUrl": "https://img1.gamersky.com/image2026/10/20261024_zyt_753_57/52.jpg",
       "title": "游民星空全流程攻略 · 第 16 页「第二章 莫布里兹飞空艇工厂」",
-      "license": "游民星空攻略站截图（《最终幻想共鸣》全流程图文攻略，英文界面）；仅私人本地站使用（不进公网、不分发）"
+      "license": "游民星空攻略站截图（《最终幻想共鸣》全流程图文攻略，英文界面）；公开站含各攻略站截图，版权归原作者所有，如有侵权请联系删除"
     },
     "boss-ch2-7": {
       "src": "images/dist/boss-ch2-7-800x450.jpg",
@@ -218,7 +218,7 @@
       "page": "https://game8.co/games/Final-Fantasy-Resonance/archives/636926",
       "imgUrl": "https://img.game8.co/6u2bmr0zeti7z44b8pkbr8h7nq5d",
       "title": "守护者（Guardian）· game8.co BOSS 页头图（莫布里兹飞空艇工厂的警备机械，队伍与首领对峙）",
-      "license": "Game8（game8.co）攻略站截图（英文界面）；仅私人本地站使用（不进公网、不分发）"
+      "license": "Game8（game8.co）攻略站截图（英文界面）；公开站含各攻略站截图，版权归原作者所有，如有侵权请联系删除"
     },
     "boss-ch3-2": {
       "src": "images/dist/boss-ch3-2-800x450.jpg",
@@ -236,7 +236,7 @@
       "page": "https://game8.jp/ffrs/821514",
       "imgUrl": "https://img.game8.jp/13121621/bb0de9439e47746e21276b2f1447d43d.webp/show",
       "title": "水龙（水竜）· 首领页",
-      "license": "game8.jp 攻略站截图；仅私人本地站使用（不进公网、不分发）"
+      "license": "game8.jp 攻略站截图；公开站含各攻略站截图，版权归原作者所有，如有侵权请联系删除"
     },
     "boss-ch4-2": {
       "src": "images/dist/boss-ch4-2-800x450.jpg",
@@ -254,7 +254,7 @@
       "page": "https://www.gamersky.com/handbook/202610/2234220_40.shtml",
       "imgUrl": "https://img1.gamersky.com/image2026/10/20261031_zyt_753_3/107.jpg",
       "title": "游民星空全流程攻略 · 第 40 页「第四章 BOSS—埃文」",
-      "license": "游民星空攻略站截图（《最终幻想共鸣》全流程图文攻略，英文界面）；仅私人本地站使用（不进公网、不分发）"
+      "license": "游民星空攻略站截图（《最终幻想共鸣》全流程图文攻略，英文界面）；公开站含各攻略站截图，版权归原作者所有，如有侵权请联系删除"
     },
     "boss-ch4-5": {
       "src": "images/dist/boss-ch4-5-800x450.jpg",
@@ -272,7 +272,7 @@
       "page": "https://www.gamersky.com/handbook/202610/2234220_41.shtml",
       "imgUrl": "https://img1.gamersky.com/image2026/10/20261031_zyt_753_3/116.jpg",
       "title": "游民星空全流程攻略 · 第 41 页「第四章 BOSS—拉扎罗夫博士」",
-      "license": "游民星空攻略站截图（《最终幻想共鸣》全流程图文攻略，英文界面）；仅私人本地站使用（不进公网、不分发）"
+      "license": "游民星空攻略站截图（《最终幻想共鸣》全流程图文攻略，英文界面）；公开站含各攻略站截图，版权归原作者所有，如有侵权请联系删除"
     },
     "boss-ch4-6": {
       "src": "images/dist/boss-ch4-6-800x450.jpg",
@@ -290,7 +290,7 @@
       "page": "https://game8.co/games/Final-Fantasy-Resonance/archives/634271",
       "imgUrl": "https://img.game8.co/iih36cqhqtcrytixv523m27avei6",
       "title": "实验体 9 号 · game8.co 拉扎罗夫 BOSS 页「Kill the Experiments First」配图（拉扎罗夫战中的三具实验体，右侧绿色恶魔形为实验体 9 号）",
-      "license": "Game8（game8.co）攻略站截图（英文界面）；仅私人本地站使用（不进公网、不分发）"
+      "license": "Game8（game8.co）攻略站截图（英文界面）；公开站含各攻略站截图，版权归原作者所有，如有侵权请联系删除"
     },
     "boss-ch4-7": {
       "src": "images/dist/boss-ch4-7-800x450.jpg",
@@ -308,7 +308,7 @@
       "page": "https://www.gamersky.com/handbook/202610/2234220_41.shtml",
       "imgUrl": "https://img1.gamersky.com/image2026/10/20261031_zyt_753_3/118.jpg",
       "title": "游民星空全流程攻略 · 第 41 页「第四章 BOSS—拉扎罗夫博士」",
-      "license": "游民星空攻略站截图（《最终幻想共鸣》全流程图文攻略，英文界面）；仅私人本地站使用（不进公网、不分发）"
+      "license": "游民星空攻略站截图（《最终幻想共鸣》全流程图文攻略，英文界面）；公开站含各攻略站截图，版权归原作者所有，如有侵权请联系删除"
     },
     "boss-ch5-1": {
       "src": "images/dist/boss-ch5-1-800x450.jpg",
@@ -326,7 +326,7 @@
       "page": "https://game8.jp/ffrs/834066",
       "imgUrl": "https://img.game8.jp/13123587/c2d75ed43aeeeb22c86470992bc5ee5c.webp/show",
       "title": "魔列车的本体（魔列車の本体）· game8 支线「魔列車の呼び声」攻略页",
-      "license": "game8.jp 攻略站截图；仅私人本地站使用（不进公网、不分发）"
+      "license": "game8.jp 攻略站截图；公开站含各攻略站截图，版权归原作者所有，如有侵权请联系删除"
     },
     "boss-ch5-2": {
       "src": "images/dist/boss-ch5-2-800x450.jpg",
@@ -344,7 +344,7 @@
       "page": "https://game8.jp/ffrs/821514",
       "imgUrl": "https://img.game8.jp/13130628/f4a04e0ed04cddb953ba386619355d0e.webp/show",
       "title": "矿地爬虫（スラッグクロウラ）· 首领页",
-      "license": "game8.jp 攻略站截图；仅私人本地站使用（不进公网、不分发）"
+      "license": "game8.jp 攻略站截图；公开站含各攻略站截图，版权归原作者所有，如有侵权请联系删除"
     },
     "boss-ch5-3": {
       "src": "images/dist/boss-ch5-3-800x450.jpg",
@@ -362,7 +362,7 @@
       "page": "https://game8.jp/ffrs/834242",
       "imgUrl": "https://img.game8.jp/13122017/f5e58c96d770b82779c4803745f0c6cd.webp/show",
       "title": "铁巨人（鉄巨人戦）· 第 5 章攻略页",
-      "license": "game8.jp 攻略站截图；仅私人本地站使用（不进公网、不分发）"
+      "license": "game8.jp 攻略站截图；公开站含各攻略站截图，版权归原作者所有，如有侵权请联系删除"
     },
     "boss-ch5-4": {
       "src": "images/dist/boss-ch5-4-800x450.jpg",
@@ -380,7 +380,7 @@
       "page": "https://game8.jp/ffrs/834242",
       "imgUrl": "https://img.game8.jp/13130789/4db21c3c6b43f903a707f543b14cd6e1.webp/show",
       "title": "液态火焰（リクイドフレイム）· 第 5 章攻略页",
-      "license": "game8.jp 攻略站截图；仅私人本地站使用（不进公网、不分发）"
+      "license": "game8.jp 攻略站截图；公开站含各攻略站截图，版权归原作者所有，如有侵权请联系删除"
     },
     "boss-ch5-5": {
       "src": "images/dist/boss-ch5-5-800x450.jpg",
@@ -398,7 +398,7 @@
       "page": "https://game8.jp/ffrs/834063",
       "imgUrl": "https://img.game8.jp/13126527/3cbf3fb477a9da9462c130906df25ad2.webp/show",
       "title": "提丰（テュポーン）· game8 支线「あの空の彼方へ」攻略页",
-      "license": "game8.jp 攻略站截图；仅私人本地站使用（不进公网、不分发）"
+      "license": "game8.jp 攻略站截图；公开站含各攻略站截图，版权归原作者所有，如有侵权请联系删除"
     },
     "boss-ch5-6": {
       "src": "images/dist/boss-ch5-6-800x450.jpg",
@@ -416,7 +416,7 @@
       "page": "https://game8.jp/ffrs/821514",
       "imgUrl": "https://img.game8.jp/13131425/4cf64d21a39cb3e728f4d60a4db82fb6.webp/show",
       "title": "比布罗斯（ビブロス）· 首领页",
-      "license": "game8.jp 攻略站截图；仅私人本地站使用（不进公网、不分发）"
+      "license": "game8.jp 攻略站截图；公开站含各攻略站截图，版权归原作者所有，如有侵权请联系删除"
     },
     "boss-ch6-1": {
       "src": "images/dist/boss-ch6-1-800x450.jpg",
@@ -434,7 +434,7 @@
       "page": "https://game8.jp/ffrs/821514",
       "imgUrl": "https://img.game8.jp/13137648/264fe298ecf2654b1377d798c367088e.webp/show",
       "title": "方舟石像鬼（アークガーゴイル）· 首领页",
-      "license": "game8.jp 攻略站截图；仅私人本地站使用（不进公网、不分发）"
+      "license": "game8.jp 攻略站截图；公开站含各攻略站截图，版权归原作者所有，如有侵权请联系删除"
     },
     "boss-ch6-2": {
       "src": "images/dist/boss-ch6-2-800x450.jpg",
@@ -452,7 +452,7 @@
       "page": "https://game8.jp/ffrs/821514",
       "imgUrl": "https://img.game8.jp/13136588/eed24e6a68c013bd4d8643f82b89f0f2.webp/show",
       "title": "锐牙魔石兽（ヤクハナティ）· 首领页",
-      "license": "game8.jp 攻略站截图；仅私人本地站使用（不进公网、不分发）"
+      "license": "game8.jp 攻略站截图；公开站含各攻略站截图，版权归原作者所有，如有侵权请联系删除"
     },
     "boss-ch6-3": {
       "src": "images/dist/boss-ch6-3-800x450.jpg",
@@ -470,7 +470,7 @@
       "page": "https://game8.jp/ffrs/821514",
       "imgUrl": "https://img.game8.jp/13136591/eb547cec5dcae2e32e6ecd3b80d37a5e.webp/show",
       "title": "上古壳龙（アルケオエイビス）· 首领页",
-      "license": "game8.jp 攻略站截图；仅私人本地站使用（不进公网、不分发）"
+      "license": "game8.jp 攻略站截图；公开站含各攻略站截图，版权归原作者所有，如有侵权请联系删除"
     },
     "boss-ch6-4": {
       "src": "images/dist/boss-ch6-4-800x450.jpg",
@@ -488,7 +488,7 @@
       "page": "https://game8.jp/ffrs/821514",
       "imgUrl": "https://img.game8.jp/13136589/78c3993c38a2fa2100476943dd1a37b2.webp/show",
       "title": "试炼骑士（トライアライド）· 首领页",
-      "license": "game8.jp 攻略站截图；仅私人本地站使用（不进公网、不分发）"
+      "license": "game8.jp 攻略站截图；公开站含各攻略站截图，版权归原作者所有，如有侵权请联系删除"
     },
     "boss-ch6-5": {
       "src": "images/dist/boss-ch6-5-800x450.jpg",
@@ -506,7 +506,7 @@
       "page": "https://game8.jp/ffrs/821514",
       "imgUrl": "https://img.game8.jp/13136590/16b879e2a151b9b9f72398800661263f.webp/show",
       "title": "炸弹之父（ファザーボム）· 首领页",
-      "license": "game8.jp 攻略站截图；仅私人本地站使用（不进公网、不分发）"
+      "license": "game8.jp 攻略站截图；公开站含各攻略站截图，版权归原作者所有，如有侵权请联系删除"
     },
     "boss-ch6-7": {
       "src": "images/dist/boss-ch6-7-800x450.jpg",
@@ -524,7 +524,7 @@
       "page": "https://game8.jp/ffrs/821514",
       "imgUrl": "https://img.game8.jp/13134410/5c62cc351cc82c130305d1252e0052d6.webp/show",
       "title": "艾达利特（エルダリート）· 首领页",
-      "license": "game8.jp 攻略站截图；仅私人本地站使用（不进公网、不分发）"
+      "license": "game8.jp 攻略站截图；公开站含各攻略站截图，版权归原作者所有，如有侵权请联系删除"
     },
     "boss-ch6-8": {
       "src": "images/dist/boss-ch6-8-800x450.jpg",
@@ -542,7 +542,7 @@
       "page": "https://game8.jp/ffrs/821514",
       "imgUrl": "https://img.game8.jp/13137647/1dc861b80540216e103600044a875fc3.webp/show",
       "title": "巨龙（ドラゴン）· 首领页",
-      "license": "game8.jp 攻略站截图；仅私人本地站使用（不进公网、不分发）"
+      "license": "game8.jp 攻略站截图；公开站含各攻略站截图，版权归原作者所有，如有侵权请联系删除"
     },
     "boss-ch8-2": {
       "src": "images/dist/boss-ch8-2-800x450.jpg",
@@ -560,7 +560,7 @@
       "page": "",
       "imgUrl": "https://image.api.playstation.com/vulcan/ap/rnd/202604/0603/7eb2357e5bac3d4353c686ffc089ca4955e1d1f936b5cc99.jpg",
       "title": "官方截图（简中）· 暗色翼兽演出（第 8 章首领卡头图）",
-      "license": "Square Enix 官方公开素材（PS Store 官方截图，3840×2160）；私人本地使用"
+      "license": "Square Enix 官方公开素材（PS Store 官方截图，3840×2160）；版权归原作者所有 © SQUARE ENIX"
     },
     "boss-ch8-3": {
       "src": "images/dist/boss-ch8-3-800x450.jpg",
@@ -578,7 +578,7 @@
       "page": "https://game8.jp/ffrs/821514",
       "imgUrl": "https://img.game8.jp/13136772/6e1776f0ab6006f07028daf1cff5e288.webp/show",
       "title": "贝希摩斯（ベヒーモス）· 首领页",
-      "license": "game8.jp 攻略站截图；仅私人本地站使用（不进公网、不分发）"
+      "license": "game8.jp 攻略站截图；公开站含各攻略站截图，版权归原作者所有，如有侵权请联系删除"
     },
     "boss-ch8-6": {
       "src": "images/dist/boss-ch8-6-800x450.jpg",
@@ -596,7 +596,7 @@
       "page": "https://game8.jp/ffrs/821514",
       "imgUrl": "https://img.game8.jp/13130225/5e718a2943bd309eb2f247d0bb9857e3.webp/show",
       "title": "混沌之暗（混沌の闇 第1形態）· 首领页",
-      "license": "game8.jp 攻略站截图；仅私人本地站使用（不进公网、不分发）"
+      "license": "game8.jp 攻略站截图；公开站含各攻略站截图，版权归原作者所有，如有侵权请联系删除"
     },
     "boss-ch8-7": {
       "src": "images/dist/boss-ch8-7-800x450.jpg",
@@ -614,7 +614,7 @@
       "page": "https://game8.co/games/Final-Fantasy-Resonance/archives/636178",
       "imgUrl": "https://img.game8.co/ynr3em6kv61tfad7adyegc26q3ju",
       "title": "右手 · game8.co 混沌之暗 BOSS 页「Defeat Left Hand First」配图（第一形态：骷髅本体与双手，再生演出）",
-      "license": "Game8（game8.co）攻略站截图（英文界面）；仅私人本地站使用（不进公网、不分发）"
+      "license": "Game8（game8.co）攻略站截图（英文界面）；公开站含各攻略站截图，版权归原作者所有，如有侵权请联系删除"
     },
     "boss-ch8-8": {
       "src": "images/dist/boss-ch8-8-800x450.jpg",
@@ -632,7 +632,7 @@
       "page": "https://game8.jp/ffrs/836257",
       "imgUrl": "https://img.game8.jp/13130204/9d4086cf34f724aac8f50b8e1d648dbe.webp/show",
       "title": "左手 · game8.jp 混沌の闇（ラスボス）页「両手をブレイクさせた後は本体を集中攻撃する」配图（双手 BREAK 中，左侧为左手）",
-      "license": "game8.jp 攻略站截图；仅私人本地站使用（不进公网、不分发）"
+      "license": "game8.jp 攻略站截图；公开站含各攻略站截图，版权归原作者所有，如有侵权请联系删除"
     },
     "boss-dark-fina": {
       "src": "images/dist/boss-dark-fina-800x450.jpg",
@@ -650,7 +650,7 @@
       "page": "https://game8.jp/ffrs/821514",
       "imgUrl": "https://img.game8.jp/13131427/bdef2bb3283727d0222a7418ef715e31.webp/show",
       "title": "魔人菲娜（魔人フィーナ）· 首领页",
-      "license": "game8.jp 攻略站截图；仅私人本地站使用（不进公网、不分发）"
+      "license": "game8.jp 攻略站截图；公开站含各攻略站截图，版权归原作者所有，如有侵权请联系删除"
     },
     "boss-fake-soldier": {
       "src": "images/dist/boss-fake-soldier-800x450.jpg",
@@ -668,7 +668,7 @@
       "page": "https://game8.co/games/Final-Fantasy-Resonance/archives/632644",
       "imgUrl": "https://img.game8.co/gwziol6owpwecci21hhykgemeg7o",
       "title": "假士兵（Imposter Soldier）· game8.co BOSS 页头图上半（克罗伯斯遗迹里与假士兵对峙；去掉站方标题条）",
-      "license": "Game8（game8.co）攻略站截图（英文界面）；仅私人本地站使用（不进公网、不分发）"
+      "license": "Game8（game8.co）攻略站截图（英文界面）；公开站含各攻略站截图，版权归原作者所有，如有侵权请联系删除"
     },
     "boss-gilgamesh": {
       "src": "images/dist/boss-gilgamesh-800x450.jpg",
@@ -699,7 +699,7 @@
       "page": "https://game8.jp/ffrs/821514",
       "imgUrl": "https://img.game8.jp/13092319/b3b1cc56ba4452bee34e62f77c1f9db8.webp/show",
       "title": "地狱骑士（ヘルズハーレー）· 首领页",
-      "license": "game8.jp 攻略站截图；仅私人本地站使用（不进公网、不分发）"
+      "license": "game8.jp 攻略站截图；公开站含各攻略站截图，版权归原作者所有，如有侵权请联系删除"
     },
     "boss-hungerer": {
       "src": "images/dist/boss-hungerer-800x450.jpg",
@@ -717,7 +717,7 @@
       "page": "https://game8.jp/ffrs/821514",
       "imgUrl": "https://img.game8.jp/13092355/58622c10d26a19d8b0f30f2cba48fa85.webp/show",
       "title": "饿鬼（ハンガー）· 首领页",
-      "license": "game8.jp 攻略站截图；仅私人本地站使用（不进公网、不分发）"
+      "license": "game8.jp 攻略站截图；公开站含各攻略站截图，版权归原作者所有，如有侵权请联系删除"
     },
     "boss-hungerer-v2": {
       "src": "images/dist/boss-hungerer-v2-800x450.jpg",
@@ -735,7 +735,7 @@
       "page": "https://game8.jp/ffrs/821548",
       "imgUrl": "https://img.game8.jp/13081378/ad8888821a9ce4e3ac2e50a2bb2bfe65.webp/show",
       "title": "饿鬼 Ver2（再战）（ハンガーVer2）· 第 1 章攻略页",
-      "license": "game8.jp 攻略站截图；仅私人本地站使用（不进公网、不分发）"
+      "license": "game8.jp 攻略站截图；公开站含各攻略站截图，版权归原作者所有，如有侵权请联系删除"
     },
     "boss-iron-giant-prologue": {
       "src": "images/dist/boss-iron-giant-prologue-800x450.jpg",
@@ -753,7 +753,7 @@
       "page": "https://game8.jp/ffrs/821548",
       "imgUrl": "https://img.game8.jp/13049200/edff282edb45c9181de37b0cb4b2bf6a.webp/show",
       "title": "铁巨人（序章）（鉄巨人）· 第 1 章攻略页",
-      "license": "game8.jp 攻略站截图；仅私人本地站使用（不进公网、不分发）"
+      "license": "game8.jp 攻略站截图；公开站含各攻略站截图，版权归原作者所有，如有侵权请联系删除"
     },
     "boss-lasswell-story": {
       "src": "images/dist/boss-lasswell-story-800x450.jpg",
@@ -771,7 +771,7 @@
       "page": "https://game8.jp/ffrs/834422",
       "imgUrl": "https://img.game8.jp/13137820/ebff38c7c77c3889d4fed7c1af29eb37.webp/show",
       "title": "拉斯韦尔（剧情战）（ラスウェル）· 第 6 章攻略页",
-      "license": "game8.jp 攻略站截图；仅私人本地站使用（不进公网、不分发）"
+      "license": "game8.jp 攻略站截图；公开站含各攻略站截图，版权归原作者所有，如有侵权请联系删除"
     },
     "boss-lazharov": {
       "src": "images/dist/boss-lazharov-800x450.jpg",
@@ -789,7 +789,7 @@
       "page": "https://game8.jp/ffrs/821514",
       "imgUrl": "https://img.game8.jp/13128566/1f412d5f7f65daea47019e7076919bdd.webp/show",
       "title": "拉扎罗夫（ラザロフ）· 首领页",
-      "license": "game8.jp 攻略站截图；仅私人本地站使用（不进公网、不分发）"
+      "license": "game8.jp 攻略站截图；公开站含各攻略站截图，版权归原作者所有，如有侵权请联系删除"
     },
     "boss-leviathan": {
       "src": "images/dist/boss-leviathan-800x450.jpg",
@@ -807,7 +807,7 @@
       "page": "https://game8.jp/ffrs/821514",
       "imgUrl": "https://img.game8.jp/13123361/9705b56279dc20e5c5e21ec7002f485c.webp/show",
       "title": "利维亚桑（リヴァイアサン）· 首领页",
-      "license": "game8.jp 攻略站截图；仅私人本地站使用（不进公网、不分发）"
+      "license": "game8.jp 攻略站截图；公开站含各攻略站截图，版权归原作者所有，如有侵权请联系删除"
     },
     "boss-odin-phantom": {
       "src": "images/dist/boss-odin-phantom-800x450.jpg",
@@ -825,7 +825,7 @@
       "page": "https://game8.jp/ffrs/821514",
       "imgUrl": "https://img.game8.jp/13133835/4bff17c41dd4f8c62115cc3ca550934b.webp/show",
       "title": "奥丁的幻影（オーディンの幻影）· 首领页",
-      "license": "game8.jp 攻略站截图；仅私人本地站使用（不进公网、不分发）"
+      "license": "game8.jp 攻略站截图；公开站含各攻略站截图，版权归原作者所有，如有侵权请联系删除"
     },
     "boss-poison-flower": {
       "src": "images/dist/boss-poison-flower-800x450.jpg",
@@ -843,7 +843,7 @@
       "page": "https://game8.co/games/Final-Fantasy-Resonance/archives/632610",
       "imgUrl": "https://img.game8.co/r0817dzmp22sqxfmlmbqxzo3x8l7",
       "title": "毒花妖（Poison Flora）· game8.co BOSS 页头图上半（原野上的向日葵形魔物；去掉站方标题条）",
-      "license": "Game8（game8.co）攻略站截图（英文界面）；仅私人本地站使用（不进公网、不分发）"
+      "license": "Game8（game8.co）攻略站截图（英文界面）；公开站含各攻略站截图，版权归原作者所有，如有侵权请联系删除"
     },
     "boss-raider": {
       "src": "images/dist/boss-raider-800x450.jpg",
@@ -861,7 +861,7 @@
       "page": "https://game8.jp/ffrs/821514",
       "imgUrl": "https://img.game8.jp/13092349/bb872cb25276be96e0fc1f97fc66a733.webp/show",
       "title": "劫掠者（マローダー）· 首领页",
-      "license": "game8.jp 攻略站截图；仅私人本地站使用（不进公网、不分发）"
+      "license": "game8.jp 攻略站截图；公开站含各攻略站截图，版权归原作者所有，如有侵权请联系删除"
     },
     "boss-ramuh": {
       "src": "images/dist/boss-ramuh-800x450.jpg",
@@ -879,7 +879,7 @@
       "page": "https://game8.jp/ffrs/821514",
       "imgUrl": "https://img.game8.jp/13117707/6adbd178a261625466c8ceb214f934c9.webp/show",
       "title": "拉姆（幻兽试炼）（ラムウ）· 首领页",
-      "license": "game8.jp 攻略站截图；仅私人本地站使用（不进公网、不分发）"
+      "license": "game8.jp 攻略站截图；公开站含各攻略站截图，版权归原作者所有，如有侵权请联系删除"
     },
     "boss-siren": {
       "src": "images/dist/boss-siren-800x450.jpg",
@@ -897,7 +897,7 @@
       "page": "https://game8.jp/ffrs/821514",
       "imgUrl": "https://img.game8.jp/13092445/6e6f9e46a8ff658a6f8943f3384ad5f4.webp/show",
       "title": "塞壬（セイレーン）· 首领页",
-      "license": "game8.jp 攻略站截图；仅私人本地站使用（不进公网、不分发）"
+      "license": "game8.jp 攻略站截图；公开站含各攻略站截图，版权归原作者所有，如有侵权请联系删除"
     },
     "boss-sol": {
       "src": "images/dist/boss-sol-800x450.jpg",
@@ -915,7 +915,7 @@
       "page": "https://game8.jp/ffrs/821514",
       "imgUrl": "https://img.game8.jp/13140577/ab07622fa4b3e403e8a8e59e0357895b.webp/show",
       "title": "苏尔（ソル）· 首领页",
-      "license": "game8.jp 攻略站截图；仅私人本地站使用（不进公网、不分发）"
+      "license": "game8.jp 攻略站截图；公开站含各攻略站截图，版权归原作者所有，如有侵权请联系删除"
     },
     "boss-veritas-ch6": {
       "src": "images/dist/boss-veritas-ch6-800x450.jpg",
@@ -933,7 +933,7 @@
       "page": "https://game8.jp/ffrs/821514",
       "imgUrl": "https://img.game8.jp/13133833/f36bbea9e1b37aa748c2ac1ccb233a17.webp/show",
       "title": "光辉之维利亚斯（光輝ヴェリアス）· 首领页",
-      "license": "game8.jp 攻略站截图；仅私人本地站使用（不进公网、不分发）"
+      "license": "game8.jp 攻略站截图；公开站含各攻略站截图，版权归原作者所有，如有侵权请联系删除"
     },
     "boss-veritas-dark": {
       "src": "images/dist/boss-veritas-dark-800x450.jpg",
@@ -951,7 +951,7 @@
       "page": "https://game8.jp/ffrs/821548",
       "imgUrl": "https://img.game8.jp/13066971/9a5c2a3b6bfc90a311e4bf2a7bcad14b.webp/show",
       "title": "常暗之维利亚斯（常闇のヴェリアス）· 第 1 章攻略页",
-      "license": "game8.jp 攻略站截图；仅私人本地站使用（不进公网、不分发）"
+      "license": "game8.jp 攻略站截图；公开站含各攻略站截图，版权归原作者所有，如有侵权请联系删除"
     },
     "boss-veritas-dark-2": {
       "src": "images/dist/boss-veritas-dark-2-800x450.jpg",
@@ -969,7 +969,7 @@
       "page": "https://game8.jp/ffrs/821514",
       "imgUrl": "https://img.game8.jp/13131247/8343b527be4f4393d222802581b67d02.webp/show",
       "title": "常暗之维利亚斯（常闇のヴェリアス）· 首领页",
-      "license": "game8.jp 攻略站截图；仅私人本地站使用（不进公网、不分发）"
+      "license": "game8.jp 攻略站截图；公开站含各攻略站截图，版权归原作者所有，如有侵权请联系删除"
     },
     "boss-veritas-earth": {
       "src": "images/dist/boss-veritas-earth-800x450.jpg",
@@ -987,7 +987,7 @@
       "page": "https://game8.jp/ffrs/821514",
       "imgUrl": "https://img.game8.jp/13132129/ab1d0507a8cf27da7b23f8596b883827.webp/show",
       "title": "王土之维利亚斯（王土のヴェリアス（1戦目））· 首领页",
-      "license": "game8.jp 攻略站截图；仅私人本地站使用（不进公网、不分发）"
+      "license": "game8.jp 攻略站截图；公开站含各攻略站截图，版权归原作者所有，如有侵权请联系删除"
     },
     "boss-veritas-earth-2": {
       "src": "images/dist/boss-veritas-earth-2-800x450.jpg",
@@ -1005,7 +1005,7 @@
       "page": "https://game8.jp/ffrs/821514",
       "imgUrl": "https://img.game8.jp/13130835/9ccecbd01445d924b9e36935e1af1600.webp/show",
       "title": "王土之维利亚斯（王土のヴェリアス（2戦目））· 首领页",
-      "license": "game8.jp 攻略站截图；仅私人本地站使用（不进公网、不分发）"
+      "license": "game8.jp 攻略站截图；公开站含各攻略站截图，版权归原作者所有，如有侵权请联系删除"
     },
     "boss-veritas-flame": {
       "src": "images/dist/boss-veritas-flame-800x450.jpg",
@@ -1023,7 +1023,7 @@
       "page": "https://game8.jp/ffrs/821514",
       "imgUrl": "https://img.game8.jp/13125581/1887dd00d63fed5332292e7536894b3c.webp/show",
       "title": "劫火之维利亚斯（劫火のヴェリアス（1戦目））· 首领页",
-      "license": "game8.jp 攻略站截图；仅私人本地站使用（不进公网、不分发）"
+      "license": "game8.jp 攻略站截图；公开站含各攻略站截图，版权归原作者所有，如有侵权请联系删除"
     },
     "boss-veritas-flame-2": {
       "src": "images/dist/boss-veritas-flame-2-800x450.jpg",
@@ -1041,7 +1041,7 @@
       "page": "https://game8.jp/ffrs/821514",
       "imgUrl": "https://img.game8.jp/13129924/9a66738545143b68cf4dd09253af86e2.webp/show",
       "title": "劫火之维利亚斯（劫火のヴェリアス（2戦目））· 首领页",
-      "license": "game8.jp 攻略站截图；仅私人本地站使用（不进公网、不分发）"
+      "license": "game8.jp 攻略站截图；公开站含各攻略站截图，版权归原作者所有，如有侵权请联系删除"
     },
     "boss-veritas-frost": {
       "src": "images/dist/boss-veritas-frost-800x450.jpg",
@@ -1059,7 +1059,7 @@
       "page": "https://game8.jp/ffrs/821514",
       "imgUrl": "https://img.game8.jp/13138590/13ab2bb480922e1fd4482b7a19f6d618.webp/show",
       "title": "冰刃之维利亚斯（氷刃のヴェリアス）· 首领页",
-      "license": "game8.jp 攻略站截图；仅私人本地站使用（不进公网、不分发）"
+      "license": "game8.jp 攻略站截图；公开站含各攻略站截图，版权归原作者所有，如有侵权请联系删除"
     },
     "boss-veritas-water": {
       "src": "images/dist/boss-veritas-water-800x450.jpg",
@@ -1077,7 +1077,7 @@
       "page": "https://game8.jp/ffrs/821514",
       "imgUrl": "https://img.game8.jp/13123364/c305ff69d2c2a877c474797ec62fc6f5.webp/show",
       "title": "水华之维利亚斯（水華のヴェリアス（1戦目））· 首领页",
-      "license": "game8.jp 攻略站截图；仅私人本地站使用（不进公网、不分发）"
+      "license": "game8.jp 攻略站截图；公开站含各攻略站截图，版权归原作者所有，如有侵权请联系删除"
     },
     "boss-veritas-water-2": {
       "src": "images/dist/boss-veritas-water-2-800x450.jpg",
@@ -1095,7 +1095,7 @@
       "page": "https://game8.jp/ffrs/821514",
       "imgUrl": "https://img.game8.jp/13130417/4acd45285bad4c727df9c3a78acecd20.webp/show",
       "title": "水华之维利亚斯（水華のヴェリアス（2戦目））· 首领页",
-      "license": "game8.jp 攻略站截图；仅私人本地站使用（不进公网、不分发）"
+      "license": "game8.jp 攻略站截图；公开站含各攻略站截图，版权归原作者所有，如有侵权请联系删除"
     },
     "boss-veritas-wind": {
       "src": "images/dist/boss-veritas-wind-800x450.jpg",
@@ -1113,7 +1113,7 @@
       "page": "https://game8.jp/ffrs/821514",
       "imgUrl": "https://img.game8.jp/13118739/26309a9f4ded34430526ddc74fef0f5b.webp/show",
       "title": "天风之维利亚斯（天風のヴェリアス（1戦目））· 首领页",
-      "license": "game8.jp 攻略站截图；仅私人本地站使用（不进公网、不分发）"
+      "license": "game8.jp 攻略站截图；公开站含各攻略站截图，版权归原作者所有，如有侵权请联系删除"
     },
     "boss-veritas-wind-2": {
       "src": "images/dist/boss-veritas-wind-2-800x450.jpg",
@@ -1131,7 +1131,7 @@
       "page": "https://game8.jp/ffrs/821514",
       "imgUrl": "https://img.game8.jp/13128803/79f6fbd238dfa5753d91d3d5e5317b0c.webp/show",
       "title": "天风之维利亚斯（天風のヴェリアス（2戦目））· 首领页",
-      "license": "game8.jp 攻略站截图；仅私人本地站使用（不进公网、不分发）"
+      "license": "game8.jp 攻略站截图；公开站含各攻略站截图，版权归原作者所有，如有侵权请联系删除"
     },
     "boss-wave-ropros": {
       "src": "images/dist/boss-wave-ropros-800x450.jpg",
@@ -1149,7 +1149,7 @@
       "page": "https://game8.jp/ffrs/821514",
       "imgUrl": "https://img.game8.jp/13120722/a8c488d2bed286db6b3dea6d8982f442.webp/show",
       "title": "海浪罗普罗斯（ウェイブロプロス）· 首领页",
-      "license": "game8.jp 攻略站截图；仅私人本地站使用（不进公网、不分发）"
+      "license": "game8.jp 攻略站截图；公开站含各攻略站截图，版权归原作者所有，如有侵权请联系删除"
     },
     "boss-zoldaad-emperor": {
       "src": "images/dist/boss-zoldaad-emperor-800x450.jpg",
@@ -1167,7 +1167,7 @@
       "page": "https://game8.jp/ffrs/821514",
       "imgUrl": "https://img.game8.jp/13126634/e4ab4f129fd5e12bb30abde90964da33.webp/show",
       "title": "佐尔达多皇帝（ゾルダード皇帝）· 首领页",
-      "license": "game8.jp 攻略站截图；仅私人本地站使用（不进公网、不分发）"
+      "license": "game8.jp 攻略站截图；公开站含各攻略站截图，版权归原作者所有，如有侵权请联系删除"
     },
     "chapter-1": {
       "src": "images/dist/chapter-1-640x360.jpg",
@@ -1185,7 +1185,7 @@
       "page": "",
       "imgUrl": "https://static0.fextralifeimages.com/file/finalfantasyresonance/e/ea/Finalfantasyresonance-scene-chapter-1.jpg",
       "title": "第 1 章章节缩略图 / 章节页头图",
-      "license": "Fextralife 攻略站截图；仅私人本地站使用（不进公网、不分发）"
+      "license": "Fextralife 攻略站截图；公开站含各攻略站截图，版权归原作者所有，如有侵权请联系删除"
     },
     "chapter-1-route": {
       "src": "images/dist/chapter-1-route-1200x675.jpg",
@@ -1205,7 +1205,7 @@
       "page": "",
       "imgUrl": "https://static0.fextralifeimages.com/file/finalfantasyresonance/e/ea/Finalfantasyresonance-scene-chapter-1.jpg",
       "title": "第 1 章流程页图（1200×675）",
-      "license": "Fextralife 攻略站截图；仅私人本地站使用（不进公网、不分发）"
+      "license": "Fextralife 攻略站截图；公开站含各攻略站截图，版权归原作者所有，如有侵权请联系删除"
     },
     "chapter-2": {
       "src": "images/dist/chapter-2-640x360.jpg",
@@ -1223,7 +1223,7 @@
       "page": "",
       "imgUrl": "https://static0.fextralifeimages.com/file/finalfantasyresonance/2/2a/Finalfantasyresonance-scene-chapter-2.jpg",
       "title": "第 2 章章节缩略图 / 章节页头图",
-      "license": "Fextralife 攻略站截图；仅私人本地站使用（不进公网、不分发）"
+      "license": "Fextralife 攻略站截图；公开站含各攻略站截图，版权归原作者所有，如有侵权请联系删除"
     },
     "chapter-2-route": {
       "src": "images/dist/chapter-2-route-1200x675.jpg",
@@ -1243,7 +1243,7 @@
       "page": "",
       "imgUrl": "https://static0.fextralifeimages.com/file/finalfantasyresonance/2/2a/Finalfantasyresonance-scene-chapter-2.jpg",
       "title": "第 2 章流程页图（1200×675）",
-      "license": "Fextralife 攻略站截图；仅私人本地站使用（不进公网、不分发）"
+      "license": "Fextralife 攻略站截图；公开站含各攻略站截图，版权归原作者所有，如有侵权请联系删除"
     },
     "chapter-3": {
       "src": "images/dist/chapter-3-640x360.jpg",
@@ -1261,7 +1261,7 @@
       "page": "",
       "imgUrl": "https://static0.fextralifeimages.com/file/finalfantasyresonance/d/d8/Finalfantasyresonance-scene-chapter-3.jpg",
       "title": "第 3 章章节缩略图 / 章节页头图",
-      "license": "Fextralife 攻略站截图；仅私人本地站使用（不进公网、不分发）"
+      "license": "Fextralife 攻略站截图；公开站含各攻略站截图，版权归原作者所有，如有侵权请联系删除"
     },
     "chapter-3-route": {
       "src": "images/dist/chapter-3-route-1200x675.jpg",
@@ -1281,7 +1281,7 @@
       "page": "",
       "imgUrl": "https://static0.fextralifeimages.com/file/finalfantasyresonance/d/d8/Finalfantasyresonance-scene-chapter-3.jpg",
       "title": "第 3 章流程页图（1200×675）",
-      "license": "Fextralife 攻略站截图；仅私人本地站使用（不进公网、不分发）"
+      "license": "Fextralife 攻略站截图；公开站含各攻略站截图，版权归原作者所有，如有侵权请联系删除"
     },
     "chapter-4": {
       "src": "images/dist/chapter-4-640x360.jpg",
@@ -1299,7 +1299,7 @@
       "page": "",
       "imgUrl": "https://static0.fextralifeimages.com/file/finalfantasyresonance/1/13/Finalfantasyresonance-scene-chapter-4.jpg",
       "title": "第 4 章章节缩略图 / 章节页头图",
-      "license": "Fextralife 攻略站截图；仅私人本地站使用（不进公网、不分发）"
+      "license": "Fextralife 攻略站截图；公开站含各攻略站截图，版权归原作者所有，如有侵权请联系删除"
     },
     "chapter-4-route": {
       "src": "images/dist/chapter-4-route-1200x675.jpg",
@@ -1319,7 +1319,7 @@
       "page": "",
       "imgUrl": "https://static0.fextralifeimages.com/file/finalfantasyresonance/1/13/Finalfantasyresonance-scene-chapter-4.jpg",
       "title": "第 4 章流程页图（1200×675）",
-      "license": "Fextralife 攻略站截图；仅私人本地站使用（不进公网、不分发）"
+      "license": "Fextralife 攻略站截图；公开站含各攻略站截图，版权归原作者所有，如有侵权请联系删除"
     },
     "chapter-5": {
       "src": "images/dist/chapter-5-640x360.jpg",
@@ -1337,7 +1337,7 @@
       "page": "",
       "imgUrl": "https://static0.fextralifeimages.com/file/finalfantasyresonance/4/4d/Finalfantasyresonance-scene-chapter-5.jpg",
       "title": "第 5 章章节缩略图 / 章节页头图",
-      "license": "Fextralife 攻略站截图；仅私人本地站使用（不进公网、不分发）"
+      "license": "Fextralife 攻略站截图；公开站含各攻略站截图，版权归原作者所有，如有侵权请联系删除"
     },
     "chapter-5-route": {
       "src": "images/dist/chapter-5-route-1200x675.jpg",
@@ -1357,7 +1357,7 @@
       "page": "",
       "imgUrl": "https://static0.fextralifeimages.com/file/finalfantasyresonance/4/4d/Finalfantasyresonance-scene-chapter-5.jpg",
       "title": "第 5 章流程页图（1200×675）",
-      "license": "Fextralife 攻略站截图；仅私人本地站使用（不进公网、不分发）"
+      "license": "Fextralife 攻略站截图；公开站含各攻略站截图，版权归原作者所有，如有侵权请联系删除"
     },
     "chapter-6": {
       "src": "images/dist/chapter-6-640x360.jpg",
@@ -1375,7 +1375,7 @@
       "page": "",
       "imgUrl": "https://static0.fextralifeimages.com/file/finalfantasyresonance/c/c7/Finalfantasyresonance-scene-chapter-6.jpg",
       "title": "第 6 章章节缩略图 / 章节页头图",
-      "license": "Fextralife 攻略站截图；仅私人本地站使用（不进公网、不分发）"
+      "license": "Fextralife 攻略站截图；公开站含各攻略站截图，版权归原作者所有，如有侵权请联系删除"
     },
     "chapter-6-route": {
       "src": "images/dist/chapter-6-route-1200x675.jpg",
@@ -1395,7 +1395,7 @@
       "page": "",
       "imgUrl": "https://static0.fextralifeimages.com/file/finalfantasyresonance/c/c7/Finalfantasyresonance-scene-chapter-6.jpg",
       "title": "第 6 章流程页图（1200×675）",
-      "license": "Fextralife 攻略站截图；仅私人本地站使用（不进公网、不分发）"
+      "license": "Fextralife 攻略站截图；公开站含各攻略站截图，版权归原作者所有，如有侵权请联系删除"
     },
     "chapter-7": {
       "src": "images/dist/chapter-7-640x360.jpg",
@@ -1413,7 +1413,7 @@
       "page": "",
       "imgUrl": "https://static0.fextralifeimages.com/file/finalfantasyresonance/b/bb/Finalfantasyresonance-scene-chapter-7.jpg",
       "title": "第 7 章章节缩略图 / 章节页头图",
-      "license": "Fextralife 攻略站截图；仅私人本地站使用（不进公网、不分发）"
+      "license": "Fextralife 攻略站截图；公开站含各攻略站截图，版权归原作者所有，如有侵权请联系删除"
     },
     "chapter-7-route": {
       "src": "images/dist/chapter-7-route-1200x675.jpg",
@@ -1433,7 +1433,7 @@
       "page": "",
       "imgUrl": "https://static0.fextralifeimages.com/file/finalfantasyresonance/b/bb/Finalfantasyresonance-scene-chapter-7.jpg",
       "title": "第 7 章流程页图（1200×675）",
-      "license": "Fextralife 攻略站截图；仅私人本地站使用（不进公网、不分发）"
+      "license": "Fextralife 攻略站截图；公开站含各攻略站截图，版权归原作者所有，如有侵权请联系删除"
     },
     "chapter-8": {
       "src": "images/dist/chapter-8-640x360.jpg",
@@ -1451,7 +1451,7 @@
       "page": "",
       "imgUrl": "https://static0.fextralifeimages.com/file/finalfantasyresonance/3/37/Finalfantasyresonance-scene-chapter-8.jpg",
       "title": "第 8 章章节缩略图 / 章节页头图",
-      "license": "Fextralife 攻略站截图；仅私人本地站使用（不进公网、不分发）"
+      "license": "Fextralife 攻略站截图；公开站含各攻略站截图，版权归原作者所有，如有侵权请联系删除"
     },
     "chapter-8-route": {
       "src": "images/dist/chapter-8-route-1200x675.jpg",
@@ -1471,7 +1471,7 @@
       "page": "",
       "imgUrl": "https://static0.fextralifeimages.com/file/finalfantasyresonance/3/37/Finalfantasyresonance-scene-chapter-8.jpg",
       "title": "第 8 章流程页图（1200×675）",
-      "license": "Fextralife 攻略站截图；仅私人本地站使用（不进公网、不分发）"
+      "license": "Fextralife 攻略站截图；公开站含各攻略站截图，版权归原作者所有，如有侵权请联系删除"
     },
     "char-dark-fina": {
       "src": "images/dist/char-dark-fina-480x640.webp",
@@ -1489,7 +1489,7 @@
       "page": "",
       "imgUrl": "https://www.jp.square-enix.com/FFRS/assets/img/character/05/archive.webp",
       "title": "",
-      "license": "Square Enix 官方公开素材（角色页立绘）；私人本地使用"
+      "license": "Square Enix 官方公开素材（角色页立绘）；版权归原作者所有 © SQUARE ENIX"
     },
     "char-fina": {
       "src": "images/dist/char-fina-480x640.webp",
@@ -1507,7 +1507,7 @@
       "page": "",
       "imgUrl": "https://www.jp.square-enix.com/FFRS/assets/img/character/03/archive.webp",
       "title": "",
-      "license": "Square Enix 官方公开素材（角色页立绘）；私人本地使用"
+      "license": "Square Enix 官方公开素材（角色页立绘）；版权归原作者所有 © SQUARE ENIX"
     },
     "char-jake": {
       "src": "images/dist/char-jake-480x640.webp",
@@ -1525,7 +1525,7 @@
       "page": "",
       "imgUrl": "https://www.jp.square-enix.com/FFRS/assets/img/character/08/archive.webp",
       "title": "",
-      "license": "Square Enix 官方公开素材（角色页立绘）；私人本地使用"
+      "license": "Square Enix 官方公开素材（角色页立绘）；版权归原作者所有 © SQUARE ENIX"
     },
     "char-lasswell": {
       "src": "images/dist/char-lasswell-480x640.webp",
@@ -1543,7 +1543,7 @@
       "page": "",
       "imgUrl": "https://www.jp.square-enix.com/FFRS/assets/img/character/02/archive.webp",
       "title": "",
-      "license": "Square Enix 官方公开素材（角色页立绘）；私人本地使用"
+      "license": "Square Enix 官方公开素材（角色页立绘）；版权归原作者所有 © SQUARE ENIX"
     },
     "char-lid": {
       "src": "images/dist/char-lid-480x640.webp",
@@ -1561,7 +1561,7 @@
       "page": "",
       "imgUrl": "https://www.jp.square-enix.com/FFRS/assets/img/character/06/archive.webp",
       "title": "",
-      "license": "Square Enix 官方公开素材（角色页立绘）；私人本地使用"
+      "license": "Square Enix 官方公开素材（角色页立绘）；版权归原作者所有 © SQUARE ENIX"
     },
     "char-nichol": {
       "src": "images/dist/char-nichol-480x640.webp",
@@ -1579,7 +1579,7 @@
       "page": "",
       "imgUrl": "https://www.jp.square-enix.com/FFRS/assets/img/character/07/archive.webp",
       "title": "",
-      "license": "Square Enix 官方公开素材（角色页立绘）；私人本地使用"
+      "license": "Square Enix 官方公开素材（角色页立绘）；版权归原作者所有 © SQUARE ENIX"
     },
     "char-rain": {
       "src": "images/dist/char-rain-480x640.webp",
@@ -1597,7 +1597,7 @@
       "page": "",
       "imgUrl": "https://www.jp.square-enix.com/FFRS/assets/img/character/01/archive.webp",
       "title": "",
-      "license": "Square Enix 官方公开素材（角色页立绘）；私人本地使用"
+      "license": "Square Enix 官方公开素材（角色页立绘）；版权归原作者所有 © SQUARE ENIX"
     },
     "char-sakura": {
       "src": "images/dist/char-sakura-480x640.webp",
@@ -1615,7 +1615,7 @@
       "page": "",
       "imgUrl": "https://www.jp.square-enix.com/FFRS/assets/img/character/09/archive.webp",
       "title": "",
-      "license": "Square Enix 官方公开素材（角色页立绘）；私人本地使用"
+      "license": "Square Enix 官方公开素材（角色页立绘）；版权归原作者所有 © SQUARE ENIX"
     },
     "characters-dark": {
       "src": "images/dist/characters-dark-720x1163.webp",
@@ -1674,7 +1674,7 @@
       "page": "https://game8.jp/ffrs/834031",
       "imgUrl": "https://img.game8.jp/13123203/85761e10885f3689f9b7a90348cd85ed.webp/show",
       "title": "巴哈姆特（バハムート）· 幻兽页",
-      "license": "game8.jp 攻略站截图；仅私人本地站使用（不进公网、不分发）"
+      "license": "game8.jp 攻略站截图；公开站含各攻略站截图，版权归原作者所有，如有侵权请联系删除"
     },
     "esper-carbuncle": {
       "src": "images/dist/esper-carbuncle-240x240.jpg",
@@ -1692,7 +1692,7 @@
       "page": "https://game8.jp/ffrs/834037",
       "imgUrl": "https://img.game8.jp/13119564/6aa5b2803b6bb838fc06bef57a4f7793.webp/show",
       "title": "卡邦库尔（カーバンクル）· 幻兽页",
-      "license": "game8.jp 攻略站截图；仅私人本地站使用（不进公网、不分发）"
+      "license": "game8.jp 攻略站截图；公开站含各攻略站截图，版权归原作者所有，如有侵权请联系删除"
     },
     "esper-ifrit": {
       "src": "images/dist/esper-ifrit-240x240.jpg",
@@ -1710,7 +1710,7 @@
       "page": "https://game8.jp/ffrs/834035",
       "imgUrl": "https://img.game8.jp/13119643/06611abcc2fd9892ad309f2a86394f04.webp/show",
       "title": "伊弗利特（イフリート）· 幻兽页",
-      "license": "game8.jp 攻略站截图；仅私人本地站使用（不进公网、不分发）"
+      "license": "game8.jp 攻略站截图；公开站含各攻略站截图，版权归原作者所有，如有侵权请联系删除"
     },
     "esper-leviathan": {
       "src": "images/dist/esper-leviathan-240x240.jpg",
@@ -1728,7 +1728,7 @@
       "page": "https://game8.jp/ffrs/834033",
       "imgUrl": "https://img.game8.jp/13119563/b62ad96825e4ccd85e9ce9870cc192c6.webp/show",
       "title": "利维亚桑（リヴァイアサン）· 幻兽页",
-      "license": "game8.jp 攻略站截图；仅私人本地站使用（不进公网、不分发）"
+      "license": "game8.jp 攻略站截图；公开站含各攻略站截图，版权归原作者所有，如有侵权请联系删除"
     },
     "esper-odin": {
       "src": "images/dist/esper-odin-240x240.jpg",
@@ -1746,7 +1746,7 @@
       "page": "https://game8.jp/ffrs/834032",
       "imgUrl": "https://img.game8.jp/13123204/90e48b0abc65f5242fb3698485c6fb07.webp/show",
       "title": "奥丁（オーディン）· 幻兽页",
-      "license": "game8.jp 攻略站截图；仅私人本地站使用（不进公网、不分发）"
+      "license": "game8.jp 攻略站截图；公开站含各攻略站截图，版权归原作者所有，如有侵权请联系删除"
     },
     "esper-ramuh": {
       "src": "images/dist/esper-ramuh-240x240.jpg",
@@ -1764,7 +1764,7 @@
       "page": "https://game8.jp/ffrs/834038",
       "imgUrl": "https://img.game8.jp/13119644/5ca46aab2e37285be102eb95585b4238.webp/show",
       "title": "拉姆（ラムウ）· 幻兽页",
-      "license": "game8.jp 攻略站截图；仅私人本地站使用（不进公网、不分发）"
+      "license": "game8.jp 攻略站截图；公开站含各攻略站截图，版权归原作者所有，如有侵权请联系删除"
     },
     "esper-shiva": {
       "src": "images/dist/esper-shiva-240x240.jpg",
@@ -1782,7 +1782,7 @@
       "page": "https://game8.jp/ffrs/834034",
       "imgUrl": "https://img.game8.jp/13119668/061d8137d8100a7bc7720d0e6ad5ccad.webp/show",
       "title": "希瓦（シヴァ）· 幻兽页",
-      "license": "game8.jp 攻略站截图；仅私人本地站使用（不进公网、不分发）"
+      "license": "game8.jp 攻略站截图；公开站含各攻略站截图，版权归原作者所有，如有侵权请联系删除"
     },
     "esper-siren": {
       "src": "images/dist/esper-siren-240x240.jpg",
@@ -1800,7 +1800,7 @@
       "page": "https://game8.jp/ffrs/834039",
       "imgUrl": "https://img.game8.jp/13115469/fe07808230dee80415af29becbc1c569.webp/show",
       "title": "塞壬（セイレーン）· 幻兽页",
-      "license": "game8.jp 攻略站截图；仅私人本地站使用（不进公网、不分发）"
+      "license": "game8.jp 攻略站截图；公开站含各攻略站截图，版权归原作者所有，如有侵权请联系删除"
     },
     "esper-titan": {
       "src": "images/dist/esper-titan-240x240.jpg",
@@ -1818,7 +1818,7 @@
       "page": "https://game8.jp/ffrs/834036",
       "imgUrl": "https://img.game8.jp/13119562/926d6211e39d3f63c1a0a2265195a721.webp/show",
       "title": "泰坦（タイタン）· 幻兽页",
-      "license": "game8.jp 攻略站截图；仅私人本地站使用（不进公网、不分发）"
+      "license": "game8.jp 攻略站截图；公开站含各攻略站截图，版权归原作者所有，如有侵权请联系删除"
     },
     "home-hero": {
       "src": "images/dist/home-hero-1600x900.jpg",
@@ -1882,7 +1882,7 @@
       "page": "https://game8.jp/ffrs/834422",
       "imgUrl": "https://img.game8.jp/13131614/ffc7d8de2f190ab6d3289df3ebc5a883.webp/show",
       "title": "地图示意 · 第 6 章 至圣殿区域地图（game8 章节攻略页）",
-      "license": "game8.jp 攻略站截图；仅私人本地站使用（不进公网、不分发）"
+      "license": "game8.jp 攻略站截图；公开站含各攻略站截图，版权归原作者所有，如有侵权请联系删除"
     },
     "slate-shot-1-1-1": {
       "src": "images/dist/slate-shot-1-1-1-640x360.jpg",
@@ -1902,7 +1902,7 @@
       "page": "https://game8.jp/ffrs/822512",
       "imgUrl": "https://img.game8.jp/13074227/272b08dfe151acdf5d3b1f8fac0a07e9.webp/original",
       "title": "第 1 章 · 商业区 第 1 个 · game8.jp 位置截图（日文界面）",
-      "license": "game8.jp 攻略站截图；仅私人本地站使用（不进公网、不分发）"
+      "license": "game8.jp 攻略站截图；公开站含各攻略站截图，版权归原作者所有，如有侵权请联系删除"
     },
     "slate-shot-1-2-1": {
       "src": "images/dist/slate-shot-1-2-1-640x360.jpg",
@@ -1922,7 +1922,7 @@
       "page": "https://game8.jp/ffrs/822512",
       "imgUrl": "https://img.game8.jp/13074235/0f4eeaaeaed539d2c7b8a89c0b813d9c.webp/original",
       "title": "第 1 章 · 柯尔村 第 1 个 · game8.jp 位置截图（日文界面）",
-      "license": "game8.jp 攻略站截图；仅私人本地站使用（不进公网、不分发）"
+      "license": "game8.jp 攻略站截图；公开站含各攻略站截图，版权归原作者所有，如有侵权请联系删除"
     },
     "slate-shot-1-3-1": {
       "src": "images/dist/slate-shot-1-3-1-640x360.jpg",
@@ -1942,7 +1942,7 @@
       "page": "https://game8.jp/ffrs/822512",
       "imgUrl": "https://img.game8.jp/13074231/be9d060038b2f149c3bf598ee298d671.webp/original",
       "title": "第 1 章 · 港都格兰珀特 第 1 个 · game8.jp 位置截图（日文界面）",
-      "license": "game8.jp 攻略站截图；仅私人本地站使用（不进公网、不分发）"
+      "license": "game8.jp 攻略站截图；公开站含各攻略站截图，版权归原作者所有，如有侵权请联系删除"
     },
     "slate-shot-1-3-2": {
       "src": "images/dist/slate-shot-1-3-2-640x360.jpg",
@@ -1962,7 +1962,7 @@
       "page": "https://game8.jp/ffrs/822512",
       "imgUrl": "https://img.game8.jp/13074229/26194845412a335e68738a3b4f07b36f.webp/original",
       "title": "第 1 章 · 港都格兰珀特 第 2 个 · game8.jp 位置截图（日文界面）",
-      "license": "game8.jp 攻略站截图；仅私人本地站使用（不进公网、不分发）"
+      "license": "game8.jp 攻略站截图；公开站含各攻略站截图，版权归原作者所有，如有侵权请联系删除"
     },
     "slate-shot-1-4-1": {
       "src": "images/dist/slate-shot-1-4-1-640x360.jpg",
@@ -1982,7 +1982,7 @@
       "page": "https://game8.jp/ffrs/822512",
       "imgUrl": "https://img.game8.jp/13074232/c86f0c43c19f7f68a9a453f1bdf554b4.webp/original",
       "title": "第 1 章 · 塞壬之塔 第 1 个 · game8.jp 位置截图（日文界面）",
-      "license": "game8.jp 攻略站截图；仅私人本地站使用（不进公网、不分发）"
+      "license": "game8.jp 攻略站截图；公开站含各攻略站截图，版权归原作者所有，如有侵权请联系删除"
     },
     "slate-shot-1-4-2": {
       "src": "images/dist/slate-shot-1-4-2-640x360.jpg",
@@ -2002,7 +2002,7 @@
       "page": "https://game8.jp/ffrs/822512",
       "imgUrl": "https://img.game8.jp/13074237/05b3a75fd7cc886dc507ebaba5ba7c22.webp/original",
       "title": "第 1 章 · 塞壬之塔 第 2 个 · game8.jp 位置截图（日文界面）",
-      "license": "game8.jp 攻略站截图；仅私人本地站使用（不进公网、不分发）"
+      "license": "game8.jp 攻略站截图；公开站含各攻略站截图，版权归原作者所有，如有侵权请联系删除"
     },
     "slate-shot-1-4-3": {
       "src": "images/dist/slate-shot-1-4-3-640x360.jpg",
@@ -2022,7 +2022,7 @@
       "page": "https://game8.jp/ffrs/822512",
       "imgUrl": "https://img.game8.jp/13074236/6ec8ee7cf09eae6738cbbee016c005eb.webp/original",
       "title": "第 1 章 · 塞壬之塔 第 3 个 · game8.jp 位置截图（日文界面）",
-      "license": "game8.jp 攻略站截图；仅私人本地站使用（不进公网、不分发）"
+      "license": "game8.jp 攻略站截图；公开站含各攻略站截图，版权归原作者所有，如有侵权请联系删除"
     },
     "slate-shot-1-5-1": {
       "src": "images/dist/slate-shot-1-5-1-640x360.jpg",
@@ -2042,7 +2042,7 @@
       "page": "https://game8.jp/ffrs/822512",
       "imgUrl": "https://img.game8.jp/13074228/2be2ea6b29622c5d1ccfeac6ce6b3306.webp/original",
       "title": "第 1 章 · 剑之洞窟 第 1 个 · game8.jp 位置截图（日文界面）",
-      "license": "game8.jp 攻略站截图；仅私人本地站使用（不进公网、不分发）"
+      "license": "game8.jp 攻略站截图；公开站含各攻略站截图，版权归原作者所有，如有侵权请联系删除"
     },
     "slate-shot-1-6-1": {
       "src": "images/dist/slate-shot-1-6-1-640x360.jpg",
@@ -2062,7 +2062,7 @@
       "page": "https://game8.jp/ffrs/822512",
       "imgUrl": "https://img.game8.jp/13074233/3851dba1ae06add01052975d7d4c2766.webp/original",
       "title": "第 1 章 · 纳夏特镇 第 1 个 · game8.jp 位置截图（日文界面）",
-      "license": "game8.jp 攻略站截图；仅私人本地站使用（不进公网、不分发）"
+      "license": "game8.jp 攻略站截图；公开站含各攻略站截图，版权归原作者所有，如有侵权请联系删除"
     },
     "slate-shot-1-6-2": {
       "src": "images/dist/slate-shot-1-6-2-640x360.jpg",
@@ -2082,7 +2082,7 @@
       "page": "https://game8.jp/ffrs/822512",
       "imgUrl": "https://img.game8.jp/13074234/6ac739869ff850a590156c63eff6a9b6.webp/original",
       "title": "第 1 章 · 纳夏特镇 第 2 个 · game8.jp 位置截图（日文界面）",
-      "license": "game8.jp 攻略站截图；仅私人本地站使用（不进公网、不分发）"
+      "license": "game8.jp 攻略站截图；公开站含各攻略站截图，版权归原作者所有，如有侵权请联系删除"
     },
     "slate-shot-1-7-1": {
       "src": "images/dist/slate-shot-1-7-1-640x360.jpg",
@@ -2102,7 +2102,7 @@
       "page": "https://game8.jp/ffrs/822512",
       "imgUrl": "https://img.game8.jp/13074238/9fa076fd2043065cbe90dda2a9a04bc1.webp/original",
       "title": "第 1 章 · 克罗伯斯遗迹 第 1 个 · game8.jp 位置截图（日文界面）",
-      "license": "game8.jp 攻略站截图；仅私人本地站使用（不进公网、不分发）"
+      "license": "game8.jp 攻略站截图；公开站含各攻略站截图，版权归原作者所有，如有侵权请联系删除"
     },
     "slate-shot-1-7-2": {
       "src": "images/dist/slate-shot-1-7-2-640x360.jpg",
@@ -2122,7 +2122,7 @@
       "page": "https://game8.jp/ffrs/822512",
       "imgUrl": "https://img.game8.jp/13074230/cd9b1306bc29d0ba5534998a2cbf7389.webp/original",
       "title": "第 1 章 · 克罗伯斯遗迹 第 2 个 · game8.jp 位置截图（日文界面）",
-      "license": "game8.jp 攻略站截图；仅私人本地站使用（不进公网、不分发）"
+      "license": "game8.jp 攻略站截图；公开站含各攻略站截图，版权归原作者所有，如有侵权请联系删除"
     },
     "slate-shot-2-1-1": {
       "src": "images/dist/slate-shot-2-1-1-640x360.jpg",
@@ -2142,7 +2142,7 @@
       "page": "https://game8.jp/ffrs/822512",
       "imgUrl": "https://img.game8.jp/13115758/c9ef6be20824bd4543830dd9080ebbbc.webp/original",
       "title": "第 2 章 · 工业都市迪尔马基亚 第 1 个 · game8.jp 位置截图（日文界面）",
-      "license": "game8.jp 攻略站截图；仅私人本地站使用（不进公网、不分发）"
+      "license": "game8.jp 攻略站截图；公开站含各攻略站截图，版权归原作者所有，如有侵权请联系删除"
     },
     "slate-shot-2-1-2": {
       "src": "images/dist/slate-shot-2-1-2-640x360.jpg",
@@ -2162,7 +2162,7 @@
       "page": "https://game8.jp/ffrs/822512",
       "imgUrl": "https://img.game8.jp/13115885/45a5925000ab296488fe323c988b1c39.webp/original",
       "title": "第 2 章 · 工业都市迪尔马基亚 第 2 个 · game8.jp 位置截图（日文界面）",
-      "license": "game8.jp 攻略站截图；仅私人本地站使用（不进公网、不分发）"
+      "license": "game8.jp 攻略站截图；公开站含各攻略站截图，版权归原作者所有，如有侵权请联系删除"
     },
     "slate-shot-2-2-1": {
       "src": "images/dist/slate-shot-2-2-1-640x360.jpg",
@@ -2182,7 +2182,7 @@
       "page": "https://game8.jp/ffrs/822512",
       "imgUrl": "https://img.game8.jp/13115763/66d08e45b88690c2a64f049049250896.webp/original",
       "title": "第 2 章 · 造船厂 第 1 个 · game8.jp 位置截图（日文界面）",
-      "license": "game8.jp 攻略站截图；仅私人本地站使用（不进公网、不分发）"
+      "license": "game8.jp 攻略站截图；公开站含各攻略站截图，版权归原作者所有，如有侵权请联系删除"
     },
     "slate-shot-2-2-2": {
       "src": "images/dist/slate-shot-2-2-2-640x360.jpg",
@@ -2202,7 +2202,7 @@
       "page": "https://game8.jp/ffrs/822512",
       "imgUrl": "https://img.game8.jp/13115757/afaadadef6b7d461e182977363fa25a2.webp/original",
       "title": "第 2 章 · 造船厂 第 2 个 · game8.jp 位置截图（日文界面）",
-      "license": "game8.jp 攻略站截图；仅私人本地站使用（不进公网、不分发）"
+      "license": "game8.jp 攻略站截图；公开站含各攻略站截图，版权归原作者所有，如有侵权请联系删除"
     },
     "slate-shot-2-3-1": {
       "src": "images/dist/slate-shot-2-3-1-640x360.jpg",
@@ -2222,7 +2222,7 @@
       "page": "https://game8.jp/ffrs/822512",
       "imgUrl": "https://img.game8.jp/13115761/80978dd61084b231d761d093da7b0de9.webp/original",
       "title": "第 2 章 · 雷鸣山 第 1 个 · game8.jp 位置截图（日文界面）",
-      "license": "game8.jp 攻略站截图；仅私人本地站使用（不进公网、不分发）"
+      "license": "game8.jp 攻略站截图；公开站含各攻略站截图，版权归原作者所有，如有侵权请联系删除"
     },
     "slate-shot-2-3-2": {
       "src": "images/dist/slate-shot-2-3-2-640x360.jpg",
@@ -2242,7 +2242,7 @@
       "page": "https://game8.jp/ffrs/822512",
       "imgUrl": "https://img.game8.jp/13115762/11acd55dc4b56f6fc0cfa29d15abf1b5.webp/original",
       "title": "第 2 章 · 雷鸣山 第 2 个 · game8.jp 位置截图（日文界面）",
-      "license": "game8.jp 攻略站截图；仅私人本地站使用（不进公网、不分发）"
+      "license": "game8.jp 攻略站截图；公开站含各攻略站截图，版权归原作者所有，如有侵权请联系删除"
     },
     "slate-shot-2-3-3": {
       "src": "images/dist/slate-shot-2-3-3-640x360.jpg",
@@ -2262,7 +2262,7 @@
       "page": "https://game8.jp/ffrs/822512",
       "imgUrl": "https://img.game8.jp/13115760/34d4b71affee39e660cf383393ba171e.webp/original",
       "title": "第 2 章 · 雷鸣山 第 3 个 · game8.jp 位置截图（日文界面）",
-      "license": "game8.jp 攻略站截图；仅私人本地站使用（不进公网、不分发）"
+      "license": "game8.jp 攻略站截图；公开站含各攻略站截图，版权归原作者所有，如有侵权请联系删除"
     },
     "slate-shot-2-4-1": {
       "src": "images/dist/slate-shot-2-4-1-640x360.jpg",
@@ -2282,7 +2282,7 @@
       "page": "https://game8.jp/ffrs/822512",
       "imgUrl": "https://img.game8.jp/13115756/35bdfd7e5c41cac7902c500c3c13caf0.webp/original",
       "title": "第 2 章 · 矮人的工坊 第 1 个 · game8.jp 位置截图（日文界面）",
-      "license": "game8.jp 攻略站截图；仅私人本地站使用（不进公网、不分发）"
+      "license": "game8.jp 攻略站截图；公开站含各攻略站截图，版权归原作者所有，如有侵权请联系删除"
     },
     "slate-shot-2-4-2": {
       "src": "images/dist/slate-shot-2-4-2-640x360.jpg",
@@ -2302,7 +2302,7 @@
       "page": "https://game8.jp/ffrs/822512",
       "imgUrl": "https://img.game8.jp/13115759/4f6ae9dce7d4483d621102d979adfef7.webp/original",
       "title": "第 2 章 · 矮人的工坊 第 2 个 · game8.jp 位置截图（日文界面）",
-      "license": "game8.jp 攻略站截图；仅私人本地站使用（不进公网、不分发）"
+      "license": "game8.jp 攻略站截图；公开站含各攻略站截图，版权归原作者所有，如有侵权请联系删除"
     },
     "slate-shot-2-5-1": {
       "src": "images/dist/slate-shot-2-5-1-640x360.jpg",
@@ -2322,7 +2322,7 @@
       "page": "https://game8.jp/ffrs/822512",
       "imgUrl": "https://img.game8.jp/13115858/e7c05cef723a5b14a3c1eaaf22578072.webp/original",
       "title": "第 2 章 · 莫布里兹飞空艇工厂 第 1 个 · game8.jp 位置截图（日文界面）",
-      "license": "game8.jp 攻略站截图；仅私人本地站使用（不进公网、不分发）"
+      "license": "game8.jp 攻略站截图；公开站含各攻略站截图，版权归原作者所有，如有侵权请联系删除"
     },
     "slate-shot-2-5-2": {
       "src": "images/dist/slate-shot-2-5-2-640x360.jpg",
@@ -2342,7 +2342,7 @@
       "page": "https://game8.jp/ffrs/822512",
       "imgUrl": "https://img.game8.jp/13115855/4f70ef9df0bf7ea77184194a999a01c2.webp/original",
       "title": "第 2 章 · 莫布里兹飞空艇工厂 第 2 个 · game8.jp 位置截图（日文界面）",
-      "license": "game8.jp 攻略站截图；仅私人本地站使用（不进公网、不分发）"
+      "license": "game8.jp 攻略站截图；公开站含各攻略站截图，版权归原作者所有，如有侵权请联系删除"
     },
     "slate-shot-2-5-3": {
       "src": "images/dist/slate-shot-2-5-3-640x360.jpg",
@@ -2362,7 +2362,7 @@
       "page": "https://game8.jp/ffrs/822512",
       "imgUrl": "https://img.game8.jp/13115856/9fa0f126688fa1ff024cb04fcba2448b.webp/original",
       "title": "第 2 章 · 莫布里兹飞空艇工厂 第 3 个 · game8.jp 位置截图（日文界面）",
-      "license": "game8.jp 攻略站截图；仅私人本地站使用（不进公网、不分发）"
+      "license": "game8.jp 攻略站截图；公开站含各攻略站截图，版权归原作者所有，如有侵权请联系删除"
     },
     "slate-shot-2-6-1": {
       "src": "images/dist/slate-shot-2-6-1-640x360.jpg",
@@ -2382,7 +2382,7 @@
       "page": "https://game8.jp/ffrs/822512",
       "imgUrl": "https://img.game8.jp/13115859/5884f1bdd6a299c777e9a670f8288a81.webp/original",
       "title": "第 2 章 · 风之神殿 第 1 个 · game8.jp 位置截图（日文界面）",
-      "license": "game8.jp 攻略站截图；仅私人本地站使用（不进公网、不分发）"
+      "license": "game8.jp 攻略站截图；公开站含各攻略站截图，版权归原作者所有，如有侵权请联系删除"
     },
     "slate-shot-2-6-2": {
       "src": "images/dist/slate-shot-2-6-2-640x360.jpg",
@@ -2402,7 +2402,7 @@
       "page": "https://game8.jp/ffrs/822512",
       "imgUrl": "https://img.game8.jp/13115860/fa79853f3754b289102a7238d5a7f706.webp/original",
       "title": "第 2 章 · 风之神殿 第 2 个 · game8.jp 位置截图（日文界面）",
-      "license": "game8.jp 攻略站截图；仅私人本地站使用（不进公网、不分发）"
+      "license": "game8.jp 攻略站截图；公开站含各攻略站截图，版权归原作者所有，如有侵权请联系删除"
     },
     "slate-shot-2-6-3": {
       "src": "images/dist/slate-shot-2-6-3-640x360.jpg",
@@ -2422,7 +2422,7 @@
       "page": "https://game8.jp/ffrs/822512",
       "imgUrl": "https://img.game8.jp/13115857/80dc52b0623ace6c1c08e9e18627144e.webp/original",
       "title": "第 2 章 · 风之神殿 第 3 个 · game8.jp 位置截图（日文界面）",
-      "license": "game8.jp 攻略站截图；仅私人本地站使用（不进公网、不分发）"
+      "license": "game8.jp 攻略站截图；公开站含各攻略站截图，版权归原作者所有，如有侵权请联系删除"
     },
     "slate-shot-3-1-1": {
       "src": "images/dist/slate-shot-3-1-1-640x360.jpg",
@@ -2442,7 +2442,7 @@
       "page": "https://game8.jp/ffrs/822512",
       "imgUrl": "https://img.game8.jp/13116230/623015170868ad1b0ca47b83bbc54d23.webp/original",
       "title": "第 3 章 · 水都奥尔德里昂 第 1 个 · game8.jp 位置截图（日文界面）",
-      "license": "game8.jp 攻略站截图；仅私人本地站使用（不进公网、不分发）"
+      "license": "game8.jp 攻略站截图；公开站含各攻略站截图，版权归原作者所有，如有侵权请联系删除"
     },
     "slate-shot-3-1-2": {
       "src": "images/dist/slate-shot-3-1-2-640x360.jpg",
@@ -2462,7 +2462,7 @@
       "page": "https://game8.jp/ffrs/822512",
       "imgUrl": "https://img.game8.jp/13116232/db38acff8bf2164629501e21044477cf.webp/original",
       "title": "第 3 章 · 水都奥尔德里昂 第 2 个 · game8.jp 位置截图（日文界面）",
-      "license": "game8.jp 攻略站截图；仅私人本地站使用（不进公网、不分发）"
+      "license": "game8.jp 攻略站截图；公开站含各攻略站截图，版权归原作者所有，如有侵权请联系删除"
     },
     "slate-shot-3-1-3": {
       "src": "images/dist/slate-shot-3-1-3-640x360.jpg",
@@ -2482,7 +2482,7 @@
       "page": "https://game8.jp/ffrs/822512",
       "imgUrl": "https://img.game8.jp/13116229/8e4d7651d9947e5e799229e7a1870009.webp/original",
       "title": "第 3 章 · 水都奥尔德里昂 第 3 个 · game8.jp 位置截图（日文界面）",
-      "license": "game8.jp 攻略站截图；仅私人本地站使用（不进公网、不分发）"
+      "license": "game8.jp 攻略站截图；公开站含各攻略站截图，版权归原作者所有，如有侵权请联系删除"
     },
     "slate-shot-3-1-4": {
       "src": "images/dist/slate-shot-3-1-4-640x360.jpg",
@@ -2502,7 +2502,7 @@
       "page": "https://game8.jp/ffrs/822512",
       "imgUrl": "https://img.game8.jp/13116231/eadaa13f7ec03e35620bc5dd277fbe46.webp/original",
       "title": "第 3 章 · 水都奥尔德里昂 第 4 个 · game8.jp 位置截图（日文界面）",
-      "license": "game8.jp 攻略站截图；仅私人本地站使用（不进公网、不分发）"
+      "license": "game8.jp 攻略站截图；公开站含各攻略站截图，版权归原作者所有，如有侵权请联系删除"
     },
     "slate-shot-3-2-1": {
       "src": "images/dist/slate-shot-3-2-1-640x360.jpg",
@@ -2522,7 +2522,7 @@
       "page": "https://game8.jp/ffrs/822512",
       "imgUrl": "https://img.game8.jp/13116265/07d026e65ef4e4f8303b31601f15d52e.webp/original",
       "title": "第 3 章 · 水之洞窟 第 1 个 · game8.jp 位置截图（日文界面）",
-      "license": "game8.jp 攻略站截图；仅私人本地站使用（不进公网、不分发）"
+      "license": "game8.jp 攻略站截图；公开站含各攻略站截图，版权归原作者所有，如有侵权请联系删除"
     },
     "slate-shot-3-2-2": {
       "src": "images/dist/slate-shot-3-2-2-640x360.jpg",
@@ -2542,7 +2542,7 @@
       "page": "https://game8.jp/ffrs/822512",
       "imgUrl": "https://img.game8.jp/13116264/cd4da62472d1a7ed766a6ad9bd29fb03.webp/original",
       "title": "第 3 章 · 水之洞窟 第 2 个 · game8.jp 位置截图（日文界面）",
-      "license": "game8.jp 攻略站截图；仅私人本地站使用（不进公网、不分发）"
+      "license": "game8.jp 攻略站截图；公开站含各攻略站截图，版权归原作者所有，如有侵权请联系删除"
     },
     "slate-shot-3-2-3": {
       "src": "images/dist/slate-shot-3-2-3-640x360.jpg",
@@ -2562,7 +2562,7 @@
       "page": "https://game8.jp/ffrs/822512",
       "imgUrl": "https://img.game8.jp/13116266/136fbe6588d6b893abb3aa533be78da2.webp/original",
       "title": "第 3 章 · 水之洞窟 第 3 个 · game8.jp 位置截图（日文界面）",
-      "license": "game8.jp 攻略站截图；仅私人本地站使用（不进公网、不分发）"
+      "license": "game8.jp 攻略站截图；公开站含各攻略站截图，版权归原作者所有，如有侵权请联系删除"
     },
     "slate-shot-3-3-1": {
       "src": "images/dist/slate-shot-3-3-1-640x360.jpg",
@@ -2582,7 +2582,7 @@
       "page": "https://game8.jp/ffrs/822512",
       "imgUrl": "https://img.game8.jp/13116292/fc188e2985f78cfeae75d219a8453476.webp/original",
       "title": "第 3 章 · 瀑布回廊 第 1 个 · game8.jp 位置截图（日文界面）",
-      "license": "game8.jp 攻略站截图；仅私人本地站使用（不进公网、不分发）"
+      "license": "game8.jp 攻略站截图；公开站含各攻略站截图，版权归原作者所有，如有侵权请联系删除"
     },
     "slate-shot-3-3-2": {
       "src": "images/dist/slate-shot-3-3-2-640x360.jpg",
@@ -2602,7 +2602,7 @@
       "page": "https://game8.jp/ffrs/822512",
       "imgUrl": "https://img.game8.jp/13116293/07ed4dc7bc2fffcd4d773b0f43ce7158.webp/original",
       "title": "第 3 章 · 瀑布回廊 第 2 个 · game8.jp 位置截图（日文界面）",
-      "license": "game8.jp 攻略站截图；仅私人本地站使用（不进公网、不分发）"
+      "license": "game8.jp 攻略站截图；公开站含各攻略站截图，版权归原作者所有，如有侵权请联系删除"
     },
     "slate-shot-3-3-3": {
       "src": "images/dist/slate-shot-3-3-3-640x360.jpg",
@@ -2622,7 +2622,7 @@
       "page": "https://game8.jp/ffrs/822512",
       "imgUrl": "https://img.game8.jp/13116291/0705b5f3a082d5845f55236b57727690.webp/original",
       "title": "第 3 章 · 瀑布回廊 第 3 个 · game8.jp 位置截图（日文界面）",
-      "license": "game8.jp 攻略站截图；仅私人本地站使用（不进公网、不分发）"
+      "license": "game8.jp 攻略站截图；公开站含各攻略站截图，版权归原作者所有，如有侵权请联系删除"
     },
     "slate-shot-3-4-1": {
       "src": "images/dist/slate-shot-3-4-1-640x360.jpg",
@@ -2642,7 +2642,7 @@
       "page": "https://game8.jp/ffrs/822512",
       "imgUrl": "https://img.game8.jp/13116398/1f3fcc5228f6361b100f7cfcd384afa7.webp/original",
       "title": "第 3 章 · 水之神殿 第 1 个 · game8.jp 位置截图（日文界面）",
-      "license": "game8.jp 攻略站截图；仅私人本地站使用（不进公网、不分发）"
+      "license": "game8.jp 攻略站截图；公开站含各攻略站截图，版权归原作者所有，如有侵权请联系删除"
     },
     "slate-shot-3-4-2": {
       "src": "images/dist/slate-shot-3-4-2-640x360.jpg",
@@ -2662,7 +2662,7 @@
       "page": "https://game8.jp/ffrs/822512",
       "imgUrl": "https://img.game8.jp/13116394/aedf35b257e712b32e4ccdc03eb85d3d.webp/original",
       "title": "第 3 章 · 水之神殿 第 2 个 · game8.jp 位置截图（日文界面）",
-      "license": "game8.jp 攻略站截图；仅私人本地站使用（不进公网、不分发）"
+      "license": "game8.jp 攻略站截图；公开站含各攻略站截图，版权归原作者所有，如有侵权请联系删除"
     },
     "slate-shot-3-4-3": {
       "src": "images/dist/slate-shot-3-4-3-640x360.jpg",
@@ -2682,7 +2682,7 @@
       "page": "https://game8.jp/ffrs/822512",
       "imgUrl": "https://img.game8.jp/13116393/31e834dc03fa4db2f4620af8c64e8442.webp/original",
       "title": "第 3 章 · 水之神殿 第 3 个 · game8.jp 位置截图（日文界面）",
-      "license": "game8.jp 攻略站截图；仅私人本地站使用（不进公网、不分发）"
+      "license": "game8.jp 攻略站截图；公开站含各攻略站截图，版权归原作者所有，如有侵权请联系删除"
     },
     "slate-shot-3-5-1": {
       "src": "images/dist/slate-shot-3-5-1-640x360.jpg",
@@ -2702,7 +2702,7 @@
       "page": "https://game8.jp/ffrs/822512",
       "imgUrl": "https://img.game8.jp/13116374/75d85692fb0f5509597040e692334a4c.webp/original",
       "title": "第 3 章 · 阿穆尔镇 第 1 个 · game8.jp 位置截图（日文界面）",
-      "license": "game8.jp 攻略站截图；仅私人本地站使用（不进公网、不分发）"
+      "license": "game8.jp 攻略站截图；公开站含各攻略站截图，版权归原作者所有，如有侵权请联系删除"
     },
     "slate-shot-3-5-2": {
       "src": "images/dist/slate-shot-3-5-2-640x360.jpg",
@@ -2722,7 +2722,7 @@
       "page": "https://game8.jp/ffrs/822512",
       "imgUrl": "https://img.game8.jp/13116375/232993a5f8d29447794ec595a719cae2.webp/original",
       "title": "第 3 章 · 阿穆尔镇 第 2 个 · game8.jp 位置截图（日文界面）",
-      "license": "game8.jp 攻略站截图；仅私人本地站使用（不进公网、不分发）"
+      "license": "game8.jp 攻略站截图；公开站含各攻略站截图，版权归原作者所有，如有侵权请联系删除"
     },
     "slate-shot-4-1-1": {
       "src": "images/dist/slate-shot-4-1-1-640x360.jpg",
@@ -2742,7 +2742,7 @@
       "page": "https://game8.jp/ffrs/822512",
       "imgUrl": "https://img.game8.jp/13117997/220a17e0422662b34f613aabca68d2a6.webp/original",
       "title": "第 4 章 · 竞技场 第 1 个 · game8.jp 位置截图（日文界面）",
-      "license": "game8.jp 攻略站截图；仅私人本地站使用（不进公网、不分发）"
+      "license": "game8.jp 攻略站截图；公开站含各攻略站截图，版权归原作者所有，如有侵权请联系删除"
     },
     "slate-shot-4-10-1": {
       "src": "images/dist/slate-shot-4-10-1-640x360.jpg",
@@ -2762,7 +2762,7 @@
       "page": "https://game8.jp/ffrs/822512",
       "imgUrl": "https://img.game8.jp/13116679/8969833e401d8eacc783e411af1203e1.webp/original",
       "title": "第 4 章 · 贫民窟 第 1 个 · game8.jp 位置截图（日文界面）",
-      "license": "game8.jp 攻略站截图；仅私人本地站使用（不进公网、不分发）"
+      "license": "game8.jp 攻略站截图；公开站含各攻略站截图，版权归原作者所有，如有侵权请联系删除"
     },
     "slate-shot-4-11-1": {
       "src": "images/dist/slate-shot-4-11-1-640x360.jpg",
@@ -2782,7 +2782,7 @@
       "page": "https://game8.jp/ffrs/822512",
       "imgUrl": "https://img.game8.jp/13116669/6f09a142757ee46fbd03aeb5c565d29e.webp/original",
       "title": "第 4 章 · 帝都前车站 第 1 个 · game8.jp 位置截图（日文界面）",
-      "license": "game8.jp 攻略站截图；仅私人本地站使用（不进公网、不分发）"
+      "license": "game8.jp 攻略站截图；公开站含各攻略站截图，版权归原作者所有，如有侵权请联系删除"
     },
     "slate-shot-4-2-1": {
       "src": "images/dist/slate-shot-4-2-1-640x360.jpg",
@@ -2802,7 +2802,7 @@
       "page": "https://game8.jp/ffrs/822512",
       "imgUrl": "https://img.game8.jp/13116670/b043dd0cf52edce8ca76b765ec7a0ede.webp/original",
       "title": "第 4 章 · 摩组尔站 第 1 个 · game8.jp 位置截图（日文界面）",
-      "license": "game8.jp 攻略站截图；仅私人本地站使用（不进公网、不分发）"
+      "license": "game8.jp 攻略站截图；公开站含各攻略站截图，版权归原作者所有，如有侵权请联系删除"
     },
     "slate-shot-4-3-1": {
       "src": "images/dist/slate-shot-4-3-1-640x360.jpg",
@@ -2822,7 +2822,7 @@
       "page": "https://game8.jp/ffrs/822512",
       "imgUrl": "https://img.game8.jp/13116687/dfc37e5b71a2af6aba9c220d8afae75a.webp/original",
       "title": "第 4 章 · 地下隧道 第 1 个 · game8.jp 位置截图（日文界面）",
-      "license": "game8.jp 攻略站截图；仅私人本地站使用（不进公网、不分发）"
+      "license": "game8.jp 攻略站截图；公开站含各攻略站截图，版权归原作者所有，如有侵权请联系删除"
     },
     "slate-shot-4-3-2": {
       "src": "images/dist/slate-shot-4-3-2-640x360.jpg",
@@ -2842,7 +2842,7 @@
       "page": "https://game8.jp/ffrs/822512",
       "imgUrl": "https://img.game8.jp/13116688/dccd18f813aa933f65c300d5aa7cf129.webp/original",
       "title": "第 4 章 · 地下隧道 第 2 个 · game8.jp 位置截图（日文界面）",
-      "license": "game8.jp 攻略站截图；仅私人本地站使用（不进公网、不分发）"
+      "license": "game8.jp 攻略站截图；公开站含各攻略站截图，版权归原作者所有，如有侵权请联系删除"
     },
     "slate-shot-4-4-1": {
       "src": "images/dist/slate-shot-4-4-1-640x360.jpg",
@@ -2862,7 +2862,7 @@
       "page": "https://game8.jp/ffrs/822512",
       "imgUrl": "https://img.game8.jp/13116694/11a49f58494e9d0baf0f4bebb5a69446.webp/original",
       "title": "第 4 章 · 反叛军的基地 第 1 个 · game8.jp 位置截图（日文界面）",
-      "license": "game8.jp 攻略站截图；仅私人本地站使用（不进公网、不分发）"
+      "license": "game8.jp 攻略站截图；公开站含各攻略站截图，版权归原作者所有，如有侵权请联系删除"
     },
     "slate-shot-4-4-2": {
       "src": "images/dist/slate-shot-4-4-2-640x360.jpg",
@@ -2882,7 +2882,7 @@
       "page": "https://game8.jp/ffrs/822512",
       "imgUrl": "https://img.game8.jp/13116693/dc6ab10fa7a071a9f95ec66d9b517a88.webp/original",
       "title": "第 4 章 · 反叛军的基地 第 2 个 · game8.jp 位置截图（日文界面）",
-      "license": "game8.jp 攻略站截图；仅私人本地站使用（不进公网、不分发）"
+      "license": "game8.jp 攻略站截图；公开站含各攻略站截图，版权归原作者所有，如有侵权请联系删除"
     },
     "slate-shot-4-5-1": {
       "src": "images/dist/slate-shot-4-5-1-640x360.jpg",
@@ -2902,7 +2902,7 @@
       "page": "https://game8.jp/ffrs/822512",
       "imgUrl": "https://img.game8.jp/13116796/a13dc2a4124b17abaedd8bd868da27f6.webp/original",
       "title": "第 4 章 · 兵器工厂 第 1 个 · game8.jp 位置截图（日文界面）",
-      "license": "game8.jp 攻略站截图；仅私人本地站使用（不进公网、不分发）"
+      "license": "game8.jp 攻略站截图；公开站含各攻略站截图，版权归原作者所有，如有侵权请联系删除"
     },
     "slate-shot-4-5-2": {
       "src": "images/dist/slate-shot-4-5-2-640x360.jpg",
@@ -2922,7 +2922,7 @@
       "page": "https://game8.jp/ffrs/822512",
       "imgUrl": "https://img.game8.jp/13116794/c663d525d7262e2d9b3beb7edb5c5a0c.webp/original",
       "title": "第 4 章 · 兵器工厂 第 2 个 · game8.jp 位置截图（日文界面）",
-      "license": "game8.jp 攻略站截图；仅私人本地站使用（不进公网、不分发）"
+      "license": "game8.jp 攻略站截图；公开站含各攻略站截图，版权归原作者所有，如有侵权请联系删除"
     },
     "slate-shot-4-6-1": {
       "src": "images/dist/slate-shot-4-6-1-640x360.jpg",
@@ -2942,7 +2942,7 @@
       "page": "https://game8.jp/ffrs/822512",
       "imgUrl": "https://img.game8.jp/13116793/280938ded58a4ee1ca298e7582ff3bd2.webp/original",
       "title": "第 4 章 · 地牢 第 1 个 · game8.jp 位置截图（日文界面）",
-      "license": "game8.jp 攻略站截图；仅私人本地站使用（不进公网、不分发）"
+      "license": "game8.jp 攻略站截图；公开站含各攻略站截图，版权归原作者所有，如有侵权请联系删除"
     },
     "slate-shot-4-6-2": {
       "src": "images/dist/slate-shot-4-6-2-640x360.jpg",
@@ -2962,7 +2962,7 @@
       "page": "https://game8.jp/ffrs/822512",
       "imgUrl": "https://img.game8.jp/13116795/2ae4430c7fe26a2aadb92f8b97d7d761.webp/original",
       "title": "第 4 章 · 地牢 第 2 个 · game8.jp 位置截图（日文界面）",
-      "license": "game8.jp 攻略站截图；仅私人本地站使用（不进公网、不分发）"
+      "license": "game8.jp 攻略站截图；公开站含各攻略站截图，版权归原作者所有，如有侵权请联系删除"
     },
     "slate-shot-4-7-1": {
       "src": "images/dist/slate-shot-4-7-1-640x360.jpg",
@@ -2982,7 +2982,7 @@
       "page": "https://game8.jp/ffrs/822512",
       "imgUrl": "https://img.game8.jp/13117160/9a99d3b311cb99a94504148b01adc829.webp/original",
       "title": "第 4 章 · 佐尔达多城 第 1 个 · game8.jp 位置截图（日文界面）",
-      "license": "game8.jp 攻略站截图；仅私人本地站使用（不进公网、不分发）"
+      "license": "game8.jp 攻略站截图；公开站含各攻略站截图，版权归原作者所有，如有侵权请联系删除"
     },
     "slate-shot-4-7-2": {
       "src": "images/dist/slate-shot-4-7-2-640x360.jpg",
@@ -3002,7 +3002,7 @@
       "page": "https://game8.jp/ffrs/822512",
       "imgUrl": "https://img.game8.jp/13117159/42fdf1b1f586982fb51e3aa0e1d93f70.webp/original",
       "title": "第 4 章 · 佐尔达多城 第 2 个 · game8.jp 位置截图（日文界面）",
-      "license": "game8.jp 攻略站截图；仅私人本地站使用（不进公网、不分发）"
+      "license": "game8.jp 攻略站截图；公开站含各攻略站截图，版权归原作者所有，如有侵权请联系删除"
     },
     "slate-shot-4-8-1": {
       "src": "images/dist/slate-shot-4-8-1-640x360.jpg",
@@ -3022,7 +3022,7 @@
       "page": "https://game8.jp/ffrs/822512",
       "imgUrl": "https://img.game8.jp/13116680/021243411f8261325ef2cf14cce03d22.webp/original",
       "title": "第 4 章 · 佐尔达多城前广场 第 1 个 · game8.jp 位置截图（日文界面）",
-      "license": "game8.jp 攻略站截图；仅私人本地站使用（不进公网、不分发）"
+      "license": "game8.jp 攻略站截图；公开站含各攻略站截图，版权归原作者所有，如有侵权请联系删除"
     },
     "slate-shot-4-9-1": {
       "src": "images/dist/slate-shot-4-9-1-640x360.jpg",
@@ -3042,7 +3042,7 @@
       "page": "https://game8.jp/ffrs/822512",
       "imgUrl": "https://img.game8.jp/13116684/90d46443a42a00029a0fc2aebc62af3a.webp/original",
       "title": "第 4 章 · 帝都居住区 第 1 个 · game8.jp 位置截图（日文界面）",
-      "license": "game8.jp 攻略站截图；仅私人本地站使用（不进公网、不分发）"
+      "license": "game8.jp 攻略站截图；公开站含各攻略站截图，版权归原作者所有，如有侵权请联系删除"
     },
     "slate-shot-5-1-1": {
       "src": "images/dist/slate-shot-5-1-1-640x360.jpg",
@@ -3062,7 +3062,7 @@
       "page": "https://game8.jp/ffrs/822512",
       "imgUrl": "https://img.game8.jp/13117998/6cc0e79393a59f1fdd6f9de454c97a3d.webp/original",
       "title": "第 5 章 · 魔道都市密西迪亚 第 1 个 · game8.jp 位置截图（日文界面）",
-      "license": "game8.jp 攻略站截图；仅私人本地站使用（不进公网、不分发）"
+      "license": "game8.jp 攻略站截图；公开站含各攻略站截图，版权归原作者所有，如有侵权请联系删除"
     },
     "slate-shot-5-1-2": {
       "src": "images/dist/slate-shot-5-1-2-640x360.jpg",
@@ -3082,7 +3082,7 @@
       "page": "https://game8.jp/ffrs/822512",
       "imgUrl": "https://img.game8.jp/13117999/f2e85215bf0dc9ac99ef9320c1257398.webp/original",
       "title": "第 5 章 · 魔道都市密西迪亚 第 2 个 · game8.jp 位置截图（日文界面）",
-      "license": "game8.jp 攻略站截图；仅私人本地站使用（不进公网、不分发）"
+      "license": "game8.jp 攻略站截图；公开站含各攻略站截图，版权归原作者所有，如有侵权请联系删除"
     },
     "slate-shot-5-1-3": {
       "src": "images/dist/slate-shot-5-1-3-640x360.jpg",
@@ -3102,7 +3102,7 @@
       "page": "https://game8.jp/ffrs/822512",
       "imgUrl": "https://img.game8.jp/13118000/6b61dc2406b0a2ce9ee9581ed387bbdf.webp/original",
       "title": "第 5 章 · 魔道都市密西迪亚 第 3 个 · game8.jp 位置截图（日文界面）",
-      "license": "game8.jp 攻略站截图；仅私人本地站使用（不进公网、不分发）"
+      "license": "game8.jp 攻略站截图；公开站含各攻略站截图，版权归原作者所有，如有侵权请联系删除"
     },
     "slate-shot-5-2-1": {
       "src": "images/dist/slate-shot-5-2-1-640x360.jpg",
@@ -3122,7 +3122,7 @@
       "page": "https://game8.jp/ffrs/822512",
       "imgUrl": "https://img.game8.jp/13118015/95359c31c98c091d5a4f0feb44836774.webp/original",
       "title": "第 5 章 · 苏尼乌村 第 1 个 · game8.jp 位置截图（日文界面）",
-      "license": "game8.jp 攻略站截图；仅私人本地站使用（不进公网、不分发）"
+      "license": "game8.jp 攻略站截图；公开站含各攻略站截图，版权归原作者所有，如有侵权请联系删除"
     },
     "slate-shot-5-2-2": {
       "src": "images/dist/slate-shot-5-2-2-640x360.jpg",
@@ -3142,7 +3142,7 @@
       "page": "https://game8.jp/ffrs/822512",
       "imgUrl": "https://img.game8.jp/13118014/b9b62051b06b5d25d97d840157e079ac.webp/original",
       "title": "第 5 章 · 苏尼乌村 第 2 个 · game8.jp 位置截图（日文界面）",
-      "license": "game8.jp 攻略站截图；仅私人本地站使用（不进公网、不分发）"
+      "license": "game8.jp 攻略站截图；公开站含各攻略站截图，版权归原作者所有，如有侵权请联系删除"
     },
     "slate-shot-5-3-1": {
       "src": "images/dist/slate-shot-5-3-1-640x360.jpg",
@@ -3162,7 +3162,7 @@
       "page": "https://game8.jp/ffrs/822512",
       "imgUrl": "https://img.game8.jp/13118045/565acf9cb457160d2494cfe7877b83d7.webp/original",
       "title": "第 5 章 · 无名古城 第 1 个 · game8.jp 位置截图（日文界面）",
-      "license": "game8.jp 攻略站截图；仅私人本地站使用（不进公网、不分发）"
+      "license": "game8.jp 攻略站截图；公开站含各攻略站截图，版权归原作者所有，如有侵权请联系删除"
     },
     "slate-shot-5-3-2": {
       "src": "images/dist/slate-shot-5-3-2-640x360.jpg",
@@ -3182,7 +3182,7 @@
       "page": "https://game8.jp/ffrs/822512",
       "imgUrl": "https://img.game8.jp/13118043/25e4abdb345d6cfecb222855b399c89a.webp/original",
       "title": "第 5 章 · 无名古城 第 2 个 · game8.jp 位置截图（日文界面）",
-      "license": "game8.jp 攻略站截图；仅私人本地站使用（不进公网、不分发）"
+      "license": "game8.jp 攻略站截图；公开站含各攻略站截图，版权归原作者所有，如有侵权请联系删除"
     },
     "slate-shot-5-4-1": {
       "src": "images/dist/slate-shot-5-4-1-640x360.jpg",
@@ -3202,7 +3202,7 @@
       "page": "https://game8.jp/ffrs/822512",
       "imgUrl": "https://img.game8.jp/13121526/9a96b3ecdbbec26c881926425ecc19ef.webp/original",
       "title": "第 5 章 · 魔道图书馆 第 1 个 · game8.jp 位置截图（日文界面）",
-      "license": "game8.jp 攻略站截图；仅私人本地站使用（不进公网、不分发）"
+      "license": "game8.jp 攻略站截图；公开站含各攻略站截图，版权归原作者所有，如有侵权请联系删除"
     },
     "slate-shot-5-4-2": {
       "src": "images/dist/slate-shot-5-4-2-640x360.jpg",
@@ -3222,7 +3222,7 @@
       "page": "https://game8.jp/ffrs/822512",
       "imgUrl": "https://img.game8.jp/13118044/7d4d195e3429c86db7bcffcf6444b6ec.webp/original",
       "title": "第 5 章 · 魔道图书馆 第 2 个 · game8.jp 位置截图（日文界面）",
-      "license": "game8.jp 攻略站截图；仅私人本地站使用（不进公网、不分发）"
+      "license": "game8.jp 攻略站截图；公开站含各攻略站截图，版权归原作者所有，如有侵权请联系删除"
     },
     "slate-shot-5-5-1": {
       "src": "images/dist/slate-shot-5-5-1-640x360.jpg",
@@ -3242,7 +3242,7 @@
       "page": "https://game8.jp/ffrs/822512",
       "imgUrl": "https://img.game8.jp/13118570/1cd7594a3f3b44a9d5c0b8901f08b7bb.webp/original",
       "title": "第 5 章 · 菲娜的精神世界 第 1 个 · game8.jp 位置截图（日文界面）",
-      "license": "game8.jp 攻略站截图；仅私人本地站使用（不进公网、不分发）"
+      "license": "game8.jp 攻略站截图；公开站含各攻略站截图，版权归原作者所有，如有侵权请联系删除"
     },
     "slate-shot-5-5-2": {
       "src": "images/dist/slate-shot-5-5-2-640x360.jpg",
@@ -3262,7 +3262,7 @@
       "page": "https://game8.jp/ffrs/822512",
       "imgUrl": "https://img.game8.jp/13118569/1c915dd11a147c45d63111468c19f999.webp/original",
       "title": "第 5 章 · 菲娜的精神世界 第 2 个 · game8.jp 位置截图（日文界面）",
-      "license": "game8.jp 攻略站截图；仅私人本地站使用（不进公网、不分发）"
+      "license": "game8.jp 攻略站截图；公开站含各攻略站截图，版权归原作者所有，如有侵权请联系删除"
     },
     "slate-shot-5-5-3": {
       "src": "images/dist/slate-shot-5-5-3-640x360.jpg",
@@ -3282,7 +3282,7 @@
       "page": "https://game8.jp/ffrs/822512",
       "imgUrl": "https://img.game8.jp/13118571/8298ef7036fccd9554705b7e095be0f7.webp/original",
       "title": "第 5 章 · 菲娜的精神世界 第 3 个 · game8.jp 位置截图（日文界面）",
-      "license": "game8.jp 攻略站截图；仅私人本地站使用（不进公网、不分发）"
+      "license": "game8.jp 攻略站截图；公开站含各攻略站截图，版权归原作者所有，如有侵权请联系删除"
     },
     "slate-shot-5-5-4": {
       "src": "images/dist/slate-shot-5-5-4-640x360.jpg",
@@ -3302,7 +3302,7 @@
       "page": "https://game8.jp/ffrs/822512",
       "imgUrl": "https://img.game8.jp/13118596/f780f64bd6bd8aaede09a0018202285a.webp/original",
       "title": "第 5 章 · 菲娜的精神世界 第 4 个 · game8.jp 位置截图（日文界面）",
-      "license": "game8.jp 攻略站截图；仅私人本地站使用（不进公网、不分发）"
+      "license": "game8.jp 攻略站截图；公开站含各攻略站截图，版权归原作者所有，如有侵权请联系删除"
     },
     "slate-shot-5-6-1": {
       "src": "images/dist/slate-shot-5-6-1-640x360.jpg",
@@ -3322,7 +3322,7 @@
       "page": "https://game8.jp/ffrs/822512",
       "imgUrl": "https://img.game8.jp/13118590/a38a082f6658989c4cdf6d327459b986.webp/original",
       "title": "第 5 章 · 密西迪亚塔 第 1 个 · game8.jp 位置截图（日文界面）",
-      "license": "game8.jp 攻略站截图；仅私人本地站使用（不进公网、不分发）"
+      "license": "game8.jp 攻略站截图；公开站含各攻略站截图，版权归原作者所有，如有侵权请联系删除"
     },
     "slate-shot-5-6-2": {
       "src": "images/dist/slate-shot-5-6-2-640x360.jpg",
@@ -3342,7 +3342,7 @@
       "page": "https://game8.jp/ffrs/822512",
       "imgUrl": "https://img.game8.jp/13118592/9c6155e67787d196f1a3602f38f2e793.webp/original",
       "title": "第 5 章 · 密西迪亚塔 第 2 个 · game8.jp 位置截图（日文界面）",
-      "license": "game8.jp 攻略站截图；仅私人本地站使用（不进公网、不分发）"
+      "license": "game8.jp 攻略站截图；公开站含各攻略站截图，版权归原作者所有，如有侵权请联系删除"
     },
     "slate-shot-5-6-3": {
       "src": "images/dist/slate-shot-5-6-3-640x360.jpg",
@@ -3362,7 +3362,7 @@
       "page": "https://game8.jp/ffrs/822512",
       "imgUrl": "https://img.game8.jp/13118593/594151609613f38b55f426c78a3ecc32.webp/original",
       "title": "第 5 章 · 密西迪亚塔 第 3 个 · game8.jp 位置截图（日文界面）",
-      "license": "game8.jp 攻略站截图；仅私人本地站使用（不进公网、不分发）"
+      "license": "game8.jp 攻略站截图；公开站含各攻略站截图，版权归原作者所有，如有侵权请联系删除"
     },
     "slate-shot-5-6-4": {
       "src": "images/dist/slate-shot-5-6-4-640x360.jpg",
@@ -3382,7 +3382,7 @@
       "page": "https://game8.jp/ffrs/822512",
       "imgUrl": "https://img.game8.jp/13118591/a015cfa28f17fbedbd010c92b2e33be6.webp/original",
       "title": "第 5 章 · 密西迪亚塔 第 4 个 · game8.jp 位置截图（日文界面）",
-      "license": "game8.jp 攻略站截图；仅私人本地站使用（不进公网、不分发）"
+      "license": "game8.jp 攻略站截图；公开站含各攻略站截图，版权归原作者所有，如有侵权请联系删除"
     },
     "slate-shot-6-1-1": {
       "src": "images/dist/slate-shot-6-1-1-640x360.jpg",
@@ -3402,7 +3402,7 @@
       "page": "https://game8.jp/ffrs/822512",
       "imgUrl": "https://img.game8.jp/13119436/5a8e38cff290c99f8d9876f95b6fac3c.webp/original",
       "title": "第 6 章 · 地下城镇伽贝拉达 第 1 个 · game8.jp 位置截图（日文界面）",
-      "license": "game8.jp 攻略站截图；仅私人本地站使用（不进公网、不分发）"
+      "license": "game8.jp 攻略站截图；公开站含各攻略站截图，版权归原作者所有，如有侵权请联系删除"
     },
     "slate-shot-6-2-1": {
       "src": "images/dist/slate-shot-6-2-1-640x360.jpg",
@@ -3422,7 +3422,7 @@
       "page": "https://game8.jp/ffrs/822512",
       "imgUrl": "https://img.game8.jp/13119438/2f727aecab3e37da091ebe14528ea1ca.webp/original",
       "title": "第 6 章 · 研究所废墟 第 1 个 · game8.jp 位置截图（日文界面）",
-      "license": "game8.jp 攻略站截图；仅私人本地站使用（不进公网、不分发）"
+      "license": "game8.jp 攻略站截图；公开站含各攻略站截图，版权归原作者所有，如有侵权请联系删除"
     },
     "slate-shot-6-2-2": {
       "src": "images/dist/slate-shot-6-2-2-640x360.jpg",
@@ -3442,7 +3442,7 @@
       "page": "https://game8.jp/ffrs/822512",
       "imgUrl": "https://img.game8.jp/13119437/aeacbd78b99178f6947933458e02fa3b.webp/original",
       "title": "第 6 章 · 研究所废墟 第 2 个 · game8.jp 位置截图（日文界面）",
-      "license": "game8.jp 攻略站截图；仅私人本地站使用（不进公网、不分发）"
+      "license": "game8.jp 攻略站截图；公开站含各攻略站截图，版权归原作者所有，如有侵权请联系删除"
     },
     "slate-shot-6-2-3": {
       "src": "images/dist/slate-shot-6-2-3-640x360.jpg",
@@ -3462,7 +3462,7 @@
       "page": "https://game8.jp/ffrs/822512",
       "imgUrl": "https://img.game8.jp/13119435/c0fe47d8290ae01afa1334e5957ea3ee.webp/original",
       "title": "第 6 章 · 研究所废墟 第 3 个 · game8.jp 位置截图（日文界面）",
-      "license": "game8.jp 攻略站截图；仅私人本地站使用（不进公网、不分发）"
+      "license": "game8.jp 攻略站截图；公开站含各攻略站截图，版权归原作者所有，如有侵权请联系删除"
     },
     "slate-shot-6-3-1": {
       "src": "images/dist/slate-shot-6-3-1-640x360.jpg",
@@ -3482,7 +3482,7 @@
       "page": "https://game8.jp/ffrs/822512",
       "imgUrl": "https://img.game8.jp/13119501/e96dcb444869858793d34e8909dc5be9.webp/original",
       "title": "第 6 章 · 荒废的山路 第 1 个 · game8.jp 位置截图（日文界面）",
-      "license": "game8.jp 攻略站截图；仅私人本地站使用（不进公网、不分发）"
+      "license": "game8.jp 攻略站截图；公开站含各攻略站截图，版权归原作者所有，如有侵权请联系删除"
     },
     "slate-shot-6-3-2": {
       "src": "images/dist/slate-shot-6-3-2-640x360.jpg",
@@ -3502,7 +3502,7 @@
       "page": "https://game8.jp/ffrs/822512",
       "imgUrl": "https://img.game8.jp/13119502/d370a4d4df3167ce575c1e532d47b94b.webp/original",
       "title": "第 6 章 · 荒废的山路 第 2 个 · game8.jp 位置截图（日文界面）",
-      "license": "game8.jp 攻略站截图；仅私人本地站使用（不进公网、不分发）"
+      "license": "game8.jp 攻略站截图；公开站含各攻略站截图，版权归原作者所有，如有侵权请联系删除"
     },
     "slate-shot-6-4-1": {
       "src": "images/dist/slate-shot-6-4-1-640x360.jpg",
@@ -3522,7 +3522,7 @@
       "page": "https://game8.jp/ffrs/822512",
       "imgUrl": "https://img.game8.jp/13120370/07a333b9d7ba270d7960431475480a77.webp/original",
       "title": "第 6 章 · 格罗诺亚神殿 第 1 个 · game8.jp 位置截图（日文界面）",
-      "license": "game8.jp 攻略站截图；仅私人本地站使用（不进公网、不分发）"
+      "license": "game8.jp 攻略站截图；公开站含各攻略站截图，版权归原作者所有，如有侵权请联系删除"
     },
     "slate-shot-6-4-2": {
       "src": "images/dist/slate-shot-6-4-2-640x360.jpg",
@@ -3542,7 +3542,7 @@
       "page": "https://game8.jp/ffrs/822512",
       "imgUrl": "https://img.game8.jp/13120371/a8828b9fb8c2a12778b4a71b44d12121.webp/original",
       "title": "第 6 章 · 格罗诺亚神殿 第 2 个 · game8.jp 位置截图（日文界面）",
-      "license": "game8.jp 攻略站截图；仅私人本地站使用（不进公网、不分发）"
+      "license": "game8.jp 攻略站截图；公开站含各攻略站截图，版权归原作者所有，如有侵权请联系删除"
     },
     "slate-shot-6-4-3": {
       "src": "images/dist/slate-shot-6-4-3-640x360.jpg",
@@ -3562,7 +3562,7 @@
       "page": "https://game8.jp/ffrs/822512",
       "imgUrl": "https://img.game8.jp/13120369/fd13532705fed7a86bab03cca8338497.webp/original",
       "title": "第 6 章 · 格罗诺亚神殿 第 3 个 · game8.jp 位置截图（日文界面）",
-      "license": "game8.jp 攻略站截图；仅私人本地站使用（不进公网、不分发）"
+      "license": "game8.jp 攻略站截图；公开站含各攻略站截图，版权归原作者所有，如有侵权请联系删除"
     },
     "slate-shot-6-5-1": {
       "src": "images/dist/slate-shot-6-5-1-640x360.jpg",
@@ -3582,7 +3582,7 @@
       "page": "https://game8.jp/ffrs/822512",
       "imgUrl": "https://img.game8.jp/13120378/f1f6e951b9b0421b75f7cde257de855f.webp/original",
       "title": "第 6 章 · 至圣殿 第 1 个 · game8.jp 位置截图（日文界面）",
-      "license": "game8.jp 攻略站截图；仅私人本地站使用（不进公网、不分发）"
+      "license": "game8.jp 攻略站截图；公开站含各攻略站截图，版权归原作者所有，如有侵权请联系删除"
     },
     "slate-shot-6-5-2": {
       "src": "images/dist/slate-shot-6-5-2-640x360.jpg",
@@ -3602,7 +3602,7 @@
       "page": "https://game8.jp/ffrs/822512",
       "imgUrl": "https://img.game8.jp/13120379/1c3024ab0c3c266a5795bd77ba1e53b4.webp/original",
       "title": "第 6 章 · 至圣殿 第 2 个 · game8.jp 位置截图（日文界面）",
-      "license": "game8.jp 攻略站截图；仅私人本地站使用（不进公网、不分发）"
+      "license": "game8.jp 攻略站截图；公开站含各攻略站截图，版权归原作者所有，如有侵权请联系删除"
     },
     "slate-shot-6-6-1": {
       "src": "images/dist/slate-shot-6-6-1-640x360.jpg",
@@ -3622,7 +3622,7 @@
       "page": "https://game8.jp/ffrs/822512",
       "imgUrl": "https://img.game8.jp/13119503/744cc19a0243e1a26d8771c48813736b.webp/original",
       "title": "第 6 章 · 达古尔镇 第 1 个 · game8.jp 位置截图（日文界面）",
-      "license": "game8.jp 攻略站截图；仅私人本地站使用（不进公网、不分发）"
+      "license": "game8.jp 攻略站截图；公开站含各攻略站截图，版权归原作者所有，如有侵权请联系删除"
     },
     "slate-shot-7-1-1": {
       "src": "images/dist/slate-shot-7-1-1-640x360.jpg",
@@ -3642,7 +3642,7 @@
       "page": "https://game8.jp/ffrs/822512",
       "imgUrl": "https://img.game8.jp/13120381/b567f73648bbe27f6494e16a408fd253.webp/original",
       "title": "第 7 章 · 紫安镇 第 1 个 · game8.jp 位置截图（日文界面）",
-      "license": "game8.jp 攻略站截图；仅私人本地站使用（不进公网、不分发）"
+      "license": "game8.jp 攻略站截图；公开站含各攻略站截图，版权归原作者所有，如有侵权请联系删除"
     },
     "slate-shot-7-2-1": {
       "src": "images/dist/slate-shot-7-2-1-640x360.jpg",
@@ -3662,7 +3662,7 @@
       "page": "https://game8.jp/ffrs/822512",
       "imgUrl": "https://img.game8.jp/13121003/54ca12b30abbfa7ffa4e1e243ae13fc6.webp/original",
       "title": "第 7 章 · 灵峰山 第 1 个 · game8.jp 位置截图（日文界面）",
-      "license": "game8.jp 攻略站截图；仅私人本地站使用（不进公网、不分发）"
+      "license": "game8.jp 攻略站截图；公开站含各攻略站截图，版权归原作者所有，如有侵权请联系删除"
     },
     "slate-shot-7-2-2": {
       "src": "images/dist/slate-shot-7-2-2-640x360.jpg",
@@ -3682,7 +3682,7 @@
       "page": "https://game8.jp/ffrs/822512",
       "imgUrl": "https://img.game8.jp/13121002/89d10e0d68caa3c841115a3efd346ba5.webp/original",
       "title": "第 7 章 · 灵峰山 第 2 个 · game8.jp 位置截图（日文界面）",
-      "license": "game8.jp 攻略站截图；仅私人本地站使用（不进公网、不分发）"
+      "license": "game8.jp 攻略站截图；公开站含各攻略站截图，版权归原作者所有，如有侵权请联系删除"
     },
     "slate-shot-7-3-1": {
       "src": "images/dist/slate-shot-7-3-1-640x360.jpg",
@@ -3702,7 +3702,7 @@
       "page": "https://game8.jp/ffrs/822512",
       "imgUrl": "https://img.game8.jp/13121004/56ef572c9f1afa05249cd0a496521fa5.webp/original",
       "title": "第 7 章 · 流星湖 第 1 个 · game8.jp 位置截图（日文界面）",
-      "license": "game8.jp 攻略站截图；仅私人本地站使用（不进公网、不分发）"
+      "license": "game8.jp 攻略站截图；公开站含各攻略站截图，版权归原作者所有，如有侵权请联系删除"
     },
     "slate-shot-7-4-1": {
       "src": "images/dist/slate-shot-7-4-1-640x360.jpg",
@@ -3722,7 +3722,7 @@
       "page": "https://game8.jp/ffrs/822512",
       "imgUrl": "https://img.game8.jp/13121025/332484f014d8b51fca3d7b2f86d0880a.webp/original",
       "title": "第 7 章 · 漂浮大陆 第 1 个 · game8.jp 位置截图（日文界面）",
-      "license": "game8.jp 攻略站截图；仅私人本地站使用（不进公网、不分发）"
+      "license": "game8.jp 攻略站截图；公开站含各攻略站截图，版权归原作者所有，如有侵权请联系删除"
     },
     "slate-shot-7-4-2": {
       "src": "images/dist/slate-shot-7-4-2-640x360.jpg",
@@ -3742,7 +3742,7 @@
       "page": "https://game8.jp/ffrs/822512",
       "imgUrl": "https://img.game8.jp/13121026/ecff1b6846084dfc8dd55579b4527403.webp/original",
       "title": "第 7 章 · 漂浮大陆 第 2 个 · game8.jp 位置截图（日文界面）",
-      "license": "game8.jp 攻略站截图；仅私人本地站使用（不进公网、不分发）"
+      "license": "game8.jp 攻略站截图；公开站含各攻略站截图，版权归原作者所有，如有侵权请联系删除"
     },
     "slate-shot-7-5-1": {
       "src": "images/dist/slate-shot-7-5-1-640x360.jpg",
@@ -3762,7 +3762,7 @@
       "page": "https://game8.jp/ffrs/822512",
       "imgUrl": "https://img.game8.jp/13121005/fe0081b73173e3be737e2789b6a0c69d.webp/original",
       "title": "第 7 章 · 林间道路 第 1 个 · game8.jp 位置截图（日文界面）",
-      "license": "game8.jp 攻略站截图；仅私人本地站使用（不进公网、不分发）"
+      "license": "game8.jp 攻略站截图；公开站含各攻略站截图，版权归原作者所有，如有侵权请联系删除"
     },
     "slate-shot-7-5-2": {
       "src": "images/dist/slate-shot-7-5-2-640x360.jpg",
@@ -3782,7 +3782,7 @@
       "page": "https://game8.jp/ffrs/822512",
       "imgUrl": "https://img.game8.jp/13121006/a4fba97d0e11c1ee5501f0df2ecfcd4b.webp/original",
       "title": "第 7 章 · 林间道路 第 2 个 · game8.jp 位置截图（日文界面）",
-      "license": "game8.jp 攻略站截图；仅私人本地站使用（不进公网、不分发）"
+      "license": "game8.jp 攻略站截图；公开站含各攻略站截图，版权归原作者所有，如有侵权请联系删除"
     },
     "slate-shot-7-6-1": {
       "src": "images/dist/slate-shot-7-6-1-640x360.jpg",
@@ -3802,7 +3802,7 @@
       "page": "https://game8.jp/ffrs/822512",
       "imgUrl": "https://img.game8.jp/13121587/b4dc815ad59b141a99d1dde45ff6103d.webp/original",
       "title": "第 7 章 · 龙之颚 第 1 个 · game8.jp 位置截图（日文界面）",
-      "license": "game8.jp 攻略站截图；仅私人本地站使用（不进公网、不分发）"
+      "license": "game8.jp 攻略站截图；公开站含各攻略站截图，版权归原作者所有，如有侵权请联系删除"
     },
     "slate-shot-8-1-1": {
       "src": "images/dist/slate-shot-8-1-1-640x360.jpg",
@@ -3822,7 +3822,7 @@
       "page": "https://game8.jp/ffrs/822512",
       "imgUrl": "https://img.game8.jp/13121027/a233aa08056485d881b001ebd067c9a0.webp/original",
       "title": "第 8 章 · 水晶塔 第 1 个 · game8.jp 位置截图（日文界面）",
-      "license": "game8.jp 攻略站截图；仅私人本地站使用（不进公网、不分发）"
+      "license": "game8.jp 攻略站截图；公开站含各攻略站截图，版权归原作者所有，如有侵权请联系删除"
     },
     "slate-shot-8-1-2": {
       "src": "images/dist/slate-shot-8-1-2-640x360.jpg",
@@ -3842,7 +3842,7 @@
       "page": "https://game8.jp/ffrs/822512",
       "imgUrl": "https://img.game8.jp/13121029/e1f135b44f56f4b3d979c76f98e16282.webp/original",
       "title": "第 8 章 · 水晶塔 第 2 个 · game8.jp 位置截图（日文界面）",
-      "license": "game8.jp 攻略站截图；仅私人本地站使用（不进公网、不分发）"
+      "license": "game8.jp 攻略站截图；公开站含各攻略站截图，版权归原作者所有，如有侵权请联系删除"
     },
     "slate-shot-8-1-3": {
       "src": "images/dist/slate-shot-8-1-3-640x360.jpg",
@@ -3862,7 +3862,7 @@
       "page": "https://game8.jp/ffrs/822512",
       "imgUrl": "https://img.game8.jp/13121028/cb2ea8fb74341c7c39c0a0ee56133c94.webp/original",
       "title": "第 8 章 · 水晶塔 第 3 个 · game8.jp 位置截图（日文界面）",
-      "license": "game8.jp 攻略站截图；仅私人本地站使用（不进公网、不分发）"
+      "license": "game8.jp 攻略站截图；公开站含各攻略站截图，版权归原作者所有，如有侵权请联系删除"
     },
     "step-1-01": {
       "src": "images/dist/step-1-01-960x540.jpg",
@@ -3882,7 +3882,7 @@
       "page": "https://game8.jp/ffrs/821548",
       "imgUrl": "https://img.game8.jp/13049364/6596f287aecfec7558263ff257d05349.webp/show",
       "title": "第 1 章 步骤截图",
-      "license": "game8.jp 攻略站截图；仅私人本地站使用（不进公网、不分发）"
+      "license": "game8.jp 攻略站截图；公开站含各攻略站截图，版权归原作者所有，如有侵权请联系删除"
     },
     "step-1-02": {
       "src": "images/dist/step-1-02-960x540.jpg",
@@ -3902,7 +3902,7 @@
       "page": "https://game8.jp/ffrs/821548",
       "imgUrl": "https://img.game8.jp/13049498/970a43c703bf79033126e282bf102622.webp/show",
       "title": "第 1 章 步骤截图",
-      "license": "game8.jp 攻略站截图；仅私人本地站使用（不进公网、不分发）"
+      "license": "game8.jp 攻略站截图；公开站含各攻略站截图，版权归原作者所有，如有侵权请联系删除"
     },
     "step-1-03": {
       "src": "images/dist/step-1-03-960x540.jpg",
@@ -3922,7 +3922,7 @@
       "page": "https://game8.jp/ffrs/821548",
       "imgUrl": "https://img.game8.jp/13049850/61f22877d265b383c1cb3c18ce30c782.webp/show",
       "title": "第 1 章 步骤截图",
-      "license": "game8.jp 攻略站截图；仅私人本地站使用（不进公网、不分发）"
+      "license": "game8.jp 攻略站截图；公开站含各攻略站截图，版权归原作者所有，如有侵权请联系删除"
     },
     "step-1-04": {
       "src": "images/dist/step-1-04-960x540.jpg",
@@ -3942,7 +3942,7 @@
       "page": "https://www.gamersky.com/handbook/202610/2234220_7.shtml",
       "imgUrl": "https://img1.gamersky.com/image2026/10/20261031_zyt_753_4/33.jpg",
       "title": "游民星空全流程攻略 · 第 7 页「第一章 前往雷因的家」",
-      "license": "游民星空攻略站截图（《最终幻想共鸣》全流程图文攻略，英文界面）；仅私人本地站使用（不进公网、不分发）"
+      "license": "游民星空攻略站截图（《最终幻想共鸣》全流程图文攻略，英文界面）；公开站含各攻略站截图，版权归原作者所有，如有侵权请联系删除"
     },
     "step-1-05": {
       "src": "images/dist/step-1-05-960x540.jpg",
@@ -3962,7 +3962,7 @@
       "page": "https://www.gamersky.com/handbook/202610/2234220_7.shtml",
       "imgUrl": "https://img1.gamersky.com/image2026/10/20261031_zyt_753_4/36.jpg",
       "title": "游民星空全流程攻略 · 第 7 页「第一章 前往雷因的家」",
-      "license": "游民星空攻略站截图（《最终幻想共鸣》全流程图文攻略，英文界面）；仅私人本地站使用（不进公网、不分发）"
+      "license": "游民星空攻略站截图（《最终幻想共鸣》全流程图文攻略，英文界面）；公开站含各攻略站截图，版权归原作者所有，如有侵权请联系删除"
     },
     "step-1-06": {
       "src": "images/dist/step-1-06-960x540.jpg",
@@ -3982,7 +3982,7 @@
       "page": "https://game8.jp/ffrs/821548",
       "imgUrl": "https://img.game8.jp/13049920/09b6eb29dbe85e85f199e7fa1fa5b9e8.webp/show",
       "title": "第 1 章 步骤截图",
-      "license": "game8.jp 攻略站截图；仅私人本地站使用（不进公网、不分发）"
+      "license": "game8.jp 攻略站截图；公开站含各攻略站截图，版权归原作者所有，如有侵权请联系删除"
     },
     "step-1-07": {
       "src": "images/dist/step-1-07-960x540.jpg",
@@ -4002,7 +4002,7 @@
       "page": "https://game8.jp/ffrs/821548",
       "imgUrl": "https://img.game8.jp/13049364/6596f287aecfec7558263ff257d05349.webp/show",
       "title": "第 1 章 步骤截图",
-      "license": "game8.jp 攻略站截图；仅私人本地站使用（不进公网、不分发）"
+      "license": "game8.jp 攻略站截图；公开站含各攻略站截图，版权归原作者所有，如有侵权请联系删除"
     },
     "step-1-08": {
       "src": "images/dist/step-1-08-960x540.jpg",
@@ -4022,7 +4022,7 @@
       "page": "",
       "imgUrl": "https://image.api.playstation.com/vulcan/ap/rnd/202604/0603/c7e7a91040406e0b7fbc3ffa63a08bb3c0d38f9f10c38526.jpg",
       "title": "官方截图（简中）· 过场：铠甲军团立于王座大厅阶梯",
-      "license": "Square Enix 官方公开素材（PS Store 官方截图，3840×2160）；私人本地使用"
+      "license": "Square Enix 官方公开素材（PS Store 官方截图，3840×2160）；版权归原作者所有 © SQUARE ENIX"
     },
     "step-1-09": {
       "src": "images/dist/step-1-09-960x540.jpg",
@@ -4042,7 +4042,7 @@
       "page": "https://game8.jp/ffrs/821548",
       "imgUrl": "https://img.game8.jp/13070877/8a0cd13dcf67012929b45724428a653e.webp/show",
       "title": "第 1 章 步骤截图",
-      "license": "game8.jp 攻略站截图；仅私人本地站使用（不进公网、不分发）"
+      "license": "game8.jp 攻略站截图；公开站含各攻略站截图，版权归原作者所有，如有侵权请联系删除"
     },
     "step-1-10": {
       "src": "images/dist/step-1-10-960x540.jpg",
@@ -4062,7 +4062,7 @@
       "page": "https://game8.jp/ffrs/821548",
       "imgUrl": "https://img.game8.jp/13070484/51d847d0c1079be80f171fa65d866639.webp/show",
       "title": "第 1 章 步骤截图",
-      "license": "game8.jp 攻略站截图；仅私人本地站使用（不进公网、不分发）"
+      "license": "game8.jp 攻略站截图；公开站含各攻略站截图，版权归原作者所有，如有侵权请联系删除"
     },
     "step-1-11": {
       "src": "images/dist/step-1-11-960x540.jpg",
@@ -4082,7 +4082,7 @@
       "page": "https://game8.jp/ffrs/821548",
       "imgUrl": "https://img.game8.jp/13070547/09e62a9064de1ef4e2b1988e5791db21.webp/show",
       "title": "第 1 章 步骤截图",
-      "license": "game8.jp 攻略站截图；仅私人本地站使用（不进公网、不分发）"
+      "license": "game8.jp 攻略站截图；公开站含各攻略站截图，版权归原作者所有，如有侵权请联系删除"
     },
     "step-1-12": {
       "src": "images/dist/step-1-12-960x540.jpg",
@@ -4102,7 +4102,7 @@
       "page": "https://game8.co/games/Final-Fantasy-Resonance/archives/631990",
       "imgUrl": "https://img.game8.co/4650661/6b274ceab68365ab4f80b1a3587b7881.png/show",
       "title": "第 1 章步骤截图 · game8.co 第 1 章攻略「Go to the Village of Kol」配图（柯尔村的陆行鸟）",
-      "license": "Game8（game8.co）攻略站截图（英文界面）；仅私人本地站使用（不进公网、不分发）"
+      "license": "Game8（game8.co）攻略站截图（英文界面）；公开站含各攻略站截图，版权归原作者所有，如有侵权请联系删除"
     },
     "step-1-13": {
       "src": "images/dist/step-1-13-960x540.jpg",
@@ -4122,7 +4122,7 @@
       "page": "https://game8.jp/ffrs/821548",
       "imgUrl": "https://img.game8.jp/13070877/8a0cd13dcf67012929b45724428a653e.webp/show",
       "title": "第 1 章 步骤截图",
-      "license": "game8.jp 攻略站截图；仅私人本地站使用（不进公网、不分发）"
+      "license": "game8.jp 攻略站截图；公开站含各攻略站截图，版权归原作者所有，如有侵权请联系删除"
     },
     "step-1-14": {
       "src": "images/dist/step-1-14-960x540.jpg",
@@ -4142,7 +4142,7 @@
       "page": "https://game8.jp/ffrs/821548",
       "imgUrl": "https://img.game8.jp/13074211/f08c81785071d0cc82f66b872bea62c3.webp/show",
       "title": "第 1 章 步骤截图（区域地图）",
-      "license": "game8.jp 攻略站截图；仅私人本地站使用（不进公网、不分发）"
+      "license": "game8.jp 攻略站截图；公开站含各攻略站截图，版权归原作者所有，如有侵权请联系删除"
     },
     "step-1-15": {
       "src": "images/dist/step-1-15-960x540.jpg",
@@ -4162,7 +4162,7 @@
       "page": "https://game8.co/games/Final-Fantasy-Resonance/archives/631990",
       "imgUrl": "https://img.game8.co/4650648/e0cc040c9098fd9906a0efaee15e6672.png/show",
       "title": "第 1 章步骤截图 · game8.co 第 1 章攻略「Kolobos Ruins」配图（克罗伯斯遗迹深处与假士兵一行的过场，寻找埃玛的妈妈途经）",
-      "license": "Game8（game8.co）攻略站截图（英文界面）；仅私人本地站使用（不进公网、不分发）"
+      "license": "Game8（game8.co）攻略站截图（英文界面）；公开站含各攻略站截图，版权归原作者所有，如有侵权请联系删除"
     },
     "step-1-16": {
       "src": "images/dist/step-1-16-960x540.jpg",
@@ -4182,7 +4182,7 @@
       "page": "https://game8.jp/ffrs/821548",
       "imgUrl": "https://img.game8.jp/13074357/75fd10aee27d5c281c1615a7bd0c55bb.webp/show",
       "title": "第 1 章 步骤截图（区域地图）",
-      "license": "game8.jp 攻略站截图；仅私人本地站使用（不进公网、不分发）"
+      "license": "game8.jp 攻略站截图；公开站含各攻略站截图，版权归原作者所有，如有侵权请联系删除"
     },
     "step-1-17": {
       "src": "images/dist/step-1-17-960x540.jpg",
@@ -4202,7 +4202,7 @@
       "page": "https://game8.jp/ffrs/821548",
       "imgUrl": "https://img.game8.jp/13074571/a57d90572aac04f05acd055b446cb1ed.webp/show",
       "title": "第 1 章 步骤截图",
-      "license": "game8.jp 攻略站截图；仅私人本地站使用（不进公网、不分发）"
+      "license": "game8.jp 攻略站截图；公开站含各攻略站截图，版权归原作者所有，如有侵权请联系删除"
     },
     "step-1-18": {
       "src": "images/dist/step-1-18-960x540.jpg",
@@ -4222,7 +4222,7 @@
       "page": "https://game8.jp/ffrs/821548",
       "imgUrl": "https://img.game8.jp/13077147/d15c6c67cc57d02e4f6f5f7f4d983aee.webp/show",
       "title": "第 1 章 步骤截图",
-      "license": "game8.jp 攻略站截图；仅私人本地站使用（不进公网、不分发）"
+      "license": "game8.jp 攻略站截图；公开站含各攻略站截图，版权归原作者所有，如有侵权请联系删除"
     },
     "step-1-19": {
       "src": "images/dist/step-1-19-960x540.jpg",
@@ -4242,7 +4242,7 @@
       "page": "https://game8.jp/ffrs/821548",
       "imgUrl": "https://img.game8.jp/13074405/17368f3668d46324e6c96148603ced48.webp/show",
       "title": "第 1 章 步骤截图",
-      "license": "game8.jp 攻略站截图；仅私人本地站使用（不进公网、不分发）"
+      "license": "game8.jp 攻略站截图；公开站含各攻略站截图，版权归原作者所有，如有侵权请联系删除"
     },
     "step-2-01": {
       "src": "images/dist/step-2-01-960x540.jpg",
@@ -4262,7 +4262,7 @@
       "page": "https://game8.jp/ffrs/833750",
       "imgUrl": "https://img.game8.jp/13137879/f20610fdeec55a3f30d77a564930a73d.webp/show",
       "title": "第 2 章 步骤截图",
-      "license": "game8.jp 攻略站截图；仅私人本地站使用（不进公网、不分发）"
+      "license": "game8.jp 攻略站截图；公开站含各攻略站截图，版权归原作者所有，如有侵权请联系删除"
     },
     "step-2-02": {
       "src": "images/dist/step-2-02-960x540.jpg",
@@ -4282,7 +4282,7 @@
       "page": "https://game8.jp/ffrs/833750",
       "imgUrl": "https://img.game8.jp/13137879/f20610fdeec55a3f30d77a564930a73d.webp/show",
       "title": "第 2 章 步骤截图",
-      "license": "game8.jp 攻略站截图；仅私人本地站使用（不进公网、不分发）"
+      "license": "game8.jp 攻略站截图；公开站含各攻略站截图，版权归原作者所有，如有侵权请联系删除"
     },
     "step-2-03": {
       "src": "images/dist/step-2-03-960x540.jpg",
@@ -4302,7 +4302,7 @@
       "page": "https://game8.jp/ffrs/833750",
       "imgUrl": "https://img.game8.jp/13137879/f20610fdeec55a3f30d77a564930a73d.webp/show",
       "title": "第 2 章 步骤截图",
-      "license": "game8.jp 攻略站截图；仅私人本地站使用（不进公网、不分发）"
+      "license": "game8.jp 攻略站截图；公开站含各攻略站截图，版权归原作者所有，如有侵权请联系删除"
     },
     "step-2-04": {
       "src": "images/dist/step-2-04-960x540.jpg",
@@ -4322,7 +4322,7 @@
       "page": "https://game8.jp/ffrs/833750",
       "imgUrl": "https://img.game8.jp/13137879/f20610fdeec55a3f30d77a564930a73d.webp/show",
       "title": "第 2 章 步骤截图",
-      "license": "game8.jp 攻略站截图；仅私人本地站使用（不进公网、不分发）"
+      "license": "game8.jp 攻略站截图；公开站含各攻略站截图，版权归原作者所有，如有侵权请联系删除"
     },
     "step-2-05": {
       "src": "images/dist/step-2-05-960x540.jpg",
@@ -4342,7 +4342,7 @@
       "page": "https://game8.jp/ffrs/833750",
       "imgUrl": "https://img.game8.jp/13116585/d6db4b01afe0fcd6f7de8dfbb3664640.webp/show",
       "title": "第 2 章 步骤截图",
-      "license": "game8.jp 攻略站截图；仅私人本地站使用（不进公网、不分发）"
+      "license": "game8.jp 攻略站截图；公开站含各攻略站截图，版权归原作者所有，如有侵权请联系删除"
     },
     "step-2-06": {
       "src": "images/dist/step-2-06-960x540.jpg",
@@ -4362,7 +4362,7 @@
       "page": "https://game8.jp/ffrs/833750",
       "imgUrl": "https://img.game8.jp/13117358/f361f11530db1f993d448d566a7a74c7.webp/show",
       "title": "第 2 章 步骤截图",
-      "license": "game8.jp 攻略站截图；仅私人本地站使用（不进公网、不分发）"
+      "license": "game8.jp 攻略站截图；公开站含各攻略站截图，版权归原作者所有，如有侵权请联系删除"
     },
     "step-2-07": {
       "src": "images/dist/step-2-07-960x540.jpg",
@@ -4382,7 +4382,7 @@
       "page": "https://game8.jp/ffrs/833750",
       "imgUrl": "https://img.game8.jp/13138449/b47c693e920ceec9d97b19a2a9e82723.webp/show",
       "title": "第 2 章 步骤截图",
-      "license": "game8.jp 攻略站截图；仅私人本地站使用（不进公网、不分发）"
+      "license": "game8.jp 攻略站截图；公开站含各攻略站截图，版权归原作者所有，如有侵权请联系删除"
     },
     "step-2-08": {
       "src": "images/dist/step-2-08-960x540.jpg",
@@ -4402,7 +4402,7 @@
       "page": "https://www.gamersky.com/handbook/202610/2234220_15.shtml",
       "imgUrl": "https://img1.gamersky.com/image2026/10/20261024_zyt_753_57/33.jpg",
       "title": "游民星空全流程攻略 · 第 15 页「第二章 BOSS—炸弹之母」",
-      "license": "游民星空攻略站截图（《最终幻想共鸣》全流程图文攻略，英文界面）；仅私人本地站使用（不进公网、不分发）"
+      "license": "游民星空攻略站截图（《最终幻想共鸣》全流程图文攻略，英文界面）；公开站含各攻略站截图，版权归原作者所有，如有侵权请联系删除"
     },
     "step-2-09": {
       "src": "images/dist/step-2-09-960x540.jpg",
@@ -4422,7 +4422,7 @@
       "page": "https://www.gamersky.com/handbook/202610/2234220_15.shtml",
       "imgUrl": "https://img1.gamersky.com/image2026/10/20261024_zyt_753_57/36.jpg",
       "title": "游民星空全流程攻略 · 第 15 页「第二章 BOSS—炸弹之母」",
-      "license": "游民星空攻略站截图（《最终幻想共鸣》全流程图文攻略，英文界面）；仅私人本地站使用（不进公网、不分发）"
+      "license": "游民星空攻略站截图（《最终幻想共鸣》全流程图文攻略，英文界面）；公开站含各攻略站截图，版权归原作者所有，如有侵权请联系删除"
     },
     "step-2-10": {
       "src": "images/dist/step-2-10-960x540.jpg",
@@ -4442,7 +4442,7 @@
       "page": "https://game8.jp/ffrs/833750",
       "imgUrl": "https://img.game8.jp/13118048/8d0cfad631015cbb05b368b39710aa40.webp/show",
       "title": "第 2 章 步骤截图（区域地图）",
-      "license": "game8.jp 攻略站截图；仅私人本地站使用（不进公网、不分发）"
+      "license": "game8.jp 攻略站截图；公开站含各攻略站截图，版权归原作者所有，如有侵权请联系删除"
     },
     "step-2-11": {
       "src": "images/dist/step-2-11-960x540.jpg",
@@ -4462,7 +4462,7 @@
       "page": "https://www.gamersky.com/handbook/202610/2234220_16.shtml",
       "imgUrl": "https://img1.gamersky.com/image2026/10/20261024_zyt_753_57/50.jpg",
       "title": "游民星空全流程攻略 · 第 16 页「第二章 莫布里兹飞空艇工厂」",
-      "license": "游民星空攻略站截图（《最终幻想共鸣》全流程图文攻略，英文界面）；仅私人本地站使用（不进公网、不分发）"
+      "license": "游民星空攻略站截图（《最终幻想共鸣》全流程图文攻略，英文界面）；公开站含各攻略站截图，版权归原作者所有，如有侵权请联系删除"
     },
     "step-2-12": {
       "src": "images/dist/step-2-12-960x540.jpg",
@@ -4482,7 +4482,7 @@
       "page": "https://game8.jp/ffrs/833750",
       "imgUrl": "https://img.game8.jp/13119702/0c041f366f8d831527d3a4cab6c800ae.webp/show",
       "title": "第 2 章 步骤截图",
-      "license": "game8.jp 攻略站截图；仅私人本地站使用（不进公网、不分发）"
+      "license": "game8.jp 攻略站截图；公开站含各攻略站截图，版权归原作者所有，如有侵权请联系删除"
     },
     "step-2-13": {
       "src": "images/dist/step-2-13-960x540.jpg",
@@ -4502,7 +4502,7 @@
       "page": "https://game8.jp/ffrs/833750",
       "imgUrl": "https://img.game8.jp/13119702/0c041f366f8d831527d3a4cab6c800ae.webp/show",
       "title": "第 2 章 步骤截图",
-      "license": "game8.jp 攻略站截图；仅私人本地站使用（不进公网、不分发）"
+      "license": "game8.jp 攻略站截图；公开站含各攻略站截图，版权归原作者所有，如有侵权请联系删除"
     },
     "step-2-14": {
       "src": "images/dist/step-2-14-960x540.jpg",
@@ -4522,7 +4522,7 @@
       "page": "https://game8.jp/ffrs/833750",
       "imgUrl": "https://img.game8.jp/13137879/f20610fdeec55a3f30d77a564930a73d.webp/show",
       "title": "第 2 章 步骤截图",
-      "license": "game8.jp 攻略站截图；仅私人本地站使用（不进公网、不分发）"
+      "license": "game8.jp 攻略站截图；公开站含各攻略站截图，版权归原作者所有，如有侵权请联系删除"
     },
     "step-2-15": {
       "src": "images/dist/step-2-15-960x540.jpg",
@@ -4542,7 +4542,7 @@
       "page": "https://www.gamersky.com/handbook/202610/2234220_21.shtml",
       "imgUrl": "https://img1.gamersky.com/image2026/10/20261024_zyt_753_57/86.jpg",
       "title": "游民星空全流程攻略 · 第 21 页「第二章 迪尔马基亚（2）」",
-      "license": "游民星空攻略站截图（《最终幻想共鸣》全流程图文攻略，英文界面）；仅私人本地站使用（不进公网、不分发）"
+      "license": "游民星空攻略站截图（《最终幻想共鸣》全流程图文攻略，英文界面）；公开站含各攻略站截图，版权归原作者所有，如有侵权请联系删除"
     },
     "step-2-16": {
       "src": "images/dist/step-2-16-960x540.jpg",
@@ -4562,7 +4562,7 @@
       "page": "",
       "imgUrl": "https://image.api.playstation.com/vulcan/ap/rnd/202604/0603/3a568fad4ed4c1a59c4833a07d9645766e6099182efd764c.jpg",
       "title": "官方截图（简中）· 世界地图：红色飞空艇飞越群岛",
-      "license": "Square Enix 官方公开素材（PS Store 官方截图，3840×2160）；私人本地使用"
+      "license": "Square Enix 官方公开素材（PS Store 官方截图，3840×2160）；版权归原作者所有 © SQUARE ENIX"
     },
     "step-3-01": {
       "src": "images/dist/step-3-01-960x540.jpg",
@@ -4582,7 +4582,7 @@
       "page": "",
       "imgUrl": "https://image.api.playstation.com/vulcan/ap/rnd/202604/0603/88652a11ae601f747f7e6f7251ac4afc42bfdeeb8dbf21ed.jpg",
       "title": "官方截图（简中）· 城镇探索：雾中广场、蓝色水晶、莫古利",
-      "license": "Square Enix 官方公开素材（PS Store 官方截图，3840×2160）；私人本地使用"
+      "license": "Square Enix 官方公开素材（PS Store 官方截图，3840×2160）；版权归原作者所有 © SQUARE ENIX"
     },
     "step-3-02": {
       "src": "images/dist/step-3-02-960x540.jpg",
@@ -4602,7 +4602,7 @@
       "page": "",
       "imgUrl": "https://image.api.playstation.com/vulcan/ap/rnd/202604/0603/88652a11ae601f747f7e6f7251ac4afc42bfdeeb8dbf21ed.jpg",
       "title": "官方截图（简中）· 城镇探索：雾中广场、蓝色水晶、莫古利",
-      "license": "Square Enix 官方公开素材（PS Store 官方截图，3840×2160）；私人本地使用"
+      "license": "Square Enix 官方公开素材（PS Store 官方截图，3840×2160）；版权归原作者所有 © SQUARE ENIX"
     },
     "step-3-03": {
       "src": "images/dist/step-3-03-960x540.jpg",
@@ -4622,7 +4622,7 @@
       "page": "",
       "imgUrl": "https://image.api.playstation.com/vulcan/ap/rnd/202604/0603/88652a11ae601f747f7e6f7251ac4afc42bfdeeb8dbf21ed.jpg",
       "title": "官方截图（简中）· 城镇探索：雾中广场、蓝色水晶、莫古利",
-      "license": "Square Enix 官方公开素材（PS Store 官方截图，3840×2160）；私人本地使用"
+      "license": "Square Enix 官方公开素材（PS Store 官方截图，3840×2160）；版权归原作者所有 © SQUARE ENIX"
     },
     "step-3-04": {
       "src": "images/dist/step-3-04-960x540.jpg",
@@ -4642,7 +4642,7 @@
       "page": "https://www.gamersky.com/handbook/202610/2234220_22.shtml",
       "imgUrl": "https://img1.gamersky.com/image2026/10/20261031_zyt_753_2/16.jpg",
       "title": "游民星空全流程攻略 · 第 22 页「第三章 水都的守护者」",
-      "license": "游民星空攻略站截图（《最终幻想共鸣》全流程图文攻略，英文界面）；仅私人本地站使用（不进公网、不分发）"
+      "license": "游民星空攻略站截图（《最终幻想共鸣》全流程图文攻略，英文界面）；公开站含各攻略站截图，版权归原作者所有，如有侵权请联系删除"
     },
     "step-3-05": {
       "src": "images/dist/step-3-05-960x540.jpg",
@@ -4662,7 +4662,7 @@
       "page": "https://game8.jp/ffrs/833834",
       "imgUrl": "https://img.game8.jp/13123191/952ecabc354421b868f432491aa67861.webp/show",
       "title": "第 3 章 步骤截图",
-      "license": "game8.jp 攻略站截图；仅私人本地站使用（不进公网、不分发）"
+      "license": "game8.jp 攻略站截图；公开站含各攻略站截图，版权归原作者所有，如有侵权请联系删除"
     },
     "step-3-06": {
       "src": "images/dist/step-3-06-960x540.jpg",
@@ -4682,7 +4682,7 @@
       "page": "https://game8.jp/ffrs/833834",
       "imgUrl": "https://img.game8.jp/13123191/952ecabc354421b868f432491aa67861.webp/show",
       "title": "第 3 章 步骤截图",
-      "license": "game8.jp 攻略站截图；仅私人本地站使用（不进公网、不分发）"
+      "license": "game8.jp 攻略站截图；公开站含各攻略站截图，版权归原作者所有，如有侵权请联系删除"
     },
     "step-3-07": {
       "src": "images/dist/step-3-07-960x540.jpg",
@@ -4702,7 +4702,7 @@
       "page": "https://www.gamersky.com/handbook/202610/2234220_24.shtml",
       "imgUrl": "https://img1.gamersky.com/image2026/10/20261031_zyt_753_2/36.jpg",
       "title": "游民星空全流程攻略 · 第 24 页「第三章 BOSS—海浪罗普罗斯」",
-      "license": "游民星空攻略站截图（《最终幻想共鸣》全流程图文攻略，英文界面）；仅私人本地站使用（不进公网、不分发）"
+      "license": "游民星空攻略站截图（《最终幻想共鸣》全流程图文攻略，英文界面）；公开站含各攻略站截图，版权归原作者所有，如有侵权请联系删除"
     },
     "step-3-08": {
       "src": "images/dist/step-3-08-960x540.jpg",
@@ -4722,7 +4722,7 @@
       "page": "https://www.gamersky.com/handbook/202610/2234220_25.shtml",
       "imgUrl": "https://img1.gamersky.com/image2026/10/20261031_zyt_753_2/38.jpg",
       "title": "游民星空全流程攻略 · 第 25 页「第三章 奥尔德里昂（1）」",
-      "license": "游民星空攻略站截图（《最终幻想共鸣》全流程图文攻略，英文界面）；仅私人本地站使用（不进公网、不分发）"
+      "license": "游民星空攻略站截图（《最终幻想共鸣》全流程图文攻略，英文界面）；公开站含各攻略站截图，版权归原作者所有，如有侵权请联系删除"
     },
     "step-3-09": {
       "src": "images/dist/step-3-09-960x540.jpg",
@@ -4742,7 +4742,7 @@
       "page": "https://www.gamersky.com/handbook/202610/2234220_25.shtml",
       "imgUrl": "https://img1.gamersky.com/image2026/10/20261031_zyt_753_2/44.jpg",
       "title": "游民星空全流程攻略 · 第 25 页「第三章 奥尔德里昂（1）」",
-      "license": "游民星空攻略站截图（《最终幻想共鸣》全流程图文攻略，英文界面）；仅私人本地站使用（不进公网、不分发）"
+      "license": "游民星空攻略站截图（《最终幻想共鸣》全流程图文攻略，英文界面）；公开站含各攻略站截图，版权归原作者所有，如有侵权请联系删除"
     },
     "step-3-10": {
       "src": "images/dist/step-3-10-960x540.jpg",
@@ -4762,7 +4762,7 @@
       "page": "https://www.gamersky.com/handbook/202610/2234220_25.shtml",
       "imgUrl": "https://img1.gamersky.com/image2026/10/20261031_zyt_753_2/45.jpg",
       "title": "游民星空全流程攻略 · 第 25 页「第三章 奥尔德里昂（1）」",
-      "license": "游民星空攻略站截图（《最终幻想共鸣》全流程图文攻略，英文界面）；仅私人本地站使用（不进公网、不分发）"
+      "license": "游民星空攻略站截图（《最终幻想共鸣》全流程图文攻略，英文界面）；公开站含各攻略站截图，版权归原作者所有，如有侵权请联系删除"
     },
     "step-3-11": {
       "src": "images/dist/step-3-11-960x540.jpg",
@@ -4782,7 +4782,7 @@
       "page": "https://www.gamersky.com/handbook/202610/2234220_25.shtml",
       "imgUrl": "https://img1.gamersky.com/image2026/10/20261031_zyt_753_2/46.jpg",
       "title": "游民星空全流程攻略 · 第 25 页「第三章 奥尔德里昂（1）」",
-      "license": "游民星空攻略站截图（《最终幻想共鸣》全流程图文攻略，英文界面）；仅私人本地站使用（不进公网、不分发）"
+      "license": "游民星空攻略站截图（《最终幻想共鸣》全流程图文攻略，英文界面）；公开站含各攻略站截图，版权归原作者所有，如有侵权请联系删除"
     },
     "step-3-12": {
       "src": "images/dist/step-3-12-960x540.jpg",
@@ -4802,7 +4802,7 @@
       "page": "https://www.gamersky.com/handbook/202610/2234220_25.shtml",
       "imgUrl": "https://img1.gamersky.com/image2026/10/20261031_zyt_753_2/52.jpg",
       "title": "游民星空全流程攻略 · 第 25 页「第三章 奥尔德里昂（1）」",
-      "license": "游民星空攻略站截图（《最终幻想共鸣》全流程图文攻略，英文界面）；仅私人本地站使用（不进公网、不分发）"
+      "license": "游民星空攻略站截图（《最终幻想共鸣》全流程图文攻略，英文界面）；公开站含各攻略站截图，版权归原作者所有，如有侵权请联系删除"
     },
     "step-3-13": {
       "src": "images/dist/step-3-13-960x540.jpg",
@@ -4822,7 +4822,7 @@
       "page": "https://www.gamersky.com/handbook/202610/2234220_25.shtml",
       "imgUrl": "https://img1.gamersky.com/image2026/10/20261031_zyt_753_2/39.jpg",
       "title": "游民星空全流程攻略 · 第 25 页「第三章 奥尔德里昂（1）」",
-      "license": "游民星空攻略站截图（《最终幻想共鸣》全流程图文攻略，英文界面）；仅私人本地站使用（不进公网、不分发）"
+      "license": "游民星空攻略站截图（《最终幻想共鸣》全流程图文攻略，英文界面）；公开站含各攻略站截图，版权归原作者所有，如有侵权请联系删除"
     },
     "step-3-14": {
       "src": "images/dist/step-3-14-960x540.jpg",
@@ -4842,7 +4842,7 @@
       "page": "https://game8.jp/ffrs/833834",
       "imgUrl": "https://img.game8.jp/13123208/127574f27463bd60bc823c31b856d678.webp/show",
       "title": "第 3 章 步骤截图",
-      "license": "game8.jp 攻略站截图；仅私人本地站使用（不进公网、不分发）"
+      "license": "game8.jp 攻略站截图；公开站含各攻略站截图，版权归原作者所有，如有侵权请联系删除"
     },
     "step-3-15": {
       "src": "images/dist/step-3-15-960x540.jpg",
@@ -4862,7 +4862,7 @@
       "page": "https://game8.jp/ffrs/833834",
       "imgUrl": "https://img.game8.jp/13123208/127574f27463bd60bc823c31b856d678.webp/show",
       "title": "第 3 章 步骤截图",
-      "license": "game8.jp 攻略站截图；仅私人本地站使用（不进公网、不分发）"
+      "license": "game8.jp 攻略站截图；公开站含各攻略站截图，版权归原作者所有，如有侵权请联系删除"
     },
     "step-3-16": {
       "src": "images/dist/step-3-16-960x540.jpg",
@@ -4882,7 +4882,7 @@
       "page": "https://www.gamersky.com/handbook/202610/2234220_28.shtml",
       "imgUrl": "https://img1.gamersky.com/image2026/10/20261031_zyt_753_2/68.jpg",
       "title": "游民星空全流程攻略 · 第 28 页「第三章 BOSS—利维亚桑」",
-      "license": "游民星空攻略站截图（《最终幻想共鸣》全流程图文攻略，英文界面）；仅私人本地站使用（不进公网、不分发）"
+      "license": "游民星空攻略站截图（《最终幻想共鸣》全流程图文攻略，英文界面）；公开站含各攻略站截图，版权归原作者所有，如有侵权请联系删除"
     },
     "step-3-17": {
       "src": "images/dist/step-3-17-960x540.jpg",
@@ -4902,7 +4902,7 @@
       "page": "https://game8.co/games/Final-Fantasy-Resonance/archives/633079",
       "imgUrl": "https://img.game8.co/w15e337o3eplig9qp35889ixexmb",
       "title": "第 3 章步骤截图 · game8.co 第 3 章攻略「Rest at the Inn」配图（雷因「先去旅店吧」，水都奥尔德里昂广场）",
-      "license": "Game8（game8.co）攻略站截图（英文界面）；仅私人本地站使用（不进公网、不分发）"
+      "license": "Game8（game8.co）攻略站截图（英文界面）；公开站含各攻略站截图，版权归原作者所有，如有侵权请联系删除"
     },
     "step-3-18": {
       "src": "images/dist/step-3-18-960x540.jpg",
@@ -4922,7 +4922,7 @@
       "page": "https://game8.jp/ffrs/833834",
       "imgUrl": "https://img.game8.jp/13124361/2a21c3a323ec8475655ed9e9dc22e695.webp/show",
       "title": "第 3 章 步骤截图（区域地图）",
-      "license": "game8.jp 攻略站截图；仅私人本地站使用（不进公网、不分发）"
+      "license": "game8.jp 攻略站截图；公开站含各攻略站截图，版权归原作者所有，如有侵权请联系删除"
     },
     "step-3-19": {
       "src": "images/dist/step-3-19-960x540.jpg",
@@ -4942,7 +4942,7 @@
       "page": "https://game8.jp/ffrs/833834",
       "imgUrl": "https://img.game8.jp/13120923/063318b46ae580449f7ac78ad4c17592.webp/show",
       "title": "第 3 章 步骤截图（区域地图）",
-      "license": "game8.jp 攻略站截图；仅私人本地站使用（不进公网、不分发）"
+      "license": "game8.jp 攻略站截图；公开站含各攻略站截图，版权归原作者所有，如有侵权请联系删除"
     },
     "step-3-20": {
       "src": "images/dist/step-3-20-960x540.jpg",
@@ -4962,7 +4962,7 @@
       "page": "https://game8.jp/ffrs/833834",
       "imgUrl": "https://img.game8.jp/13124745/eb627619d6aefcd013402dd645471a49.webp/show",
       "title": "第 3 章 步骤截图",
-      "license": "game8.jp 攻略站截图；仅私人本地站使用（不进公网、不分发）"
+      "license": "game8.jp 攻略站截图；公开站含各攻略站截图，版权归原作者所有，如有侵权请联系删除"
     },
     "step-3-21": {
       "src": "images/dist/step-3-21-960x540.jpg",
@@ -4982,7 +4982,7 @@
       "page": "https://game8.jp/ffrs/833834",
       "imgUrl": "https://img.game8.jp/13123672/ceea266753069bf80e364ba5a54ab4c1.webp/show",
       "title": "第 3 章 步骤截图（区域地图）",
-      "license": "game8.jp 攻略站截图；仅私人本地站使用（不进公网、不分发）"
+      "license": "game8.jp 攻略站截图；公开站含各攻略站截图，版权归原作者所有，如有侵权请联系删除"
     },
     "step-3-22": {
       "src": "images/dist/step-3-22-960x540.jpg",
@@ -5002,7 +5002,7 @@
       "page": "https://game8.jp/ffrs/833834",
       "imgUrl": "https://img.game8.jp/13123672/ceea266753069bf80e364ba5a54ab4c1.webp/show",
       "title": "第 3 章 步骤截图（区域地图）",
-      "license": "game8.jp 攻略站截图；仅私人本地站使用（不进公网、不分发）"
+      "license": "game8.jp 攻略站截图；公开站含各攻略站截图，版权归原作者所有，如有侵权请联系删除"
     },
     "step-3-23": {
       "src": "images/dist/step-3-23-960x540.jpg",
@@ -5022,7 +5022,7 @@
       "page": "https://www.gamersky.com/handbook/202610/2234220_33.shtml",
       "imgUrl": "https://img1.gamersky.com/image2026/10/20261031_zyt_753_2/133.jpg",
       "title": "游民星空全流程攻略 · 第 33 页「第三章 奥尔德里昂（2）」",
-      "license": "游民星空攻略站截图（《最终幻想共鸣》全流程图文攻略，英文界面）；仅私人本地站使用（不进公网、不分发）"
+      "license": "游民星空攻略站截图（《最终幻想共鸣》全流程图文攻略，英文界面）；公开站含各攻略站截图，版权归原作者所有，如有侵权请联系删除"
     },
     "step-3-24": {
       "src": "images/dist/step-3-24-960x540.jpg",
@@ -5042,7 +5042,7 @@
       "page": "https://www.gamersky.com/handbook/202610/2234220_33.shtml",
       "imgUrl": "https://img1.gamersky.com/image2026/10/20261031_zyt_753_2/134.jpg",
       "title": "游民星空全流程攻略 · 第 33 页「第三章 奥尔德里昂（2）」",
-      "license": "游民星空攻略站截图（《最终幻想共鸣》全流程图文攻略，英文界面）；仅私人本地站使用（不进公网、不分发）"
+      "license": "游民星空攻略站截图（《最终幻想共鸣》全流程图文攻略，英文界面）；公开站含各攻略站截图，版权归原作者所有，如有侵权请联系删除"
     },
     "step-3-25": {
       "src": "images/dist/step-3-25-960x540.jpg",
@@ -5062,7 +5062,7 @@
       "page": "https://www.gamersky.com/handbook/202610/2234220_33.shtml",
       "imgUrl": "https://img1.gamersky.com/image2026/10/20261031_zyt_753_2/138.jpg",
       "title": "游民星空全流程攻略 · 第 33 页「第三章 奥尔德里昂（2）」",
-      "license": "游民星空攻略站截图（《最终幻想共鸣》全流程图文攻略，英文界面）；仅私人本地站使用（不进公网、不分发）"
+      "license": "游民星空攻略站截图（《最终幻想共鸣》全流程图文攻略，英文界面）；公开站含各攻略站截图，版权归原作者所有，如有侵权请联系删除"
     },
     "step-4-01": {
       "src": "images/dist/step-4-01-960x540.jpg",
@@ -5082,7 +5082,7 @@
       "page": "https://game8.jp/ffrs/833928",
       "imgUrl": "https://img.game8.jp/13125925/309d783e73e23a01e81b171a7d3cae7f.webp/show",
       "title": "第 4 章 步骤截图",
-      "license": "game8.jp 攻略站截图；仅私人本地站使用（不进公网、不分发）"
+      "license": "game8.jp 攻略站截图；公开站含各攻略站截图，版权归原作者所有，如有侵权请联系删除"
     },
     "step-4-02": {
       "src": "images/dist/step-4-02-960x540.jpg",
@@ -5102,7 +5102,7 @@
       "page": "https://game8.jp/ffrs/833928",
       "imgUrl": "https://img.game8.jp/13119151/a33dbdb96d98aeceea074190e107d139.webp/show",
       "title": "第 4 章 步骤截图",
-      "license": "game8.jp 攻略站截图；仅私人本地站使用（不进公网、不分发）"
+      "license": "game8.jp 攻略站截图；公开站含各攻略站截图，版权归原作者所有，如有侵权请联系删除"
     },
     "step-4-03": {
       "src": "images/dist/step-4-03-960x540.jpg",
@@ -5122,7 +5122,7 @@
       "page": "https://www.gamersky.com/handbook/202610/2234220_34.shtml",
       "imgUrl": "https://img1.gamersky.com/image2026/10/20261031_zyt_753_3/7.jpg",
       "title": "游民星空全流程攻略 · 第 34 页「第四章 向这面旗帜起誓」",
-      "license": "游民星空攻略站截图（《最终幻想共鸣》全流程图文攻略，英文界面）；仅私人本地站使用（不进公网、不分发）"
+      "license": "游民星空攻略站截图（《最终幻想共鸣》全流程图文攻略，英文界面）；公开站含各攻略站截图，版权归原作者所有，如有侵权请联系删除"
     },
     "step-4-04": {
       "src": "images/dist/step-4-04-960x540.jpg",
@@ -5142,7 +5142,7 @@
       "page": "https://www.gamersky.com/handbook/202610/2234220_34.shtml",
       "imgUrl": "https://img1.gamersky.com/image2026/10/20261031_zyt_753_3/8.jpg",
       "title": "游民星空全流程攻略 · 第 34 页「第四章 向这面旗帜起誓」",
-      "license": "游民星空攻略站截图（《最终幻想共鸣》全流程图文攻略，英文界面）；仅私人本地站使用（不进公网、不分发）"
+      "license": "游民星空攻略站截图（《最终幻想共鸣》全流程图文攻略，英文界面）；公开站含各攻略站截图，版权归原作者所有，如有侵权请联系删除"
     },
     "step-4-05": {
       "src": "images/dist/step-4-05-960x540.jpg",
@@ -5162,7 +5162,7 @@
       "page": "https://www.gamersky.com/handbook/202610/2234220_34.shtml",
       "imgUrl": "https://img1.gamersky.com/image2026/10/20261031_zyt_753_3/9.jpg",
       "title": "游民星空全流程攻略 · 第 34 页「第四章 向这面旗帜起誓」",
-      "license": "游民星空攻略站截图（《最终幻想共鸣》全流程图文攻略，英文界面）；仅私人本地站使用（不进公网、不分发）"
+      "license": "游民星空攻略站截图（《最终幻想共鸣》全流程图文攻略，英文界面）；公开站含各攻略站截图，版权归原作者所有，如有侵权请联系删除"
     },
     "step-4-06": {
       "src": "images/dist/step-4-06-960x540.jpg",
@@ -5182,7 +5182,7 @@
       "page": "https://www.gamersky.com/handbook/202610/2234220_34.shtml",
       "imgUrl": "https://img1.gamersky.com/image2026/10/20261031_zyt_753_3/10.jpg",
       "title": "游民星空全流程攻略 · 第 34 页「第四章 向这面旗帜起誓」",
-      "license": "游民星空攻略站截图（《最终幻想共鸣》全流程图文攻略，英文界面）；仅私人本地站使用（不进公网、不分发）"
+      "license": "游民星空攻略站截图（《最终幻想共鸣》全流程图文攻略，英文界面）；公开站含各攻略站截图，版权归原作者所有，如有侵权请联系删除"
     },
     "step-4-07": {
       "src": "images/dist/step-4-07-960x540.jpg",
@@ -5202,7 +5202,7 @@
       "page": "https://game8.jp/ffrs/833928",
       "imgUrl": "https://img.game8.jp/13126668/40824aa6453e40490363a9c6467420b5.webp/show",
       "title": "第 4 章 步骤截图",
-      "license": "game8.jp 攻略站截图；仅私人本地站使用（不进公网、不分发）"
+      "license": "game8.jp 攻略站截图；公开站含各攻略站截图，版权归原作者所有，如有侵权请联系删除"
     },
     "step-4-08": {
       "src": "images/dist/step-4-08-960x540.jpg",
@@ -5222,7 +5222,7 @@
       "page": "https://game8.jp/ffrs/833928",
       "imgUrl": "https://img.game8.jp/13119151/a33dbdb96d98aeceea074190e107d139.webp/show",
       "title": "第 4 章 步骤截图",
-      "license": "game8.jp 攻略站截图；仅私人本地站使用（不进公网、不分发）"
+      "license": "game8.jp 攻略站截图；公开站含各攻略站截图，版权归原作者所有，如有侵权请联系删除"
     },
     "step-4-09": {
       "src": "images/dist/step-4-09-960x540.jpg",
@@ -5242,7 +5242,7 @@
       "page": "https://game8.jp/ffrs/833928",
       "imgUrl": "https://img.game8.jp/13119151/a33dbdb96d98aeceea074190e107d139.webp/show",
       "title": "第 4 章 步骤截图",
-      "license": "game8.jp 攻略站截图；仅私人本地站使用（不进公网、不分发）"
+      "license": "game8.jp 攻略站截图；公开站含各攻略站截图，版权归原作者所有，如有侵权请联系删除"
     },
     "step-4-10": {
       "src": "images/dist/step-4-10-960x540.jpg",
@@ -5262,7 +5262,7 @@
       "page": "https://game8.jp/ffrs/833928",
       "imgUrl": "https://img.game8.jp/13119151/a33dbdb96d98aeceea074190e107d139.webp/show",
       "title": "第 4 章 步骤截图",
-      "license": "game8.jp 攻略站截图；仅私人本地站使用（不进公网、不分发）"
+      "license": "game8.jp 攻略站截图；公开站含各攻略站截图，版权归原作者所有，如有侵权请联系删除"
     },
     "step-4-11": {
       "src": "images/dist/step-4-11-960x540.jpg",
@@ -5282,7 +5282,7 @@
       "page": "https://game8.jp/ffrs/833928",
       "imgUrl": "https://img.game8.jp/13124832/8801fa21fbd826720cb8eec3ba9f9e49.webp/show",
       "title": "第 4 章 步骤截图（区域地图）",
-      "license": "game8.jp 攻略站截图；仅私人本地站使用（不进公网、不分发）"
+      "license": "game8.jp 攻略站截图；公开站含各攻略站截图，版权归原作者所有，如有侵权请联系删除"
     },
     "step-4-12": {
       "src": "images/dist/step-4-12-960x540.jpg",
@@ -5302,7 +5302,7 @@
       "page": "https://game8.jp/ffrs/833928",
       "imgUrl": "https://img.game8.jp/13126992/ff595b27da12793377986cee87a9d052.webp/show",
       "title": "第 4 章 步骤截图",
-      "license": "game8.jp 攻略站截图；仅私人本地站使用（不进公网、不分发）"
+      "license": "game8.jp 攻略站截图；公开站含各攻略站截图，版权归原作者所有，如有侵权请联系删除"
     },
     "step-4-13": {
       "src": "images/dist/step-4-13-960x540.jpg",
@@ -5322,7 +5322,7 @@
       "page": "https://game8.jp/ffrs/833928",
       "imgUrl": "https://img.game8.jp/13127216/cce980e342572df2f5a06df0a44a3f4b.webp/show",
       "title": "第 4 章 步骤截图",
-      "license": "game8.jp 攻略站截图；仅私人本地站使用（不进公网、不分发）"
+      "license": "game8.jp 攻略站截图；公开站含各攻略站截图，版权归原作者所有，如有侵权请联系删除"
     },
     "step-4-14": {
       "src": "images/dist/step-4-14-960x540.jpg",
@@ -5342,7 +5342,7 @@
       "page": "https://game8.jp/ffrs/833928",
       "imgUrl": "https://img.game8.jp/13127216/cce980e342572df2f5a06df0a44a3f4b.webp/show",
       "title": "第 4 章 步骤截图",
-      "license": "game8.jp 攻略站截图；仅私人本地站使用（不进公网、不分发）"
+      "license": "game8.jp 攻略站截图；公开站含各攻略站截图，版权归原作者所有，如有侵权请联系删除"
     },
     "step-4-15": {
       "src": "images/dist/step-4-15-960x540.jpg",
@@ -5362,7 +5362,7 @@
       "page": "https://game8.jp/ffrs/833928",
       "imgUrl": "https://img.game8.jp/13127216/cce980e342572df2f5a06df0a44a3f4b.webp/show",
       "title": "第 4 章 步骤截图",
-      "license": "game8.jp 攻略站截图；仅私人本地站使用（不进公网、不分发）"
+      "license": "game8.jp 攻略站截图；公开站含各攻略站截图，版权归原作者所有，如有侵权请联系删除"
     },
     "step-4-16": {
       "src": "images/dist/step-4-16-960x540.jpg",
@@ -5382,7 +5382,7 @@
       "page": "https://game8.jp/ffrs/833928",
       "imgUrl": "https://img.game8.jp/13127216/cce980e342572df2f5a06df0a44a3f4b.webp/show",
       "title": "第 4 章 步骤截图",
-      "license": "game8.jp 攻略站截图；仅私人本地站使用（不进公网、不分发）"
+      "license": "game8.jp 攻略站截图；公开站含各攻略站截图，版权归原作者所有，如有侵权请联系删除"
     },
     "step-4-17": {
       "src": "images/dist/step-4-17-960x540.jpg",
@@ -5402,7 +5402,7 @@
       "page": "https://game8.jp/ffrs/833928",
       "imgUrl": "https://img.game8.jp/13139938/af8e3c7887099409e6e870d605872fd6.webp/show",
       "title": "第 4 章 步骤截图",
-      "license": "game8.jp 攻略站截图；仅私人本地站使用（不进公网、不分发）"
+      "license": "game8.jp 攻略站截图；公开站含各攻略站截图，版权归原作者所有，如有侵权请联系删除"
     },
     "step-4-18": {
       "src": "images/dist/step-4-18-960x540.jpg",
@@ -5422,7 +5422,7 @@
       "page": "https://game8.jp/ffrs/833928",
       "imgUrl": "https://img.game8.jp/13127011/9ea705a04c3ce39e20361d6988c33b47.webp/show",
       "title": "第 4 章 步骤截图",
-      "license": "game8.jp 攻略站截图；仅私人本地站使用（不进公网、不分发）"
+      "license": "game8.jp 攻略站截图；公开站含各攻略站截图，版权归原作者所有，如有侵权请联系删除"
     },
     "step-4-19": {
       "src": "images/dist/step-4-19-960x540.jpg",
@@ -5442,7 +5442,7 @@
       "page": "https://game8.jp/ffrs/833928",
       "imgUrl": "https://img.game8.jp/13127011/9ea705a04c3ce39e20361d6988c33b47.webp/show",
       "title": "第 4 章 步骤截图",
-      "license": "game8.jp 攻略站截图；仅私人本地站使用（不进公网、不分发）"
+      "license": "game8.jp 攻略站截图；公开站含各攻略站截图，版权归原作者所有，如有侵权请联系删除"
     },
     "step-4-20": {
       "src": "images/dist/step-4-20-960x540.jpg",
@@ -5462,7 +5462,7 @@
       "page": "https://game8.jp/ffrs/833928",
       "imgUrl": "https://img.game8.jp/13119149/2516545f1942354fcabf0f5bcf423e33.webp/show",
       "title": "第 4 章 步骤截图",
-      "license": "game8.jp 攻略站截图；仅私人本地站使用（不进公网、不分发）"
+      "license": "game8.jp 攻略站截图；公开站含各攻略站截图，版权归原作者所有，如有侵权请联系删除"
     },
     "step-4-21": {
       "src": "images/dist/step-4-21-960x540.jpg",
@@ -5482,7 +5482,7 @@
       "page": "https://game8.jp/ffrs/833928",
       "imgUrl": "https://img.game8.jp/13127216/cce980e342572df2f5a06df0a44a3f4b.webp/show",
       "title": "第 4 章 步骤截图",
-      "license": "game8.jp 攻略站截图；仅私人本地站使用（不进公网、不分发）"
+      "license": "game8.jp 攻略站截图；公开站含各攻略站截图，版权归原作者所有，如有侵权请联系删除"
     },
     "step-4-22": {
       "src": "images/dist/step-4-22-960x540.jpg",
@@ -5502,7 +5502,7 @@
       "page": "https://game8.jp/ffrs/833928",
       "imgUrl": "https://img.game8.jp/13119151/a33dbdb96d98aeceea074190e107d139.webp/show",
       "title": "第 4 章 步骤截图",
-      "license": "game8.jp 攻略站截图；仅私人本地站使用（不进公网、不分发）"
+      "license": "game8.jp 攻略站截图；公开站含各攻略站截图，版权归原作者所有，如有侵权请联系删除"
     },
     "step-4-23": {
       "src": "images/dist/step-4-23-960x540.jpg",
@@ -5522,7 +5522,7 @@
       "page": "https://game8.jp/ffrs/833928",
       "imgUrl": "https://img.game8.jp/13125079/d0b200184a3e2efbc6d0c853f6b5fedf.webp/show",
       "title": "第 4 章 步骤截图（区域地图）",
-      "license": "game8.jp 攻略站截图；仅私人本地站使用（不进公网、不分发）"
+      "license": "game8.jp 攻略站截图；公开站含各攻略站截图，版权归原作者所有，如有侵权请联系删除"
     },
     "step-4-24": {
       "src": "images/dist/step-4-24-960x540.jpg",
@@ -5542,7 +5542,7 @@
       "page": "https://game8.jp/ffrs/833928",
       "imgUrl": "https://img.game8.jp/13127411/3afe2bdec02b21779ead1c382ade7f44.webp/show",
       "title": "第 4 章 步骤截图",
-      "license": "game8.jp 攻略站截图；仅私人本地站使用（不进公网、不分发）"
+      "license": "game8.jp 攻略站截图；公开站含各攻略站截图，版权归原作者所有，如有侵权请联系删除"
     },
     "step-4-25": {
       "src": "images/dist/step-4-25-960x540.jpg",
@@ -5562,7 +5562,7 @@
       "page": "https://game8.jp/ffrs/833928",
       "imgUrl": "https://img.game8.jp/13119151/a33dbdb96d98aeceea074190e107d139.webp/show",
       "title": "第 4 章 步骤截图",
-      "license": "game8.jp 攻略站截图；仅私人本地站使用（不进公网、不分发）"
+      "license": "game8.jp 攻略站截图；公开站含各攻略站截图，版权归原作者所有，如有侵权请联系删除"
     },
     "step-4-26": {
       "src": "images/dist/step-4-26-960x540.jpg",
@@ -5582,7 +5582,7 @@
       "page": "https://www.gamersky.com/handbook/202610/2234220_41.shtml",
       "imgUrl": "https://img1.gamersky.com/image2026/10/20261031_zyt_753_3/119.jpg",
       "title": "游民星空全流程攻略 · 第 41 页「第四章 BOSS—拉扎罗夫博士」",
-      "license": "游民星空攻略站截图（《最终幻想共鸣》全流程图文攻略，英文界面）；仅私人本地站使用（不进公网、不分发）"
+      "license": "游民星空攻略站截图（《最终幻想共鸣》全流程图文攻略，英文界面）；公开站含各攻略站截图，版权归原作者所有，如有侵权请联系删除"
     },
     "step-5-01": {
       "src": "images/dist/step-5-01-960x540.jpg",
@@ -5602,7 +5602,7 @@
       "page": "https://www.gamersky.com/handbook/202610/2234220_42.shtml",
       "imgUrl": "https://img1.gamersky.com/image2026/10/20261031_zyt_753_5/8.jpg",
       "title": "游民星空全流程攻略 · 第 42 页「第五章 时间留下的伤痕」",
-      "license": "游民星空攻略站截图（《最终幻想共鸣》全流程图文攻略，英文界面）；仅私人本地站使用（不进公网、不分发）"
+      "license": "游民星空攻略站截图（《最终幻想共鸣》全流程图文攻略，英文界面）；公开站含各攻略站截图，版权归原作者所有，如有侵权请联系删除"
     },
     "step-5-02": {
       "src": "images/dist/step-5-02-960x540.jpg",
@@ -5622,7 +5622,7 @@
       "page": "https://www.gamersky.com/handbook/202610/2234220_43.shtml",
       "imgUrl": "https://img1.gamersky.com/image2026/10/20261031_zyt_753_5/10.jpg",
       "title": "游民星空全流程攻略 · 第 43 页「第五章 进入飞空艇内部」",
-      "license": "游民星空攻略站截图（《最终幻想共鸣》全流程图文攻略，英文界面）；仅私人本地站使用（不进公网、不分发）"
+      "license": "游民星空攻略站截图（《最终幻想共鸣》全流程图文攻略，英文界面）；公开站含各攻略站截图，版权归原作者所有，如有侵权请联系删除"
     },
     "step-5-03": {
       "src": "images/dist/step-5-03-960x540.jpg",
@@ -5642,7 +5642,7 @@
       "page": "https://game8.jp/ffrs/834242",
       "imgUrl": "https://img.game8.jp/13129809/c316f722cfcffa4a45368e2529629aba.webp/show",
       "title": "第 5 章 步骤截图",
-      "license": "game8.jp 攻略站截图；仅私人本地站使用（不进公网、不分发）"
+      "license": "game8.jp 攻略站截图；公开站含各攻略站截图，版权归原作者所有，如有侵权请联系删除"
     },
     "step-5-04": {
       "src": "images/dist/step-5-04-960x540.jpg",
@@ -5662,7 +5662,7 @@
       "page": "https://www.gamersky.com/handbook/202610/2234220_44.shtml",
       "imgUrl": "https://img1.gamersky.com/image2026/10/20261031_zyt_753_5/25.jpg",
       "title": "游民星空全流程攻略 · 第 44 页「第五章 密西迪亚」",
-      "license": "游民星空攻略站截图（《最终幻想共鸣》全流程图文攻略，英文界面）；仅私人本地站使用（不进公网、不分发）"
+      "license": "游民星空攻略站截图（《最终幻想共鸣》全流程图文攻略，英文界面）；公开站含各攻略站截图，版权归原作者所有，如有侵权请联系删除"
     },
     "step-5-05": {
       "src": "images/dist/step-5-05-960x540.jpg",
@@ -5682,7 +5682,7 @@
       "page": "https://www.gamersky.com/handbook/202610/2234220_44.shtml",
       "imgUrl": "https://img1.gamersky.com/image2026/10/20261031_zyt_753_5/30.jpg",
       "title": "游民星空全流程攻略 · 第 44 页「第五章 密西迪亚」",
-      "license": "游民星空攻略站截图（《最终幻想共鸣》全流程图文攻略，英文界面）；仅私人本地站使用（不进公网、不分发）"
+      "license": "游民星空攻略站截图（《最终幻想共鸣》全流程图文攻略，英文界面）；公开站含各攻略站截图，版权归原作者所有，如有侵权请联系删除"
     },
     "step-5-06": {
       "src": "images/dist/step-5-06-960x540.jpg",
@@ -5702,7 +5702,7 @@
       "page": "https://game8.jp/ffrs/834242",
       "imgUrl": "https://img.game8.jp/13119150/95f745c8fab4ca633bdd86a73fc8f0fe.webp/show",
       "title": "第 5 章 步骤截图",
-      "license": "game8.jp 攻略站截图；仅私人本地站使用（不进公网、不分发）"
+      "license": "game8.jp 攻略站截图；公开站含各攻略站截图，版权归原作者所有，如有侵权请联系删除"
     },
     "step-5-07": {
       "src": "images/dist/step-5-07-960x540.jpg",
@@ -5722,7 +5722,7 @@
       "page": "https://game8.jp/ffrs/834242",
       "imgUrl": "https://img.game8.jp/13126663/1549e6f01e45b63324d2f6474a63a6e4.webp/show",
       "title": "第 5 章 步骤截图",
-      "license": "game8.jp 攻略站截图；仅私人本地站使用（不进公网、不分发）"
+      "license": "game8.jp 攻略站截图；公开站含各攻略站截图，版权归原作者所有，如有侵权请联系删除"
     },
     "step-5-08": {
       "src": "images/dist/step-5-08-960x540.jpg",
@@ -5742,7 +5742,7 @@
       "page": "https://game8.jp/ffrs/834242",
       "imgUrl": "https://img.game8.jp/13126663/1549e6f01e45b63324d2f6474a63a6e4.webp/show",
       "title": "第 5 章 步骤截图",
-      "license": "game8.jp 攻略站截图；仅私人本地站使用（不进公网、不分发）"
+      "license": "game8.jp 攻略站截图；公开站含各攻略站截图，版权归原作者所有，如有侵权请联系删除"
     },
     "step-5-09": {
       "src": "images/dist/step-5-09-960x540.jpg",
@@ -5762,7 +5762,7 @@
       "page": "https://game8.jp/ffrs/834242",
       "imgUrl": "https://img.game8.jp/13126663/1549e6f01e45b63324d2f6474a63a6e4.webp/show",
       "title": "第 5 章 步骤截图",
-      "license": "game8.jp 攻略站截图；仅私人本地站使用（不进公网、不分发）"
+      "license": "game8.jp 攻略站截图；公开站含各攻略站截图，版权归原作者所有，如有侵权请联系删除"
     },
     "step-5-10": {
       "src": "images/dist/step-5-10-960x540.jpg",
@@ -5782,7 +5782,7 @@
       "page": "https://game8.jp/ffrs/834242",
       "imgUrl": "https://img.game8.jp/13126663/1549e6f01e45b63324d2f6474a63a6e4.webp/show",
       "title": "第 5 章 步骤截图",
-      "license": "game8.jp 攻略站截图；仅私人本地站使用（不进公网、不分发）"
+      "license": "game8.jp 攻略站截图；公开站含各攻略站截图，版权归原作者所有，如有侵权请联系删除"
     },
     "step-5-11": {
       "src": "images/dist/step-5-11-960x540.jpg",
@@ -5802,7 +5802,7 @@
       "page": "https://game8.jp/ffrs/834242",
       "imgUrl": "https://img.game8.jp/13126663/1549e6f01e45b63324d2f6474a63a6e4.webp/show",
       "title": "第 5 章 步骤截图",
-      "license": "game8.jp 攻略站截图；仅私人本地站使用（不进公网、不分发）"
+      "license": "game8.jp 攻略站截图；公开站含各攻略站截图，版权归原作者所有，如有侵权请联系删除"
     },
     "step-5-12": {
       "src": "images/dist/step-5-12-960x540.jpg",
@@ -5822,7 +5822,7 @@
       "page": "https://game8.jp/ffrs/834242",
       "imgUrl": "https://img.game8.jp/13127577/8ba2a0fd8dbb31b665135df8fb608363.webp/show",
       "title": "第 5 章 步骤截图",
-      "license": "game8.jp 攻略站截图；仅私人本地站使用（不进公网、不分发）"
+      "license": "game8.jp 攻略站截图；公开站含各攻略站截图，版权归原作者所有，如有侵权请联系删除"
     },
     "step-5-13": {
       "src": "images/dist/step-5-13-960x540.jpg",
@@ -5842,7 +5842,7 @@
       "page": "https://game8.jp/ffrs/834242",
       "imgUrl": "https://img.game8.jp/13127577/8ba2a0fd8dbb31b665135df8fb608363.webp/show",
       "title": "第 5 章 步骤截图",
-      "license": "game8.jp 攻略站截图；仅私人本地站使用（不进公网、不分发）"
+      "license": "game8.jp 攻略站截图；公开站含各攻略站截图，版权归原作者所有，如有侵权请联系删除"
     },
     "step-5-14": {
       "src": "images/dist/step-5-14-960x540.jpg",
@@ -5862,7 +5862,7 @@
       "page": "https://game8.jp/ffrs/834242",
       "imgUrl": "https://img.game8.jp/13127577/8ba2a0fd8dbb31b665135df8fb608363.webp/show",
       "title": "第 5 章 步骤截图",
-      "license": "game8.jp 攻略站截图；仅私人本地站使用（不进公网、不分发）"
+      "license": "game8.jp 攻略站截图；公开站含各攻略站截图，版权归原作者所有，如有侵权请联系删除"
     },
     "step-5-15": {
       "src": "images/dist/step-5-15-960x540.jpg",
@@ -5882,7 +5882,7 @@
       "page": "https://game8.jp/ffrs/834242",
       "imgUrl": "https://img.game8.jp/13127577/8ba2a0fd8dbb31b665135df8fb608363.webp/show",
       "title": "第 5 章 步骤截图",
-      "license": "game8.jp 攻略站截图；仅私人本地站使用（不进公网、不分发）"
+      "license": "game8.jp 攻略站截图；公开站含各攻略站截图，版权归原作者所有，如有侵权请联系删除"
     },
     "step-5-16": {
       "src": "images/dist/step-5-16-960x540.jpg",
@@ -5902,7 +5902,7 @@
       "page": "https://game8.jp/ffrs/834242",
       "imgUrl": "https://img.game8.jp/13127577/8ba2a0fd8dbb31b665135df8fb608363.webp/show",
       "title": "第 5 章 步骤截图",
-      "license": "game8.jp 攻略站截图；仅私人本地站使用（不进公网、不分发）"
+      "license": "game8.jp 攻略站截图；公开站含各攻略站截图，版权归原作者所有，如有侵权请联系删除"
     },
     "step-5-17": {
       "src": "images/dist/step-5-17-960x540.jpg",
@@ -5922,7 +5922,7 @@
       "page": "https://game8.jp/ffrs/834242",
       "imgUrl": "https://img.game8.jp/13127577/8ba2a0fd8dbb31b665135df8fb608363.webp/show",
       "title": "第 5 章 步骤截图",
-      "license": "game8.jp 攻略站截图；仅私人本地站使用（不进公网、不分发）"
+      "license": "game8.jp 攻略站截图；公开站含各攻略站截图，版权归原作者所有，如有侵权请联系删除"
     },
     "step-5-18": {
       "src": "images/dist/step-5-18-960x540.jpg",
@@ -5942,7 +5942,7 @@
       "page": "https://www.gamersky.com/handbook/202610/2234220_47.shtml",
       "imgUrl": "https://img1.gamersky.com/image2026/10/20261031_zyt_753_5/73.jpg",
       "title": "游民星空全流程攻略 · 第 47 页「第五章 魔道图书馆」",
-      "license": "游民星空攻略站截图（《最终幻想共鸣》全流程图文攻略，英文界面）；仅私人本地站使用（不进公网、不分发）"
+      "license": "游民星空攻略站截图（《最终幻想共鸣》全流程图文攻略，英文界面）；公开站含各攻略站截图，版权归原作者所有，如有侵权请联系删除"
     },
     "step-5-19": {
       "src": "images/dist/step-5-19-960x540.jpg",
@@ -5962,7 +5962,7 @@
       "page": "https://game8.jp/ffrs/834242",
       "imgUrl": "https://img.game8.jp/13127860/286f1ebd1b684a24d1ecfff39238e5d9.webp/show",
       "title": "第 5 章 步骤截图",
-      "license": "game8.jp 攻略站截图；仅私人本地站使用（不进公网、不分发）"
+      "license": "game8.jp 攻略站截图；公开站含各攻略站截图，版权归原作者所有，如有侵权请联系删除"
     },
     "step-5-20": {
       "src": "images/dist/step-5-20-960x540.jpg",
@@ -5982,7 +5982,7 @@
       "page": "https://game8.jp/ffrs/834242",
       "imgUrl": "https://img.game8.jp/13127860/286f1ebd1b684a24d1ecfff39238e5d9.webp/show",
       "title": "第 5 章 步骤截图",
-      "license": "game8.jp 攻略站截图；仅私人本地站使用（不进公网、不分发）"
+      "license": "game8.jp 攻略站截图；公开站含各攻略站截图，版权归原作者所有，如有侵权请联系删除"
     },
     "step-5-21": {
       "src": "images/dist/step-5-21-960x540.jpg",
@@ -6002,7 +6002,7 @@
       "page": "https://www.gamersky.com/handbook/202610/2234220_48.shtml",
       "imgUrl": "https://img1.gamersky.com/image2026/10/20261031_zyt_753_5/86.jpg",
       "title": "游民星空全流程攻略 · 第 48 页「第五章 BOSS战—拜布洛斯」",
-      "license": "游民星空攻略站截图（《最终幻想共鸣》全流程图文攻略，英文界面）；仅私人本地站使用（不进公网、不分发）"
+      "license": "游民星空攻略站截图（《最终幻想共鸣》全流程图文攻略，英文界面）；公开站含各攻略站截图，版权归原作者所有，如有侵权请联系删除"
     },
     "step-5-22": {
       "src": "images/dist/step-5-22-960x540.jpg",
@@ -6022,7 +6022,7 @@
       "page": "https://game8.jp/ffrs/834242",
       "imgUrl": "https://img.game8.jp/13127860/286f1ebd1b684a24d1ecfff39238e5d9.webp/show",
       "title": "第 5 章 步骤截图",
-      "license": "game8.jp 攻略站截图；仅私人本地站使用（不进公网、不分发）"
+      "license": "game8.jp 攻略站截图；公开站含各攻略站截图，版权归原作者所有，如有侵权请联系删除"
     },
     "step-5-23": {
       "src": "images/dist/step-5-23-960x540.jpg",
@@ -6042,7 +6042,7 @@
       "page": "https://www.gamersky.com/handbook/202610/2234220_48.shtml",
       "imgUrl": "https://img1.gamersky.com/image2026/10/20261031_zyt_753_5/88.jpg",
       "title": "游民星空全流程攻略 · 第 48 页「第五章 BOSS战—拜布洛斯」",
-      "license": "游民星空攻略站截图（《最终幻想共鸣》全流程图文攻略，英文界面）；仅私人本地站使用（不进公网、不分发）"
+      "license": "游民星空攻略站截图（《最终幻想共鸣》全流程图文攻略，英文界面）；公开站含各攻略站截图，版权归原作者所有，如有侵权请联系删除"
     },
     "step-5-24": {
       "src": "images/dist/step-5-24-960x540.jpg",
@@ -6062,7 +6062,7 @@
       "page": "https://www.gamersky.com/handbook/202610/2234220_48.shtml",
       "imgUrl": "https://img1.gamersky.com/image2026/10/20261031_zyt_753_5/89.jpg",
       "title": "游民星空全流程攻略 · 第 48 页「第五章 BOSS战—拜布洛斯」",
-      "license": "游民星空攻略站截图（《最终幻想共鸣》全流程图文攻略，英文界面）；仅私人本地站使用（不进公网、不分发）"
+      "license": "游民星空攻略站截图（《最终幻想共鸣》全流程图文攻略，英文界面）；公开站含各攻略站截图，版权归原作者所有，如有侵权请联系删除"
     },
     "step-5-25": {
       "src": "images/dist/step-5-25-960x540.jpg",
@@ -6082,7 +6082,7 @@
       "page": "https://game8.jp/ffrs/834242",
       "imgUrl": "https://img.game8.jp/13128193/8408d31f81dc8c02942ea9ff5b2619e5.webp/show",
       "title": "第 5 章 步骤截图",
-      "license": "game8.jp 攻略站截图；仅私人本地站使用（不进公网、不分发）"
+      "license": "game8.jp 攻略站截图；公开站含各攻略站截图，版权归原作者所有，如有侵权请联系删除"
     },
     "step-5-26": {
       "src": "images/dist/step-5-26-960x540.jpg",
@@ -6102,7 +6102,7 @@
       "page": "https://game8.jp/ffrs/834242",
       "imgUrl": "https://img.game8.jp/13128193/8408d31f81dc8c02942ea9ff5b2619e5.webp/show",
       "title": "第 5 章 步骤截图",
-      "license": "game8.jp 攻略站截图；仅私人本地站使用（不进公网、不分发）"
+      "license": "game8.jp 攻略站截图；公开站含各攻略站截图，版权归原作者所有，如有侵权请联系删除"
     },
     "step-5-27": {
       "src": "images/dist/step-5-27-960x540.jpg",
@@ -6122,7 +6122,7 @@
       "page": "https://game8.jp/ffrs/834242",
       "imgUrl": "https://img.game8.jp/13127860/286f1ebd1b684a24d1ecfff39238e5d9.webp/show",
       "title": "第 5 章 步骤截图",
-      "license": "game8.jp 攻略站截图；仅私人本地站使用（不进公网、不分发）"
+      "license": "game8.jp 攻略站截图；公开站含各攻略站截图，版权归原作者所有，如有侵权请联系删除"
     },
     "step-5-28": {
       "src": "images/dist/step-5-28-960x540.jpg",
@@ -6142,7 +6142,7 @@
       "page": "https://game8.jp/ffrs/834242",
       "imgUrl": "https://img.game8.jp/13127860/286f1ebd1b684a24d1ecfff39238e5d9.webp/show",
       "title": "第 5 章 步骤截图",
-      "license": "game8.jp 攻略站截图；仅私人本地站使用（不进公网、不分发）"
+      "license": "game8.jp 攻略站截图；公开站含各攻略站截图，版权归原作者所有，如有侵权请联系删除"
     },
     "step-5-29": {
       "src": "images/dist/step-5-29-960x540.jpg",
@@ -6162,7 +6162,7 @@
       "page": "https://www.gamersky.com/handbook/202610/2234220_49.shtml",
       "imgUrl": "https://img1.gamersky.com/image2026/10/20261031_zyt_753_5/96.jpg",
       "title": "游民星空全流程攻略 · 第 49 页「第五章 密西迪亚塔」",
-      "license": "游民星空攻略站截图（《最终幻想共鸣》全流程图文攻略，英文界面）；仅私人本地站使用（不进公网、不分发）"
+      "license": "游民星空攻略站截图（《最终幻想共鸣》全流程图文攻略，英文界面）；公开站含各攻略站截图，版权归原作者所有，如有侵权请联系删除"
     },
     "step-5-30": {
       "src": "images/dist/step-5-30-960x540.jpg",
@@ -6182,7 +6182,7 @@
       "page": "https://www.gamersky.com/handbook/202610/2234220_50.shtml",
       "imgUrl": "https://img1.gamersky.com/image2026/10/20261031_zyt_753_5/100.jpg",
       "title": "游民星空全流程攻略 · 第 50 页「第五章 BOSS战—魔界花」",
-      "license": "游民星空攻略站截图（《最终幻想共鸣》全流程图文攻略，英文界面）；仅私人本地站使用（不进公网、不分发）"
+      "license": "游民星空攻略站截图（《最终幻想共鸣》全流程图文攻略，英文界面）；公开站含各攻略站截图，版权归原作者所有，如有侵权请联系删除"
     },
     "step-5-31": {
       "src": "images/dist/step-5-31-960x540.jpg",
@@ -6202,7 +6202,7 @@
       "page": "https://www.gamersky.com/handbook/202610/2234220_50.shtml",
       "imgUrl": "https://img1.gamersky.com/image2026/10/20261031_zyt_753_5/103.jpg",
       "title": "游民星空全流程攻略 · 第 50 页「第五章 BOSS战—魔界花」",
-      "license": "游民星空攻略站截图（《最终幻想共鸣》全流程图文攻略，英文界面）；仅私人本地站使用（不进公网、不分发）"
+      "license": "游民星空攻略站截图（《最终幻想共鸣》全流程图文攻略，英文界面）；公开站含各攻略站截图，版权归原作者所有，如有侵权请联系删除"
     },
     "step-5-32": {
       "src": "images/dist/step-5-32-960x540.jpg",
@@ -6222,7 +6222,7 @@
       "page": "https://www.gamersky.com/handbook/202610/2234220_50.shtml",
       "imgUrl": "https://img1.gamersky.com/image2026/10/20261031_zyt_753_5/105.jpg",
       "title": "游民星空全流程攻略 · 第 50 页「第五章 BOSS战—魔界花」",
-      "license": "游民星空攻略站截图（《最终幻想共鸣》全流程图文攻略，英文界面）；仅私人本地站使用（不进公网、不分发）"
+      "license": "游民星空攻略站截图（《最终幻想共鸣》全流程图文攻略，英文界面）；公开站含各攻略站截图，版权归原作者所有，如有侵权请联系删除"
     },
     "step-5-33": {
       "src": "images/dist/step-5-33-960x540.jpg",
@@ -6242,7 +6242,7 @@
       "page": "https://www.gamersky.com/handbook/202610/2234220_50.shtml",
       "imgUrl": "https://img1.gamersky.com/image2026/10/20261031_zyt_753_5/105.jpg",
       "title": "游民星空全流程攻略 · 第 50 页「第五章 BOSS战—魔界花」",
-      "license": "游民星空攻略站截图（《最终幻想共鸣》全流程图文攻略，英文界面）；仅私人本地站使用（不进公网、不分发）"
+      "license": "游民星空攻略站截图（《最终幻想共鸣》全流程图文攻略，英文界面）；公开站含各攻略站截图，版权归原作者所有，如有侵权请联系删除"
     },
     "step-5-34": {
       "src": "images/dist/step-5-34-960x540.jpg",
@@ -6262,7 +6262,7 @@
       "page": "https://www.gamersky.com/handbook/202610/2234220_50.shtml",
       "imgUrl": "https://img1.gamersky.com/image2026/10/20261031_zyt_753_5/105.jpg",
       "title": "游民星空全流程攻略 · 第 50 页「第五章 BOSS战—魔界花」",
-      "license": "游民星空攻略站截图（《最终幻想共鸣》全流程图文攻略，英文界面）；仅私人本地站使用（不进公网、不分发）"
+      "license": "游民星空攻略站截图（《最终幻想共鸣》全流程图文攻略，英文界面）；公开站含各攻略站截图，版权归原作者所有，如有侵权请联系删除"
     },
     "step-5-35": {
       "src": "images/dist/step-5-35-960x540.jpg",
@@ -6282,7 +6282,7 @@
       "page": "https://www.gamersky.com/handbook/202610/2234220_50.shtml",
       "imgUrl": "https://img1.gamersky.com/image2026/10/20261031_zyt_753_5/105.jpg",
       "title": "游民星空全流程攻略 · 第 50 页「第五章 BOSS战—魔界花」",
-      "license": "游民星空攻略站截图（《最终幻想共鸣》全流程图文攻略，英文界面）；仅私人本地站使用（不进公网、不分发）"
+      "license": "游民星空攻略站截图（《最终幻想共鸣》全流程图文攻略，英文界面）；公开站含各攻略站截图，版权归原作者所有，如有侵权请联系删除"
     },
     "step-5-36": {
       "src": "images/dist/step-5-36-960x540.jpg",
@@ -6302,7 +6302,7 @@
       "page": "https://www.gamersky.com/handbook/202610/2234220_50.shtml",
       "imgUrl": "https://img1.gamersky.com/image2026/10/20261031_zyt_753_5/105.jpg",
       "title": "游民星空全流程攻略 · 第 50 页「第五章 BOSS战—魔界花」",
-      "license": "游民星空攻略站截图（《最终幻想共鸣》全流程图文攻略，英文界面）；仅私人本地站使用（不进公网、不分发）"
+      "license": "游民星空攻略站截图（《最终幻想共鸣》全流程图文攻略，英文界面）；公开站含各攻略站截图，版权归原作者所有，如有侵权请联系删除"
     },
     "step-5-37": {
       "src": "images/dist/step-5-37-960x540.jpg",
@@ -6322,7 +6322,7 @@
       "page": "https://www.gamersky.com/handbook/202610/2234220_50.shtml",
       "imgUrl": "https://img1.gamersky.com/image2026/10/20261031_zyt_753_5/105.jpg",
       "title": "游民星空全流程攻略 · 第 50 页「第五章 BOSS战—魔界花」",
-      "license": "游民星空攻略站截图（《最终幻想共鸣》全流程图文攻略，英文界面）；仅私人本地站使用（不进公网、不分发）"
+      "license": "游民星空攻略站截图（《最终幻想共鸣》全流程图文攻略，英文界面）；公开站含各攻略站截图，版权归原作者所有，如有侵权请联系删除"
     },
     "step-5-38": {
       "src": "images/dist/step-5-38-960x540.jpg",
@@ -6342,7 +6342,7 @@
       "page": "https://www.gamersky.com/handbook/202610/2234220_50.shtml",
       "imgUrl": "https://img1.gamersky.com/image2026/10/20261031_zyt_753_5/105.jpg",
       "title": "游民星空全流程攻略 · 第 50 页「第五章 BOSS战—魔界花」",
-      "license": "游民星空攻略站截图（《最终幻想共鸣》全流程图文攻略，英文界面）；仅私人本地站使用（不进公网、不分发）"
+      "license": "游民星空攻略站截图（《最终幻想共鸣》全流程图文攻略，英文界面）；公开站含各攻略站截图，版权归原作者所有，如有侵权请联系删除"
     },
     "step-5-39": {
       "src": "images/dist/step-5-39-960x540.jpg",
@@ -6362,7 +6362,7 @@
       "page": "https://www.gamersky.com/handbook/202610/2234220_50.shtml",
       "imgUrl": "https://img1.gamersky.com/image2026/10/20261031_zyt_753_5/107.jpg",
       "title": "游民星空全流程攻略 · 第 50 页「第五章 BOSS战—魔界花」",
-      "license": "游民星空攻略站截图（《最终幻想共鸣》全流程图文攻略，英文界面）；仅私人本地站使用（不进公网、不分发）"
+      "license": "游民星空攻略站截图（《最终幻想共鸣》全流程图文攻略，英文界面）；公开站含各攻略站截图，版权归原作者所有，如有侵权请联系删除"
     },
     "step-5-40": {
       "src": "images/dist/step-5-40-960x540.jpg",
@@ -6382,7 +6382,7 @@
       "page": "https://game8.jp/ffrs/834242",
       "imgUrl": "https://img.game8.jp/13127860/286f1ebd1b684a24d1ecfff39238e5d9.webp/show",
       "title": "第 5 章 步骤截图",
-      "license": "game8.jp 攻略站截图；仅私人本地站使用（不进公网、不分发）"
+      "license": "game8.jp 攻略站截图；公开站含各攻略站截图，版权归原作者所有，如有侵权请联系删除"
     },
     "step-5-41": {
       "src": "images/dist/step-5-41-960x540.jpg",
@@ -6402,7 +6402,7 @@
       "page": "https://www.gamersky.com/handbook/202610/2234220_50.shtml",
       "imgUrl": "https://img1.gamersky.com/image2026/10/20261031_zyt_753_5/112.jpg",
       "title": "游民星空全流程攻略 · 第 50 页「第五章 BOSS战—魔界花」",
-      "license": "游民星空攻略站截图（《最终幻想共鸣》全流程图文攻略，英文界面）；仅私人本地站使用（不进公网、不分发）"
+      "license": "游民星空攻略站截图（《最终幻想共鸣》全流程图文攻略，英文界面）；公开站含各攻略站截图，版权归原作者所有，如有侵权请联系删除"
     },
     "step-5-42": {
       "src": "images/dist/step-5-42-960x540.jpg",
@@ -6422,7 +6422,7 @@
       "page": "https://www.gamersky.com/handbook/202610/2234220_52.shtml",
       "imgUrl": "https://img1.gamersky.com/image2026/10/20261031_zyt_753_5/122.jpg",
       "title": "游民星空全流程攻略 · 第 52 页「第五章 BOSS—王土之维利亚斯」",
-      "license": "游民星空攻略站截图（《最终幻想共鸣》全流程图文攻略，英文界面）；仅私人本地站使用（不进公网、不分发）"
+      "license": "游民星空攻略站截图（《最终幻想共鸣》全流程图文攻略，英文界面）；公开站含各攻略站截图，版权归原作者所有，如有侵权请联系删除"
     },
     "step-5-43": {
       "src": "images/dist/step-5-43-960x540.jpg",
@@ -6442,7 +6442,7 @@
       "page": "https://www.gamersky.com/handbook/202610/2234220_52.shtml",
       "imgUrl": "https://img1.gamersky.com/image2026/10/20261031_zyt_753_5/127.jpg",
       "title": "游民星空全流程攻略 · 第 52 页「第五章 BOSS—王土之维利亚斯」",
-      "license": "游民星空攻略站截图（《最终幻想共鸣》全流程图文攻略，英文界面）；仅私人本地站使用（不进公网、不分发）"
+      "license": "游民星空攻略站截图（《最终幻想共鸣》全流程图文攻略，英文界面）；公开站含各攻略站截图，版权归原作者所有，如有侵权请联系删除"
     },
     "step-5-44": {
       "src": "images/dist/step-5-44-960x540.jpg",
@@ -6462,7 +6462,7 @@
       "page": "",
       "imgUrl": "https://image.api.playstation.com/vulcan/ap/rnd/202604/0603/3a568fad4ed4c1a59c4833a07d9645766e6099182efd764c.jpg",
       "title": "官方截图（简中）· 世界地图：红色飞空艇飞越群岛",
-      "license": "Square Enix 官方公开素材（PS Store 官方截图，3840×2160）；私人本地使用"
+      "license": "Square Enix 官方公开素材（PS Store 官方截图，3840×2160）；版权归原作者所有 © SQUARE ENIX"
     },
     "step-6-01": {
       "src": "images/dist/step-6-01-960x540.jpg",
@@ -6482,7 +6482,7 @@
       "page": "https://game8.jp/ffrs/834422",
       "imgUrl": "https://img.game8.jp/13133533/b5d691fed866879d3222f6d375cd1f3e.webp/show",
       "title": "第 6 章 步骤截图",
-      "license": "game8.jp 攻略站截图；仅私人本地站使用（不进公网、不分发）"
+      "license": "game8.jp 攻略站截图；公开站含各攻略站截图，版权归原作者所有，如有侵权请联系删除"
     },
     "step-6-02": {
       "src": "images/dist/step-6-02-960x540.jpg",
@@ -6502,7 +6502,7 @@
       "page": "https://game8.jp/ffrs/834422",
       "imgUrl": "https://img.game8.jp/13131159/6e52872216227954626f199356d4d7f7.webp/show",
       "title": "第 6 章 步骤截图",
-      "license": "game8.jp 攻略站截图；仅私人本地站使用（不进公网、不分发）"
+      "license": "game8.jp 攻略站截图；公开站含各攻略站截图，版权归原作者所有，如有侵权请联系删除"
     },
     "step-6-03": {
       "src": "images/dist/step-6-03-960x540.jpg",
@@ -6522,7 +6522,7 @@
       "page": "https://game8.jp/ffrs/834422",
       "imgUrl": "https://img.game8.jp/13128929/547032a0cb0dd3a62db2e7e708659261.webp/show",
       "title": "第 6 章 步骤截图",
-      "license": "game8.jp 攻略站截图；仅私人本地站使用（不进公网、不分发）"
+      "license": "game8.jp 攻略站截图；公开站含各攻略站截图，版权归原作者所有，如有侵权请联系删除"
     },
     "step-6-04": {
       "src": "images/dist/step-6-04-960x540.jpg",
@@ -6542,7 +6542,7 @@
       "page": "https://game8.jp/ffrs/834422",
       "imgUrl": "https://img.game8.jp/13128929/547032a0cb0dd3a62db2e7e708659261.webp/show",
       "title": "第 6 章 步骤截图",
-      "license": "game8.jp 攻略站截图；仅私人本地站使用（不进公网、不分发）"
+      "license": "game8.jp 攻略站截图；公开站含各攻略站截图，版权归原作者所有，如有侵权请联系删除"
     },
     "step-6-05": {
       "src": "images/dist/step-6-05-960x540.jpg",
@@ -6562,7 +6562,7 @@
       "page": "https://game8.jp/ffrs/834422",
       "imgUrl": "https://img.game8.jp/13125489/6557c64dfa8c91ecd194c0e11ff1877e.webp/show",
       "title": "第 6 章 · game8 章节攻略页截图（おばばに白輝石を渡す）",
-      "license": "game8.jp 攻略站截图；仅私人本地站使用（不进公网、不分发）"
+      "license": "game8.jp 攻略站截图；公开站含各攻略站截图，版权归原作者所有，如有侵权请联系删除"
     },
     "step-6-06": {
       "src": "images/dist/step-6-06-960x540.jpg",
@@ -6582,7 +6582,7 @@
       "page": "https://game8.jp/ffrs/834422",
       "imgUrl": "https://img.game8.jp/13125489/6557c64dfa8c91ecd194c0e11ff1877e.webp/show",
       "title": "第 6 章步骤截图 · game8.jp 第 6 章攻略「おばばに白輝石を渡す」（伽贝拉达婆婆家，把白辉石交出后菲娜学会神圣）",
-      "license": "game8.jp 攻略站截图；仅私人本地站使用（不进公网、不分发）"
+      "license": "game8.jp 攻略站截图；公开站含各攻略站截图，版权归原作者所有，如有侵权请联系删除"
     },
     "step-6-08": {
       "src": "images/dist/step-6-08-960x540.jpg",
@@ -6602,7 +6602,7 @@
       "page": "https://game8.jp/ffrs/834422",
       "imgUrl": "https://img.game8.jp/13131159/6e52872216227954626f199356d4d7f7.webp/show",
       "title": "第 6 章 步骤截图",
-      "license": "game8.jp 攻略站截图；仅私人本地站使用（不进公网、不分发）"
+      "license": "game8.jp 攻略站截图；公开站含各攻略站截图，版权归原作者所有，如有侵权请联系删除"
     },
     "step-6-09": {
       "src": "images/dist/step-6-09-960x540.jpg",
@@ -6622,7 +6622,7 @@
       "page": "https://game8.jp/ffrs/834422",
       "imgUrl": "https://img.game8.jp/13131159/6e52872216227954626f199356d4d7f7.webp/show",
       "title": "第 6 章 步骤截图",
-      "license": "game8.jp 攻略站截图；仅私人本地站使用（不进公网、不分发）"
+      "license": "game8.jp 攻略站截图；公开站含各攻略站截图，版权归原作者所有，如有侵权请联系删除"
     },
     "step-6-10": {
       "src": "images/dist/step-6-10-960x540.jpg",
@@ -6642,7 +6642,7 @@
       "page": "https://game8.jp/ffrs/834422",
       "imgUrl": "https://img.game8.jp/13131159/6e52872216227954626f199356d4d7f7.webp/show",
       "title": "第 6 章 步骤截图",
-      "license": "game8.jp 攻略站截图；仅私人本地站使用（不进公网、不分发）"
+      "license": "game8.jp 攻略站截图；公开站含各攻略站截图，版权归原作者所有，如有侵权请联系删除"
     },
     "step-6-11": {
       "src": "images/dist/step-6-11-960x540.jpg",
@@ -6662,7 +6662,7 @@
       "page": "https://game8.jp/ffrs/834422",
       "imgUrl": "https://img.game8.jp/13131159/6e52872216227954626f199356d4d7f7.webp/show",
       "title": "第 6 章 步骤截图",
-      "license": "game8.jp 攻略站截图；仅私人本地站使用（不进公网、不分发）"
+      "license": "game8.jp 攻略站截图；公开站含各攻略站截图，版权归原作者所有，如有侵权请联系删除"
     },
     "step-6-12": {
       "src": "images/dist/step-6-12-960x540.jpg",
@@ -6682,7 +6682,7 @@
       "page": "https://game8.jp/ffrs/834422",
       "imgUrl": "https://img.game8.jp/13131614/ffc7d8de2f190ab6d3289df3ebc5a883.webp/show",
       "title": "第 6 章 步骤截图",
-      "license": "game8.jp 攻略站截图；仅私人本地站使用（不进公网、不分发）"
+      "license": "game8.jp 攻略站截图；公开站含各攻略站截图，版权归原作者所有，如有侵权请联系删除"
     },
     "step-6-13": {
       "src": "images/dist/step-6-13-960x540.jpg",
@@ -6702,7 +6702,7 @@
       "page": "https://game8.jp/ffrs/834422",
       "imgUrl": "https://img.game8.jp/13131614/ffc7d8de2f190ab6d3289df3ebc5a883.webp/show",
       "title": "第 6 章 步骤截图",
-      "license": "game8.jp 攻略站截图；仅私人本地站使用（不进公网、不分发）"
+      "license": "game8.jp 攻略站截图；公开站含各攻略站截图，版权归原作者所有，如有侵权请联系删除"
     },
     "step-6-14": {
       "src": "images/dist/step-6-14-960x540.jpg",
@@ -6722,7 +6722,7 @@
       "page": "https://game8.jp/ffrs/834422",
       "imgUrl": "https://img.game8.jp/13137820/ebff38c7c77c3889d4fed7c1af29eb37.webp/show",
       "title": "第 6 章 · game8 章节攻略页截图（ラスウェル）",
-      "license": "game8.jp 攻略站截图；仅私人本地站使用（不进公网、不分发）"
+      "license": "game8.jp 攻略站截图；公开站含各攻略站截图，版权归原作者所有，如有侵权请联系删除"
     },
     "step-6-15": {
       "src": "images/dist/step-6-15-960x540.jpg",
@@ -6742,7 +6742,7 @@
       "page": "https://game8.jp/ffrs/834422",
       "imgUrl": "https://img.game8.jp/13137959/d15c5a7a5bee53e6befa301be1f625c6.webp/show",
       "title": "第 6 章 · game8 章节攻略页截图（氷刃のヴェリアス）",
-      "license": "game8.jp 攻略站截图；仅私人本地站使用（不进公网、不分发）"
+      "license": "game8.jp 攻略站截图；公开站含各攻略站截图，版权归原作者所有，如有侵权请联系删除"
     },
     "step-6-16": {
       "src": "images/dist/step-6-16-960x540.jpg",
@@ -6762,7 +6762,7 @@
       "page": "",
       "imgUrl": "https://image.api.playstation.com/vulcan/ap/rnd/202604/0603/3a568fad4ed4c1a59c4833a07d9645766e6099182efd764c.jpg",
       "title": "官方截图（简中）· 世界地图：红色飞空艇飞越群岛（气氛示意）",
-      "license": "Square Enix 官方公开素材（PS Store 官方截图，3840×2160）；私人本地使用"
+      "license": "Square Enix 官方公开素材（PS Store 官方截图，3840×2160）；版权归原作者所有 © SQUARE ENIX"
     },
     "step-7-01": {
       "src": "images/dist/step-7-01-960x540.jpg",
@@ -6782,7 +6782,7 @@
       "page": "https://game8.jp/ffrs/834861",
       "imgUrl": "https://img.game8.jp/13125303/29b185b9ff09463752f53f2afa28ea29.webp/show",
       "title": "第 7 章 步骤截图",
-      "license": "game8.jp 攻略站截图；仅私人本地站使用（不进公网、不分发）"
+      "license": "game8.jp 攻略站截图；公开站含各攻略站截图，版权归原作者所有，如有侵权请联系删除"
     },
     "step-7-02": {
       "src": "images/dist/step-7-02-960x540.jpg",
@@ -6802,7 +6802,7 @@
       "page": "https://game8.jp/ffrs/834861",
       "imgUrl": "https://img.game8.jp/13125303/29b185b9ff09463752f53f2afa28ea29.webp/show",
       "title": "第 7 章 步骤截图",
-      "license": "game8.jp 攻略站截图；仅私人本地站使用（不进公网、不分发）"
+      "license": "game8.jp 攻略站截图；公开站含各攻略站截图，版权归原作者所有，如有侵权请联系删除"
     },
     "step-7-03": {
       "src": "images/dist/step-7-03-960x540.jpg",
@@ -6822,7 +6822,7 @@
       "page": "https://game8.jp/ffrs/834861",
       "imgUrl": "https://img.game8.jp/13132931/d98c046e2ef60f5cc874ecaea7f41539.webp/show",
       "title": "第 7 章 步骤截图",
-      "license": "game8.jp 攻略站截图；仅私人本地站使用（不进公网、不分发）"
+      "license": "game8.jp 攻略站截图；公开站含各攻略站截图，版权归原作者所有，如有侵权请联系删除"
     },
     "step-7-04": {
       "src": "images/dist/step-7-04-960x540.jpg",
@@ -6842,7 +6842,7 @@
       "page": "https://game8.jp/ffrs/834861",
       "imgUrl": "https://img.game8.jp/13132931/d98c046e2ef60f5cc874ecaea7f41539.webp/show",
       "title": "第 7 章 步骤截图",
-      "license": "game8.jp 攻略站截图；仅私人本地站使用（不进公网、不分发）"
+      "license": "game8.jp 攻略站截图；公开站含各攻略站截图，版权归原作者所有，如有侵权请联系删除"
     },
     "step-7-05": {
       "src": "images/dist/step-7-05-960x540.jpg",
@@ -6862,7 +6862,7 @@
       "page": "https://game8.jp/ffrs/834861",
       "imgUrl": "https://img.game8.jp/13130416/6df2c88642ea287dd952ab4ba796d7b3.webp/show",
       "title": "第 7 章 · game8 章节攻略页截图（水華のヴェリアス（2戦目）画像）",
-      "license": "game8.jp 攻略站截图；仅私人本地站使用（不进公网、不分发）"
+      "license": "game8.jp 攻略站截图；公开站含各攻略站截图，版权归原作者所有，如有侵权请联系删除"
     },
     "step-7-06": {
       "src": "images/dist/step-7-06-960x540.jpg",
@@ -6882,7 +6882,7 @@
       "page": "https://game8.jp/ffrs/834861",
       "imgUrl": "https://img.game8.jp/13133277/c600601b69c200973dd5e751cd2f15e8.webp/show",
       "title": "第 7 章 步骤截图",
-      "license": "game8.jp 攻略站截图；仅私人本地站使用（不进公网、不分发）"
+      "license": "game8.jp 攻略站截图；公开站含各攻略站截图，版权归原作者所有，如有侵权请联系删除"
     },
     "step-7-07": {
       "src": "images/dist/step-7-07-960x540.jpg",
@@ -6902,7 +6902,7 @@
       "page": "https://game8.jp/ffrs/834861",
       "imgUrl": "https://img.game8.jp/13133277/c600601b69c200973dd5e751cd2f15e8.webp/show",
       "title": "第 7 章 步骤截图",
-      "license": "game8.jp 攻略站截图；仅私人本地站使用（不进公网、不分发）"
+      "license": "game8.jp 攻略站截图；公开站含各攻略站截图，版权归原作者所有，如有侵权请联系删除"
     },
     "step-7-08": {
       "src": "images/dist/step-7-08-960x540.jpg",
@@ -6922,7 +6922,7 @@
       "page": "https://game8.jp/ffrs/834861",
       "imgUrl": "https://img.game8.jp/13133277/c600601b69c200973dd5e751cd2f15e8.webp/show",
       "title": "第 7 章 步骤截图",
-      "license": "game8.jp 攻略站截图；仅私人本地站使用（不进公网、不分发）"
+      "license": "game8.jp 攻略站截图；公开站含各攻略站截图，版权归原作者所有，如有侵权请联系删除"
     },
     "step-7-09": {
       "src": "images/dist/step-7-09-960x540.jpg",
@@ -6942,7 +6942,7 @@
       "page": "",
       "imgUrl": "https://image.api.playstation.com/vulcan/ap/rnd/202604/0603/3a568fad4ed4c1a59c4833a07d9645766e6099182efd764c.jpg",
       "title": "官方截图（简中）· 世界地图：红色飞空艇飞越群岛（气氛示意）",
-      "license": "Square Enix 官方公开素材（PS Store 官方截图，3840×2160）；私人本地使用"
+      "license": "Square Enix 官方公开素材（PS Store 官方截图，3840×2160）；版权归原作者所有 © SQUARE ENIX"
     },
     "step-8-01": {
       "src": "images/dist/step-8-01-960x540.jpg",
@@ -6962,7 +6962,7 @@
       "page": "https://game8.jp/ffrs/835817",
       "imgUrl": "https://img.game8.jp/13134137/19e7c3174615ff822135eb6ae5fb4e87.webp/show",
       "title": "第 8 章 步骤截图",
-      "license": "game8.jp 攻略站截图；仅私人本地站使用（不进公网、不分发）"
+      "license": "game8.jp 攻略站截图；公开站含各攻略站截图，版权归原作者所有，如有侵权请联系删除"
     },
     "step-8-02": {
       "src": "images/dist/step-8-02-960x540.jpg",
@@ -6982,7 +6982,7 @@
       "page": "https://game8.jp/ffrs/835817",
       "imgUrl": "https://img.game8.jp/13134137/19e7c3174615ff822135eb6ae5fb4e87.webp/show",
       "title": "第 8 章 步骤截图",
-      "license": "game8.jp 攻略站截图；仅私人本地站使用（不进公网、不分发）"
+      "license": "game8.jp 攻略站截图；公开站含各攻略站截图，版权归原作者所有，如有侵权请联系删除"
     },
     "step-8-03": {
       "src": "images/dist/step-8-03-960x540.jpg",
@@ -7002,7 +7002,7 @@
       "page": "https://game8.jp/ffrs/835817",
       "imgUrl": "https://img.game8.jp/13134137/19e7c3174615ff822135eb6ae5fb4e87.webp/show",
       "title": "第 8 章 步骤截图",
-      "license": "game8.jp 攻略站截图；仅私人本地站使用（不进公网、不分发）"
+      "license": "game8.jp 攻略站截图；公开站含各攻略站截图，版权归原作者所有，如有侵权请联系删除"
     },
     "step-8-04": {
       "src": "images/dist/step-8-04-960x540.jpg",
@@ -7022,7 +7022,7 @@
       "page": "https://game8.jp/ffrs/835817",
       "imgUrl": "https://img.game8.jp/13134137/19e7c3174615ff822135eb6ae5fb4e87.webp/show",
       "title": "第 8 章 步骤截图",
-      "license": "game8.jp 攻略站截图；仅私人本地站使用（不进公网、不分发）"
+      "license": "game8.jp 攻略站截图；公开站含各攻略站截图，版权归原作者所有，如有侵权请联系删除"
     },
     "step-8-05": {
       "src": "images/dist/step-8-05-960x540.jpg",
@@ -7042,7 +7042,7 @@
       "page": "https://game8.jp/ffrs/835817",
       "imgUrl": "https://img.game8.jp/13134137/19e7c3174615ff822135eb6ae5fb4e87.webp/show",
       "title": "第 8 章 步骤截图",
-      "license": "game8.jp 攻略站截图；仅私人本地站使用（不进公网、不分发）"
+      "license": "game8.jp 攻略站截图；公开站含各攻略站截图，版权归原作者所有，如有侵权请联系删除"
     },
     "step-8-06": {
       "src": "images/dist/step-8-06-960x540.jpg",
@@ -7062,7 +7062,7 @@
       "page": "https://game8.jp/ffrs/835817",
       "imgUrl": "https://img.game8.jp/13134137/19e7c3174615ff822135eb6ae5fb4e87.webp/show",
       "title": "第 8 章 步骤截图",
-      "license": "game8.jp 攻略站截图；仅私人本地站使用（不进公网、不分发）"
+      "license": "game8.jp 攻略站截图；公开站含各攻略站截图，版权归原作者所有，如有侵权请联系删除"
     },
     "vision-ailun": {
       "src": "images/dist/vision-ailun-240x240.webp",
@@ -7080,7 +7080,7 @@
       "page": "https://game8.jp/ffrs/833798",
       "imgUrl": "https://img.game8.jp/13119830/47f7cb28db1e75aa3d5667fc9c5c6da0.webp/show",
       "title": "艾琳 · 幻兵头像（アイリーン）",
-      "license": "game8.jp 攻略站截图；仅私人本地站使用（不进公网、不分发）"
+      "license": "game8.jp 攻略站截图；公开站含各攻略站截图，版权归原作者所有，如有侵权请联系删除"
     },
     "vision-ameiliya": {
       "src": "images/dist/vision-ameiliya-240x240.webp",
@@ -7098,7 +7098,7 @@
       "page": "https://game8.jp/ffrs/833809",
       "imgUrl": "https://img.game8.jp/13120612/7c05d2c4220b3740b486fb64d6478c6d.webp/show",
       "title": "艾美利亚 · 幻兵头像（アメリア）",
-      "license": "game8.jp 攻略站截图；仅私人本地站使用（不进公网、不分发）"
+      "license": "game8.jp 攻略站截图；公开站含各攻略站截图，版权归原作者所有，如有侵权请联系删除"
     },
     "vision-bartz": {
       "src": "images/dist/vision-bartz-240x240.webp",
@@ -7116,7 +7116,7 @@
       "page": "https://game8.jp/ffrs/833802",
       "imgUrl": "https://img.game8.jp/13119832/0680809542a6f65b421580092c298f33.webp/show",
       "title": "巴兹 · 幻兵头像（バッツ）",
-      "license": "game8.jp 攻略站截图；仅私人本地站使用（不进公网、不分发）"
+      "license": "game8.jp 攻略站截图；公开站含各攻略站截图，版权归原作者所有，如有侵权请联系删除"
     },
     "vision-caihua": {
       "src": "images/dist/vision-caihua-240x240.webp",
@@ -7134,7 +7134,7 @@
       "page": "https://game8.jp/ffrs/833813",
       "imgUrl": "https://img.game8.jp/13122085/e179e593c23eec7f63bb75df2cc408e0.webp/show",
       "title": "彩花 · 幻兵头像（アヤカ）",
-      "license": "game8.jp 攻略站截图；仅私人本地站使用（不进公网、不分发）"
+      "license": "game8.jp 攻略站截图；公开站含各攻略站截图，版权归原作者所有，如有侵权请联系删除"
     },
     "vision-cecil": {
       "src": "images/dist/vision-cecil-240x240.webp",
@@ -7152,7 +7152,7 @@
       "page": "https://game8.jp/ffrs/833801",
       "imgUrl": "https://img.game8.jp/13118518/fbb8ac4f6a9d50a1b1b0b508b7b15f48.webp/show",
       "title": "塞西尔 · 幻兵头像（セシル）",
-      "license": "game8.jp 攻略站截图；仅私人本地站使用（不进公网、不分发）"
+      "license": "game8.jp 攻略站截图；公开站含各攻略站截图，版权归原作者所有，如有侵权请联系删除"
     },
     "vision-clive": {
       "src": "images/dist/vision-clive-240x240.webp",
@@ -7170,7 +7170,7 @@
       "page": "https://game8.jp/ffrs/833808",
       "imgUrl": "https://img.game8.jp/13119825/1e31e58eb6eb66bea7ff4c8e5206d026.webp/show",
       "title": "克莱夫 · 幻兵头像（クライヴ）",
-      "license": "game8.jp 攻略站截图；仅私人本地站使用（不进公网、不分发）"
+      "license": "game8.jp 攻略站截图；公开站含各攻略站截图，版权归原作者所有，如有侵权请联系删除"
     },
     "vision-cloud": {
       "src": "images/dist/vision-cloud-240x240.webp",
@@ -7188,7 +7188,7 @@
       "page": "https://game8.jp/ffrs/830063",
       "imgUrl": "https://img.game8.jp/13049348/cbfaa6754f643c71bae78384f0eb8b97.webp/show",
       "title": "克劳德 · 幻兵头像（クラウド）",
-      "license": "game8.jp 攻略站截图；仅私人本地站使用（不进公网、不分发）"
+      "license": "game8.jp 攻略站截图；公开站含各攻略站截图，版权归原作者所有，如有侵权请联系删除"
     },
     "vision-firion": {
       "src": "images/dist/vision-firion-240x240.webp",
@@ -7206,7 +7206,7 @@
       "page": "https://game8.jp/ffrs/833815",
       "imgUrl": "https://img.game8.jp/13116779/2147740ca7f6cb7ae9c2f2f9f2ca59c4.webp/show",
       "title": "弗利奥尼尔 · 幻兵头像（フリオニール）",
-      "license": "game8.jp 攻略站截图；仅私人本地站使用（不进公网、不分发）"
+      "license": "game8.jp 攻略站截图；公开站含各攻略站截图，版权归原作者所有，如有侵权请联系删除"
     },
     "vision-kamier": {
       "src": "images/dist/vision-kamier-240x240.webp",
@@ -7224,7 +7224,7 @@
       "page": "https://game8.jp/ffrs/833810",
       "imgUrl": "https://img.game8.jp/13119829/263f1e7b57c49800b401875c0e65e1e3.webp/show",
       "title": "卡米尔 · 幻兵头像（カーミル）",
-      "license": "game8.jp 攻略站截图；仅私人本地站使用（不进公网、不分发）"
+      "license": "game8.jp 攻略站截图；公开站含各攻略站截图，版权归原作者所有，如有侵权请联系删除"
     },
     "vision-leah": {
       "src": "images/dist/vision-leah-240x240.webp",
@@ -7242,7 +7242,7 @@
       "page": "https://game8.jp/ffrs/830066",
       "imgUrl": "https://img.game8.jp/13049347/152cc1dbf0920b5fc1fa356d97f9b51c.webp/show",
       "title": "莉亚 · 幻兵头像（リーア）",
-      "license": "game8.jp 攻略站截图；仅私人本地站使用（不进公网、不分发）"
+      "license": "game8.jp 攻略站截图；公开站含各攻略站截图，版权归原作者所有，如有侵权请联系删除"
     },
     "vision-lightning": {
       "src": "images/dist/vision-lightning-240x240.webp",
@@ -7260,7 +7260,7 @@
       "page": "https://game8.jp/ffrs/833806",
       "imgUrl": "https://img.game8.jp/13119824/e8223246aab4275764caa4e9b18c2ca9.webp/show",
       "title": "雷光 · 幻兵头像（ライトニング）",
-      "license": "game8.jp 攻略站截图；仅私人本地站使用（不进公网、不分发）"
+      "license": "game8.jp 攻略站截图；公开站含各攻略站截图，版权归原作者所有，如有侵权请联系删除"
     },
     "vision-noctis": {
       "src": "images/dist/vision-noctis-240x240.webp",
@@ -7278,7 +7278,7 @@
       "page": "https://game8.jp/ffrs/833816",
       "imgUrl": "https://img.game8.jp/13116780/f3bf06ce3b071c3e23a7f970ef2963cd.webp/show",
       "title": "诺克提斯 · 幻兵头像（ノクティス）",
-      "license": "game8.jp 攻略站截图；仅私人本地站使用（不进公网、不分发）"
+      "license": "game8.jp 攻略站截图；公开站含各攻略站截图，版权归原作者所有，如有侵权请联系删除"
     },
     "vision-onion-knight": {
       "src": "images/dist/vision-onion-knight-240x240.webp",
@@ -7296,7 +7296,7 @@
       "page": "https://game8.jp/ffrs/833817",
       "imgUrl": "https://img.game8.jp/13116778/faa5e351ae7762d3f29d92fc4485b3da.webp/show",
       "title": "洋葱剑士 · 幻兵头像（オニオンナイト）",
-      "license": "game8.jp 攻略站截图；仅私人本地站使用（不进公网、不分发）"
+      "license": "game8.jp 攻略站截图；公开站含各攻略站截图，版权归原作者所有，如有侵权请联系删除"
     },
     "vision-sephiroth": {
       "src": "images/dist/vision-sephiroth-240x240.webp",
@@ -7314,7 +7314,7 @@
       "page": "https://game8.jp/ffrs/833800",
       "imgUrl": "https://img.game8.jp/13124548/37d42e3e21ef5979b17e3e338fe27dbc.webp/show",
       "title": "萨菲罗斯 · 幻兵头像（セフィロス）",
-      "license": "game8.jp 攻略站截图；仅私人本地站使用（不进公网、不分发）"
+      "license": "game8.jp 攻略站截图；公开站含各攻略站截图，版权归原作者所有，如有侵权请联系删除"
     },
     "vision-shantotto": {
       "src": "images/dist/vision-shantotto-240x240.webp",
@@ -7332,7 +7332,7 @@
       "page": "https://game8.jp/ffrs/833804",
       "imgUrl": "https://img.game8.jp/13119828/e5b1f2094d7c8911760dfb2b0ca2954d.webp/show",
       "title": "香托托 · 幻兵头像（シャントット）",
-      "license": "game8.jp 攻略站截图；仅私人本地站使用（不进公网、不分发）"
+      "license": "game8.jp 攻略站截图；公开站含各攻略站截图，版权归原作者所有，如有侵权请联系删除"
     },
     "vision-squall": {
       "src": "images/dist/vision-squall-240x240.webp",
@@ -7350,7 +7350,7 @@
       "page": "https://game8.jp/ffrs/833803",
       "imgUrl": "https://img.game8.jp/13116777/a6aee83ccdef0d0ad2c797f8538bce9e.webp/show",
       "title": "斯考尔 · 幻兵头像（スコール）",
-      "license": "game8.jp 攻略站截图；仅私人本地站使用（不进公网、不分发）"
+      "license": "game8.jp 攻略站截图；公开站含各攻略站截图，版权归原作者所有，如有侵权请联系删除"
     },
     "vision-terra": {
       "src": "images/dist/vision-terra-240x240.webp",
@@ -7368,7 +7368,7 @@
       "page": "https://game8.jp/ffrs/830062",
       "imgUrl": "https://img.game8.jp/13097067/fcef0278738a4122a51cd693d1b66879.webp/show",
       "title": "蒂娜 · 幻兵头像（ティナ）",
-      "license": "game8.jp 攻略站截图；仅私人本地站使用（不进公网、不分发）"
+      "license": "game8.jp 攻略站截图；公开站含各攻略站截图，版权归原作者所有，如有侵权请联系删除"
     },
     "vision-tidus": {
       "src": "images/dist/vision-tidus-240x240.webp",
@@ -7386,7 +7386,7 @@
       "page": "https://game8.jp/ffrs/833814",
       "imgUrl": "https://img.game8.jp/13116776/70cf1704d03033a0e7e7b4ec3757ee0d.webp/show",
       "title": "提达 · 幻兵头像（ティーダ）",
-      "license": "game8.jp 攻略站截图；仅私人本地站使用（不进公网、不分发）"
+      "license": "game8.jp 攻略站截图；公开站含各攻略站截图，版权归原作者所有，如有侵权请联系删除"
     },
     "vision-tronn": {
       "src": "images/dist/vision-tronn-240x240.webp",
@@ -7404,7 +7404,7 @@
       "page": "https://game8.jp/ffrs/830065",
       "imgUrl": "https://img.game8.jp/13049346/da7322e8a50c0def42d19bf08298c14b.webp/show",
       "title": "特伦 · 幻兵头像（トロン）",
-      "license": "game8.jp 攻略站截图；仅私人本地站使用（不进公网、不分发）"
+      "license": "game8.jp 攻略站截图；公开站含各攻略站截图，版权归原作者所有，如有侵权请联系删除"
     },
     "vision-vaan": {
       "src": "images/dist/vision-vaan-240x240.webp",
@@ -7422,7 +7422,7 @@
       "page": "https://game8.jp/ffrs/833805",
       "imgUrl": "https://img.game8.jp/13119827/288e91d7c1ff88809a612756c7bfdc61.webp/show",
       "title": "梵 · 幻兵头像（ヴァン）",
-      "license": "game8.jp 攻略站截图；仅私人本地站使用（不进公网、不分发）"
+      "license": "game8.jp 攻略站截图；公开站含各攻略站截图，版权归原作者所有，如有侵权请联系删除"
     },
     "vision-warrior-of-light": {
       "src": "images/dist/vision-warrior-of-light-240x240.webp",
@@ -7440,7 +7440,7 @@
       "page": "https://game8.jp/ffrs/830064",
       "imgUrl": "https://img.game8.jp/13049349/8a834eceaf434f2dbf184dfcbd2e6c79.webp/show",
       "title": "光之战士 · 幻兵头像（ウォーリアオブライト）",
-      "license": "game8.jp 攻略站截图；仅私人本地站使用（不进公网、不分发）"
+      "license": "game8.jp 攻略站截图；公开站含各攻略站截图，版权归原作者所有，如有侵权请联系删除"
     },
     "vision-weiduoliya": {
       "src": "images/dist/vision-weiduoliya-240x240.webp",
@@ -7458,7 +7458,7 @@
       "page": "https://game8.jp/ffrs/833812",
       "imgUrl": "https://img.game8.jp/13120611/d0ac21216750918606d9cb69960e5981.webp/show",
       "title": "维多利亚 · 幻兵头像（ビクトリア）",
-      "license": "game8.jp 攻略站截图；仅私人本地站使用（不进公网、不分发）"
+      "license": "game8.jp 攻略站截图；公开站含各攻略站截图，版权归原作者所有，如有侵权请联系删除"
     },
     "vision-weiluhelumu": {
       "src": "images/dist/vision-weiluhelumu-240x240.webp",
@@ -7476,7 +7476,7 @@
       "page": "https://game8.jp/ffrs/833811",
       "imgUrl": "https://img.game8.jp/13119826/cbcda884d46e904b9383c6c3990487ae.webp/show",
       "title": "维鲁赫鲁姆 · 幻兵头像（ヴィルヘルム）",
-      "license": "game8.jp 攻略站截图；仅私人本地站使用（不进公网、不分发）"
+      "license": "game8.jp 攻略站截图；公开站含各攻略站截图，版权归原作者所有，如有侵权请联系删除"
     },
     "vision-xialuote": {
       "src": "images/dist/vision-xialuote-240x240.webp",
@@ -7494,7 +7494,7 @@
       "page": "https://game8.jp/ffrs/833799",
       "imgUrl": "https://img.game8.jp/13122346/0264a370f409f5b95b130fd1390cc5d9.webp/show",
       "title": "夏洛特 · 幻兵头像（シャルロット）",
-      "license": "game8.jp 攻略站截图；仅私人本地站使用（不进公网、不分发）"
+      "license": "game8.jp 攻略站截图；公开站含各攻略站截图，版权归原作者所有，如有侵权请联系删除"
     },
     "vision-yshtola": {
       "src": "images/dist/vision-yshtola-240x240.webp",
@@ -7512,7 +7512,7 @@
       "page": "https://game8.jp/ffrs/833807",
       "imgUrl": "https://img.game8.jp/13118517/335c671b5bcad0e83fdb79b4eab9a611.webp/show",
       "title": "雅·修特拉 · 幻兵头像（ヤ・シュトラ）",
-      "license": "game8.jp 攻略站截图；仅私人本地站使用（不进公网、不分发）"
+      "license": "game8.jp 攻略站截图；公开站含各攻略站截图，版权归原作者所有，如有侵权请联系删除"
     },
     "vision-zidane": {
       "src": "images/dist/vision-zidane-240x240.webp",
@@ -7530,7 +7530,7 @@
       "page": "https://game8.jp/ffrs/833818",
       "imgUrl": "https://img.game8.jp/13116775/e6e72af08f1d674efbd99051947a00c6.webp/show",
       "title": "吉坦 · 幻兵头像（ジタン）",
-      "license": "game8.jp 攻略站截图；仅私人本地站使用（不进公网、不分发）"
+      "license": "game8.jp 攻略站截图；公开站含各攻略站截图，版权归原作者所有，如有侵权请联系删除"
     },
     "visions-cloud-scene": {
       "src": "images/dist/visions-cloud-scene-960x540.jpg",

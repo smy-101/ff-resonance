@@ -1,21 +1,21 @@
 # 图片来源与许可（image-credits）
 
 > 由 `node tools/check/run.js --slots` 自动生成，不要手改。逐张记录：图位 key → 原图 → 来源站 / 原始 URL → 用在哪些页面。
-> 许可口径见 research/00-来源与术语.md §一（2026-12-21 更新）：官方公开素材 © SQUARE ENIX；攻略站截图仅私人本地站使用（不进公网、不分发），逐张注明来源；ffresonance.wiki 图片禁用（站内不含该站图片）。
+> 许可口径见 research/00-来源与术语.md §一（2026-12-28 更新）：官方公开素材 © SQUARE ENIX，版权归原作者所有；攻略站截图随站点公开上线、按原样公开，署名 + 侵删（如有侵权请联系删除：https://github.com/smy-101/ff-resonance/issues），逐张注明来源；ffresonance.wiki 图片禁用（站内不含该站图片）。
 > 原图在 `images/official/`、`images/external/`（PS Store 官方截图 54 张的原始 URL 见 `images/external/ps/ps-urls.json`，编号总览 `images/external/ps/contact-sheet-*.png`）；页面用的是 `images/dist/` 压缩版。
 
 ## 汇总
 
 | 分类 | 来源站 | 图位数 | 许可 / 使用范围 | 来源页 |
 | --- | --- | --- | --- | --- |
-| 官方公开素材 | PS Store HK（官方截图） | 11 | Square Enix 官方公开素材（PS Store 官方截图，3840×2160）；私人本地使用 | <https://www.playstation.com/zh-hans-hk/games/final-fantasy-resonance/> |
-| 官方公开素材 | SE 日本官网 | 3 | Square Enix 官方公开素材 © SQUARE ENIX；私人本地站使用 | <https://www.jp.square-enix.com/FFRS/> |
-| 官方公开素材 | SE 日本官网 角色页 | 8 | Square Enix 官方公开素材（角色页立绘）；私人本地使用 | <https://www.jp.square-enix.com/FFRS/character/> |
-| 官方公开素材 | Steam 商店页 | 8 | Square Enix 官方公开素材 © SQUARE ENIX；私人本地站使用 | <https://store.steampowered.com/app/3259780/FINAL_FANTASY_RESONANCE/> |
-| 攻略站截图 | Fextralife Walkthrough | 16 | Fextralife 攻略站截图；仅私人本地站使用（不进公网、不分发） | <https://finalfantasyresonance.wiki.fextralife.com/Walkthrough> |
-| 攻略站截图 | game8.jp 攻略站 | 288 | game8.jp 攻略站截图；仅私人本地站使用（不进公网、不分发） | <https://game8.jp/ffrs> |
-| 攻略站截图 | Game8 英文站 | 8 | Game8（game8.co）攻略站截图（英文界面）；仅私人本地站使用（不进公网、不分发） | <https://game8.co/games/Final-Fantasy-Resonance> |
-| 攻略站截图 | 游民星空全流程图文攻略 | 49 | 游民星空攻略站截图（《最终幻想共鸣》全流程图文攻略，英文界面）；仅私人本地站使用（不进公网、不分发） | <https://www.gamersky.com/handbook/202610/2234220.shtml> |
+| 官方公开素材 | PS Store HK（官方截图） | 11 | Square Enix 官方公开素材（PS Store 官方截图，3840×2160）；版权归原作者所有 © SQUARE ENIX | <https://www.playstation.com/zh-hans-hk/games/final-fantasy-resonance/> |
+| 官方公开素材 | SE 日本官网 | 3 | Square Enix 官方公开素材 © SQUARE ENIX；版权归原作者所有 | <https://www.jp.square-enix.com/FFRS/> |
+| 官方公开素材 | SE 日本官网 角色页 | 8 | Square Enix 官方公开素材（角色页立绘）；版权归原作者所有 © SQUARE ENIX | <https://www.jp.square-enix.com/FFRS/character/> |
+| 官方公开素材 | Steam 商店页 | 8 | Square Enix 官方公开素材 © SQUARE ENIX；版权归原作者所有 | <https://store.steampowered.com/app/3259780/FINAL_FANTASY_RESONANCE/> |
+| 攻略站截图 | Fextralife Walkthrough | 16 | Fextralife 攻略站截图；公开站含各攻略站截图，版权归原作者所有，如有侵权请联系删除 | <https://finalfantasyresonance.wiki.fextralife.com/Walkthrough> |
+| 攻略站截图 | game8.jp 攻略站 | 288 | game8.jp 攻略站截图；公开站含各攻略站截图，版权归原作者所有，如有侵权请联系删除 | <https://game8.jp/ffrs> |
+| 攻略站截图 | Game8 英文站 | 8 | Game8（game8.co）攻略站截图（英文界面）；公开站含各攻略站截图，版权归原作者所有，如有侵权请联系删除 | <https://game8.co/games/Final-Fantasy-Resonance> |
+| 攻略站截图 | 游民星空全流程图文攻略 | 49 | 游民星空攻略站截图（《最终幻想共鸣》全流程图文攻略，英文界面）；公开站含各攻略站截图，版权归原作者所有，如有侵权请联系删除 | <https://www.gamersky.com/handbook/202610/2234220.shtml> |
 
 ## 官方公开素材（© SQUARE ENIX）
 
@@ -52,12 +52,12 @@
 | `step-7-09` | chapter-7.html | 目标时间线 · 第 09 步 搭乘飞空艇直闯水晶塔 | `external/ps/ps-03.jpg` | <https://image.api.playstation.com/vulcan/ap/rnd/202604/0603/3a568fad4ed4c1a59c4833a07d9645766e6099182efd764c.jpg> | 官方截图（简中）· 世界地图：红色飞空艇飞越群岛（气氛示意） · 官方截图 · 世界地图（气氛示意） |
 | `visions-cloud-scene` | visions.html | 幻兵系统要点 · 历代主角以幻兵登场：克劳德 | `official/steam/steam-08.jpg` | <https://store.steampowered.com/app/3259780/FINAL_FANTASY_RESONANCE/> | 过场：克劳德的特写，身前是带电流的护手 |
 
-## 攻略站截图（仅私人本地站使用，不进公网、不分发）
+## 攻略站截图（公开站含各攻略站截图，版权归原作者所有，如有侵权请联系删除）
 
 ### Fextralife Walkthrough（16 个图位）
 
 - 来源页：<https://finalfantasyresonance.wiki.fextralife.com/Walkthrough>
-- 许可 / 使用范围：Fextralife 攻略站截图；仅私人本地站使用（不进公网、不分发）；页面图注「截图：Fextralife（英文界面）」
+- 许可 / 使用范围：Fextralife 攻略站截图；公开站含各攻略站截图，版权归原作者所有，如有侵权请联系删除；页面图注「截图：Fextralife（英文界面）」
 - 原图目录：`images/external/fextralife/`
 
 | 图位 | 页面 | 位置 | 原图 | 原始 URL / 来源页 | 备注（alt / 标题） |
@@ -82,7 +82,7 @@
 ### game8.jp 攻略站（288 个图位）
 
 - 来源页：<https://game8.jp/ffrs>
-- 许可 / 使用范围：game8.jp 攻略站截图；仅私人本地站使用（不进公网、不分发）；页面图注「截图：game8.jp（日文界面）」
+- 许可 / 使用范围：game8.jp 攻略站截图；公开站含各攻略站截图，版权归原作者所有，如有侵权请联系删除；页面图注「截图：game8.jp（日文界面）」
 - 原图目录：`images/external/game8/`
 
 | 图位 | 页面 | 位置 | 原图 | 原始 URL / 来源页 | 备注（alt / 标题） |
@@ -379,7 +379,7 @@
 ### 游民星空全流程图文攻略（49 个图位）
 
 - 来源页：<https://www.gamersky.com/handbook/202610/2234220.shtml>
-- 许可 / 使用范围：游民星空攻略站截图（《最终幻想共鸣》全流程图文攻略，英文界面）；仅私人本地站使用（不进公网、不分发）；页面图注「截图：游民星空（英文界面）」
+- 许可 / 使用范围：游民星空攻略站截图（《最终幻想共鸣》全流程图文攻略，英文界面）；公开站含各攻略站截图，版权归原作者所有，如有侵权请联系删除；页面图注「截图：游民星空（英文界面）」
 - 原图目录：`images/external/gamersky/`
 
 | 图位 | 页面 | 位置 | 原图 | 原始 URL / 来源页 | 备注（alt / 标题） |
@@ -437,7 +437,7 @@
 ### Game8 英文站（8 个图位）
 
 - 来源页：<https://game8.co/games/Final-Fantasy-Resonance>
-- 许可 / 使用范围：Game8（game8.co）攻略站截图（英文界面）；仅私人本地站使用（不进公网、不分发）；页面图注「截图：Game8（英文界面）」
+- 许可 / 使用范围：Game8（game8.co）攻略站截图（英文界面）；公开站含各攻略站截图，版权归原作者所有，如有侵权请联系删除；页面图注「截图：Game8（英文界面）」
 - 原图目录：`images/external/game8co/`
 
 | 图位 | 页面 | 位置 | 原图 | 原始 URL / 来源页 | 备注（alt / 标题） |

@@ -2947,8 +2947,8 @@
         sec.appendChild(el('p', { class: 'src-group__d' }, [g === '自己截的图'
           ? '主人自己截的图放在 images/own/，文件名用图位 key（见 docs/image-slots.md）。'
           : isExt
-            ? '攻略站截图 · ' + (firstIm.source || g) + '：仅私人本地站使用、不进公网、不分发；页面上每张标注「' + firstIm.credit + '」，逐张原始 URL 与许可见 docs/image-credits.md。'
-            : 'Square Enix 官方公开宣传素材，仅用于个人本地攻略站；页面上每张都标注 ' + (firstIm ? firstIm.credit : '© SQUARE ENIX') + '。']));
+            ? '攻略站截图 · ' + (firstIm.source || g) + '：公开站含各攻略站截图，版权归原作者所有，如有侵权请联系删除（联系方式：仓库 Issues https://github.com/smy-101/ff-resonance/issues）；页面上每张标注「' + firstIm.credit + '」，逐张来源站 / 来源页署名与原始 URL 见 docs/image-credits.md。'
+            : 'Square Enix 官方公开宣传素材，版权归原作者所有；页面上每张都标注 ' + (firstIm ? firstIm.credit : '© SQUARE ENIX') + '。']));
         /* 同一张原图用在几个图位时合并成一行 */
         if (list.length) {
           var byOrig = {};

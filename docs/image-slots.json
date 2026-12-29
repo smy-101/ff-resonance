@@ -1,6 +1,6 @@
 {
   "note": "由 tools/check/run.js --slots 导出：页面上全部图位 key、尺寸与当前使用的图",
-  "exported": "2026-12-28",
+  "exported": "2026-12-29",
   "slots": [
     {
       "key": "battle-command",
