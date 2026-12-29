@@ -1637,7 +1637,19 @@ async function interactions(port, site) {
     } finally { await p.close(); }
     const c = await open('characters.html', 1280, 900, false);
     try {
-      const r = await c.ev("(function(){ var rows = Array.from(document.querySelectorAll('#char-permanent tbody tr')); var rain = rows.filter(function (tr) { return /雷因/.test(tr.textContent); })[0]; return { n: rows.length, str: rain ? rain.children[3].textContent : '' }; })()");
+      /* 角色页是重页：「永久加成合计」在页面启动时按本机存储算一次，CI 机器上启动可能晚于 load + 300ms（run 52432470534 上偶发读到「—」），
+         所以轮询到表格出来为止（上限 5s）；表格出来但数值仍是「—」而本机存储里确有勾选，说明启动那一刻读到的是旧存储（紧挨着刚写过的
+         标签页关闭时会偶发）：重载一次再读，重载后仍不对才判失败，并把存储内容一起报出来。 */
+      const readPerm = "(function(){ var rows = Array.from(document.querySelectorAll('#char-permanent tbody tr')); var rain = rows.filter(function (tr) { return /雷因/.test(tr.textContent); })[0]; return { n: rows.length, str: rain ? rain.children[3].textContent : '', ls: localStorage.getItem('ffrs-choices') }; })()";
+      const readSettled = async () => { let r = await c.ev(readPerm); for (let i = 0; r.n === 0 && i < 50; i++) { await sleep(100); r = await c.ev(readPerm); } return r; };
+      let r = await readSettled();
+      if ((r.n !== 8 || r.str !== '+3') && /"choice-1":0/.test(r.ls || '')) {
+        let reloaded = false; c.cdp.on(m => { if (m.method === 'Page.loadEventFired') reloaded = true; });
+        await c.cdp.send('Page.reload');
+        const t0 = Date.now(); while (!reloaded && Date.now() - t0 < 15000) await sleep(100);
+        await sleep(300);
+        r = await readSettled(); r.reloaded = true;
+      }
       if (r.n !== 8 || r.str !== '+3') throw new Error('角色页永久加成合计不对：' + JSON.stringify(r));
       if (c.errors.length) throw new Error(c.errors.join('; '));
       await c.ev("localStorage.removeItem('ffrs-choices')");
