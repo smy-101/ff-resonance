@@ -1,0 +1,66 @@
+# 发布到 GitHub Pages：推送到 main（或手动触发）时，把站点运行时需要的文件整理成 _site/，
+# 跑一遍全站自检，再作为 Pages 产物上传并部署。线上地址：https://smy-101.github.io/ff-resonance/
+# 零 npm 依赖：不需要 npm install；只需要 Node（tools/ 下的脚本）与 runner 自带的 google-chrome（自检用）。
+name: Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+# 同一时刻只保留最新一次发布；新推送会取消还在跑的旧任务
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+permissions:
+  pages: write
+  id-token: write
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      # 发布产物：27 个页面 + 404.html、assets/、images/dist/、被引用的 images/external/game8/ 原图、.nojekyll
+      - name: Prepare site
+        run: node tools/publish-prepare.js --out _site
+
+      # 与本地 npm run check 相同的三步（数据自检 → 页面与生成结果一致 → 全站自检）。
+      # 全站自检关掉加载性能阈值（--perf=off）：那组阈值是按本机无头 Chrome 定的，CI 机器上没有可比性；
+      # 功能性检查（横向滚动、控制台报错、失败的网络请求、图片、39 项交互）照常。
+      # ubuntu runner 上无头 Chrome 需要 --no-sandbox（AppArmor 限制非特权用户命名空间）。
+      - name: Check
+        env:
+          FFRS_CHROME_ARGS: --no-sandbox --disable-dev-shm-usage
+        run: |
+          npm run check:data
+          npm run check:pages
+          node tools/check/run.js --perf=off
+
+      # 发布产物自包含：对 _site/ 以 file:// 逐页跑，任何请求落到 _site/ 之外、失败的网络请求都判失败
+      - name: Check published copy
+        env:
+          FFRS_CHROME_ARGS: --no-sandbox --disable-dev-shm-usage
+        run: node tools/check/run.js --root _site --no-interact --perf=off
+
+      - name: Configure Pages
+        uses: actions/configure-pages@v5
+        with:
+          enablement: true
+
+      - name: Upload artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

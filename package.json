@@ -15,6 +15,7 @@
     "check": "npm run check:data && npm run check:pages && npm run check:site",
     "check:data": "node tools/check-data.js",
     "check:pages": "node tools/build-pages.js --check",
-    "check:site": "node tools/check/run.js"
+    "check:site": "node tools/check/run.js",
+    "check:ci": "npm run check:data && npm run check:pages && node tools/check/run.js --perf=off"
   }
 }
