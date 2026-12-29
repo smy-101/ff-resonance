@@ -18,7 +18,7 @@
      --root _site       站点文件换成另一个目录（默认本目录；对 _site/ 以 file:// 逐页跑，确认发布产物自包含）
      --url https://用户.github.io/ff-resonance/
                         对线上地址跑（每页 = 该前缀 + 文件名；用于发布后核对）
-     --perf=off         关掉加载性能阈值（CI / 线上跑用：阈值是按本机无头 Chrome 定的，见 README）
+     --perf=off         关掉加载性能阈值（CI / 线上跑用：阈值是按本机无头 Chrome 定的，见 docs/development.md「自检覆盖了什么」）
    网络请求（第十八轮）：每页记录 CDP Network 的 loadingFailed（非取消）与非 2xx/3xx 响应，出现即判失败；
    另外任何请求都不能落到站点目录（--root 的目录 / --url 的前缀）之外——只放行 data:/blob:/about: 与 Google Fonts 两个域名。
 
@@ -41,7 +41,7 @@ const { CDP, sleep } = LIB;
 
 const ROOT = path.resolve(__dirname, '..', '..');
 const OUT = path.join(__dirname, 'out');
-/* 加载性能阈值（2026-12-28 起单次最长任务 300 → 400 ms：最重的 abilities / library / bosses 正常就在 273–280 ms，300 离太近会抖；口径见 README「自检覆盖了什么」） */
+/* 加载性能阈值（2026-12-28 起单次最长任务 300 → 400 ms：最重的 abilities / library / bosses 正常就在 273–280 ms，300 离太近会抖；口径见 docs/development.md「自检覆盖了什么」） */
 const OPT = { shots: false, slots: false, only: null, widths: null, slices: null, light: false, interact: true, perf: true, root: null, url: null, loadMax: 6000, taskMax: 400, taskSumMax: 800 };
 /* --root / --url 两种写法都认：--root=_site 或 --root _site */
 const RAW = process.argv.slice(2);

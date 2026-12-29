@@ -7,7 +7,7 @@
                            自带条数、小计、步数与交叉核对校验
      tools/build-db.js     data/raw/indietome/ 的结构化数据 → 怪物图鉴 / 能力索引 / 装备全表 + 道具、商店、搜索索引，
                            自带自检与交叉校验
-   本脚本按 README「重跑数据」的顺序，用 --check 调这两步：不写任何文件，只把要生成的内容与磁盘上的
+   本脚本按 docs/development.md「更新数据怎么做」第 2 步的顺序，用 --check 调这两步：不写任何文件，只把要生成的内容与磁盘上的
    assets/data/gen/* 比对；自检不过或生成结果与磁盘不一致 → 退出码 1（不一致的文件由两个脚本列出）。
    不另写断言（断言都在两个生成脚本里，改口径只改那里）。要重新生成请直接跑 node tools/build-data.js / build-db.js（或 npm run build:data）。
 
