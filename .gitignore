@@ -15,3 +15,6 @@ package-lock.json
 # 自检产物（截图、DOM 导出等）
 tools/check/out/
 *.log
+
+# 发布产物（node tools/publish-prepare.js 生成，GitHub Actions 每次重新生成；不进仓库）
+_site/
