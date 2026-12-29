@@ -153,14 +153,21 @@ const NAV_PROBE_INSTALL = `(function () {
    并用 layout-shift 抓「来源在 #diff / #diff-bar / .topbar__actions」的条目（难度 UI 首帧后才注入时会有） */
 const DIFF_PROBE = `(function () {
   var out = window.__diffProbe = { first: null, dcl: null, load: null, last: null, maxBarH: 0, ls: [], fontSwap: 0 };
-  /* 网页字体（Noto Sans SC 等）在首帧之后才换上时，文字宽度会变：记下换字次数与各时刻 document.fonts.status，宽度断言据此放行 */
-  try { document.fonts.addEventListener('loadingdone', function (e) { out.fontSwap += (e.fonts || []).length; }); } catch (err) {}
+  /* 网页字体（Noto Sans SC 等）在首帧之后才换上时，文字宽度会变（CI 的 Linux 回退字体字宽与 Windows 的不同）：只记下换上的字体数，写进结果说明；
+     「控件首帧就在、之后没被重建或改文字」用节点身份与文字判断（same / sameBtns / txtSame），不看宽度 */
+  var nodeD = null, nodeBar = null, btns = [], txtD = '', txtBar = '';
+  try { document.fonts.addEventListener('loadingdone', function (e) { out.fontSwap += (e.fontfaces && e.fontfaces.length) || 1; }); } catch (err) {}
   function snap(tag) {
     var d = document.getElementById('diff'), bar = document.getElementById('diff-bar');
     if (!d || !bar) return;
     var ct = d.querySelector('.diff__cur-t'), barName = bar.querySelector('.diff-bar__t b'), act = document.querySelector('#diff-switch .diff-switch__btn.is-cur');
     var o = { tag: tag || '', t: Math.round(performance.now()), diffW: Math.round(d.getBoundingClientRect().width), barHidden: !!bar.hidden, barH: Math.round(bar.getBoundingClientRect().height), cur: ct ? ct.textContent : '', barName: barName ? barName.textContent : '', curKey: act ? act.getAttribute('data-diff') : '', attr: document.documentElement.getAttribute('data-diff') };
     o.fo = document.fonts ? document.fonts.status : '?';
+    if (!nodeD) { nodeD = d; nodeBar = bar; btns = Array.prototype.slice.call(d.querySelectorAll('.diff-switch__btn')); txtD = d.textContent; txtBar = bar.textContent; }
+    o.same = document.getElementById('diff') === nodeD && document.getElementById('diff-bar') === nodeBar && !!(nodeD.isConnected && nodeBar.isConnected);
+    var nowBtns = nodeD.querySelectorAll('.diff-switch__btn');
+    o.sameBtns = btns.length > 0 && nowBtns.length === btns.length && btns.every(function (b, i) { return nowBtns[i] === b; });
+    o.txtSame = d.textContent === txtD && bar.textContent === txtBar;
     if (!out.first) out.first = o;
     if (tag) out[tag] = o;
     out.last = o;
@@ -663,9 +670,10 @@ async function interactions(port, site) {
     if (!dk) throw new Error('读不到难度存储键（FFRS.D.difficulty.key）');
     const K = JSON.stringify(dk);
     const CLEAR = 'try{localStorage.removeItem(' + K + ')}catch(e){}';
-    const fmt = r => '首帧 ' + (r.first ? 'attr=' + r.first.attr + ' 当前=' + r.first.cur + ' 选中=' + r.first.curKey + ' 提示条' + (r.first.barHidden ? '隐藏' : '显示 h=' + r.first.barH) + '「' + r.first.barName + '」' : '—') + ' · DCL 提示条' + (r.dcl && r.dcl.barHidden ? '隐藏' : '显示 h=' + (r.dcl ? r.dcl.barH : '?')) + ' · 提示条最高 h=' + r.maxBarH + ' · 难度/顶栏 layout-shift ' + r.ls.length + (r.ls.length ? '(' + JSON.stringify(r.ls) + ')' : '') + (r.fontSwap && r.first && r.last && r.first.diffW !== r.last.diffW ? ' · 网页字体加载中换上 ' + r.fontSwap + ' 个，控件宽 ' + r.first.diffW + '→' + r.last.diffW + '（字体换字，不计）' : '');
-    /* 控件在首帧就在（first.diffW ≥ 100）是硬要求；宽度首尾不同只在「期间没有网页字体换字」时才算问题 */
-    const widthStable = r => !!r.last && (r.last.diffW === r.first.diffW || r.fontSwap > 0 || r.first.fo !== r.last.fo);
+    const fmt = r => '首帧 ' + (r.first ? 'attr=' + r.first.attr + ' 当前=' + r.first.cur + ' 选中=' + r.first.curKey + ' 提示条' + (r.first.barHidden ? '隐藏' : '显示 h=' + r.first.barH) + '「' + r.first.barName + '」' : '—') + ' · DCL 提示条' + (r.dcl && r.dcl.barHidden ? '隐藏' : '显示 h=' + (r.dcl ? r.dcl.barH : '?')) + ' · 提示条最高 h=' + r.maxBarH + ' · 难度/顶栏 layout-shift ' + r.ls.length + (r.ls.length ? '(' + JSON.stringify(r.ls) + ')' : '') + (r.first && r.last && r.first.diffW !== r.last.diffW ? ' · 控件宽 ' + r.first.diffW + '→' + r.last.diffW + '（节点与文字未变；' + (r.fontSwap ? '期间换上网页字体 ' + r.fontSwap + ' 个' : '字体回退变化') + '，不计）' : '');
+    /* 控件在首帧就在（first.diffW ≥ 100）是硬要求；「之后没被重建、没改文字」看节点身份与文字（same / sameBtns / txtSame）。
+       宽度首尾不同不判失败：那来自字体（网页字体在首帧后换上，或系统回退字体变化），与控件是否静态就位无关 */
+    const sameCtl = r => !!r.last && r.last.same && r.last.sameBtns && r.last.txtSame;
     /* A. 无存（普通）：提示条首帧隐藏、控件在 DOM、无难度来源的偏移 */
     const pa = await open('bosses.html', 1280, 900, false, CLEAR + DIFF_PROBE);
     try {
@@ -674,7 +682,7 @@ async function interactions(port, site) {
       if (!a.first || a.first.attr !== 'normal' || a.first.cur !== '普通' || a.first.curKey !== 'normal' || !a.first.barHidden || a.first.barH !== 0 || a.first.diffW < 100) throw new Error('普通首帧不对：' + fmt(a));
       if (!a.dcl || !a.dcl.barHidden || a.maxBarH !== 0) throw new Error('普通加载期提示条不应出现：' + fmt(a));
       if (a.ls.length) throw new Error('难度 UI 自己有 layout-shift：' + JSON.stringify(a.ls));
-      if (!widthStable(a)) throw new Error('顶栏难度控件宽度在加载中变了：' + a.first.diffW + ' → ' + (a.last && a.last.diffW) + ' ' + fmt(a));
+      if (!sameCtl(a)) throw new Error('顶栏难度控件在加载中被重建或改了文字：' + fmt(a));
       if (pa.errors.length) throw new Error(pa.errors.join('; '));
     } finally { await pa.close(); }
     /* B. 预置「专家」：提示条首帧就在、高度稳定、文字 / 选中首帧正确、无难度来源偏移；切换持久化 */
@@ -686,7 +694,7 @@ async function interactions(port, site) {
       if (!b.first || b.first.attr !== 'hard' || b.first.cur !== '专家' || b.first.curKey !== 'hard' || b.first.barHidden || b.first.barH < 20 || b.first.barName !== '专家难度') throw new Error('专家首帧不对：' + fmt(b));
       if (!b.dcl || b.dcl.barH !== b.first.barH || b.maxBarH !== b.first.barH) throw new Error('提示条高度不稳定：' + fmt(b));
       if (b.ls.length) throw new Error('难度 UI 自己有 layout-shift：' + JSON.stringify(b.ls));
-      if (!widthStable(b)) throw new Error('顶栏难度控件宽度在加载中变了：' + b.first.diffW + ' → ' + (b.last && b.last.diffW) + ' ' + fmt(b));
+      if (!sameCtl(b)) throw new Error('顶栏难度控件在加载中被重建或改了文字：' + fmt(b));
       if (pb.errors.length) throw new Error(pb.errors.join('; '));
       /* 切换：点「普通」→ 提示条收起、写本机 normal；点「轻松」→ 提示条显示「轻松难度」、写 easy；再回「专家」→ 写 hard */
       await pb.ev("document.querySelector('#diff-switch .diff-switch__btn[data-diff=\"normal\"]').click()");
@@ -1622,6 +1630,7 @@ async function interactions(port, site) {
 
   await test('第八轮 · 对话选项：8 处（5 + 折叠 3）、勾选写入本机、合计与角色页永久加成同步', async () => {
     const p = await open('choices.html', 1280, 900, false);
+    let c = null;
     try {
       const n = await p.ev("({ a: document.querySelectorAll('#choice-list .choice-card').length, b: document.querySelectorAll('#choice-spoiler .choice-card').length, open: document.getElementById('spoiler-choices').open, opts: document.querySelectorAll('#choice-1 .choice-opt').length, q: document.querySelectorAll('#quest-bonus tbody tr').length, ttl: document.querySelectorAll('#bonus-summary tbody tr').length })");
       if (n.a !== 5 || n.b !== 3 || n.open || n.opts !== 3 || n.q !== 8 || n.ttl !== 8) throw new Error('对话选项页结构不对：' + JSON.stringify(n));
@@ -1634,12 +1643,12 @@ async function interactions(port, site) {
       const st2 = await p.ev("(function(){ var v = JSON.parse(localStorage.getItem('ffrs-choices') || '{}'); var row = Array.from(document.querySelectorAll('#bonus-summary tbody tr')).filter(function (tr) { return /莉德/.test(tr.textContent); })[0]; return { q1: v['quest-1'], hp: row ? row.children[1].textContent : '', str: row ? row.children[3].textContent : '' }; })()");
       if (st2.q1 !== true || st2.hp !== '+100' || st2.str !== '+25') throw new Error('勾选莉德支线后合计不对：' + JSON.stringify(st2));
       if (p.errors.length) throw new Error(p.errors.join('; '));
-    } finally { await p.close(); }
-    const c = await open('characters.html', 1280, 900, false);
-    try {
-      /* 角色页是重页：「永久加成合计」在页面启动时按本机存储算一次，CI 机器上启动可能晚于 load + 300ms（run 52432470534 上偶发读到「—」），
-         所以轮询到表格出来为止（上限 5s）；表格出来但数值仍是「—」而本机存储里确有勾选，说明启动那一刻读到的是旧存储（紧挨着刚写过的
-         标签页关闭时会偶发）：重载一次再读，重载后仍不对才判失败，并把存储内容一起报出来。 */
+      /* 角色页在对话选项页还开着的时候另开一个标签页读。原先先关掉对话选项页、再立刻开角色页，CI 上偶发角色页启动时读到的存储里没有勾选
+         （run 52432470534：表格出来了、8 行都在，但雷因力量是「—」），像是刚写过的那个标签页一关，file:// 的存储区还在收尾。
+         两个标签页同时开着就不经过那一步。
+         角色页是重页，「永久加成合计」在页面启动时算一次，CI 上启动可能晚于 load + 300ms：轮询到表格出来为止（上限 5s）；
+         表格出来但数值仍是「—」而本机存储里确有勾选时重载一次再读；仍不对才判失败，并把存储内容一起报出来。 */
+      c = await open('characters.html', 1280, 900, false);
       const readPerm = "(function(){ var rows = Array.from(document.querySelectorAll('#char-permanent tbody tr')); var rain = rows.filter(function (tr) { return /雷因/.test(tr.textContent); })[0]; return { n: rows.length, str: rain ? rain.children[3].textContent : '', ls: localStorage.getItem('ffrs-choices') }; })()";
       const readSettled = async () => { let r = await c.ev(readPerm); for (let i = 0; r.n === 0 && i < 50; i++) { await sleep(100); r = await c.ev(readPerm); } return r; };
       let r = await readSettled();
@@ -1654,7 +1663,7 @@ async function interactions(port, site) {
       if (c.errors.length) throw new Error(c.errors.join('; '));
       await c.ev("localStorage.removeItem('ffrs-choices')");
       return '5 + 3、8 条支线、合计同步';
-    } finally { await c.close(); }
+    } finally { if (c) await c.close(); await p.close(); }
   });
 
   await test('第八轮 · 幻兵 MR 表：展开区 MR1–9 九行（含 MR4 AP+8、MR9 大师能力）、按 MR4 排序把 275 的两具排到最后', async () => {
