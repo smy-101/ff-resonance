@@ -1815,7 +1815,8 @@ input[type="search"]::-webkit-search-cancel-button { -webkit-appearance: none; a
   transition: border-color .12s ease-out, background-color .12s ease-out;
 }
 .cell:hover { border-color: var(--cyan); }
-.cell__n { font: 700 13px/1 var(--font-pixel); font-variant-numeric: tabular-nums; }
+/* 格子里的编号：像素体 16px（Silkscreen 按 8px 网格设计，16px 时笔画最清楚，13px 会发糊）；仍用 tabular-nums */
+.cell__n { font: 700 16px/1 var(--font-pixel); font-variant-numeric: tabular-nums; }
 .cell .ico { position: absolute; right: 3px; top: 3px; width: 12px; height: 12px; stroke-width: 3; color: var(--cyan-ink); opacity: 0; }
 .cell.is-checked { border-color: var(--cyan); background: var(--cyan); color: var(--cyan-ink); }
 .cell.is-checked .ico { opacity: 1; }
