@@ -1817,6 +1817,8 @@ input[type="search"]::-webkit-search-cancel-button { -webkit-appearance: none; a
 .cell:hover { border-color: var(--cyan); }
 /* 格子里的编号：像素体 16px（Silkscreen 按 8px 网格设计，16px 时笔画最清楚，13px 会发糊）；仍用 tabular-nums */
 .cell__n { font: 700 16px/1 var(--font-pixel); font-variant-numeric: tabular-nums; }
+/* 空的 .cell__box 不另占一行：与编号叠在同一格，编号才真正居中（否则两行自动排布时空行被拉伸，编号会偏低 5px） */
+.cell__box, .cell__n { grid-area: 1 / 1; }
 .cell .ico { position: absolute; right: 3px; top: 3px; width: 12px; height: 12px; stroke-width: 3; color: var(--cyan-ink); opacity: 0; }
 .cell.is-checked { border-color: var(--cyan); background: var(--cyan); color: var(--cyan-ink); }
 .cell.is-checked .ico { opacity: 1; }
