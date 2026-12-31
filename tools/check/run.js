@@ -1020,9 +1020,10 @@ async function interactions(port, site) {
     } finally { await pr.close(); }
   });
 
-  /* 收尾：收集清单 / 通关 / 章节页的可见文案不带维护者出处（research/NN）：石板提示与魔石规则改玩家话，魔石走法里的出处在渲染层换掉 */
-  await test('可见文案不带 research/NN：收集清单（全部页签）+ 通关 + 八张章节页的正文、title / aria-label / alt 里都没有 research/数字；石板提示与魔石补录规则是玩家话', async () => {
-    const SCAN = "(function(){ document.querySelectorAll('details').forEach(function (d) { d.open = true; }); document.querySelectorAll('[role=tabpanel]').forEach(function (n) { n.hidden = false; }); var re = /research\\/\\d+/, hits = []; var w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT), n; while ((n = w.nextNode())) { var el = n.parentElement; if (!el || el.closest('script,style,noscript,#search-index') || !re.test(n.nodeValue)) continue; hits.push((el.tagName.toLowerCase() + (typeof el.className === 'string' && el.className ? '.' + el.className.trim().split(/\\s+/)[0] : '')) + ' …' + n.nodeValue.replace(/\\s+/g, ' ').slice(Math.max(0, n.nodeValue.search(re) - 16), n.nodeValue.search(re) + 26)); } document.querySelectorAll('body [title], body [aria-label], body [alt]').forEach(function (x) { ['title', 'aria-label', 'alt'].forEach(function (a) { var v = x.getAttribute(a); if (v && re.test(v)) hits.push('ATTR ' + a + ' …' + v.slice(0, 60)); }); }); return JSON.stringify({ hits: hits, slateNote: (document.querySelector('#slate-notes li:last-child') || {}).textContent || '', rules: Array.from(document.querySelectorAll('#magicite-rules li')).map(function (x) { return x.textContent; }), notes: Array.from(document.querySelectorAll('#tab-magicite .mag-item__note')).map(function (x) { return x.textContent; }).join(' ') }); })()";
+  /* 收尾：收集清单 / 通关 / 章节页的可见文案不带维护者出处（research/NN，2026-12-31 起也不带来源名 wiki / game8 / g8 / IndieTome / 游民 / 巴哈…）：
+     石板提示与魔石规则是玩家话；来源名只允许出现在署名处（缩略图与截图的「截图：××」、页脚资料来源、石板提示里那句「三家交叉核对」） */
+  await test('可见文案不带 research/NN 与来源名：收集清单（全部页签）+ 通关 + 八张章节页的正文、title / aria-label / alt 里都没有 research/数字，也没有 wiki / game8 / g8 / IndieTome / 游民 / 巴哈 等来源名（署名处除外）；石板提示与魔石补录规则是玩家话', async () => {
+    const SCAN = "(function(){ document.querySelectorAll('details').forEach(function (d) { d.open = true; }); document.querySelectorAll('[role=tabpanel]').forEach(function (n) { n.hidden = false; }); var re = /research\\/\\d+/, src = /wiki|game8|\\bg8\\b|indietome|游民|巴哈姆特哈啦|fextralife|gamersky|juyev|questnotes|vaagame|原站|原表/i; var allow = '#slate-notes li:last-child', skip = 'script,style,noscript,#search-index,.footer,.ph__credit,.col-slate__src,#shot-lb,.shot__src'; function clean(s) { return String(s).replace(/定位截图[：:][^。]*。?/g, '').replace(/[（(]?截图[：:]\\s*game8\\.jp[^）)]*[）)]?/g, ''); } var hits = []; var w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT), n; while ((n = w.nextNode())) { var el = n.parentElement; if (!el || el.closest(skip + ',' + allow)) continue; var v = clean(n.nodeValue), m = v.search(re) >= 0 ? v.search(re) : v.search(src); if (m < 0) continue; hits.push((el.tagName.toLowerCase() + (typeof el.className === 'string' && el.className ? '.' + el.className.trim().split(/\\s+/)[0] : '')) + ' …' + v.replace(/\\s+/g, ' ').slice(Math.max(0, m - 16), m + 26)); } document.querySelectorAll('body [title], body [aria-label], body [alt]').forEach(function (x) { if (x.closest(skip) || x.matches('img, [data-slot], .shot, .ph') || x.closest('img, [data-slot], .shot, .ph, figure')) return; ['title', 'aria-label', 'alt'].forEach(function (a) { var v = clean(x.getAttribute(a) || ''); var m = v.search(re) >= 0 ? v.search(re) : v.search(src); if (m >= 0) hits.push('ATTR ' + a + ' …' + v.replace(/\\s+/g, ' ').slice(Math.max(0, m - 16), m + 26)); }); }); return JSON.stringify({ hits: hits, slateNote: (document.querySelector('#slate-notes li:last-child') || {}).textContent || '', rules: Array.from(document.querySelectorAll('#magicite-rules li')).map(function (x) { return x.textContent; }), notes: Array.from(document.querySelectorAll('#tab-magicite .mag-item__note')).map(function (x) { return x.textContent; }).join(' ') }); })()";
     const files = ['checklist.html', 'endgame.html', 'chapter-1.html', 'chapter-2.html', 'chapter-3.html', 'chapter-4.html', 'chapter-5.html', 'chapter-6.html', 'chapter-7.html', 'chapter-8.html'];
     const bad = [];
     let first = null;
@@ -1035,12 +1036,12 @@ async function interactions(port, site) {
         if (p.errors.length) throw new Error(p.errors.join('; '));
       } finally { await p.close(); }
     }
-    if (bad.length) throw new Error('可见文案里有 research/NN：' + bad.slice(0, 6).join(' | '));
+    if (bad.length) throw new Error('可见文案里有 research/NN 或来源名：' + bad.slice(0, 6).join(' | '));
     if (!first || !/三家交叉核对/.test(first.slateNote) || /原表|搬运/.test(first.slateNote)) throw new Error('石板提示应是玩家话（保留来源名、不带出处）：' + (first && first.slateNote));
     const rule = first.rules.find(x => /补录/.test(x)) || '';
-    if (!/另列了 10 条/.test(rule) || !/18 条事件赠礼/.test(rule) || /原表/.test(rule)) throw new Error('魔石补录规则应保留 10 条 / 18 条的事实且不带出处：' + rule);
+    if (!/另有 10 条/.test(rule) || !/18 条事件赠礼/.test(rule) || /原表|game8|wiki/.test(rule)) throw new Error('魔石补录规则应保留 10 条 / 18 条的事实且不带出处与来源名：' + rule);
     if (/原表/.test(first.notes)) throw new Error('魔石走法里不该再有「原表」：' + first.notes.match(/.{0,20}原表.{0,20}/)[0]);
-    return '10 个页面 0 处；石板提示「…三家交叉核对」、补录规则「10 条 … 18 条」保留事实';
+    return '10 个页面 0 处（research/NN 与来源名都查；署名处除外）；石板提示「…三家交叉核对」、补录规则「另有 10 条 … 18 条」保留事实';
   });
 
   /* 幻兵图鉴：筛选与视图切换 */

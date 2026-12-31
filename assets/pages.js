@@ -2737,8 +2737,10 @@
        tools/check/run.js 的「可见文案不带 research/NN」断言会报出来。 */
     var NOTE_PLAYER = [
       [/（洞窟位置按 research\/20 在格罗诺亚，原表归在第 5 章）/g, '（洞窟本身在格罗诺亚；这里按原先的归类仍列在第 5 章）'],
-      [/（按 research\/07 原表，game8 未单列）/g, '（game8 未单列）'],
-      [/原表按地点归在第 5 章/g, '原先按地点列在第 5 章']
+      [/（按 research\/07 原表，game8 未单列）/g, ''],
+      [/原表按地点归在第 5 章/g, '原先按地点列在第 5 章'],
+      /* 2026-12-31 起数据里不再写来源名（research/24 第 4 列只写玩家话）；这一条只是兜底：括注里只剩「某家未单列」的整段去掉 */
+      [/[（(][^（）()]*(game8|g8|wiki|IndieTome|游民|巴哈)[^（）()]*[）)]/g, '']
     ];
     function playerNote(s) {
       return NOTE_PLAYER.reduce(function (t, r) { return t.replace(r[0], r[1]); }, String(s == null ? '' : s));
