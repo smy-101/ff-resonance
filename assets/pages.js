@@ -1038,7 +1038,7 @@
         });
         cl.appendChild(grp);
       });
-      cl.appendChild(el('p', { class: 'col-slate__src' }, ['定位截图：game8.jp（日文界面），点缩略图可放大对照；没截图的只写走法。「可错过」= 错过就拿不到，「一次性区域」= 之后回不去，「走法待补」= 具体位置资料里还没有。']));
+      cl.appendChild(el('p', { class: 'col-slate__src' }, ['定位截图：game8.jp（日文界面），点缩略图可放大对照；没截图的只写走法。「可错过」= 错过就拿不到，「一次性区域」= 之后回不去；1 楼最西端宝物库的 3 个要再访王都、城堡复兴后才进得去（不算可错过）。']));
       chestCard.appendChild(cl);
       chestCard.appendChild(el('a', { class: 'btn btn-text', href: 'checklist.html#tab-chest' }, ['去收集清单勾选宝箱', ico('i-chevron-r', 'ico ico--sm')]));
       grid.appendChild(chestCard);

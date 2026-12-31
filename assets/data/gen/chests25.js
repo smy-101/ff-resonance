@@ -70,7 +70,7 @@ window.FFRS_DATA.chests25 = {
       "count": 9,
       "miss": 2,
       "shots": 6,
-      "note": "序章期间通往宝箱的路是封着的；第 1 章城堡燃烧时与之后的宝箱是同一批，打开过的会一直开着。",
+      "note": "序章期间通往宝箱的路是封着的；第 1 章城堡燃烧时与之后的宝箱是同一批，打开过的会一直开着。其中 3 个（魔雾高级恢复药×2、欺诈之衣、魔雾高级以太）在 1 楼最西端的宝物库，再访王都、城堡复兴后才进得去。",
       "key": "chest-1-1",
       "chests": [
         {
@@ -127,21 +127,21 @@ window.FFRS_DATA.chests25 = {
           "n": 6,
           "item": "魔雾高级恢复药",
           "qty": 2,
-          "note": "与「黑装束」同一片（城堡上层），具体位置待补。",
+          "note": "宝物库（1 楼最西端，从有大楼梯的大厅往西侧通道走、有士兵守着的宝物库；再访王都、城堡复兴后才进得去）：最里面挂着蓝旗的那面墙正中央、柱子前的宝箱。",
           "miss": false,
           "once": false,
-          "tbd": true,
-          "src": "IT + g8 + wiki"
+          "tbd": false,
+          "src": "IT + g8 + wiki + KK"
         },
         {
           "n": 7,
           "item": "欺诈之衣",
           "qty": 1,
-          "note": "与「黑装束」同一片（城堡上层），具体位置待补。",
+          "note": "宝物库（同上）：从入口起沿着同一面墙往深处走，拐角前那个箱子（在入口那个箱子的更里面）。",
           "miss": false,
           "once": false,
-          "tbd": true,
-          "src": "IT + g8 + wiki"
+          "tbd": false,
+          "src": "IT + g8 + wiki + KK"
         },
         {
           "n": 8,
@@ -157,11 +157,11 @@ window.FFRS_DATA.chests25 = {
           "n": 9,
           "item": "魔雾高级以太",
           "qty": 1,
-          "note": "与「黑装束」同一片（城堡上层），具体位置待补。",
+          "note": "宝物库（同上）：进宝物库后靠入口那面墙的墙边那个箱子。",
           "miss": false,
           "once": false,
-          "tbd": true,
-          "src": "IT + g8 + wiki"
+          "tbd": false,
+          "src": "IT + g8 + wiki + KK"
         }
       ]
     },
@@ -172,7 +172,7 @@ window.FFRS_DATA.chests25 = {
       "count": 5,
       "miss": 0,
       "shots": 4,
-      "note": "",
+      "note": "旅店背面小门进去（员工区）还有 1 个：帐篷。",
       "key": "chest-1-2",
       "chests": [
         {
@@ -219,11 +219,11 @@ window.FFRS_DATA.chests25 = {
           "n": 5,
           "item": "帐篷",
           "qty": 1,
-          "note": "镇子东北那一片，具体位置待补。",
+          "note": "旅店里——绕到旅店背面，从不起眼的小门进去（员工区），帐篷就在店主左手边。",
           "miss": false,
           "once": false,
-          "tbd": true,
-          "src": "IT + g8 + wiki"
+          "tbd": false,
+          "src": "IT + g8 + wiki + APP + KG + CK"
         }
       ]
     },
@@ -860,7 +860,7 @@ window.FFRS_DATA.chests25 = {
       "count": 4,
       "miss": 0,
       "shots": 3,
-      "note": "",
+      "note": "宿屋背后（屋檐遮住的窄道）有 1 个：烟雾弹×2。",
       "key": "chest-1-11",
       "chests": [
         {
@@ -887,11 +887,11 @@ window.FFRS_DATA.chests25 = {
           "n": 3,
           "item": "烟雾弹",
           "qty": 2,
-          "note": "上段木栈台那一片，具体位置待补。",
+          "note": "上段木栈台：宿屋背后——从屋外侧绕到屋后，屋檐遮住的那条窄道，靠岩壁那头。",
           "miss": false,
           "once": false,
-          "tbd": true,
-          "src": "IT + g8 + wiki"
+          "tbd": false,
+          "src": "IT + g8 + wiki + APP + CK + KK"
         },
         {
           "n": 4,

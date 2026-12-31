@@ -1651,7 +1651,7 @@ async function interactions(port, site) {
     finally { await pc.close(); }
     if (data.total !== 219 || data.places !== 51) throw new Error('宝箱条数 / 地点数不对：' + JSON.stringify(data));
     if (data.byCh.join(' ') !== '1:71/11 2:22/7 3:25/6 4:22/7 5:28/7 6:20/6 7:20/6 8:11/1') throw new Error('分章条数不对：' + data.byCh.join(' '));
-    if (data.miss !== 7 || data.once !== 5 || data.tbd !== 5) throw new Error('可错过 / 一次性 / 待补的个数不对：' + data.miss + ' / ' + data.once + ' / ' + data.tbd);
+    if (data.miss !== 7 || data.once !== 5 || data.tbd !== 0) throw new Error('可错过 / 一次性 / 待补的个数不对：' + data.miss + ' / ' + data.once + ' / ' + data.tbd);
     if (data.shots !== 186 || data.keys !== 186) throw new Error('定位图应为 186 张：清单 ' + data.keys + '，能对上宝箱的 ' + data.shots);
     if (!data.allHaveNote) throw new Error('有宝箱没写位置走法');
     if (data.noImgSrc) throw new Error('宝箱数据里有禁用来源');
@@ -1662,9 +1662,9 @@ async function interactions(port, site) {
       const a = JSON.parse(await p1.ev("(function(){ var card = document.getElementById('ch-chests'); if (!card) return JSON.stringify({ card: false }); var r = card.getBoundingClientRect(), g = card.parentElement.getBoundingClientRect(); var miss = Array.from(card.querySelectorAll('li.is-miss')); return JSON.stringify({ card: true, first: card.parentElement.firstElementChild === card, full: Math.abs(r.width - g.width) < 2, rows: card.querySelectorAll('li.has-thumb').length, imgs: card.querySelectorAll('.slate-thumb.ph--img').length, ph: card.querySelectorAll('.slate-thumb:not(.ph--img)').length, miss: miss.length, missTags: miss.map(function (li) { return li.querySelector('.tag').textContent; }).join(','), tbd: Array.from(card.querySelectorAll('.col-chests__txt .tag')).filter(function (t) { return t.textContent === '走法待补'; }).length, fold: !!card.querySelector('details.fold'), cols: getComputedStyle(card.querySelector('.col-slate')).columnCount, tagCls: { miss: card.querySelectorAll('.tag--miss').length, once: card.querySelectorAll('.tag--once').length, tbd: card.querySelectorAll('.tag--tbd').length, hint: card.querySelectorAll('.col-chests__txt .tag--hint, .col-chests__txt .tag:not(.tag--miss):not(.tag--once):not(.tag--tbd)').length }, phBtn: card.querySelectorAll('button.slate-thumb--ph').length, phSpan: card.querySelectorAll('span.slate-thumb--ph').length, noshot: card.querySelectorAll('.is-noshot').length, noshotShown: Array.from(card.querySelectorAll('.is-noshot .slate-thumb--ph')).filter(function (x) { return getComputedStyle(x).display !== 'none'; }).length, noshotTxt: Array.from(card.querySelectorAll('.col-chests__noshot')).map(function (x) { return x.textContent; }).join('|'), missNum: (function(){ var ms = Array.from(card.querySelectorAll('li.is-miss .col-slate__n')), ok = card.querySelector('li:not(.is-miss) .col-slate__n'), tag = card.querySelector('.tag--miss'); if (!ms.length || !ok || !tag) return -1; var c = getComputedStyle(ms[0]).color; return ms.every(function (x) { return getComputedStyle(x).color === c; }) && c === getComputedStyle(tag).color && c !== getComputedStyle(ok).color ? ms.length : 0; })(), sum: (card.querySelector('.col-chests__fold summary') || { textContent: '' }).textContent, foldNoteInBody: !!card.querySelector('.col-chests__fold .spoil__body .col-chests__note'), title: card.querySelector('.col-card__title').textContent, link: card.querySelector('a.btn').getAttribute('href'), src: card.querySelector('.col-slate__src').textContent.slice(0, 30) }); })()"));
       if (!a.card || !a.first || !a.full) throw new Error('第 1 章没有宝箱卡，或没通栏 / 不在收集区最前：' + JSON.stringify(a));
       if (a.rows !== 71 || a.imgs !== 41 || a.ph !== 30) throw new Error('第 1 章宝箱卡行数 / 定位图数不对：' + JSON.stringify(a));
-      if (a.miss !== 2 || a.missTags !== '可错过,可错过' || a.tbd !== 5 || !a.fold || a.cols !== 'auto') throw new Error('第 1 章宝箱卡的可错过 / 待补 / 折叠 / 单列不对：' + JSON.stringify(a));
+      if (a.miss !== 2 || a.missTags !== '可错过,可错过' || a.tbd !== 0 || !a.fold || a.cols !== 'auto') throw new Error('第 1 章宝箱卡的可错过 / 待补 / 折叠 / 单列不对：' + JSON.stringify(a));
       /* 第二十二轮审查：三种标记各自的类名与颜色不同、可错过的编号格子用警示色；没图的定位图位是不进 Tab 顺序的小标（不是按钮）；忘却之宫整个地点没图 → 不逐行挂小标，只写一句 */
-      if (a.tagCls.miss !== 2 || a.tagCls.tbd !== 5 || a.tagCls.once !== 0 || a.tagCls.hint !== 0) throw new Error('宝箱卡的标记类名不对（可错过 / 一次性 / 待补应各有自己的类名）：' + JSON.stringify(a.tagCls));
+      if (a.tagCls.miss !== 2 || a.tagCls.tbd !== 0 || a.tagCls.once !== 0 || a.tagCls.hint !== 0) throw new Error('宝箱卡的标记类名不对（可错过 / 一次性 / 待补应各有自己的类名）：' + JSON.stringify(a.tagCls));
       if (a.ph !== 30 || a.phSpan !== 30 || a.phBtn !== 0) throw new Error('没截图的宝箱应是 30 个不可点的小标（span），不是按钮：' + JSON.stringify({ ph: a.ph, span: a.phSpan, btn: a.phBtn }));
       if (a.noshot !== 1 || a.noshotShown !== 0 || !/没有定位截图/.test(a.noshotTxt) || !/25 个宝箱/.test(a.sum) || !/失忆公主/.test(a.sum) || a.foldNoteInBody) throw new Error('忘却之宫折叠：摘要应带「25 个宝箱」与地点说明，地点内不逐行挂小标、只写一句「没有定位截图」：' + JSON.stringify({ noshot: a.noshot, shown: a.noshotShown, txt: a.noshotTxt, sum: a.sum, body: a.foldNoteInBody }));
       if (a.missNum !== 2) throw new Error('可错过的宝箱行编号格子应带警示色：' + a.missNum);
@@ -1752,7 +1752,7 @@ async function interactions(port, site) {
       if (!/7 个宝箱/.test(t.h) || !/第 2 章开头的海滩/.test(t.host) || !/旧市区/.test(t.host) || !/燃烧中的格兰谢尔特城/.test(t.host)) throw new Error('可错过表不对：' + t.h + ' / ' + t.host.slice(0, 200));
       if (e.errors.length) throw new Error(e.errors.join('; '));
     } finally { await e.close(); }
-    return '219 个 / 51 处 / 8 章，定位图 186，可错过 7（城堡 2 + 旧市区 3 + 海滩 2），走法待补 5；第 1 章卡 71 行 41 图，390 一栏不横滚；勾选 1 → 1/219，总进度仍 0/189，刷新后仍在';
+    return '219 个 / 51 处 / 8 章，定位图 186，可错过 7（城堡 2 + 旧市区 3 + 海滩 2），走法待补 0（5 个已在第二十七轮补上走法）；第 1 章卡 71 行 41 图，390 一栏不横滚；勾选 1 → 1/219，总进度仍 0/189，刷新后仍在';
   });
 
   /* 第二十四轮：怪物图鉴配图——每种怪物要么有图（图标 / 首领截图 / 复用首领头图），要么标「图待补」，没有第三种状态 */
@@ -2132,10 +2132,19 @@ async function interactions(port, site) {
 
   /* 第二十六轮：世界地图野外道具 94 个（9 个地区）——收集清单「野外道具」页签 + 章节页单独一张可折叠的「野外道具」卡；单独计、不进总进度 */
   await test('第二十六轮 · 野外道具 94 个：收集清单「野外道具」页签（7 章 9 地区 94 行、93 张定位图、1 个定位图待补、12 个需要飞空艇；8 个页签 4 列两排）、勾选单独计不进总进度且刷新后仍在；第 1 章页单独的野外道具卡折叠 22 个（3 地区），390 不横滚', async () => {
-    const CLR = 'try{localStorage.clear()}catch(e){}';
+    const CLR = 'try{localStorage.removeItem(FFRS.KEYS.ck)}catch(e){}';
+    /* 清单页的 219 + 94 行建得慢一点：等 #field-groups 的格子真的渲染出来再读（CI 机器上别靠固定等待） */
+    async function ready(pg) {
+      for (let i = 0; i < 60; i++) {
+        const n = await pg.ev("document.querySelectorAll('#field-groups input[type=checkbox]').length");
+        if (n === 94) return;
+        await sleep(100);
+      }
+      throw new Error('野外道具页签的 94 个勾选框迟迟没渲染出来');
+    }
     const p = await open('checklist.html#tab-field', 1280, 900, false, CLR);
     try {
-      await sleep(700);
+      await ready(p); await sleep(200);
       const c = JSON.parse(await p.ev("(function(){ var t = document.getElementById('tab-field'); var tabs = document.querySelector('[role=tablist]'); var ts = Array.from(tabs.querySelectorAll('[role=tab]')); var tops = ts.map(function (b) { return Math.round(b.getBoundingClientRect().top); }); var last = ts[ts.length - 1].getBoundingClientRect(); return JSON.stringify({ sel: document.getElementById('tabbtn-field').getAttribute('aria-selected'), shown: !t.hidden, tabs: ts.length, groups: t.querySelectorAll('.slate-ch').length, places: t.querySelectorAll('.slate-place').length, rows: t.querySelectorAll('li.has-thumb').length, imgs: t.querySelectorAll('.slate-thumb.ph--img').length, ph: t.querySelectorAll('.slate-thumb--ph').length, cells: t.querySelectorAll('label.cell').length, airT: t.querySelectorAll('.col-chests__txt .tag--once').length, tabn: document.querySelector('[data-tabn=field]').textContent, sum: document.querySelector('[data-sum-field]').textContent, ch1: document.querySelector('[data-field-chn=\\\"1\\\"]').textContent, g11: document.querySelector('[data-field-place=\\\"field-1-1\\\"]').textContent, g61: document.querySelector('[data-field-place=\\\"field-6-1\\\"]').textContent, disp: getComputedStyle(tabs).display, cols: getComputedStyle(tabs).gridTemplateColumns.split(' ').length, h: tabs.offsetHeight, tr: tops.filter(function (y, i) { return tops.indexOf(y) === i; }).length, lastOk: last.right <= innerWidth && last.bottom <= innerHeight + 10 }); })()"));
       if (c.sel !== 'true' || !c.shown) throw new Error('带 #tab-field 打开时野外道具页签没选中：' + JSON.stringify(c).slice(0, 300));
       if (c.tabs !== 8 || c.groups !== 7 || c.places !== 9 || c.rows !== 94 || c.imgs !== 93 || c.ph !== 1 || c.cells !== 94) throw new Error('野外道具页签的分组 / 地区 / 行数 / 定位图数不对：' + JSON.stringify(c).slice(0, 400));
@@ -2152,8 +2161,8 @@ async function interactions(port, site) {
     /* 刷新后还在（同一份本机存储）；摘要里的「野外道具（单独计）」跳到页签；然后清掉 */
     const p2 = await open('checklist.html', 1280, 900, false);
     try {
-      await sleep(500);
-      await p2.ev("document.querySelector('[data-goto=field]').click()"); await sleep(150);
+      await ready(p2);
+      await p2.ev("document.querySelector('[data-goto=field]').click()"); await sleep(200);
       const k2 = JSON.parse(await p2.ev("(function(){ return JSON.stringify({ tabn: document.querySelector('[data-tabn=field]').textContent, checked: document.querySelectorAll('#field-groups input:checked').length, sum: document.querySelector('[data-sum-field]').textContent, sel: document.getElementById('tabbtn-field').getAttribute('aria-selected'), hash: location.hash }); })()"));
       if (k2.tabn !== '1/94' || k2.checked !== 1 || k2.sum !== '1 / 94' || k2.sel !== 'true' || k2.hash !== '#tab-field') throw new Error('刷新后野外道具勾选没保住 / 摘要按钮没切到页签：' + JSON.stringify(k2));
       await p2.ev("try{localStorage.removeItem(FFRS.KEYS.ck)}catch(e){}");
