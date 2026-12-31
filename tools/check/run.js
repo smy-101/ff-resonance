@@ -1642,7 +1642,7 @@ async function interactions(port, site) {
 
 
   /* 第二十一轮：宝箱全清单（research/25 → gen/chests25.js）——章节页「宝箱」卡 + 收集清单「宝箱」页签 + 定位图 + 可错过表 */
-  await test('第二十一轮 · 宝箱：章节页宝箱卡（通栏、单列，逐个走法 + 定位图 + 三种标记分得开 + 没截图的地点不挂占位框）、收集清单宝箱页签（219 / 51 / 8 章，勾选持久化且不进总进度；页签条 1280 四列两排、1440 一排，不随字体换排）、可错过表 7 个、320 宽弹层工具栏两排且关闭按钮在弹层内', async () => {
+  await test('第二十一轮 · 宝箱：章节页宝箱卡（通栏、单列，逐个走法 + 定位图 + 三种标记分得开 + 没截图的地点不挂占位框）、收集清单宝箱页签（219 / 51 / 8 章，勾选持久化且不进总进度；页签条 1280 与 1440 都是四列两排，不随字体换排）、可错过表 7 个、320 宽弹层工具栏两排且关闭按钮在弹层内', async () => {
     const CLEAR = 'try{localStorage.removeItem(FFRS.KEYS.ck)}catch(e){}';
     /* 站内数据：条数、分章、可错过、定位图 */
     const pc = await open('checklist.html', 1280, 900, false);
@@ -1690,7 +1690,7 @@ async function interactions(port, site) {
       if (c.groups !== 8 || c.rows !== 219 || c.imgs !== 186 || c.cells !== 219) throw new Error('宝箱页签的分组 / 行数 / 定位图数不对：' + JSON.stringify(c));
       if (c.tabn !== '0/219' || c.sum !== '0 / 219' || c.max !== '219' || c.ch1 !== '0 / 71') throw new Error('宝箱页签的计数不对：' + JSON.stringify(c));
       if (!c.tabsWrap || !c.lastVisible) throw new Error('收集清单的页签条没有换行 / 最后一个页签被挤出可视区：' + JSON.stringify(c));
-      /* 页签条 1280：4 列格子两排（4 + 3），不横向滚动；不随字体换排（格子里宽度与字体无关） */
+      /* 页签条 1280：4 列格子两排（8 个页签 = 4 + 4，第二十六轮加了野外道具），不横向滚动；不随字体换排（格子里宽度与字体无关） */
       if (c.barDisp !== 'grid' || c.barCols !== 4 || c.barH < 100 || c.barH > 108 || c.barOverflow) throw new Error('1280 下页签条应是 4 列格子的两排（约 104px 高）、不横向滚动：' + JSON.stringify({ disp: c.barDisp, cols: c.barCols, h: c.barH, ov: c.barOverflow }));
       /* 勾选一个：页签计数、摘要、按章按地点都跟着变；总进度不动 */
       await p.ev("document.querySelector('#chest-groups details').open = true; document.querySelector('#chest-groups li.has-thumb label.cell').click()");
@@ -1711,12 +1711,12 @@ async function interactions(port, site) {
       if (h !== '{"sel":"true","hash":"#tab-chest"}') throw new Error('摘要里的宝箱按钮没切到页签：' + h);
       await p2.ev("try{localStorage.removeItem(FFRS.KEYS.ck)}catch(e){}");
     } finally { await p2.close(); }
-    /* 1440：栏宽到顶（772px），7 个页签一排放得下（网页字体到没到都是一排，首帧不跳） */
+    /* 1440：栏宽到顶（772px），8 个页签也是 4 列格子两排（与 1280 一样约 104px；不随字体换排，首帧不跳） */
     const pw = await open('checklist.html#tab-chest', 1440, 900, false);
     try {
       await sleep(500);
-      const w = JSON.parse(await pw.ev("JSON.stringify({ h: (function(){ var t = document.querySelector('[role=tablist]'); return t.offsetHeight; })(), disp: getComputedStyle(document.querySelector('[role=tablist]')).display, rows: (function(){ var ts = Array.from(document.querySelectorAll('[role=tablist] [role=tab]')); return Array.from(new Set(ts.map(function (b) { return Math.round(b.getBoundingClientRect().top); }))).length; })(), right: document.querySelector('[role=tablist]').lastElementChild.getBoundingClientRect().right <= innerWidth })"));
-      if (w.disp !== 'flex' || w.rows !== 1 || w.h < 46 || w.h > 52 || !w.right) throw new Error('1440 下页签条应是一排（约 49px 高）：' + JSON.stringify(w));
+      const w = JSON.parse(await pw.ev("JSON.stringify({ h: (function(){ var t = document.querySelector('[role=tablist]'); return t.offsetHeight; })(), disp: getComputedStyle(document.querySelector('[role=tablist]')).display, cols: getComputedStyle(document.querySelector('[role=tablist]')).gridTemplateColumns.split(' ').length, rows: (function(){ var ts = Array.from(document.querySelectorAll('[role=tablist] [role=tab]')); return Array.from(new Set(ts.map(function (b) { return Math.round(b.getBoundingClientRect().top); }))).length; })(), right: document.querySelector('[role=tablist]').lastElementChild.getBoundingClientRect().right <= innerWidth })"));
+      if (w.disp !== 'grid' || w.cols !== 4 || w.rows !== 2 || w.h < 100 || w.h > 108 || !w.right) throw new Error('1440 下页签条应是 4 列格子两排（约 104px 高）：' + JSON.stringify(w));
     } finally { await pw.close(); }
     /* 320：弹层工具栏两排（缩放 … 关闭 / 还原 原图），关闭按钮完整落在弹层里、按钮 ≥44px；没被 overflow 切掉 */
     const p320 = await open('chapter-1.html', 320, 568, true);
@@ -2128,6 +2128,73 @@ async function interactions(port, site) {
       if (p2.errors.length) throw new Error(p2.errors.join('; '));
     } finally { await p2.close(); }
     return '锚点展开 details 不写本机；无 hash 保持收起；全站 localStorage 只有主题 / 侧栏折叠 / 收集勾选 / 当前章节 / 难度 / 对话选项 / 谜题隐形道路 / 竞技场购物清单 8 个键，没有页内折叠记忆';
+  });
+
+  /* 第二十六轮：世界地图野外道具 94 个（9 个地区）——收集清单「野外道具」页签 + 章节页单独一张可折叠的「野外道具」卡；单独计、不进总进度 */
+  await test('第二十六轮 · 野外道具 94 个：收集清单「野外道具」页签（7 章 9 地区 94 行、93 张定位图、1 个定位图待补、12 个需要飞空艇；8 个页签 4 列两排）、勾选单独计不进总进度且刷新后仍在；第 1 章页单独的野外道具卡折叠 22 个（3 地区），390 不横滚', async () => {
+    const CLR = 'try{localStorage.clear()}catch(e){}';
+    const p = await open('checklist.html#tab-field', 1280, 900, false, CLR);
+    try {
+      await sleep(700);
+      const c = JSON.parse(await p.ev("(function(){ var t = document.getElementById('tab-field'); var tabs = document.querySelector('[role=tablist]'); var ts = Array.from(tabs.querySelectorAll('[role=tab]')); var tops = ts.map(function (b) { return Math.round(b.getBoundingClientRect().top); }); var last = ts[ts.length - 1].getBoundingClientRect(); return JSON.stringify({ sel: document.getElementById('tabbtn-field').getAttribute('aria-selected'), shown: !t.hidden, tabs: ts.length, groups: t.querySelectorAll('.slate-ch').length, places: t.querySelectorAll('.slate-place').length, rows: t.querySelectorAll('li.has-thumb').length, imgs: t.querySelectorAll('.slate-thumb.ph--img').length, ph: t.querySelectorAll('.slate-thumb--ph').length, cells: t.querySelectorAll('label.cell').length, airT: t.querySelectorAll('.col-chests__txt .tag--once').length, tabn: document.querySelector('[data-tabn=field]').textContent, sum: document.querySelector('[data-sum-field]').textContent, ch1: document.querySelector('[data-field-chn=\\\"1\\\"]').textContent, g11: document.querySelector('[data-field-place=\\\"field-1-1\\\"]').textContent, g61: document.querySelector('[data-field-place=\\\"field-6-1\\\"]').textContent, disp: getComputedStyle(tabs).display, cols: getComputedStyle(tabs).gridTemplateColumns.split(' ').length, h: tabs.offsetHeight, tr: tops.filter(function (y, i) { return tops.indexOf(y) === i; }).length, lastOk: last.right <= innerWidth && last.bottom <= innerHeight + 10 }); })()"));
+      if (c.sel !== 'true' || !c.shown) throw new Error('带 #tab-field 打开时野外道具页签没选中：' + JSON.stringify(c).slice(0, 300));
+      if (c.tabs !== 8 || c.groups !== 7 || c.places !== 9 || c.rows !== 94 || c.imgs !== 93 || c.ph !== 1 || c.cells !== 94) throw new Error('野外道具页签的分组 / 地区 / 行数 / 定位图数不对：' + JSON.stringify(c).slice(0, 400));
+      if (c.airT !== 12) throw new Error('「需要飞空艇」标记应为 12 个：' + c.airT);
+      if (c.tabn !== '0/94' || c.sum !== '0 / 94' || c.ch1 !== '0 / 22' || c.g11 !== '0 / 11' || c.g61 !== '0 / 14') throw new Error('野外道具页签的计数不对：' + JSON.stringify(c).slice(0, 400));
+      if (c.disp !== 'grid' || c.cols !== 4 || c.tr !== 2 || c.h < 100 || c.h > 108 || !c.lastOk) throw new Error('1280 下 8 个页签应是 4 列格子两排（约 104px 高）：' + JSON.stringify({ disp: c.disp, cols: c.cols, tr: c.tr, h: c.h, ok: c.lastOk }));
+      /* 勾选第 1 个：页签计数、摘要、按章按地区都跟着变；总进度不动 */
+      await p.ev("document.querySelector('#field-groups details').open = true; document.querySelector('#field-groups li.has-thumb label.cell').click()");
+      await sleep(250);
+      const k = JSON.parse(await p.ev("(function(){ return JSON.stringify({ tabn: document.querySelector('[data-tabn=field]').textContent, sum: document.querySelector('[data-sum-field]').textContent, ch1: document.querySelector('[data-field-chn=\\\"1\\\"]').textContent, place: document.querySelector('[data-field-place=\\\"field-1-1\\\"]').textContent, pct: document.querySelector('[data-ckp=field]').textContent, total: document.querySelector('[data-sum-done]').textContent + '/' + document.querySelector('[data-sum-total]').textContent, slate: document.querySelector('[data-sum-slate]').textContent, chest: document.querySelector('[data-sum-chest]').textContent }); })()"));
+      if (k.tabn !== '1/94' || k.sum !== '1 / 94' || k.ch1 !== '1 / 22' || k.place !== '1 / 11' || k.pct !== '1' || k.total !== '0/189' || k.slate !== '0 / 99' || k.chest !== '0 / 219') throw new Error('勾选一个野外道具后的计数不对：' + JSON.stringify(k));
+      if (p.errors.length) throw new Error(p.errors.join('; '));
+    } finally { await p.close(); }
+    /* 刷新后还在（同一份本机存储）；摘要里的「野外道具（单独计）」跳到页签；然后清掉 */
+    const p2 = await open('checklist.html', 1280, 900, false);
+    try {
+      await sleep(500);
+      await p2.ev("document.querySelector('[data-goto=field]').click()"); await sleep(150);
+      const k2 = JSON.parse(await p2.ev("(function(){ return JSON.stringify({ tabn: document.querySelector('[data-tabn=field]').textContent, checked: document.querySelectorAll('#field-groups input:checked').length, sum: document.querySelector('[data-sum-field]').textContent, sel: document.getElementById('tabbtn-field').getAttribute('aria-selected'), hash: location.hash }); })()"));
+      if (k2.tabn !== '1/94' || k2.checked !== 1 || k2.sum !== '1 / 94' || k2.sel !== 'true' || k2.hash !== '#tab-field') throw new Error('刷新后野外道具勾选没保住 / 摘要按钮没切到页签：' + JSON.stringify(k2));
+      await p2.ev("try{localStorage.removeItem(FFRS.KEYS.ck)}catch(e){}");
+    } finally { await p2.close(); }
+    /* 第 1 章页：单独一张「野外道具」卡（通栏），默认折起来，摘要写 22 个 / 3 地区 / 需要飞空艇 3；展开后 22 行 22 张缩略图，点开是弹层；宝箱卡仍是 71 行 */
+    const p1 = await open('chapter-1.html', 1280, 900, false);
+    try {
+      await sleep(600);
+      const a = JSON.parse(await p1.ev("(function(){ var card = document.getElementById('ch-fields'); var cc = document.getElementById('ch-chests'); if (!card) return JSON.stringify({ d: false }); var d = card.querySelector('details.fold'); var sum = d ? d.querySelector('summary').textContent.replace(/\\s+/g, ' ') : ''; return JSON.stringify({ d: true, id: card.id, title: card.querySelector('.col-card__title').textContent.replace(/\\s+/g, ' '), open: d ? d.open : null, sum: sum, regs: card.querySelectorAll('.col-slate__region').length, rows: card.querySelectorAll('li.has-thumb').length, imgs: card.querySelectorAll('.slate-thumb.ph--img').length, ph: card.querySelectorAll('.slate-thumb--ph').length, air: card.querySelectorAll('.col-chests__txt .tag--once').length, places: card.querySelectorAll('.col-slate__notes').length, chestRows: cc ? cc.querySelectorAll('.col-chests li.has-thumb').length : -1, full: Math.round(card.getBoundingClientRect().width) }); })()"));
+      if (!a.d || a.open !== false || a.regs !== 3 || a.rows !== 22 || a.imgs !== 21 || a.ph !== 1 || a.air !== 3 || a.places !== 3) throw new Error('第 1 章页的野外道具卡不对：' + JSON.stringify(a).slice(0, 400));
+      if (!/野外道具/.test(a.title) || !/22 个/.test(a.title) || !/3 个地区/.test(a.title) || !/需要飞空艇 3/.test(a.title) || !/22 个/.test(a.sum)) throw new Error('第 1 章野外道具卡的标题 / 折叠摘要不对：' + a.title + ' | ' + a.sum.slice(0, 120));
+      if (a.chestRows !== 71) throw new Error('宝箱卡行数应仍是 71（野外道具另起一张卡）：' + a.chestRows);
+      await p1.ev("document.querySelector('#ch-fields details.fold').open = true; document.querySelector('#ch-fields .slate-thumb.ph--img').click()");
+      await sleep(500);
+      const lb = await p1.ev("(function(){ var dl = document.getElementById('shot-lb'); return dl && !dl.hidden; })()");
+      if (!lb) throw new Error('第 1 章野外道具定位图点了没开弹层');
+      if (p1.errors.length) throw new Error(p1.errors.join('; '));
+    } finally { await p1.close(); }
+    const p8 = await open('chapter-8.html', 1280, 900, false);
+    try {
+      await sleep(500);
+      const n8 = await p8.ev("document.querySelectorAll('#ch-fields, .col-card--fields').length");
+      if (n8 !== 0) throw new Error('第 8 章不应有野外道具卡：' + n8);
+    } finally { await p8.close(); }
+    /* 390：章节页展开野外道具卡不横滚；收集清单野外道具页签不横向滚动、编号格子 ≥44px */
+    const m1 = await open('chapter-1.html', 390, 844, true);
+    try {
+      await sleep(600);
+      await m1.ev("document.getElementById('ch-fields').querySelector('details.fold').open = true"); await sleep(200);
+      const m = JSON.parse(await m1.ev("(function(){ var card = document.getElementById('ch-fields'); return JSON.stringify({ sw: document.documentElement.scrollWidth, cols: getComputedStyle(card.querySelector('.col-slate')).columnCount, rows: card.querySelectorAll('li.has-thumb').length, out: Array.from(card.querySelectorAll('*')).filter(function (n) { return n.getBoundingClientRect().right > innerWidth + 1; }).length }); })()"));
+      if (m.sw !== 390 || m.cols !== 'auto' || m.rows !== 22 || m.out !== 0) throw new Error('390 下第 1 章野外道具卡不对：' + JSON.stringify(m));
+      if (m1.errors.length) throw new Error(m1.errors.join('; '));
+    } finally { await m1.close(); }
+    const m2 = await open('checklist.html#tab-field', 390, 844, true);
+    try {
+      await sleep(600);
+      const m = JSON.parse(await m2.ev("(function(){ return JSON.stringify({ sw: document.documentElement.scrollWidth, out: Array.from(document.querySelectorAll('#tab-field *')).filter(function (n) { return n.getBoundingClientRect().right > innerWidth + 1; }).length, cell: Math.round(document.querySelector('#field-groups label.cell').getBoundingClientRect().width) }); })()"));
+      if (m.sw !== 390 || m.out !== 0 || m.cell < 44) throw new Error('390 下野外道具页签不对：' + JSON.stringify(m));
+      if (m2.errors.length) throw new Error(m2.errors.join('; '));
+    } finally { await m2.close(); }
+    return '9 地区 94 个（93 图 + 1 待补），12 个需要飞空艇；勾选 1 → 1/94，总进度仍 0/189，刷新后仍在；第 1 章页单独野外道具卡 22 个 / 3 地区，宝箱卡仍 71 行；8 个页签 4 列两排；390 不横滚';
   });
 
   if (NET_ISSUES.length) {

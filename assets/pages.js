@@ -352,6 +352,20 @@
      （图位节点仍在，只是不显示，图位清单照旧导出） */
   var CHEST_NOSHOT = '没有定位截图，按走法找。';
   function chestPlaceNoShot(p) { return p.chests.every(function (x) { return !A.imageFor(chestShotSlot(p.key + '-' + x.n)); }); }
+  /* 野外道具（research/26）：世界地图闪光拾取点 —— 勾选键 field-<章>-<地区序>-<序号>，定位图位 field-shot-<章>-<地区序>-<序号> */
+  function fieldShotSlot(key) { return 'field-shot-' + String(key).replace(/^field-/, ''); }
+  function fieldLabel(r, x) {
+    return '第 ' + r.chapter + ' 章 ' + r.region + ' 第 ' + x.n + ' 个野外道具（' + x.item + (x.qty > 1 ? '×' + x.qty : '') + '）';
+  }
+  function fieldTextEl(r, x) {
+    var span = el('span', { class: 'slate-place__txt col-chests__txt' });
+    span.appendChild(el('b', { class: 'col-chests__item' }, [x.item + (x.qty > 1 ? '×' + x.qty : '')]));
+    if (x.airship) span.appendChild(el('span', { class: 'tag tag--once' }, ['需要飞空艇']));
+    return span;
+  }
+  function fieldThumbEl(r, x) {
+    return shotThumbEl(fieldShotSlot(r.key + '-' + x.n), fieldLabel(r, x), '', { kind: '定位图', name: r.region + ' 第 ' + x.n + ' 个 · ' + x.item + (x.qty > 1 ? '×' + x.qty : '') + (x.airship ? '（需要飞空艇）' : '') });
+  }
 
   /* =====================================================================
      0. 数据整理：把手写补充（meta.js）并入自动生成的首领 / 幻兽
@@ -1028,6 +1042,44 @@
       chestCard.appendChild(cl);
       chestCard.appendChild(el('a', { class: 'btn btn-text', href: 'checklist.html#tab-chest' }, ['去收集清单勾选宝箱', ico('i-chevron-r', 'ico ico--sm')]));
       grid.appendChild(chestCard);
+    }
+    /* 野外道具（research/26）：本章地区的世界地图闪光拾取点；单独一张通栏卡（和宝箱卡同样是单列列表），默认折起来免得页面太长 */
+    var fRegs = (((D.field26 || {}).regions) || []).filter(function (r) { return r.chapter === c.n; });
+    if (fRegs.length) {
+      var fN = fRegs.reduce(function (a, r) { return a + r.items.length; }, 0);
+      var fAir = fRegs.reduce(function (a, r) { return a + r.items.filter(function (x) { return x.airship; }).length; }, 0);
+      var fCard = el('article', { class: 'panel col-card col-card--fields', id: 'ch-fields' });
+      fCard.appendChild(el('h3', { class: 'col-card__title' }, ['野外道具', el('small', { class: 'col-card__n' }, [fN + ' 个 · ' + fRegs.length + ' 个地区' + (fAir ? ' · 需要飞空艇 ' + fAir : '')])]));
+      var fDet = el('details', { class: 'fold col-fields__fold' });
+      fDet.appendChild(el('summary', { class: 'spoil__sum' }, [
+        el('span', { class: 'col-chests__sumt' }, [el('b', null, ['世界地图闪光拾取点']), el('small', null, [fN + ' 个 · 展开逐个看'])]),
+        el('span', { class: 'col-chests__sumd' }, [fRegs.map(function (r) { return r.region + ' ' + r.items.length; }).join(' · ')]),
+        ico('i-chevron', 'ico spoil__chev')
+      ]));
+      var fBody = el('div', { class: 'spoil__body' });
+      var fWrap = el('div', { class: 'col-slate col-fields' });
+      fRegs.forEach(function (r) {
+        var grp = el('div', { class: 'col-slate__region' });
+        grp.appendChild(el('p', { class: 'col-slate__r' }, [r.region]));
+        var blk = el('div', { class: 'col-slate__place' });
+        var ol = el('ol', { class: 'col-slate__notes', 'data-field-notes': r.key });
+        r.items.forEach(function (x) {
+          ol.appendChild(el('li', { class: 'has-thumb' + (x.airship ? ' is-air' : '') }, [
+            el('span', { class: 'col-slate__n', 'aria-hidden': 'true' }, [String(x.n)]),
+            fieldTextEl(r, x),
+            fieldThumbEl(r, x)
+          ]));
+        });
+        blk.appendChild(ol);
+        grp.appendChild(blk);
+        fWrap.appendChild(grp);
+      });
+      fWrap.appendChild(el('p', { class: 'col-slate__src' }, ['定位截图：game8.jp（日文界面），点缩略图可放大看闪光点位置。每个只能拾取一次、全部不会错过；「需要飞空艇」要第 5 章拿到飞空艇后才到得了。']));
+      fBody.appendChild(fWrap);
+      fDet.appendChild(fBody);
+      fCard.appendChild(fDet);
+      fCard.appendChild(el('a', { class: 'btn btn-text', href: 'checklist.html#tab-field' }, ['去收集清单勾选野外道具', ico('i-chevron-r', 'ico ico--sm')]));
+      grid.appendChild(fCard);
     }
     /* 石板 */
     var places = ((D.slate || {}).places || []).filter(function (p) { return p.chapter === c.n; });
@@ -2679,6 +2731,49 @@
       det.appendChild(body);
       chestGrid.appendChild(det);
     });
+    /* 野外道具（research/26）：按 章 → 地区 分组，每个一行 = 编号格子 + 内容物 + 定位截图；用同一份存储、单独计 */
+    var fieldGrid = byId('field-groups');
+    var fieldByCh = {}, fieldTotal = 0;
+    (((D.field26 || {}).regions) || []).forEach(function (r) { (fieldByCh[r.chapter] = fieldByCh[r.chapter] || []).push(r); fieldTotal += r.items.length; });
+    if (fieldGrid) Object.keys(fieldByCh).map(Number).sort(function (a, b) { return a - b; }).forEach(function (n) {
+      var rs = fieldByCh[n];
+      var total = rs.reduce(function (a, r) { return a + r.items.length; }, 0);
+      var det = el('details', { class: 'slate-ch', 'data-ch': String(n) });
+      det.appendChild(el('summary', { class: 'slate-ch__sum' }, [
+        el('b', { class: 'num', 'aria-hidden': 'true' }, [pad2(n)]),
+        el('span', { class: 'slate-ch__t' }, [CHAPTER[n].title]),
+        el('span', { class: 'slate-ch__n', 'data-field-chn': String(n) }, ['0 / ' + total]),
+        el('span', { class: 'bar slate-ch__bar', role: 'progressbar', 'aria-label': '第 ' + n + ' 章野外道具进度', 'aria-valuemin': '0', 'aria-valuemax': String(total), 'aria-valuenow': '0', 'data-field-chb': String(n) }, [el('span', { class: 'bar__fill' })]),
+        ico('i-chevron', 'ico slate-ch__chev')
+      ]));
+      var body = el('div', { class: 'slate-ch__body' });
+      rs.forEach(function (r) {
+        var row = el('div', { class: 'slate-place', role: 'group', 'aria-label': r.region + '，' + r.items.length + ' 个野外道具' });
+        row.appendChild(el('div', { class: 'slate-place__head' }, [
+          el('span', { class: 'slate-place__name' }, [r.region]),
+          el('span', { class: 'slate-place__n', 'data-field-place': r.key }, ['0 / ' + r.items.length])
+        ]));
+        var nlist = el('ol', { class: 'slate-place__notes', 'data-field-notes': r.key });
+        r.items.forEach(function (x) {
+          var key = r.key + '-' + x.n;
+          var lab = fieldLabel(r, x);
+          var input = el('input', { type: 'checkbox', class: 'vh', id: 'ck-' + key, 'data-key': key });
+          var label = el('label', { class: 'cell', 'data-key': key, title: r.region + ' 第 ' + x.n + ' 个：' + x.item + (x.qty > 1 ? '×' + x.qty : '') + (x.airship ? '——需要飞空艇' : '') }, [
+            input,
+            el('span', { class: 'cell__box', 'aria-hidden': 'true' }),
+            el('span', { class: 'cell__n', 'aria-hidden': 'true' }, [String(x.n)]),
+            el('span', { class: 'sr-only' }, [lab]),
+            ico('i-check', 'ico ico--sm')
+          ]);
+          inputs[key] = A.wireCheck(label, input, key, function () { refresh(true); });
+          nlist.appendChild(el('li', { class: 'has-thumb' + (x.airship ? ' is-air' : ''), 'data-field-n': String(x.n) }, [label, fieldTextEl(r, x), fieldThumbEl(r, x)]));
+        });
+        row.appendChild(nlist);
+        body.appendChild(row);
+      });
+      det.appendChild(body);
+      fieldGrid.appendChild(det);
+    });
     /* 里程碑 */
     var miles = byId('slate-miles');
     if (miles) (D.slateMilestones || []).forEach(function (m) {
@@ -2854,9 +2949,20 @@
     var statusTimer = null;
     function refresh(saved) {
       var map = A.readCollection();
-      var c = { slate: A.countGroup(map, 'slate'), vision: A.countGroup(map, 'vision'), esper: A.countGroup(map, 'esper'), ach: A.countGroup(map, 'ach'), cave: A.countGroup(map, 'cave'), chest: A.countGroup(map, 'chest') };
+      var c = { slate: A.countGroup(map, 'slate'), vision: A.countGroup(map, 'vision'), esper: A.countGroup(map, 'esper'), ach: A.countGroup(map, 'ach'), cave: A.countGroup(map, 'cave'), chest: A.countGroup(map, 'chest'), field: A.countGroup(map, 'field') };
       var done = c.slate + c.vision + c.esper + c.ach + c.cave;
       A.setText('[data-sum-chest]', c.chest + ' / ' + A.CK.chestTotal);
+      A.setText('[data-sum-field]', c.field + ' / ' + A.CK.fieldTotal);
+      /* 野外道具：按章 / 按地区（单独计，不进总进度） */
+      var perFCh = {}, perFReg = {};
+      A.CK.groups.field.forEach(function (it) { if (map[it.key] === true) { perFCh[it.region.chapter] = (perFCh[it.region.chapter] || 0) + 1; perFReg[it.region.key] = (perFReg[it.region.key] || 0) + 1; } });
+      Object.keys(fieldByCh).forEach(function (n) {
+        n = Number(n);
+        var fsub = fieldByCh[n].reduce(function (a, r) { return a + r.items.length; }, 0);
+        A.setText('[data-field-chn="' + n + '"]', (perFCh[n] || 0) + ' / ' + fsub);
+        A.setBar($('[data-field-chb="' + n + '"]'), perFCh[n] || 0, fsub);
+        fieldByCh[n].forEach(function (r) { A.setText('[data-field-place="' + r.key + '"]', (perFReg[r.key] || 0) + ' / ' + r.items.length); });
+      });
       /* 宝箱：按章 / 按地点（单独计，不进总进度） */
       var perCCh = {}, perCPlace = {};
       A.CK.groups.chest.forEach(function (it) { if (map[it.key] === true) { perCCh[it.place.chapter] = (perCCh[it.place.chapter] || 0) + 1; perCPlace[it.place.key] = (perCPlace[it.place.key] || 0) + 1; } });
@@ -2872,7 +2978,7 @@
       A.setText('[data-sum-done]', String(done));
       A.setText('[data-sum-total]', String(A.CK.total));
       A.setText('[data-sum-quest]', A.countGroup(map, 'quest') + ' / ' + A.CK.questTotal);
-      ['slate', 'vision', 'esper', 'ach', 'cave', 'chest'].forEach(function (g) {
+      ['slate', 'vision', 'esper', 'ach', 'cave', 'chest', 'field'].forEach(function (g) {
         var n = A.CK.groups[g].length;
         var p = A.setBar($('[data-ckb="' + g + '"]'), c[g], n);
         A.setText('[data-sum-' + g + ']', c[g] + ' / ' + n);

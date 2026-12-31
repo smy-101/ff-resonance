@@ -24,6 +24,7 @@
      research/17–20 与 07 §二·补、00 繁中 → gen/choices17.js、mr18.js、tips19.js、caves20.js、chests07.js、tw00.js
      research/23-收集点位置.md       → gen/slate.js 的 places[].notes（99 个碎片的逐片位置描述；不改 key）
      research/25-宝箱位置.md         → gen/chests25.js（51 处地点 / 219 个宝箱：内容物、数量、位置走法、可错过标记）
+     research/26-世界地图野外道具.md → gen/field26.js（9 个地区 / 94 个世界地图闪光拾取点：内容物、数量、是否要飞空艇）
      research/24-收集点位置图片与魔石来源.md → gen/magicite.js 的 items[].note（39 组逐条走法）、gen/endgame15.js 的 radar（雷达 13 处隐藏宝藏）
      assets/data/meta.js / steps-meta.js  手写补充（生成时读取并核对键）
 
@@ -57,6 +58,7 @@ const R20 = path.join(ROOT, 'research', '20-洞窟之主.md');
 const R23 = path.join(ROOT, 'research', '23-收集点位置.md');
 const R24 = path.join(ROOT, 'research', '24-收集点位置图片与魔石来源.md');
 const R25 = path.join(ROOT, 'research', '25-宝箱位置.md');
+const R26 = path.join(ROOT, 'research', '26-世界地图野外道具.md');
 const META = path.join(ROOT, 'assets', 'data', 'meta.js');
 const OUT = path.join(ROOT, 'assets', 'data', 'gen');
 const CHECK_ONLY = process.argv.includes('--check'); /* 只读：不写文件，只比对生成结果与磁盘 */
@@ -447,6 +449,51 @@ function buildChests() {
   return { total, placeCount: places.length, missCount: miss, onceCount: once, byChapter, places };
 }
 const CHAPTERS_N = new Set([1, 2, 3, 4, 5, 6, 7, 8]);
+/* 世界地图野外道具（research/26）：地区总表给 章 / 地区 / 个数 / 配图 / 需要飞空艇，逐条表给每个的内容物、数量与条件；
+   地区序 = 该地区在所在章里的顺序（总表行序），勾选键 field-<章>-<地区序>-<#>，定位图图位 field-shot-<章>-<地区序>-<#> */
+function buildField() {
+  const tables = parseTables(read(R26));
+  const tReg = tables.find(x => x.header[0] === '章' && x.header[1] === '地区' && x.header[2] === '个数' && x.header[3] === '配图');
+  if (!tReg) throw new Error('research/26 里找不到野外道具地区总表');
+  const regions = [];
+  tReg.rows.forEach((row, ri) => {
+    const chapter = Number(row[0]); if (!CHAPTERS_N.has(chapter)) fail('research/26 地区总表第 ' + (ri + 1) + ' 行的章不对：' + row[0]);
+    const index = regions.filter(r => r.chapter === chapter).length + 1;
+    regions.push({ chapter, region: row[1], index, key: 'field-' + chapter + '-' + index, count: Number(row[2]), shots: Number(row[3] || 0), airship: Number(row[4] || 0), note: row[5] || '', items: [] });
+  });
+  const byKey = {}; regions.forEach(r => { const k = r.chapter + '|' + r.region; if (byKey[k]) fail('research/26 地区总表里地区重复：' + k); byKey[k] = r; });
+  const tItems = tables.filter(x => x.header[0] === '章' && x.header[1] === '地区' && x.header[2] === '地区序' && x.header[3] === '#');
+  if (!tItems.length) throw new Error('research/26 里找不到逐条表');
+  tItems.forEach(t => t.rows.forEach(row => {
+    const chapter = Number(row[0]); const r = byKey[chapter + '|' + row[1]];
+    if (!r) { fail('research/26 逐条表里的地区不在地点总表里：第 ' + chapter + ' 章 ' + row[1]); return; }
+    if (Number(row[2]) !== r.index) fail('research/26 第 ' + chapter + ' 章 ' + r.region + ' 的地区序写成 ' + row[2] + '，应为 ' + r.index);
+    const n = Number(row[3]); if (r.items.some(x => x.n === n)) { fail('research/26 ' + r.region + ' #' + n + ' 重复'); return; }
+    const qty = Number(row[5]); if (!(qty >= 1)) fail('research/26 ' + r.region + ' #' + n + ' 数量不对：' + row[5]);
+    if (!row[4] || row[4].length < 2) fail('research/26 ' + r.region + ' #' + n + ' 没写内容物');
+    const cond = row[6] || ''; if (!/^(—|-|需要飞空艇)$/.test(cond)) fail('research/26 ' + r.region + ' #' + n + ' 条件列只认「—」或「需要飞空艇」：' + cond);
+    r.items.push({ n, item: row[4], qty, airship: cond === '需要飞空艇', shot: /g8/.test(row[7] || '') && !/g8 未列/.test(row[7] || '') });
+  }));
+  let shotN = 0, airN = 0;
+  regions.forEach(r => {
+    r.items.sort((a, b) => a.n - b.n);
+    for (let i = 0; i < r.count; i++) if (!r.items[i] || r.items[i].n !== i + 1) fail('research/26 ' + r.region + ' 缺第 ' + (i + 1) + ' 个（总表 ' + r.count + ' 个，逐条 ' + r.items.length + ' 行）');
+    if (r.items.length !== r.count) fail('research/26 ' + r.region + ' 个数：总表 ' + r.count + '，逐条 ' + r.items.length);
+    const sh = r.items.filter(x => x.shot).length, ai = r.items.filter(x => x.airship).length;
+    if (sh !== r.shots) fail('research/26 ' + r.region + ' 配图数：总表 ' + r.shots + '，逐条 ' + sh);
+    if (ai !== r.airship) fail('research/26 ' + r.region + ' 需要飞空艇的数：总表 ' + r.airship + '，逐条 ' + ai);
+    shotN += sh; airN += ai;
+  });
+  const total = regions.reduce((a, r) => a + r.items.length, 0);
+  if (total !== 94) fail('野外道具总数应为 94，实际 ' + total);
+  if (regions.length !== 9) fail('野外道具地区数应为 9，实际 ' + regions.length);
+  if (shotN !== 93) fail('野外道具定位图应为 93，实际 ' + shotN);
+  if (airN !== 12) fail('需要飞空艇的野外道具应为 12，实际 ' + airN);
+  const byChapter = [];
+  regions.forEach(r => { let c = byChapter.filter(x => x.chapter === r.chapter)[0]; if (!c) { c = { chapter: r.chapter, regions: 0, count: 0, shots: 0, airship: 0 }; byChapter.push(c); } c.regions++; c.count += r.items.length; c.shots += r.shots; c.airship += r.airship; });
+  console.log('  野外道具：' + regions.length + ' 个地区 / ' + total + ' 个，有定位图 ' + shotN + '，需要飞空艇 ' + airN + '（research/26）');
+  return { total, regionCount: regions.length, shotCount: shotN, airshipCount: airN, byChapter, regions };
+}
 function buildMagicite() {
   const md = read(R07);
   const t = parseTables(md).find(x => x.header[0] === '章' && x.header[1] === '来源');
@@ -1515,7 +1562,7 @@ const main = () => {
   const stepsMeta = (loadSiteScript(path.join(ROOT, 'assets', 'data', 'steps-meta.js')) || {}).stepsMeta;
   const visionsMeta = (loadSiteScript(path.join(ROOT, 'assets', 'data', 'visions.js')) || {}).visionsMeta;
   const ds = {};
-  [R06, R07, R08, R09, R10, R11, R12, R13, R14, R15, R17, R18, R19, R20, R23, R24, R25].forEach(f => { ds[path.basename(f)] = dated(fs.existsSync(f) ? read(f) : ''); });
+  [R06, R07, R08, R09, R10, R11, R12, R13, R14, R15, R17, R18, R19, R20, R23, R24, R25, R26].forEach(f => { ds[path.basename(f)] = dated(fs.existsSync(f) ? read(f) : ''); });
   console.log('读取 research/' + Object.keys(ds).map(k => k.slice(0, 2) + '（' + ds[k] + '）').join('、') + '、assets/data/meta.js');
   if (!CHECK_ONLY && !fs.existsSync(OUT)) fs.mkdirSync(OUT, { recursive: true });
 
@@ -1531,6 +1578,8 @@ const main = () => {
   const magicite = buildMagicite();
   console.log('宝箱（25）：');
   const chests25 = buildChests();
+  console.log('野外道具（26）：');
+  const field26 = buildField();
   const urns = meta.urns || [];
   console.log('各章目标：');
   const ST = buildSteps(core, stepsMeta);
@@ -1617,6 +1666,12 @@ const main = () => {
     '来源：research/25-宝箱位置.md（整理日期 ' + ds['25-宝箱位置.md'] + '）：game8.jp 区域页的标注地图 / 攻略チャート / 截图，IndieTome 17.rows.json，ffresonance.wiki 宝箱清单（只核事实）',
     'places[] = { chapter, region, place, count, key, note, chests[] }；key 是收集清单的勾选键前缀（第 n 个为 key + \'-\' + n），也是定位图图位 chest-shot-<章>-<地点序>-<n>',
     'chests[] = { n, item, qty, note 位置走法, miss 可错过, once 一次性区域, tbd 走法待补, src 来源 }'
+  ]);
+  emit('field26.js', 'field26', { total: field26.total, regionCount: field26.regionCount, shotCount: field26.shotCount, airshipCount: field26.airshipCount, byChapter: field26.byChapter, regions: field26.regions }, [
+    '自动生成，请勿手改 —— node tools/build-data.js',
+    '来源：research/26-世界地图野外道具.md（整理日期 ' + ds['26-世界地图野外道具.md'] + '）：game8.jp「フィールドのアイテムの場所一覧」831448（93 条 + 世界地图截图）与 wiki / IndieTome / NiaMeowDB 核对',
+    'regions[] = { chapter, region, index, key, count, shots, airship, note, items[] }；key 是收集清单的勾选键前缀（第 n 个为 key + \'-\' + n），也是定位图图位 field-shot-<章>-<地区序>-<n>',
+    'items[] = { n, item, qty, airship 需要飞空艇, shot 有定位图 }'
   ]);
   emit('magicite.js', 'magicite', magicite, [
     '自动生成，请勿手改 —— node tools/build-data.js',
@@ -1753,7 +1808,7 @@ const main = () => {
     'pairs[] = {zh, tw}：官方已确认的繁中术语；其余未核对，站内标「—」'
   ]);
   if (process.exitCode) console.error('\n✗ 自检未通过（见上）。' + (CHECK_ONLY ? '未写入任何文件（--check）；请先核对 research/ 与本脚本。' : '文件已生成，但请先核对 research/ 与本脚本。'));
-  else console.log('\n✓ 自检通过：首领 ' + B.bosses.length + ' 条，幻兽 ' + espers.length + ' 只，石板 ' + slate.placeCount + ' 处地点 / ' + slate.total + ' 个，宝箱 ' + chests25.placeCount + ' 处地点 / ' + chests25.total + ' 个，魔石 ' + magicite.length + ' 组，瓮 ' + urns.length + ' 个，目标 ' + ST.total + ' 步，幻兵 ' + V9.visions.length + ' 具，极限技 ' + L10.limits.length * 2 + ' 个，饰品 ' + G10.accCount + ' 件，支线 ' + Q11.quests.length + ' 个，奖杯 ' + T12.trophies.length + ' 个，谜题 ' + P13.puzzles.length + ' 个，竞技场 ' + A14.battles.length + ' 场，只能偷到的装备 ' + A14.gearCount.rows + ' 行 / ' + A14.gearCount.items + ' 件，终盘 BOSS ' + E15.bosses.length + ' 场，状态异常 ' + E15.status.length + ' 种');
+  else console.log('\n✓ 自检通过：首领 ' + B.bosses.length + ' 条，幻兽 ' + espers.length + ' 只，石板 ' + slate.placeCount + ' 处地点 / ' + slate.total + ' 个，宝箱 ' + chests25.placeCount + ' 处地点 / ' + chests25.total + ' 个，野外道具 ' + field26.regionCount + ' 个地区 / ' + field26.total + ' 个，魔石 ' + magicite.length + ' 组，瓮 ' + urns.length + ' 个，目标 ' + ST.total + ' 步，幻兵 ' + V9.visions.length + ' 具，极限技 ' + L10.limits.length * 2 + ' 个，饰品 ' + G10.accCount + ' 件，支线 ' + Q11.quests.length + ' 个，奖杯 ' + T12.trophies.length + ' 个，谜题 ' + P13.puzzles.length + ' 个，竞技场 ' + A14.battles.length + ' 场，只能偷到的装备 ' + A14.gearCount.rows + ' 行 / ' + A14.gearCount.items + ' 件，终盘 BOSS ' + E15.bosses.length + ' 场，状态异常 ' + E15.status.length + ' 种');
   if (CHECK_ONLY) {
     if (diffs.length) {
       process.exitCode = 1;

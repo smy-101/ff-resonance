@@ -8,12 +8,13 @@
     </ol>
   </nav>
   <h1 class="page-head__title">收集清单</h1>
-  <p class="page-head__lead">勾一下就记下，进度自动保存在这台设备的浏览器里，不上传、不用登录。石板碎片按「章 → 地区 → 地点」分组，每个格子是一个碎片；成就是 40 个奖杯；33 个<a href="quests.html">支线任务</a>在单独的页面勾选，进度共用同一份本机存储。宝箱 219 个按「章 → 地区 → 地点」逐个列出内容物与位置走法，可勾选、单独计，不进总进度。</p>
+  <p class="page-head__lead">勾一下就记下，进度自动保存在这台设备的浏览器里，不上传、不用登录。石板碎片按「章 → 地区 → 地点」分组，每个格子是一个碎片；成就是 40 个奖杯；33 个<a href="quests.html">支线任务</a>在单独的页面勾选，进度共用同一份本机存储。宝箱 219 个按「章 → 地区 → 地点」逐个列出内容物与位置走法；野外道具 94 个（世界地图上的闪光拾取点）按「章 → 地区」逐个列出内容物与定位图——两者都可勾选、单独计，不进总进度。</p>
   <ul class="page-head__meta">
     <li class="chip"><span class="dot" aria-hidden="true"></span>可勾选 174 项</li>
     <li class="chip"><span class="dot" aria-hidden="true"></span>石板 99 · 幻兵 26 · 幻兽 9 · 成就 40</li>
     <li class="chip"><span class="dot" aria-hidden="true"></span>支线 33 · 单独计</li>
     <li class="chip"><span class="dot" aria-hidden="true"></span>宝箱 219 · 单独计</li>
+    <li class="chip"><span class="dot" aria-hidden="true"></span>野外道具 94 · 单独计</li>
     <li class="chip"><span class="dot" aria-hidden="true"></span>魔石来源 逐章可查</li>
     <li class="chip chip--gold"><span class="dot dot--gold" aria-hidden="true"></span>本机保存</li>
   </ul>
@@ -33,6 +34,7 @@
         <li><button type="button" data-goto="cave"><span>洞窟之主</span><span data-sum-cave>0 / 15</span></button></li>
         <li><button type="button" data-goto="ach"><span>成就</span><span data-sum-ach>0 / 40</span></button></li>
         <li class="summary__ext"><button type="button" data-goto="chest"><span>宝箱（单独计）</span><span data-sum-chest>0 / 219</span></button></li>
+        <li class="summary__ext"><button type="button" data-goto="field"><span>野外道具（单独计）</span><span data-sum-field>0 / 94</span></button></li>
         <li class="summary__ext"><a href="quests.html"><span>支线任务（单独计）</span><span data-sum-quest>0 / 33</span></a></li>
       </ul>
       <p class="summary__note">进度只保存在当前浏览器；换设备或清缓存会丢失。</p>
@@ -49,6 +51,7 @@
       <button type="button" role="tab" id="tabbtn-cave" data-tab="cave" aria-selected="false" aria-controls="tab-cave" tabindex="-1">洞窟之主<span class="tabs__n" data-tabn="cave">0/15</span></button>
       <button type="button" role="tab" id="tabbtn-ach" data-tab="ach" aria-selected="false" aria-controls="tab-ach" tabindex="-1">成就<span class="tabs__n" data-tabn="ach">0/40</span></button>
       <button type="button" role="tab" id="tabbtn-chest" data-tab="chest" aria-selected="false" aria-controls="tab-chest" tabindex="-1">宝箱<span class="tabs__n" data-tabn="chest">0/219</span></button>
+      <button type="button" role="tab" id="tabbtn-field" data-tab="field" aria-selected="false" aria-controls="tab-field" tabindex="-1">野外道具<span class="tabs__n" data-tabn="field">0/94</span></button>
       <button type="button" role="tab" id="tabbtn-magicite" data-tab="magicite" aria-selected="false" aria-controls="tab-magicite" tabindex="-1">魔石来源</button>
     </div>
 
@@ -103,6 +106,16 @@
       </header>
       <p class="tpanel__note">共 219 个，分布在 51 处地点（含忘却之宫 25 个、第 2 章开头海滩 2 个），按「章 → 地区 → 地点」分组。每个宝箱一行：点编号格子勾选，旁边是内容物、位置走法和定位截图（截图：game8.jp，日文界面；没截图的只写走法）。<b>可错过</b> = 错过就拿不到，<b>一次性区域</b> = 之后回不去，<b>走法待补</b> = 具体位置资料里还没有；这一页单独计进度，不进上面的总进度。各章页面也有同一份清单。</p>
       <div class="slate-chs" id="chest-groups"></div>
+    </section>
+
+    <section class="tpanel" role="tabpanel" id="tab-field" aria-labelledby="tabbtn-field" hidden>
+      <header class="tpanel__head">
+        <h2 class="tpanel__title">野外道具（世界地图闪光拾取点）</h2>
+        <p class="tpanel__count">已勾选 <b data-ck="field">0</b> / 94 · <span data-ckp="field">0</span>%</p>
+        <div class="bar" role="progressbar" aria-label="野外道具收集进度" aria-valuemin="0" aria-valuemax="94" aria-valuenow="0" data-ckb="field"><span class="bar__fill"></span></div>
+      </header>
+      <p class="tpanel__note">共 94 个，散落在世界地图上的闪光点（走近按 A 调查），分布在 9 个地区，按「章 → 地区」分组。每个只能拾取一次、<b>全部不会错过</b>；标「需要飞空艇」的 12 个要第 5 章拿到飞空艇后才到得了。每个一行：点编号格子勾选，旁边是内容物与定位截图（截图：game8.jp，日文界面；点开放大看闪光点位置，没截图的挂「定位图待补」小标）。这一页单独计进度，不进上面的总进度。各章页面也有同一份清单。</p>
+      <div class="slate-chs" id="field-groups"></div>
     </section>
 
     <section class="tpanel" role="tabpanel" id="tab-magicite" aria-labelledby="tabbtn-magicite" hidden>

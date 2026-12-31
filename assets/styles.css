@@ -1781,12 +1781,11 @@ input[type="search"]::-webkit-search-cancel-button { -webkit-appearance: none; a
 .tabs [role="tab"][aria-selected="true"]::before { content: ""; position: absolute; left: -1px; right: -1px; top: -1px; height: 2px; background: var(--cyan); }
 .tabs [role="tab"]:focus-visible { outline-offset: -2px; }
 .tabs__n { font: 400 12px/1 var(--font-pixel); color: var(--muted); font-variant-numeric: tabular-nums; }
-/* 收集清单的页签多了一个（宝箱）：7 个在 1280 宽一排放不下（合计约 790px，栏宽 772px），允许换行，不横向滚动。
-   换行点不能跟着字体变：网页字体没到之前数字窄一些、能挤成一排，到了以后变两排，整个面板会往下跳 54px（首帧不稳）。
-   所以栏宽到顶（≥ 1424，栏宽 772px）时把页签的左右内边距收到 11px，两种字体状态下都是一排（746 / 690px）；641–1423 用 4 列的格子公司定两排（4 + 3，不出现孤零零的一个，也不随字体换排）；≤ 640 沿用手机的 2 列格子 */
+/* 收集清单的页签多到 8 个（宝箱 + 野外道具）：不用 flex 换行——换行点会跟着字体变（网页字体没到之前数字窄一些、能多挤一个，
+   到了以后换排，整个面板会往下跳）。所以 ≥ 640 一律用 4 列的格子公司定两排（4 + 4，不出现孤零零的一个，也不随字体换排；
+   1280 与 1440 都是两排约 104px）；≤ 640 沿用手机的 2 列格子（8 个正好 4 排） */
 .tabs--wrap { flex-wrap: wrap; overflow: visible; row-gap: 6px; }
-@media (min-width: 1424px) { .tabs.tabs--wrap > [role="tab"] { padding: 0 11px; } }
-@media (min-width: 640px) and (max-width: 1423.98px) {
+@media (min-width: 640px) {
   .tabs.tabs--wrap { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; border-bottom: 0; overflow: visible; }
   .tabs.tabs--wrap > [role="tab"] { top: auto; justify-content: center; padding: 0 10px; border: 1px solid var(--line-strong); border-radius: var(--r); background: var(--surface); }
   .tabs.tabs--wrap > [role="tab"][aria-selected="true"] { border-color: var(--cyan); background: var(--cyan-soft); }
@@ -1797,9 +1796,9 @@ input[type="search"]::-webkit-search-cancel-button { -webkit-appearance: none; a
 @media (max-width: 639.98px) { .tabs.tabs--wrap > [role="tab"]:last-child:nth-child(odd) { grid-column: 1 / -1; } }
 
 .tpanel { padding: 20px 0 0; }
-/* hash 直达的落点：面板顶对齐时上方要放得下标签栏，与 JS 校正的落点一致（topbar 56 + 16 + 标签栏 49；
-   手机是 72 + 2×2 标签格 96）。两处算出来的位置相同，谁先谁后都不会再动。 */
-.tpanel[role="tabpanel"] { scroll-margin-top: 121px; }
+/* hash 直达的落点：面板顶对齐时上方要放得下标签栏，与 JS 校正的落点一致（≥ 640 是 topbar 56 + 16 + 标签条两排 104；
+   手机是 72 + 16 + 8 个页签两列四排 216）。两处算出来的位置相同，谁先谁后都不会再动。 */
+.tpanel[role="tabpanel"] { scroll-margin-top: 304px; }
 .esper, .ck-group { scroll-margin-top: 88px; }
 .tpanel[hidden] { display: none; }
 .tpanel__head { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px 16px; align-items: baseline; }
@@ -2364,6 +2363,15 @@ a.tag--hint:hover { border-color: var(--cyan); color: var(--cyan); }
   .col-chests__fold > .spoil__sum { flex-wrap: wrap; row-gap: 4px; }
   .col-chests__sumt { flex: 1 1 auto; }
   .col-chests__sumd { flex-basis: 100%; }
+}
+/* 野外道具卡（第二十六轮）：通栏、和宝箱卡一样单列列表，默认折起来；「需要飞空艇」的编号格子用金色（与一次性区域的配色一致） */
+.col-card--fields { grid-column: 1 / -1; }
+.col-fields__fold > .spoil__sum { gap: 12px; padding-top: 10px; padding-bottom: 10px; }
+.col-fields__fold .spoil__body { padding-top: 12px; }
+.col-fields .col-slate__notes li.is-air .col-slate__n { border-color: color-mix(in srgb, var(--gold) 55%, transparent); background: var(--gold-soft); color: var(--gold); }
+@media (max-width: 639.98px) {
+  .col-fields__fold > .spoil__sum { flex-wrap: wrap; row-gap: 4px; }
+  .col-fields__fold .col-chests__sumd { flex-basis: 100%; }
 }
 .col-card__n { margin-left: 8px; font: 500 var(--fs-small)/1.3 var(--font-body); color: var(--muted); white-space: nowrap; }
 .col-list--links span { display: inline; }

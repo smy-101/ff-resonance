@@ -7767,5 +7767,940 @@
         "page": "https://game8.jp/ffrs/836534"
       }
     ]
+  },
+  "fieldShots": {
+    "_note": "第二十六轮：世界地图野外道具（闪光拾取点）93 张定位截图（game8.jp「フィールドのアイテムの場所一覧」831448 每行的 1920×1080 世界地图游戏截图，日文界面）。slot = field-shot-<章>-<地区序>-<#>，与 research/26 的编号一一对应；克罗伯斯 帐篷×1 没有截图（不在清单里）。",
+    "items": [
+      {
+        "slot": "field-shot-1-1-1",
+        "site": "game8",
+        "src": "https://img.game8.jp/13092806/de79857a296f5480178ea088d67f04c5.webp/original",
+        "file": "game8/field-shot-1-1-1.webp",
+        "alt": "ワールドマップアイテム1マップ",
+        "minW": 900,
+        "title": "第 1 章 · 格兰谢尔特 第 1 个 · 恢复药 · 世界地图截图（日文界面）",
+        "page": "https://game8.jp/ffrs/831448"
+      },
+      {
+        "slot": "field-shot-1-1-2",
+        "site": "game8",
+        "src": "https://img.game8.jp/13140588/12f6dce67ade209651bb097ef287c475.webp/original",
+        "file": "game8/field-shot-1-1-2.webp",
+        "alt": "グランシェルト王国アイテム18マップ",
+        "minW": 900,
+        "title": "第 1 章 · 格兰谢尔特 第 2 个 · 魔雾高级恢复药×2（需要飞空艇） · 世界地图截图（日文界面）",
+        "page": "https://game8.jp/ffrs/831448"
+      },
+      {
+        "slot": "field-shot-1-1-3",
+        "site": "game8",
+        "src": "https://img.game8.jp/13092808/fff5a5d06bf796d74d0918f000c32007.webp/original",
+        "file": "game8/field-shot-1-1-3.webp",
+        "alt": "ワールドマップアイテム2マップ",
+        "minW": 900,
+        "title": "第 1 章 · 格兰谢尔特 第 3 个 · 解毒草×2 · 世界地图截图（日文界面）",
+        "page": "https://game8.jp/ffrs/831448"
+      },
+      {
+        "slot": "field-shot-1-1-4",
+        "site": "game8",
+        "src": "https://img.game8.jp/13092798/47c2913a991accfc906769f1eed89b0b.webp/original",
+        "file": "game8/field-shot-1-1-4.webp",
+        "alt": "ワールドマップアイテム3マップ",
+        "minW": 900,
+        "title": "第 1 章 · 格兰谢尔特 第 4 个 · 恢复药×2 · 世界地图截图（日文界面）",
+        "page": "https://game8.jp/ffrs/831448"
+      },
+      {
+        "slot": "field-shot-1-1-5",
+        "site": "game8",
+        "src": "https://img.game8.jp/13140586/1b79997318c53a4bb9b993446f7321d1.webp/original",
+        "file": "game8/field-shot-1-1-5.webp",
+        "alt": "グランシェルト王国アイテム19マップ",
+        "minW": 900,
+        "title": "第 1 章 · 格兰谢尔特 第 5 个 · 力量石（需要飞空艇） · 世界地图截图（日文界面）",
+        "page": "https://game8.jp/ffrs/831448"
+      },
+      {
+        "slot": "field-shot-1-1-6",
+        "site": "game8",
+        "src": "https://img.game8.jp/13092813/13c219f22c4fd6d84aeff24ee1d93927.webp/original",
+        "file": "game8/field-shot-1-1-6.webp",
+        "alt": "ワールドマップアイテム9マップ",
+        "minW": 900,
+        "title": "第 1 章 · 格兰谢尔特 第 6 个 · 解毒草×2 · 世界地图截图（日文界面）",
+        "page": "https://game8.jp/ffrs/831448"
+      },
+      {
+        "slot": "field-shot-1-1-7",
+        "site": "game8",
+        "src": "https://img.game8.jp/13092793/8708dcb3a926aaccebd7b0336d750306.webp/original",
+        "file": "game8/field-shot-1-1-7.webp",
+        "alt": "ワールドマップアイテム4マップ",
+        "minW": 900,
+        "title": "第 1 章 · 格兰谢尔特 第 7 个 · 帐篷 · 世界地图截图（日文界面）",
+        "page": "https://game8.jp/ffrs/831448"
+      },
+      {
+        "slot": "field-shot-1-1-8",
+        "site": "game8",
+        "src": "https://img.game8.jp/13092794/873dc74ec60aa08656d13e3802f5731e.webp/original",
+        "file": "game8/field-shot-1-1-8.webp",
+        "alt": "ワールドマップアイテム5マップ",
+        "minW": 900,
+        "title": "第 1 章 · 格兰谢尔特 第 8 个 · 魔雾恢复药 · 世界地图截图（日文界面）",
+        "page": "https://game8.jp/ffrs/831448"
+      },
+      {
+        "slot": "field-shot-1-1-9",
+        "site": "game8",
+        "src": "https://img.game8.jp/13092784/0a58e22b05c0e8fa81471cef8058dd20.webp/original",
+        "file": "game8/field-shot-1-1-9.webp",
+        "alt": "ワールドマップアイテム6マップ",
+        "minW": 900,
+        "title": "第 1 章 · 格兰谢尔特 第 9 个 · 以太 · 世界地图截图（日文界面）",
+        "page": "https://game8.jp/ffrs/831448"
+      },
+      {
+        "slot": "field-shot-1-1-10",
+        "site": "game8",
+        "src": "https://img.game8.jp/13092815/fcb7ef060d027b6e3019d305829e8c49.webp/original",
+        "file": "game8/field-shot-1-1-10.webp",
+        "alt": "ワールドマップアイテム7マップ",
+        "minW": 900,
+        "title": "第 1 章 · 格兰谢尔特 第 10 个 · 火遁卷轴·壹×2 · 世界地图截图（日文界面）",
+        "page": "https://game8.jp/ffrs/831448"
+      },
+      {
+        "slot": "field-shot-1-1-11",
+        "site": "game8",
+        "src": "https://img.game8.jp/13092796/2b4669633350577e1ea8289e40ec0ab4.webp/original",
+        "file": "game8/field-shot-1-1-11.webp",
+        "alt": "ワールドマップアイテム8マップ",
+        "minW": 900,
+        "title": "第 1 章 · 格兰谢尔特 第 11 个 · 韦驮天之靴 · 世界地图截图（日文界面）",
+        "page": "https://game8.jp/ffrs/831448"
+      },
+      {
+        "slot": "field-shot-1-2-1",
+        "site": "game8",
+        "src": "https://img.game8.jp/13140587/cd19652fc6f77b7cb3a6be4ef1ffbbea.webp/original",
+        "file": "game8/field-shot-1-2-1.webp",
+        "alt": "グランシェルト王国アイテム21マップ",
+        "minW": 900,
+        "title": "第 1 章 · 格兰珀特 第 1 个 · 麻痹匕首×5 · 世界地图截图（日文界面）",
+        "page": "https://game8.jp/ffrs/831448"
+      },
+      {
+        "slot": "field-shot-1-2-2",
+        "site": "game8",
+        "src": "https://img.game8.jp/13092790/a1d2569e5b2fd852787f0508b0effab8.webp/original",
+        "file": "game8/field-shot-1-2-2.webp",
+        "alt": "ワールドマップアイテム14マップ",
+        "minW": 900,
+        "title": "第 1 章 · 格兰珀特 第 2 个 · 水遁卷轴·壹×2 · 世界地图截图（日文界面）",
+        "page": "https://game8.jp/ffrs/831448"
+      },
+      {
+        "slot": "field-shot-1-2-3",
+        "site": "game8",
+        "src": "https://img.game8.jp/13092812/3305806c02301ec7ce20301c89dc59d0.webp/original",
+        "file": "game8/field-shot-1-2-3.webp",
+        "alt": "ワールドマップアイテム13マップ",
+        "minW": 900,
+        "title": "第 1 章 · 格兰珀特 第 3 个 · 魔雾以太 · 世界地图截图（日文界面）",
+        "page": "https://game8.jp/ffrs/831448"
+      },
+      {
+        "slot": "field-shot-1-2-4",
+        "site": "game8",
+        "src": "https://img.game8.jp/13140589/2df43df84421ae94fab2fd79abafd320.webp/original",
+        "file": "game8/field-shot-1-2-4.webp",
+        "alt": "グランシェルト王国アイテム20マップ",
+        "minW": 900,
+        "title": "第 1 章 · 格兰珀特 第 4 个 · 微风斗篷（需要飞空艇） · 世界地图截图（日文界面）",
+        "page": "https://game8.jp/ffrs/831448"
+      },
+      {
+        "slot": "field-shot-1-2-5",
+        "site": "game8",
+        "src": "https://img.game8.jp/13092810/5ed40d01c80b989939544ddd543c443b.webp/original",
+        "file": "game8/field-shot-1-2-5.webp",
+        "alt": "ワールドマップアイテム10マップ",
+        "minW": 900,
+        "title": "第 1 章 · 格兰珀特 第 5 个 · 花之弓 · 世界地图截图（日文界面）",
+        "page": "https://game8.jp/ffrs/831448"
+      },
+      {
+        "slot": "field-shot-1-2-6",
+        "site": "game8",
+        "src": "https://img.game8.jp/13092807/673a48388a9969b5880e34f6dac9de9f.webp/original",
+        "file": "game8/field-shot-1-2-6.webp",
+        "alt": "ワールドマップアイテム11マップ",
+        "minW": 900,
+        "title": "第 1 章 · 格兰珀特 第 6 个 · 以太×2 · 世界地图截图（日文界面）",
+        "page": "https://game8.jp/ffrs/831448"
+      },
+      {
+        "slot": "field-shot-1-2-7",
+        "site": "game8",
+        "src": "https://img.game8.jp/13092800/b94e2d694d276e3d2c16d4cdad301f82.webp/original",
+        "file": "game8/field-shot-1-2-7.webp",
+        "alt": "ワールドマップアイテム12マップ",
+        "minW": 900,
+        "title": "第 1 章 · 格兰珀特 第 7 个 · 恢复药×3 · 世界地图截图（日文界面）",
+        "page": "https://game8.jp/ffrs/831448"
+      },
+      {
+        "slot": "field-shot-1-3-1",
+        "site": "game8",
+        "src": "https://img.game8.jp/13092797/99d17a0486e0252fc916f4bc79246f38.webp/original",
+        "file": "game8/field-shot-1-3-1.webp",
+        "alt": "ワールドマップアイテム15マップ",
+        "minW": 900,
+        "title": "第 1 章 · 克罗伯斯 第 1 个 · 冰遁卷轴·壹×2 · 世界地图截图（日文界面）",
+        "page": "https://game8.jp/ffrs/831448"
+      },
+      {
+        "slot": "field-shot-1-3-3",
+        "site": "game8",
+        "src": "https://img.game8.jp/13092811/70069e8ce1c5365534d52bbd0eece2d0.webp/original",
+        "file": "game8/field-shot-1-3-3.webp",
+        "alt": "ワールドマップアイテム17マップ",
+        "minW": 900,
+        "title": "第 1 章 · 克罗伯斯 第 3 个 · 以太 · 世界地图截图（日文界面）",
+        "page": "https://game8.jp/ffrs/831448"
+      },
+      {
+        "slot": "field-shot-1-3-4",
+        "site": "game8",
+        "src": "https://img.game8.jp/13092801/926bc19f158c76b0e1ab04a937f849c1.webp/original",
+        "file": "game8/field-shot-1-3-4.webp",
+        "alt": "ワールドマップアイテム16マップ",
+        "minW": 900,
+        "title": "第 1 章 · 克罗伯斯 第 4 个 · 毒匕首×2 · 世界地图截图（日文界面）",
+        "page": "https://game8.jp/ffrs/831448"
+      },
+      {
+        "slot": "field-shot-2-1-1",
+        "site": "game8",
+        "src": "https://img.game8.jp/13131515/e8c978b33fb8e80da91b6911ffb4fc5f.webp/original",
+        "file": "game8/field-shot-2-1-1.webp",
+        "alt": "風の大陸ディルナドアイテム4マップ",
+        "minW": 900,
+        "title": "第 2 章 · 迪尔纳特 第 1 个 · 魔雾以太 · 世界地图截图（日文界面）",
+        "page": "https://game8.jp/ffrs/831448"
+      },
+      {
+        "slot": "field-shot-2-1-2",
+        "site": "game8",
+        "src": "https://img.game8.jp/13131518/a3c3ab00db74272ba64b61d5d56879b3.webp/original",
+        "file": "game8/field-shot-2-1-2.webp",
+        "alt": "風の大陸ディルナドアイテム3マップ",
+        "minW": 900,
+        "title": "第 2 章 · 迪尔纳特 第 2 个 · 不死鸟之尾×3 · 世界地图截图（日文界面）",
+        "page": "https://game8.jp/ffrs/831448"
+      },
+      {
+        "slot": "field-shot-2-1-3",
+        "site": "game8",
+        "src": "https://img.game8.jp/13131517/4decc94de24dbf8052f11f3368028f61.webp/original",
+        "file": "game8/field-shot-2-1-3.webp",
+        "alt": "風の大陸ディルナドアイテム1マップ",
+        "minW": 900,
+        "title": "第 2 章 · 迪尔纳特 第 3 个 · 土遁卷轴·壹×2 · 世界地图截图（日文界面）",
+        "page": "https://game8.jp/ffrs/831448"
+      },
+      {
+        "slot": "field-shot-2-1-4",
+        "site": "game8",
+        "src": "https://img.game8.jp/13131513/cb95f0f45ed0e7abc51e2947747d40e1.webp/original",
+        "file": "game8/field-shot-2-1-4.webp",
+        "alt": "風の大陸ディルナドアイテム6マップ",
+        "minW": 900,
+        "title": "第 2 章 · 迪尔纳特 第 4 个 · 激光剑 · 世界地图截图（日文界面）",
+        "page": "https://game8.jp/ffrs/831448"
+      },
+      {
+        "slot": "field-shot-2-1-5",
+        "site": "game8",
+        "src": "https://img.game8.jp/13131516/dbd9b3a21c1ff04a47655e91a1fdb8f4.webp/original",
+        "file": "game8/field-shot-2-1-5.webp",
+        "alt": "風の大陸ディルナドアイテム2マップ",
+        "minW": 900,
+        "title": "第 2 章 · 迪尔纳特 第 5 个 · 不死鸟羽毛 · 世界地图截图（日文界面）",
+        "page": "https://game8.jp/ffrs/831448"
+      },
+      {
+        "slot": "field-shot-2-1-6",
+        "site": "game8",
+        "src": "https://img.game8.jp/13131520/04e3680f385d8b86a0e7b42028b38eba.webp/original",
+        "file": "game8/field-shot-2-1-6.webp",
+        "alt": "風の大陸ディルナドアイテム5マップ",
+        "minW": 900,
+        "title": "第 2 章 · 迪尔纳特 第 6 个 · 魔雾恢复药×3 · 世界地图截图（日文界面）",
+        "page": "https://game8.jp/ffrs/831448"
+      },
+      {
+        "slot": "field-shot-2-1-7",
+        "site": "game8",
+        "src": "https://img.game8.jp/13131514/e053e2495122784de7d26181b83c9e8a.webp/original",
+        "file": "game8/field-shot-2-1-7.webp",
+        "alt": "風の大陸ディルナドアイテム8マップ",
+        "minW": 900,
+        "title": "第 2 章 · 迪尔纳特 第 7 个 · 魔石碎片 · 世界地图截图（日文界面）",
+        "page": "https://game8.jp/ffrs/831448"
+      },
+      {
+        "slot": "field-shot-2-1-8",
+        "site": "game8",
+        "src": "https://img.game8.jp/13131519/1e05f69fc09fadccd4996a7d505f5891.webp/original",
+        "file": "game8/field-shot-2-1-8.webp",
+        "alt": "風の大陸ディルナドアイテム7マップ",
+        "minW": 900,
+        "title": "第 2 章 · 迪尔纳特 第 8 个 · 青铜锤 · 世界地图截图（日文界面）",
+        "page": "https://game8.jp/ffrs/831448"
+      },
+      {
+        "slot": "field-shot-3-1-1",
+        "site": "game8",
+        "src": "https://img.game8.jp/13131735/b7ecc09616cb86fae5aa38549ca8a9e1.webp/original",
+        "file": "game8/field-shot-3-1-1.webp",
+        "alt": "オルデリオン連邦アイテム13マップ",
+        "minW": 900,
+        "title": "第 3 章 · 奥尔德里昂 第 1 个 · 护盾克星（需要飞空艇） · 世界地图截图（日文界面）",
+        "page": "https://game8.jp/ffrs/831448"
+      },
+      {
+        "slot": "field-shot-3-1-2",
+        "site": "game8",
+        "src": "https://img.game8.jp/13131733/3d13244c3c9d59117aa8115879a11277.webp/original",
+        "file": "game8/field-shot-3-1-2.webp",
+        "alt": "オルデリオン連邦アイテム12マップ",
+        "minW": 900,
+        "title": "第 3 章 · 奥尔德里昂 第 2 个 · 风魔手里剑×3（需要飞空艇） · 世界地图截图（日文界面）",
+        "page": "https://game8.jp/ffrs/831448"
+      },
+      {
+        "slot": "field-shot-3-1-3",
+        "site": "game8",
+        "src": "https://img.game8.jp/13131736/d95bf2791514830e88a7db9e73f97271.webp/original",
+        "file": "game8/field-shot-3-1-3.webp",
+        "alt": "オルデリオン連邦アイテム9マップ",
+        "minW": 900,
+        "title": "第 3 章 · 奥尔德里昂 第 3 个 · 恩宠祭祀书 · 世界地图截图（日文界面）",
+        "page": "https://game8.jp/ffrs/831448"
+      },
+      {
+        "slot": "field-shot-3-1-4",
+        "site": "game8",
+        "src": "https://img.game8.jp/13131739/1ff5c870ccee2310a04351855756f69d.webp/original",
+        "file": "game8/field-shot-3-1-4.webp",
+        "alt": "オルデリオン連邦アイテム8マップ",
+        "minW": 900,
+        "title": "第 3 章 · 奥尔德里昂 第 4 个 · 金针×2 · 世界地图截图（日文界面）",
+        "page": "https://game8.jp/ffrs/831448"
+      },
+      {
+        "slot": "field-shot-3-1-5",
+        "site": "game8",
+        "src": "https://img.game8.jp/13131737/c2ee73c22c2bf7e4ae88a1438045928c.webp/original",
+        "file": "game8/field-shot-3-1-5.webp",
+        "alt": "オルデリオン連邦アイテム6マップ",
+        "minW": 900,
+        "title": "第 3 章 · 奥尔德里昂 第 5 个 · 手里剑×3 · 世界地图截图（日文界面）",
+        "page": "https://game8.jp/ffrs/831448"
+      },
+      {
+        "slot": "field-shot-3-1-6",
+        "site": "game8",
+        "src": "https://img.game8.jp/13131738/9a0fcd90cb809570dcad295de2f75bfc.webp/original",
+        "file": "game8/field-shot-3-1-6.webp",
+        "alt": "オルデリオン連邦アイテム11マップ",
+        "minW": 900,
+        "title": "第 3 章 · 奥尔德里昂 第 6 个 · 绸缎戒指（需要飞空艇） · 世界地图截图（日文界面）",
+        "page": "https://game8.jp/ffrs/831448"
+      },
+      {
+        "slot": "field-shot-3-1-7",
+        "site": "game8",
+        "src": "https://img.game8.jp/13131745/f1f4c140791f75caa9f0768df2e517eb.webp/original",
+        "file": "game8/field-shot-3-1-7.webp",
+        "alt": "オルデリオン連邦アイテム7マップ",
+        "minW": 900,
+        "title": "第 3 章 · 奥尔德里昂 第 7 个 · 混乱匕首×2 · 世界地图截图（日文界面）",
+        "page": "https://game8.jp/ffrs/831448"
+      },
+      {
+        "slot": "field-shot-3-1-8",
+        "site": "game8",
+        "src": "https://img.game8.jp/13131742/9be8174da4247c121c4b0071f9d57298.webp/original",
+        "file": "game8/field-shot-3-1-8.webp",
+        "alt": "オルデリオン連邦アイテム5マップ",
+        "minW": 900,
+        "title": "第 3 章 · 奥尔德里昂 第 8 个 · 风遁卷轴·壹×3 · 世界地图截图（日文界面）",
+        "page": "https://game8.jp/ffrs/831448"
+      },
+      {
+        "slot": "field-shot-3-1-9",
+        "site": "game8",
+        "src": "https://img.game8.jp/13131743/494e66a5aa326be8065a00b5535fd970.webp/original",
+        "file": "game8/field-shot-3-1-9.webp",
+        "alt": "オルデリオン連邦アイテム3マップ",
+        "minW": 900,
+        "title": "第 3 章 · 奥尔德里昂 第 9 个 · 金针×3 · 世界地图截图（日文界面）",
+        "page": "https://game8.jp/ffrs/831448"
+      },
+      {
+        "slot": "field-shot-3-1-10",
+        "site": "game8",
+        "src": "https://img.game8.jp/13131741/aa03e95b9c2d65b4e2357e25b7d74e55.webp/original",
+        "file": "game8/field-shot-3-1-10.webp",
+        "alt": "オルデリオン連邦アイテム10マップ",
+        "minW": 900,
+        "title": "第 3 章 · 奥尔德里昂 第 10 个 · 魔雾高级以太 · 世界地图截图（日文界面）",
+        "page": "https://game8.jp/ffrs/831448"
+      },
+      {
+        "slot": "field-shot-3-1-11",
+        "site": "game8",
+        "src": "https://img.game8.jp/13131740/0a4b92da0ce440fbec382549ee26908f.webp/original",
+        "file": "game8/field-shot-3-1-11.webp",
+        "alt": "オルデリオン連邦アイテム2マップ",
+        "minW": 900,
+        "title": "第 3 章 · 奥尔德里昂 第 11 个 · 破碎刀 · 世界地图截图（日文界面）",
+        "page": "https://game8.jp/ffrs/831448"
+      },
+      {
+        "slot": "field-shot-3-1-12",
+        "site": "game8",
+        "src": "https://img.game8.jp/13131744/3a30203cee5391872339a76910b1ae17.webp/original",
+        "file": "game8/field-shot-3-1-12.webp",
+        "alt": "オルデリオン連邦アイテム1マップ",
+        "minW": 900,
+        "title": "第 3 章 · 奥尔德里昂 第 12 个 · 魔雾高级恢复药 · 世界地图截图（日文界面）",
+        "page": "https://game8.jp/ffrs/831448"
+      },
+      {
+        "slot": "field-shot-3-1-13",
+        "site": "game8",
+        "src": "https://img.game8.jp/13131734/38621c1db02a9cfb99cab32cbf037b02.webp/original",
+        "file": "game8/field-shot-3-1-13.webp",
+        "alt": "オルデリオン連邦アイテム4マップ",
+        "minW": 900,
+        "title": "第 3 章 · 奥尔德里昂 第 13 个 · 辟邪护符 · 世界地图截图（日文界面）",
+        "page": "https://game8.jp/ffrs/831448"
+      },
+      {
+        "slot": "field-shot-4-1-1",
+        "site": "game8",
+        "src": "https://img.game8.jp/13131786/2c420f37bd7e13656dd82fff41c6af29.webp/original",
+        "file": "game8/field-shot-4-1-1.webp",
+        "alt": "ゾルダード帝国領アイテム1マップ",
+        "minW": 900,
+        "title": "第 4 章 · 佐尔达多 第 1 个 · 火精耳环 · 世界地图截图（日文界面）",
+        "page": "https://game8.jp/ffrs/831448"
+      },
+      {
+        "slot": "field-shot-4-1-2",
+        "site": "game8",
+        "src": "https://img.game8.jp/13131780/27b83afa5a46a1d3e998734c1cbcd20c.webp/original",
+        "file": "game8/field-shot-4-1-2.webp",
+        "alt": "ゾルダード帝国領アイテム3マップ",
+        "minW": 900,
+        "title": "第 4 章 · 佐尔达多 第 2 个 · 解毒草×3 · 世界地图截图（日文界面）",
+        "page": "https://game8.jp/ffrs/831448"
+      },
+      {
+        "slot": "field-shot-4-1-3",
+        "site": "game8",
+        "src": "https://img.game8.jp/13131776/117a3eb7f8315bae8070877a62c060cd.webp/original",
+        "file": "game8/field-shot-4-1-3.webp",
+        "alt": "ゾルダード帝国領アイテム2マップ",
+        "minW": 900,
+        "title": "第 4 章 · 佐尔达多 第 3 个 · 高级恢复药×2 · 世界地图截图（日文界面）",
+        "page": "https://game8.jp/ffrs/831448"
+      },
+      {
+        "slot": "field-shot-4-1-4",
+        "site": "game8",
+        "src": "https://img.game8.jp/13131779/c2d11fc6d2416a3fa8b08a76e5ffec7b.webp/original",
+        "file": "game8/field-shot-4-1-4.webp",
+        "alt": "ゾルダード帝国領アイテム4マップ",
+        "minW": 900,
+        "title": "第 4 章 · 佐尔达多 第 4 个 · 麻痹匕首×2 · 世界地图截图（日文界面）",
+        "page": "https://game8.jp/ffrs/831448"
+      },
+      {
+        "slot": "field-shot-4-1-5",
+        "site": "game8",
+        "src": "https://img.game8.jp/13131784/6f8dfc4dd53ee199cfcc6bc69174cad6.webp/original",
+        "file": "game8/field-shot-4-1-5.webp",
+        "alt": "ゾルダード帝国領アイテム6マップ",
+        "minW": 900,
+        "title": "第 4 章 · 佐尔达多 第 5 个 · 诅咒指环 · 世界地图截图（日文界面）",
+        "page": "https://game8.jp/ffrs/831448"
+      },
+      {
+        "slot": "field-shot-4-1-6",
+        "site": "game8",
+        "src": "https://img.game8.jp/13131788/f92ee0dd0d3d70ef19f65a5862bbccde.webp/original",
+        "file": "game8/field-shot-4-1-6.webp",
+        "alt": "ゾルダード帝国領アイテム7マップ",
+        "minW": 900,
+        "title": "第 4 章 · 佐尔达多 第 6 个 · 充气锤 · 世界地图截图（日文界面）",
+        "page": "https://game8.jp/ffrs/831448"
+      },
+      {
+        "slot": "field-shot-4-1-7",
+        "site": "game8",
+        "src": "https://img.game8.jp/13131777/58c6cb89b0548f519986b46e7df9e74a.webp/original",
+        "file": "game8/field-shot-4-1-7.webp",
+        "alt": "ゾルダード帝国領アイテム5マップ",
+        "minW": 900,
+        "title": "第 4 章 · 佐尔达多 第 7 个 · 灵刀 · 世界地图截图（日文界面）",
+        "page": "https://game8.jp/ffrs/831448"
+      },
+      {
+        "slot": "field-shot-4-1-8",
+        "site": "game8",
+        "src": "https://img.game8.jp/13131781/5fe740e2c33aee1ca7b54acb157d6f7b.webp/original",
+        "file": "game8/field-shot-4-1-8.webp",
+        "alt": "ゾルダード帝国領アイテム8マップ",
+        "minW": 900,
+        "title": "第 4 章 · 佐尔达多 第 8 个 · 崩壳魔典 · 世界地图截图（日文界面）",
+        "page": "https://game8.jp/ffrs/831448"
+      },
+      {
+        "slot": "field-shot-4-1-9",
+        "site": "game8",
+        "src": "https://img.game8.jp/13131787/aec9c20c83d4e4809f78742bd2ab0188.webp/original",
+        "file": "game8/field-shot-4-1-9.webp",
+        "alt": "ゾルダード帝国領アイテム9マップ",
+        "minW": 900,
+        "title": "第 4 章 · 佐尔达多 第 9 个 · 高级以太 · 世界地图截图（日文界面）",
+        "page": "https://game8.jp/ffrs/831448"
+      },
+      {
+        "slot": "field-shot-4-1-10",
+        "site": "game8",
+        "src": "https://img.game8.jp/13131782/b9543a75386d96e5e0164db33fe068ab.webp/original",
+        "file": "game8/field-shot-4-1-10.webp",
+        "alt": "ゾルダード帝国領アイテム10マップ",
+        "minW": 900,
+        "title": "第 4 章 · 佐尔达多 第 10 个 · 恢复之泉×2 · 世界地图截图（日文界面）",
+        "page": "https://game8.jp/ffrs/831448"
+      },
+      {
+        "slot": "field-shot-4-1-11",
+        "site": "game8",
+        "src": "https://img.game8.jp/13131783/8cd5085e4389326cac5dd8251eb6db6a.webp/original",
+        "file": "game8/field-shot-4-1-11.webp",
+        "alt": "ゾルダード帝国領アイテム11マップ",
+        "minW": 900,
+        "title": "第 4 章 · 佐尔达多 第 11 个 · 手里剑×2 · 世界地图截图（日文界面）",
+        "page": "https://game8.jp/ffrs/831448"
+      },
+      {
+        "slot": "field-shot-4-1-12",
+        "site": "game8",
+        "src": "https://img.game8.jp/13131775/2cd28c06b7551cd426fd6ebbbe5aef72.webp/original",
+        "file": "game8/field-shot-4-1-12.webp",
+        "alt": "ゾルダード帝国領アイテム13マップ",
+        "minW": 900,
+        "title": "第 4 章 · 佐尔达多 第 12 个 · 魔雾特级恢复药（需要飞空艇） · 世界地图截图（日文界面）",
+        "page": "https://game8.jp/ffrs/831448"
+      },
+      {
+        "slot": "field-shot-4-1-13",
+        "site": "game8",
+        "src": "https://img.game8.jp/13131778/d410f16f93a198986c92975b073c2225.webp/original",
+        "file": "game8/field-shot-4-1-13.webp",
+        "alt": "ゾルダード帝国領アイテム12マップ",
+        "minW": 900,
+        "title": "第 4 章 · 佐尔达多 第 13 个 · 以太板甲 · 世界地图截图（日文界面）",
+        "page": "https://game8.jp/ffrs/831448"
+      },
+      {
+        "slot": "field-shot-4-1-14",
+        "site": "game8",
+        "src": "https://img.game8.jp/13131785/8990c26cec6075f3642d38918a34d4da.webp/original",
+        "file": "game8/field-shot-4-1-14.webp",
+        "alt": "ゾルダード帝国領アイテム14マップ",
+        "minW": 900,
+        "title": "第 4 章 · 佐尔达多 第 14 个 · 不死鸟羽毛×2（需要飞空艇） · 世界地图截图（日文界面）",
+        "page": "https://game8.jp/ffrs/831448"
+      },
+      {
+        "slot": "field-shot-5-1-1",
+        "site": "game8",
+        "src": "https://img.game8.jp/13140746/a8634136779dd574695ebe669130aaf2.webp/original",
+        "file": "game8/field-shot-5-1-1.webp",
+        "alt": "秘境ミシディアアイテム2マップ",
+        "minW": 900,
+        "title": "第 5 章 · 密西迪亚 第 1 个 · 风魔手里剑×2 · 世界地图截图（日文界面）",
+        "page": "https://game8.jp/ffrs/831448"
+      },
+      {
+        "slot": "field-shot-5-1-2",
+        "site": "game8",
+        "src": "https://img.game8.jp/13140738/974752ad18dae9900ee5dd59530c2523.webp/original",
+        "file": "game8/field-shot-5-1-2.webp",
+        "alt": "秘境ミシディアアイテム1マップ",
+        "minW": 900,
+        "title": "第 5 章 · 密西迪亚 第 2 个 · 幻象夹克 · 世界地图截图（日文界面）",
+        "page": "https://game8.jp/ffrs/831448"
+      },
+      {
+        "slot": "field-shot-5-1-3",
+        "site": "game8",
+        "src": "https://img.game8.jp/13140744/8e816b1bb85dcb97e0438925112c6e11.webp/original",
+        "file": "game8/field-shot-5-1-3.webp",
+        "alt": "秘境ミシディアアイテム3マップ",
+        "minW": 900,
+        "title": "第 5 章 · 密西迪亚 第 3 个 · 火遁卷轴·贰×2 · 世界地图截图（日文界面）",
+        "page": "https://game8.jp/ffrs/831448"
+      },
+      {
+        "slot": "field-shot-5-1-4",
+        "site": "game8",
+        "src": "https://img.game8.jp/13140741/beafa46f8de176b57dafe7b9caf2b73b.webp/original",
+        "file": "game8/field-shot-5-1-4.webp",
+        "alt": "秘境ミシディアアイテム6マップ",
+        "minW": 900,
+        "title": "第 5 章 · 密西迪亚 第 4 个 · 辉光魔导书 · 世界地图截图（日文界面）",
+        "page": "https://game8.jp/ffrs/831448"
+      },
+      {
+        "slot": "field-shot-5-1-5",
+        "site": "game8",
+        "src": "https://img.game8.jp/13140745/963ce918bccd1348f42601d89fb86b4b.webp/original",
+        "file": "game8/field-shot-5-1-5.webp",
+        "alt": "秘境ミシディアアイテム7マップ",
+        "minW": 900,
+        "title": "第 5 章 · 密西迪亚 第 5 个 · 不死鸟羽毛×3（需要飞空艇） · 世界地图截图（日文界面）",
+        "page": "https://game8.jp/ffrs/831448"
+      },
+      {
+        "slot": "field-shot-5-1-6",
+        "site": "game8",
+        "src": "https://img.game8.jp/13140739/661400f994642275f04c014ac1f066ec.webp/original",
+        "file": "game8/field-shot-5-1-6.webp",
+        "alt": "秘境ミシディアアイテム5マップ",
+        "minW": 900,
+        "title": "第 5 章 · 密西迪亚 第 6 个 · 魔雾高级恢复药×2 · 世界地图截图（日文界面）",
+        "page": "https://game8.jp/ffrs/831448"
+      },
+      {
+        "slot": "field-shot-5-1-7",
+        "site": "game8",
+        "src": "https://img.game8.jp/13140743/2434edcf25a65fbe3409f9d4e42989f6.webp/original",
+        "file": "game8/field-shot-5-1-7.webp",
+        "alt": "秘境ミシディアアイテム8マップ",
+        "minW": 900,
+        "title": "第 5 章 · 密西迪亚 第 7 个 · 灾厄（需要飞空艇） · 世界地图截图（日文界面）",
+        "page": "https://game8.jp/ffrs/831448"
+      },
+      {
+        "slot": "field-shot-5-1-8",
+        "site": "game8",
+        "src": "https://img.game8.jp/13140742/bcdba674632333b0d90143cf25d51c54.webp/original",
+        "file": "game8/field-shot-5-1-8.webp",
+        "alt": "秘境ミシディアアイテム9マップ",
+        "minW": 900,
+        "title": "第 5 章 · 密西迪亚 第 8 个 · 伤痕宝珠（需要飞空艇） · 世界地图截图（日文界面）",
+        "page": "https://game8.jp/ffrs/831448"
+      },
+      {
+        "slot": "field-shot-5-1-9",
+        "site": "game8",
+        "src": "https://img.game8.jp/13140740/29cd556fe17d2501e49d7e7cf5c44b55.webp/original",
+        "file": "game8/field-shot-5-1-9.webp",
+        "alt": "秘境ミシディアアイテム4マップ",
+        "minW": 900,
+        "title": "第 5 章 · 密西迪亚 第 9 个 · 帐篷×2 · 世界地图截图（日文界面）",
+        "page": "https://game8.jp/ffrs/831448"
+      },
+      {
+        "slot": "field-shot-6-1-1",
+        "site": "game8",
+        "src": "https://img.game8.jp/13142893/4db1836b016f5a792abead38c3d5db1b.webp/original",
+        "file": "game8/field-shot-6-1-1.webp",
+        "alt": "閉ざされた大地ゴロノアアイテム5マップ",
+        "minW": 900,
+        "title": "第 6 章 · 格罗诺亚 第 1 个 · 特级恢复药 · 世界地图截图（日文界面）",
+        "page": "https://game8.jp/ffrs/831448"
+      },
+      {
+        "slot": "field-shot-6-1-2",
+        "site": "game8",
+        "src": "https://img.game8.jp/13142892/6cd01e8938e80ee37bf8cc180066f082.webp/original",
+        "file": "game8/field-shot-6-1-2.webp",
+        "alt": "閉ざされた大地ゴロノアアイテム3マップ",
+        "minW": 900,
+        "title": "第 6 章 · 格罗诺亚 第 2 个 · 轰射弓 · 世界地图截图（日文界面）",
+        "page": "https://game8.jp/ffrs/831448"
+      },
+      {
+        "slot": "field-shot-6-1-3",
+        "site": "game8",
+        "src": "https://img.game8.jp/13142888/0db3dee23290c95128f9c62b6081cfab.webp/original",
+        "file": "game8/field-shot-6-1-3.webp",
+        "alt": "閉ざされた大地ゴロノアアイテム7マップ",
+        "minW": 900,
+        "title": "第 6 章 · 格罗诺亚 第 3 个 · 盗贼护臂 · 世界地图截图（日文界面）",
+        "page": "https://game8.jp/ffrs/831448"
+      },
+      {
+        "slot": "field-shot-6-1-4",
+        "site": "game8",
+        "src": "https://img.game8.jp/13142887/48d78e7c274db49777bd1e49e8b67f5f.webp/original",
+        "file": "game8/field-shot-6-1-4.webp",
+        "alt": "閉ざされた大地ゴロノアアイテム2マップ",
+        "minW": 900,
+        "title": "第 6 章 · 格罗诺亚 第 4 个 · 魔雾高级恢复药×3 · 世界地图截图（日文界面）",
+        "page": "https://game8.jp/ffrs/831448"
+      },
+      {
+        "slot": "field-shot-6-1-5",
+        "site": "game8",
+        "src": "https://img.game8.jp/13142890/811aa1efc370aeebd3954aa5256fb15e.webp/original",
+        "file": "game8/field-shot-6-1-5.webp",
+        "alt": "閉ざされた大地ゴロノアアイテム1マップ",
+        "minW": 900,
+        "title": "第 6 章 · 格罗诺亚 第 5 个 · 魔雾特级恢复药（需要飞空艇） · 世界地图截图（日文界面）",
+        "page": "https://game8.jp/ffrs/831448"
+      },
+      {
+        "slot": "field-shot-6-1-6",
+        "site": "game8",
+        "src": "https://img.game8.jp/13142883/c2ba4942b757a6731ce056a5f4f2a52d.webp/original",
+        "file": "game8/field-shot-6-1-6.webp",
+        "alt": "閉ざされた大地ゴロノアアイテム4マップ",
+        "minW": 900,
+        "title": "第 6 章 · 格罗诺亚 第 6 个 · 万能药 · 世界地图截图（日文界面）",
+        "page": "https://game8.jp/ffrs/831448"
+      },
+      {
+        "slot": "field-shot-6-1-7",
+        "site": "game8",
+        "src": "https://img.game8.jp/13142885/2d1c30edc69def4d8b3b41ea0d489991.webp/original",
+        "file": "game8/field-shot-6-1-7.webp",
+        "alt": "閉ざされた大地ゴロノアアイテム8マップ",
+        "minW": 900,
+        "title": "第 6 章 · 格罗诺亚 第 7 个 · 睡眠匕首×2 · 世界地图截图（日文界面）",
+        "page": "https://game8.jp/ffrs/831448"
+      },
+      {
+        "slot": "field-shot-6-1-8",
+        "site": "game8",
+        "src": "https://img.game8.jp/13142889/f362abc73a7c14314b1a2c437b9bc513.webp/original",
+        "file": "game8/field-shot-6-1-8.webp",
+        "alt": "閉ざされた大地ゴロノアアイテム14マップ",
+        "minW": 900,
+        "title": "第 6 章 · 格罗诺亚 第 8 个 · 魔雾特级以太 · 世界地图截图（日文界面）",
+        "page": "https://game8.jp/ffrs/831448"
+      },
+      {
+        "slot": "field-shot-6-1-9",
+        "site": "game8",
+        "src": "https://img.game8.jp/13142881/c3a25e5846d93d31f9466983d84ca3e7.webp/original",
+        "file": "game8/field-shot-6-1-9.webp",
+        "alt": "閉ざされた大地ゴロノアアイテム9マップ",
+        "minW": 900,
+        "title": "第 6 章 · 格罗诺亚 第 9 个 · 土遁卷轴·贰×2 · 世界地图截图（日文界面）",
+        "page": "https://game8.jp/ffrs/831448"
+      },
+      {
+        "slot": "field-shot-6-1-10",
+        "site": "game8",
+        "src": "https://img.game8.jp/13142891/0b3930af2990b2caf72c388e181b27e3.webp/original",
+        "file": "game8/field-shot-6-1-10.webp",
+        "alt": "閉ざされた大地ゴロノアアイテム12マップ",
+        "minW": 900,
+        "title": "第 6 章 · 格罗诺亚 第 10 个 · 魔雾特级恢复药 · 世界地图截图（日文界面）",
+        "page": "https://game8.jp/ffrs/831448"
+      },
+      {
+        "slot": "field-shot-6-1-11",
+        "site": "game8",
+        "src": "https://img.game8.jp/13142882/1baf6e57eb25fb469fb259b1c5990e6a.webp/original",
+        "file": "game8/field-shot-6-1-11.webp",
+        "alt": "閉ざされた大地ゴロノアアイテム10マップ",
+        "minW": 900,
+        "title": "第 6 章 · 格罗诺亚 第 11 个 · 恢复之泉×3 · 世界地图截图（日文界面）",
+        "page": "https://game8.jp/ffrs/831448"
+      },
+      {
+        "slot": "field-shot-6-1-12",
+        "site": "game8",
+        "src": "https://img.game8.jp/13142884/8739555f2690a03cb5baa0892381b44d.webp/original",
+        "file": "game8/field-shot-6-1-12.webp",
+        "alt": "閉ざされた大地ゴロノアアイテム13マップ",
+        "minW": 900,
+        "title": "第 6 章 · 格罗诺亚 第 12 个 · 暗夜舞步 · 世界地图截图（日文界面）",
+        "page": "https://game8.jp/ffrs/831448"
+      },
+      {
+        "slot": "field-shot-6-1-13",
+        "site": "game8",
+        "src": "https://img.game8.jp/13142886/3f42b533b42b684cc482e15672810e1e.webp/original",
+        "file": "game8/field-shot-6-1-13.webp",
+        "alt": "閉ざされた大地ゴロノアアイテム11マップ",
+        "minW": 900,
+        "title": "第 6 章 · 格罗诺亚 第 13 个 · 魔法解体抄本 · 世界地图截图（日文界面）",
+        "page": "https://game8.jp/ffrs/831448"
+      },
+      {
+        "slot": "field-shot-6-1-14",
+        "site": "game8",
+        "src": "https://img.game8.jp/13142880/5d9d4eef862ddc2c37761f7d61ce356e.webp/original",
+        "file": "game8/field-shot-6-1-14.webp",
+        "alt": "閉ざされた大地ゴロノアアイテム6マップ",
+        "minW": 900,
+        "title": "第 6 章 · 格罗诺亚 第 14 个 · 风遁卷轴·贰×2 · 世界地图截图（日文界面）",
+        "page": "https://game8.jp/ffrs/831448"
+      },
+      {
+        "slot": "field-shot-7-1-1",
+        "site": "game8",
+        "src": "https://img.game8.jp/13143071/0e210c2598e7d58f1cb86622fc612d25.webp/original",
+        "file": "game8/field-shot-7-1-1.webp",
+        "alt": "ファルム王国アイテム1マップ",
+        "minW": 900,
+        "title": "第 7 章 · 法尔姆 第 1 个 · 圣灵药 · 世界地图截图（日文界面）",
+        "page": "https://game8.jp/ffrs/831448"
+      },
+      {
+        "slot": "field-shot-7-1-2",
+        "site": "game8",
+        "src": "https://img.game8.jp/13143061/ea17fddde3ee14fa29ebce219b2dc92c.webp/original",
+        "file": "game8/field-shot-7-1-2.webp",
+        "alt": "ファルム王国アイテム2マップ",
+        "minW": 900,
+        "title": "第 7 章 · 法尔姆 第 2 个 · 魔雾高级恢复药 · 世界地图截图（日文界面）",
+        "page": "https://game8.jp/ffrs/831448"
+      },
+      {
+        "slot": "field-shot-7-1-3",
+        "site": "game8",
+        "src": "https://img.game8.jp/13143069/99d5f4e1ede73fe7ab8535a0bbf94ac4.webp/original",
+        "file": "game8/field-shot-7-1-3.webp",
+        "alt": "ファルム王国アイテム3マップ",
+        "minW": 900,
+        "title": "第 7 章 · 法尔姆 第 3 个 · 圣灵药 · 世界地图截图（日文界面）",
+        "page": "https://game8.jp/ffrs/831448"
+      },
+      {
+        "slot": "field-shot-7-1-4",
+        "site": "game8",
+        "src": "https://img.game8.jp/13143063/8d9135c6844605d2d676d30ca494ae6b.webp/original",
+        "file": "game8/field-shot-7-1-4.webp",
+        "alt": "ファルム王国アイテム4マップ",
+        "minW": 900,
+        "title": "第 7 章 · 法尔姆 第 4 个 · 风魔手里剑 · 世界地图截图（日文界面）",
+        "page": "https://game8.jp/ffrs/831448"
+      },
+      {
+        "slot": "field-shot-7-1-5",
+        "site": "game8",
+        "src": "https://img.game8.jp/13143066/8deefd115ebe98dc9643f5cc5dc94b1d.webp/original",
+        "file": "game8/field-shot-7-1-5.webp",
+        "alt": "ファルム王国アイテム5マップ",
+        "minW": 900,
+        "title": "第 7 章 · 法尔姆 第 5 个 · 恢复之泉×3 · 世界地图截图（日文界面）",
+        "page": "https://game8.jp/ffrs/831448"
+      },
+      {
+        "slot": "field-shot-7-1-6",
+        "site": "game8",
+        "src": "https://img.game8.jp/13143072/80f5cb412b550ca9b2a1c7102f7d3246.webp/original",
+        "file": "game8/field-shot-7-1-6.webp",
+        "alt": "ファルム王国アイテム7マップ",
+        "minW": 900,
+        "title": "第 7 章 · 法尔姆 第 6 个 · 烟雾弹×5 · 世界地图截图（日文界面）",
+        "page": "https://game8.jp/ffrs/831448"
+      },
+      {
+        "slot": "field-shot-7-1-7",
+        "site": "game8",
+        "src": "https://img.game8.jp/13143070/d9d20fcc0ac573ff7a1feaed1f77ff87.webp/original",
+        "file": "game8/field-shot-7-1-7.webp",
+        "alt": "ファルム王国アイテム6マップ",
+        "minW": 900,
+        "title": "第 7 章 · 法尔姆 第 7 个 · 魔石碎片 · 世界地图截图（日文界面）",
+        "page": "https://game8.jp/ffrs/831448"
+      },
+      {
+        "slot": "field-shot-7-1-8",
+        "site": "game8",
+        "src": "https://img.game8.jp/13143073/06e9290f5aa810fdc57dc35a75e90bb6.webp/original",
+        "file": "game8/field-shot-7-1-8.webp",
+        "alt": "ファルム王国アイテム8マップ",
+        "minW": 900,
+        "title": "第 7 章 · 法尔姆 第 8 个 · 麻痹匕首×3 · 世界地图截图（日文界面）",
+        "page": "https://game8.jp/ffrs/831448"
+      },
+      {
+        "slot": "field-shot-7-1-9",
+        "site": "game8",
+        "src": "https://img.game8.jp/13143065/9820b07637bda7fa893fa4821f401927.webp/original",
+        "file": "game8/field-shot-7-1-9.webp",
+        "alt": "ファルム王国アイテム11マップ",
+        "minW": 900,
+        "title": "第 7 章 · 法尔姆 第 9 个 · 水遁卷轴·贰 · 世界地图截图（日文界面）",
+        "page": "https://game8.jp/ffrs/831448"
+      },
+      {
+        "slot": "field-shot-7-1-10",
+        "site": "game8",
+        "src": "https://img.game8.jp/13143064/15df1e0724c8ed30421907c21fb19ac4.webp/original",
+        "file": "game8/field-shot-7-1-10.webp",
+        "alt": "ファルム王国アイテム9マップ",
+        "minW": 900,
+        "title": "第 7 章 · 法尔姆 第 10 个 · 魔雾特级恢复药 · 世界地图截图（日文界面）",
+        "page": "https://game8.jp/ffrs/831448"
+      },
+      {
+        "slot": "field-shot-7-1-11",
+        "site": "game8",
+        "src": "https://img.game8.jp/13143062/6810f106ab32a875c16e42635abfd338.webp/original",
+        "file": "game8/field-shot-7-1-11.webp",
+        "alt": "ファルム王国アイテム10マップ",
+        "minW": 900,
+        "title": "第 7 章 · 法尔姆 第 11 个 · 高级以太×2 · 世界地图截图（日文界面）",
+        "page": "https://game8.jp/ffrs/831448"
+      },
+      {
+        "slot": "field-shot-7-1-12",
+        "site": "game8",
+        "src": "https://img.game8.jp/13143067/e9119e2673635145ee5fc81ea2d3f5d6.webp/original",
+        "file": "game8/field-shot-7-1-12.webp",
+        "alt": "ファルム王国アイテム12マップ",
+        "minW": 900,
+        "title": "第 7 章 · 法尔姆 第 12 个 · 魔雾特级以太×2 · 世界地图截图（日文界面）",
+        "page": "https://game8.jp/ffrs/831448"
+      },
+      {
+        "slot": "field-shot-7-1-13",
+        "site": "game8",
+        "src": "https://img.game8.jp/13143068/5bc73d24a94951c0ebc80fb45eb66628.webp/original",
+        "file": "game8/field-shot-7-1-13.webp",
+        "alt": "ファルム王国アイテム13マップ",
+        "minW": 900,
+        "title": "第 7 章 · 法尔姆 第 13 个 · 终极圣灵药 · 世界地图截图（日文界面）",
+        "page": "https://game8.jp/ffrs/831448"
+      },
+      {
+        "slot": "field-shot-7-1-14",
+        "site": "game8",
+        "src": "https://img.game8.jp/13143074/7e11faafc4a20dfe899b39c9c321e3a0.webp/original",
+        "file": "game8/field-shot-7-1-14.webp",
+        "alt": "ファルム王国アイテム14マップ",
+        "minW": 900,
+        "title": "第 7 章 · 法尔姆 第 14 个 · 反魔耳环 · 世界地图截图（日文界面）",
+        "page": "https://game8.jp/ffrs/831448"
+      }
+    ]
   }
 }

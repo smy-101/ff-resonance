@@ -593,12 +593,18 @@
     (((D.chests25 || {}).places) || []).forEach(function (p) {
       for (var ci = 1; ci <= p.count; ci++) chest.push({ key: p.key + '-' + ci, n: ci, place: p, chest: (p.chests || [])[ci - 1] || null, name: p.region + ' ' + p.place + ' ' + ci });
     });
-    CK.groups = { slate: slate, vision: vision, esper: esper, ach: ach, quest: quest, cave: cave, chest: chest };
+    /* 野外道具 94（research/26）：世界地图闪光拾取点，用同一个存储、单独算进度（不计入 174 / 189）；key = field-<章>-<地区序>-<序号> */
+    var field = [];
+    (((D.field26 || {}).regions) || []).forEach(function (r) {
+      (r.items || []).forEach(function (x) { field.push({ key: r.key + '-' + x.n, n: x.n, region: r, item: x, name: r.region + ' ' + x.item + (x.qty > 1 ? '×' + x.qty : '') }); });
+    });
+    CK.groups = { slate: slate, vision: vision, esper: esper, ach: ach, quest: quest, cave: cave, chest: chest, field: field };
     CK.total = slate.length + vision.length + esper.length + ach.length + cave.length;
     CK.questTotal = quest.length;
     CK.chestTotal = chest.length;
+    CK.fieldTotal = field.length;
     CK.keyGroup = {};
-    ['slate', 'vision', 'esper', 'ach', 'quest', 'cave', 'chest'].forEach(function (g) {
+    ['slate', 'vision', 'esper', 'ach', 'quest', 'cave', 'chest', 'field'].forEach(function (g) {
       CK.groups[g].forEach(function (it) { CK.keyGroup[it.key] = g; });
     });
   }
