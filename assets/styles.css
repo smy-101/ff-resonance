@@ -1759,8 +1759,6 @@ input[type="search"]::-webkit-search-cancel-button { -webkit-appearance: none; a
 
 .tabs { display: flex; gap: 4px; border-bottom: 1px solid var(--line-strong); overflow-x: auto; scrollbar-width: none; }
 .tabs::-webkit-scrollbar { display: none; }
-/* 收集清单的页签多了一个（宝箱），桌面宽度下一排放不下：允许换行，不横向滚动 */
-.tabs--wrap { flex-wrap: wrap; overflow: visible; row-gap: 6px; }
 .tabs [role="tab"] {
   position: relative;
   top: 1px;
@@ -1783,6 +1781,20 @@ input[type="search"]::-webkit-search-cancel-button { -webkit-appearance: none; a
 .tabs [role="tab"][aria-selected="true"]::before { content: ""; position: absolute; left: -1px; right: -1px; top: -1px; height: 2px; background: var(--cyan); }
 .tabs [role="tab"]:focus-visible { outline-offset: -2px; }
 .tabs__n { font: 400 12px/1 var(--font-pixel); color: var(--muted); font-variant-numeric: tabular-nums; }
+/* 收集清单的页签多了一个（宝箱）：7 个在 1280 宽一排放不下（合计约 790px，栏宽 772px），允许换行，不横向滚动。
+   换行点不能跟着字体变：网页字体没到之前数字窄一些、能挤成一排，到了以后变两排，整个面板会往下跳 54px（首帧不稳）。
+   所以栏宽到顶（≥ 1424，栏宽 772px）时把页签的左右内边距收到 11px，两种字体状态下都是一排（746 / 690px）；641–1423 用 4 列的格子公司定两排（4 + 3，不出现孤零零的一个，也不随字体换排）；≤ 640 沿用手机的 2 列格子 */
+.tabs--wrap { flex-wrap: wrap; overflow: visible; row-gap: 6px; }
+@media (min-width: 1424px) { .tabs.tabs--wrap > [role="tab"] { padding: 0 11px; } }
+@media (min-width: 640px) and (max-width: 1423.98px) {
+  .tabs.tabs--wrap { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; border-bottom: 0; overflow: visible; }
+  .tabs.tabs--wrap > [role="tab"] { top: auto; justify-content: center; padding: 0 10px; border: 1px solid var(--line-strong); border-radius: var(--r); background: var(--surface); }
+  .tabs.tabs--wrap > [role="tab"][aria-selected="true"] { border-color: var(--cyan); background: var(--cyan-soft); }
+  .tabs.tabs--wrap > [role="tab"][aria-selected="true"]::before { left: 0; right: 0; top: 0; height: 2px; }
+  .tpanel[role="tabpanel"] { scroll-margin-top: 176px; }
+}
+/* 手机 2 列格子：页签数是单数时最后一个占满一行，不留孤零零的半个 */
+@media (max-width: 639.98px) { .tabs.tabs--wrap > [role="tab"]:last-child:nth-child(odd) { grid-column: 1 / -1; } }
 
 .tpanel { padding: 20px 0 0; }
 /* hash 直达的落点：面板顶对齐时上方要放得下标签栏，与 JS 校正的落点一致（topbar 56 + 16 + 标签栏 49；
@@ -2329,19 +2341,30 @@ a.tag--hint:hover { border-color: var(--cyan); color: var(--cyan); }
 /* 本章收集（章节页底部，三张卡） */
 .collect-grid--3 { grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; }
 .col-card--slate { grid-column: 1 / -1; }
-/* 宝箱卡（第二十一轮）：和石板碎片卡一样通栏。地点多、每个宝箱一行，所以里面用双栏排版（多栏，每个地点不断开；宽屏两栏，< 1000 回到一栏） */
+/* 宝箱卡（第二十一轮加，第二十二轮审查后改）：和石板碎片卡一样通栏、单列。章节页的主栏只有 630px 左右，分两栏时每栏不到 300px，
+   缩略图一占说明就只剩十来个字一行（石板卡当初就是为此不用多栏），地区标题也会和它的地点分到两栏；单列高度只多一成左右（第 1 章 4035 → 4439px）*/
 .col-card--chests { grid-column: 1 / -1; }
-.col-card--chests .col-slate { display: block; column-count: 2; column-gap: 24px; }
-.col-card--chests .col-slate__region { display: block; }
-.col-card--chests .col-slate__r { margin: 0 0 8px; break-after: avoid; }
-.col-card--chests .col-slate__place { break-inside: avoid; margin: 0 0 14px; }
-.col-card--chests .col-slate__place details.fold { break-inside: auto; }
-.col-card--chests .col-slate__src { column-span: all; break-before: avoid; }
 .col-chests__note { margin: 0 0 6px; font-size: 13px; line-height: 1.55; color: var(--muted); }
 .col-chests__item { color: var(--text); }
 .col-chests__txt .tag { margin-left: 6px; vertical-align: 1px; }
 .slate-place__pnote { margin: -4px 0 4px; font-size: 13px; line-height: 1.55; color: var(--muted); }
-@media (max-width: 999.98px) { .col-card--chests .col-slate { column-count: 1; } }
+/* 宝箱标记三种一眼分得开：文字不同、颜色不同、实线 / 虚线也不同（不靠颜色单独传达） */
+.tag--miss { border-color: color-mix(in srgb, var(--danger) 45%, transparent); background: var(--danger-soft); color: var(--danger); }
+.tag--once { border-color: color-mix(in srgb, var(--gold) 45%, transparent); background: var(--gold-soft); color: var(--gold); }
+.tag--tbd { border-style: dashed; border-color: var(--line-strong); background: transparent; color: var(--muted); font-weight: 500; }
+/* 章节页里可错过的宝箱：编号格子也用警示色，扫一眼就能挑出来 */
+.col-chests .col-slate__notes li.is-miss .col-slate__n { border-color: color-mix(in srgb, var(--danger) 55%, transparent); background: var(--danger-soft); color: var(--danger); }
+/* 忘却之宫那样超过 12 个的地点折起来：摘要 = 地点名 + 「25 个宝箱 · 展开逐个看」+ 一行地点说明（不点开也知道里面是什么） */
+.col-chests__fold > .spoil__sum { gap: 12px; padding-top: 10px; padding-bottom: 10px; }
+.col-chests__sumt { display: flex; flex: none; align-items: baseline; gap: 8px; font: 700 15px/1.4 var(--font-body); color: var(--text); white-space: nowrap; }
+.col-chests__sumt small { font: 500 var(--fs-small)/1.3 var(--font-body); color: var(--muted); }
+.col-chests__sumd { flex: 1 1 auto; min-width: 0; font-size: 13px; line-height: 1.5; color: var(--muted); }
+.col-chests__fold .spoil__body { padding-top: 12px; }
+@media (max-width: 639.98px) {
+  .col-chests__fold > .spoil__sum { flex-wrap: wrap; row-gap: 4px; }
+  .col-chests__sumt { flex: 1 1 auto; }
+  .col-chests__sumd { flex-basis: 100%; }
+}
 .col-card__n { margin-left: 8px; font: 500 var(--fs-small)/1.3 var(--font-body); color: var(--muted); white-space: nowrap; }
 .col-list--links span { display: inline; }
 .col-list--links a { color: var(--cyan); }
@@ -2523,7 +2546,19 @@ a.tag--hint:hover { border-color: var(--cyan); color: var(--cyan); }
 .slate-thumb:hover img { filter: brightness(1.08); }
 .slate-thumb:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; border-color: var(--cyan); }
 .slate-thumb .ph__credit { display: none; }
-.slate-thumb__ph { position: absolute; inset: 0; display: grid; place-items: center; color: var(--muted); }
+/* 没图的定位图位（宝箱 33 个）：一枚不可点的小标「定位图待补」，放在缩略图的位置；不用青色角标 + 虚线框的占位框，免得一排看起来像加载失败。
+   行窄时（手机）和缩略图一样落到说明下方，靠左不撑满 */
+.slate-thumb--ph { display: inline-flex; align-items: center; justify-content: center; gap: 5px; width: 100%; height: 26px; padding: 0 8px; border: 1px dashed var(--line-strong); border-radius: var(--r); color: var(--muted); font: 500 12px/1 var(--font-body); white-space: nowrap; }
+.slate-thumb--ph .ico { width: 14px; height: 14px; color: var(--muted); }
+.col-slate__notes .slate-thumb--ph, .slate-place__notes .slate-thumb--ph { align-self: center; margin-top: 4px; }
+/* 整个地点都没有截图时：地点下只写一句，不逐行挂小标（图位节点仍在） */
+.col-slate__notes.is-noshot .slate-thumb--ph, .slate-place__notes.is-noshot .slate-thumb--ph { display: none; }
+.col-chests__noshot { margin: 0 0 8px; font-size: 13px; line-height: 1.55; color: var(--muted); }
+/* 没截图的地点：行里没有第三列（缩略图列），说明整宽 */
+@container slate-line (min-width: 420px) { .col-slate__notes.is-noshot li { grid-template-columns: auto minmax(0, 1fr); } }
+@container slate-line (min-width: 440px) { .slate-place__notes.is-noshot li { grid-template-columns: auto minmax(0, 1fr); } }
+@container slate-line (max-width: 419.98px) { .col-slate__notes .slate-thumb--ph { width: auto; } }
+@container slate-line (max-width: 439.98px) { .slate-place__notes .slate-thumb--ph { width: auto; } }
 /* 定位图放大（<dialog>，原生 Esc 关闭；点遮罩关闭；可缩放 / 拖动）
    结构：工具栏（固定在上）→ 舞台 + 说明。视口太矮时舞台让出高度（图在舞台里居中留边），说明区自己滚动，工具栏不会被滚走；
    手机（<640）按钮 44px，桌面 40px；横屏矮窗口时说明放到舞台右侧 */
@@ -2532,9 +2567,18 @@ html.shot-lb-open, html.shot-lb-open body { overflow: hidden; }
 .shot-lb[open] { display: flex; flex-direction: column; }
 .shot-lb::backdrop { background: var(--backdrop); }
 .shot-lb__in { display: flex; flex-direction: column; flex: 1 1 auto; min-height: 0; gap: 12px; padding: 12px 14px 14px; }
-.shot-lb__bar { flex: none; display: flex; align-items: center; justify-content: space-between; gap: 10px; }
-.shot-lb__tools { display: flex; align-items: center; gap: 6px; }
-.shot-lb__zoom { min-width: 40px; height: 40px; padding: 0 10px; display: inline-grid; place-items: center; border: 1px solid var(--line-strong); border-radius: var(--r); background: var(--surface-2); color: var(--text); font: 700 14px/1 var(--font-body); text-decoration: none; cursor: pointer; transition: border-color .15s ease-out, color .15s ease-out, background-color .15s ease-out; }
+/* 工具栏：缩放组 + 「还原 / 原图」组 + 关闭；关闭按钮靠 auto 外边距留在最右。
+   320 宽放不下一排时（弹层内宽 284px，一排要 320px）固定成两排：第一排「缩放 … 关闭」、第二排「还原 / 原图」——关闭按钮不会被挤出弹层（以前被 overflow:hidden 切掉一半，手机上没法点） */
+.shot-lb__bar { flex: none; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 10px; }
+.shot-lb__tools, .shot-lb__aux { display: flex; flex: none; align-items: center; gap: 6px; }
+.shot-lb__x { margin-left: auto; }
+@media (max-width: 359.98px) {
+  .shot-lb__bar { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; grid-template-areas: "tools . close" "aux aux aux"; gap: 8px 10px; }
+  .shot-lb__tools { grid-area: tools; }
+  .shot-lb__aux { grid-area: aux; }
+  .shot-lb__x { grid-area: close; margin-left: 0; }
+}
+.shot-lb__zoom { flex: none; min-width: 40px; height: 40px; padding: 0 10px; display: inline-grid; place-items: center; border: 1px solid var(--line-strong); border-radius: var(--r); background: var(--surface-2); color: var(--text); font: 700 14px/1 var(--font-body); text-decoration: none; white-space: nowrap; cursor: pointer; transition: border-color .15s ease-out, color .15s ease-out, background-color .15s ease-out; }
 .shot-lb__zoom .ico { width: 18px; height: 18px; }
 .shot-lb__zoom--reset, .shot-lb__zoom--orig { padding: 0 12px; font-size: var(--fs-small); font-weight: 500; }
 .shot-lb__zoom--orig { border-color: transparent; background: transparent; color: var(--cyan); }   /* 「原图」是链接不是缩放动作：做成文字链接样 */

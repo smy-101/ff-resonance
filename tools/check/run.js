@@ -249,7 +249,7 @@ const SLOTS = `((FILE) => {
     const sp = n.closest('.slate-place');
     if (sp) return '收集清单 · ' + txt(sp.querySelector('.slate-place__name')) + ' 第 ' + (n.getAttribute('data-slot') || '').split('-').pop() + ' 个';
     const cs = n.closest('.col-slate__place');
-    if (cs) return '章节收集 · ' + txt(cs.querySelector('.col-slate__p b')) + ' 第 ' + (n.getAttribute('data-slot') || '').split('-').pop() + ' 个';
+    if (cs) return '章节收集 · ' + txt(cs.querySelector('.col-slate__p b') || cs.querySelector('.col-chests__sumt b')) + ' 第 ' + (n.getAttribute('data-slot') || '').split('-').pop() + ' 个';
     if (n.closest('#char-spoiler')) return '剧透折叠区 · 立绘' + (n.classList.contains('ph--portrait') ? '（角色卡的半身像）' : '（整张）');
     const step = n.closest('.step');
     if (step) return '目标时间线 · 第 ' + txt(step.querySelector('.step__num')) + ' 步 ' + txt(step.querySelector('.step__goal'));
@@ -1629,7 +1629,7 @@ async function interactions(port, site) {
 
 
   /* 第二十一轮：宝箱全清单（research/25 → gen/chests25.js）——章节页「宝箱」卡 + 收集清单「宝箱」页签 + 定位图 + 可错过表 */
-  await test('第二十一轮 · 宝箱：章节页宝箱卡（通栏、两栏、逐个走法 + 定位图 + 可错过标记）、收集清单宝箱页签（219 / 51 / 8 章，勾选持久化且不进总进度）、可错过表 7 个', async () => {
+  await test('第二十一轮 · 宝箱：章节页宝箱卡（通栏、单列，逐个走法 + 定位图 + 三种标记分得开 + 没截图的地点不挂占位框）、收集清单宝箱页签（219 / 51 / 8 章，勾选持久化且不进总进度；页签条 1280 四列两排、1440 一排，不随字体换排）、可错过表 7 个、320 宽弹层工具栏两排且关闭按钮在弹层内', async () => {
     const CLEAR = 'try{localStorage.removeItem(FFRS.KEYS.ck)}catch(e){}';
     /* 站内数据：条数、分章、可错过、定位图 */
     const pc = await open('checklist.html', 1280, 900, false);
@@ -1646,10 +1646,15 @@ async function interactions(port, site) {
     const p1 = await open('chapter-1.html', 1280, 900, false, CLEAR);
     try {
       await sleep(600);
-      const a = JSON.parse(await p1.ev("(function(){ var card = document.getElementById('ch-chests'); if (!card) return JSON.stringify({ card: false }); var r = card.getBoundingClientRect(), g = card.parentElement.getBoundingClientRect(); var miss = Array.from(card.querySelectorAll('li.is-miss')); return JSON.stringify({ card: true, first: card.parentElement.firstElementChild === card, full: Math.abs(r.width - g.width) < 2, rows: card.querySelectorAll('li.has-thumb').length, imgs: card.querySelectorAll('.slate-thumb.ph--img').length, ph: card.querySelectorAll('.slate-thumb:not(.ph--img)').length, miss: miss.length, missTags: miss.map(function (li) { return li.querySelector('.tag').textContent; }).join(','), tbd: Array.from(card.querySelectorAll('.col-chests__txt .tag')).filter(function (t) { return t.textContent === '走法待补'; }).length, fold: !!card.querySelector('details.fold'), cols: getComputedStyle(card.querySelector('.col-slate')).columnCount, title: card.querySelector('.col-card__title').textContent, link: card.querySelector('a.btn').getAttribute('href'), src: card.querySelector('.col-slate__src').textContent.slice(0, 30) }); })()"));
+      const a = JSON.parse(await p1.ev("(function(){ var card = document.getElementById('ch-chests'); if (!card) return JSON.stringify({ card: false }); var r = card.getBoundingClientRect(), g = card.parentElement.getBoundingClientRect(); var miss = Array.from(card.querySelectorAll('li.is-miss')); return JSON.stringify({ card: true, first: card.parentElement.firstElementChild === card, full: Math.abs(r.width - g.width) < 2, rows: card.querySelectorAll('li.has-thumb').length, imgs: card.querySelectorAll('.slate-thumb.ph--img').length, ph: card.querySelectorAll('.slate-thumb:not(.ph--img)').length, miss: miss.length, missTags: miss.map(function (li) { return li.querySelector('.tag').textContent; }).join(','), tbd: Array.from(card.querySelectorAll('.col-chests__txt .tag')).filter(function (t) { return t.textContent === '走法待补'; }).length, fold: !!card.querySelector('details.fold'), cols: getComputedStyle(card.querySelector('.col-slate')).columnCount, tagCls: { miss: card.querySelectorAll('.tag--miss').length, once: card.querySelectorAll('.tag--once').length, tbd: card.querySelectorAll('.tag--tbd').length, hint: card.querySelectorAll('.col-chests__txt .tag--hint, .col-chests__txt .tag:not(.tag--miss):not(.tag--once):not(.tag--tbd)').length }, phBtn: card.querySelectorAll('button.slate-thumb--ph').length, phSpan: card.querySelectorAll('span.slate-thumb--ph').length, noshot: card.querySelectorAll('.is-noshot').length, noshotShown: Array.from(card.querySelectorAll('.is-noshot .slate-thumb--ph')).filter(function (x) { return getComputedStyle(x).display !== 'none'; }).length, noshotTxt: Array.from(card.querySelectorAll('.col-chests__noshot')).map(function (x) { return x.textContent; }).join('|'), missNum: (function(){ var ms = Array.from(card.querySelectorAll('li.is-miss .col-slate__n')), ok = card.querySelector('li:not(.is-miss) .col-slate__n'), tag = card.querySelector('.tag--miss'); if (!ms.length || !ok || !tag) return -1; var c = getComputedStyle(ms[0]).color; return ms.every(function (x) { return getComputedStyle(x).color === c; }) && c === getComputedStyle(tag).color && c !== getComputedStyle(ok).color ? ms.length : 0; })(), sum: (card.querySelector('.col-chests__fold summary') || { textContent: '' }).textContent, foldNoteInBody: !!card.querySelector('.col-chests__fold .spoil__body .col-chests__note'), title: card.querySelector('.col-card__title').textContent, link: card.querySelector('a.btn').getAttribute('href'), src: card.querySelector('.col-slate__src').textContent.slice(0, 30) }); })()"));
       if (!a.card || !a.first || !a.full) throw new Error('第 1 章没有宝箱卡，或没通栏 / 不在收集区最前：' + JSON.stringify(a));
       if (a.rows !== 71 || a.imgs !== 41 || a.ph !== 30) throw new Error('第 1 章宝箱卡行数 / 定位图数不对：' + JSON.stringify(a));
-      if (a.miss !== 2 || a.missTags !== '可错过,可错过' || a.tbd !== 5 || !a.fold || a.cols !== '2') throw new Error('第 1 章宝箱卡的可错过 / 待补 / 折叠 / 两栏不对：' + JSON.stringify(a));
+      if (a.miss !== 2 || a.missTags !== '可错过,可错过' || a.tbd !== 5 || !a.fold || a.cols !== 'auto') throw new Error('第 1 章宝箱卡的可错过 / 待补 / 折叠 / 单列不对：' + JSON.stringify(a));
+      /* 第二十二轮审查：三种标记各自的类名与颜色不同、可错过的编号格子用警示色；没图的定位图位是不进 Tab 顺序的小标（不是按钮）；忘却之宫整个地点没图 → 不逐行挂小标，只写一句 */
+      if (a.tagCls.miss !== 2 || a.tagCls.tbd !== 5 || a.tagCls.once !== 0 || a.tagCls.hint !== 0) throw new Error('宝箱卡的标记类名不对（可错过 / 一次性 / 待补应各有自己的类名）：' + JSON.stringify(a.tagCls));
+      if (a.ph !== 30 || a.phSpan !== 30 || a.phBtn !== 0) throw new Error('没截图的宝箱应是 30 个不可点的小标（span），不是按钮：' + JSON.stringify({ ph: a.ph, span: a.phSpan, btn: a.phBtn }));
+      if (a.noshot !== 1 || a.noshotShown !== 0 || !/没有定位截图/.test(a.noshotTxt) || !/25 个宝箱/.test(a.sum) || !/失忆公主/.test(a.sum) || a.foldNoteInBody) throw new Error('忘却之宫折叠：摘要应带「25 个宝箱」与地点说明，地点内不逐行挂小标、只写一句「没有定位截图」：' + JSON.stringify({ noshot: a.noshot, shown: a.noshotShown, txt: a.noshotTxt, sum: a.sum, body: a.foldNoteInBody }));
+      if (a.missNum !== 2) throw new Error('可错过的宝箱行编号格子应带警示色：' + a.missNum);
       if (a.link !== 'checklist.html#tab-chest') throw new Error('宝箱卡的链接不对：' + a.link);
       /* 点开第一张定位图：同一套弹层，图注是宝箱 */
       await p1.ev("document.querySelector('#ch-chests .slate-thumb.ph--img').click()");
@@ -1667,11 +1672,13 @@ async function interactions(port, site) {
     const p = await open('checklist.html#tab-chest', 1280, 900, false, CLEAR);
     try {
       await sleep(600);
-      const c = JSON.parse(await p.ev("(function(){ var t = document.getElementById('tab-chest'); var tabs = document.querySelector('[role=tablist]'); return JSON.stringify({ sel: document.getElementById('tabbtn-chest').getAttribute('aria-selected'), shown: !t.hidden, groups: t.querySelectorAll('.slate-ch').length, rows: t.querySelectorAll('li.has-thumb').length, imgs: t.querySelectorAll('.slate-thumb.ph--img').length, cells: t.querySelectorAll('label.cell').length, tabn: document.querySelector('[data-tabn=chest]').textContent, sum: document.querySelector('[data-sum-chest]').textContent, max: document.querySelector('[data-ckb=chest]').getAttribute('aria-valuemax'), ch1: document.querySelector('[data-chest-chn=\"1\"]').textContent, tabsWrap: tabs.classList.contains('tabs--wrap'), tabsRows: Math.round(Array.from(tabs.querySelectorAll('[role=tab]')).reduce(function (m, b) { return Math.max(m, b.getBoundingClientRect().top); }, 0) - Math.round(tabs.querySelector('[role=tab]').getBoundingClientRect().top)), lastVisible: tabs.lastElementChild.getBoundingClientRect().right <= innerWidth }); })()"));
+      const c = JSON.parse(await p.ev("(function(){ var t = document.getElementById('tab-chest'); var tabs = document.querySelector('[role=tablist]'); return JSON.stringify({ sel: document.getElementById('tabbtn-chest').getAttribute('aria-selected'), shown: !t.hidden, groups: t.querySelectorAll('.slate-ch').length, rows: t.querySelectorAll('li.has-thumb').length, imgs: t.querySelectorAll('.slate-thumb.ph--img').length, cells: t.querySelectorAll('label.cell').length, tabn: document.querySelector('[data-tabn=chest]').textContent, sum: document.querySelector('[data-sum-chest]').textContent, max: document.querySelector('[data-ckb=chest]').getAttribute('aria-valuemax'), ch1: document.querySelector('[data-chest-chn=\"1\"]').textContent, tabsWrap: tabs.classList.contains('tabs--wrap'), barH: tabs.offsetHeight, barDisp: getComputedStyle(tabs).display, barCols: getComputedStyle(tabs).gridTemplateColumns.split(' ').length, barOverflow: tabs.scrollWidth > tabs.clientWidth + 1, tabsRows: Math.round(Array.from(tabs.querySelectorAll('[role=tab]')).reduce(function (m, b) { return Math.max(m, b.getBoundingClientRect().top); }, 0) - Math.round(tabs.querySelector('[role=tab]').getBoundingClientRect().top)), lastVisible: tabs.lastElementChild.getBoundingClientRect().right <= innerWidth }); })()"));
       if (c.sel !== 'true' || !c.shown) throw new Error('带 #tab-chest 打开时宝箱页签没选中：' + JSON.stringify(c));
       if (c.groups !== 8 || c.rows !== 219 || c.imgs !== 186 || c.cells !== 219) throw new Error('宝箱页签的分组 / 行数 / 定位图数不对：' + JSON.stringify(c));
       if (c.tabn !== '0/219' || c.sum !== '0 / 219' || c.max !== '219' || c.ch1 !== '0 / 71') throw new Error('宝箱页签的计数不对：' + JSON.stringify(c));
       if (!c.tabsWrap || !c.lastVisible) throw new Error('收集清单的页签条没有换行 / 最后一个页签被挤出可视区：' + JSON.stringify(c));
+      /* 页签条 1280：4 列格子两排（4 + 3），不横向滚动；不随字体换排（格子里宽度与字体无关） */
+      if (c.barDisp !== 'grid' || c.barCols !== 4 || c.barH < 100 || c.barH > 108 || c.barOverflow) throw new Error('1280 下页签条应是 4 列格子的两排（约 104px 高）、不横向滚动：' + JSON.stringify({ disp: c.barDisp, cols: c.barCols, h: c.barH, ov: c.barOverflow }));
       /* 勾选一个：页签计数、摘要、按章按地点都跟着变；总进度不动 */
       await p.ev("document.querySelector('#chest-groups details').open = true; document.querySelector('#chest-groups li.has-thumb label.cell').click()");
       await sleep(250);
@@ -1691,12 +1698,31 @@ async function interactions(port, site) {
       if (h !== '{"sel":"true","hash":"#tab-chest"}') throw new Error('摘要里的宝箱按钮没切到页签：' + h);
       await p2.ev("try{localStorage.removeItem(FFRS.KEYS.ck)}catch(e){}");
     } finally { await p2.close(); }
+    /* 1440：栏宽到顶（772px），7 个页签一排放得下（网页字体到没到都是一排，首帧不跳） */
+    const pw = await open('checklist.html#tab-chest', 1440, 900, false);
+    try {
+      await sleep(500);
+      const w = JSON.parse(await pw.ev("JSON.stringify({ h: (function(){ var t = document.querySelector('[role=tablist]'); return t.offsetHeight; })(), disp: getComputedStyle(document.querySelector('[role=tablist]')).display, rows: (function(){ var ts = Array.from(document.querySelectorAll('[role=tablist] [role=tab]')); return Array.from(new Set(ts.map(function (b) { return Math.round(b.getBoundingClientRect().top); }))).length; })(), right: document.querySelector('[role=tablist]').lastElementChild.getBoundingClientRect().right <= innerWidth })"));
+      if (w.disp !== 'flex' || w.rows !== 1 || w.h < 46 || w.h > 52 || !w.right) throw new Error('1440 下页签条应是一排（约 49px 高）：' + JSON.stringify(w));
+    } finally { await pw.close(); }
+    /* 320：弹层工具栏两排（缩放 … 关闭 / 还原 原图），关闭按钮完整落在弹层里、按钮 ≥44px；没被 overflow 切掉 */
+    const p320 = await open('chapter-1.html', 320, 568, true);
+    try {
+      await sleep(500);
+      await p320.ev("document.querySelector('#ch-chests .slate-thumb.ph--img').click(); 1");
+      await sleep(500);
+      const t = JSON.parse(await p320.ev("JSON.stringify((function(){ var dl = document.getElementById('shot-lb'); var r = dl.getBoundingClientRect(); function box(s){ var n = dl.querySelector(s); var b = n.getBoundingClientRect(); return { l: Math.round(b.left), r: Math.round(b.right), t: Math.round(b.top), b: Math.round(b.bottom), w: Math.round(b.width), h: Math.round(b.height), txt: n.textContent }; } var tools = box('.shot-lb__tools'), aux = box('.shot-lb__aux'), x = box('.shot-lb__x'); return { open: dl.open, dl: { l: Math.round(r.left), r: Math.round(r.right), t: Math.round(r.top), b: Math.round(r.bottom) }, tools: tools, aux: aux, x: x, inRow: Math.abs(x.t - tools.t) < 2, auxBelow: aux.t >= x.b - 1, sw: document.documentElement.scrollWidth }; })())"));
+      if (!t.open || t.sw > 320 || t.dl.l < 0 || t.dl.r > 320) throw new Error('320 下弹层横向溢出：' + JSON.stringify(t));
+      if (t.x.r > t.dl.r || t.x.l < t.dl.l || t.x.w < 44 || t.x.h < 44) throw new Error('320 下关闭按钮应完整落在弹层里且 ≥44px：' + JSON.stringify(t));
+      if (!t.inRow || !t.auxBelow) throw new Error('320 下工具栏应是两排：缩放与关闭同一排、「还原 / 原图」在下一排：' + JSON.stringify(t));
+      if (p320.errors.length) throw new Error(p320.errors.join('; '));
+    } finally { await p320.close(); }
     /* 390：章节页宝箱卡一栏、页签页不横向滚动 */
     const m1 = await open('chapter-3.html', 390, 844, true);
     try {
       await sleep(500);
       const m = JSON.parse(await m1.ev("(function(){ var card = document.getElementById('ch-chests'); return JSON.stringify({ sw: document.documentElement.scrollWidth, cols: getComputedStyle(card.querySelector('.col-slate')).columnCount, rows: card.querySelectorAll('li.has-thumb').length, miss: card.querySelectorAll('li.is-miss').length, once: Array.from(card.querySelectorAll('.col-chests__txt .tag')).filter(function (t) { return t.textContent === '一次性区域'; }).length, out: Array.from(card.querySelectorAll('*')).filter(function (n) { return n.getBoundingClientRect().right > innerWidth + 1; }).length }); })()"));
-      if (m.sw !== 390 || m.cols !== '1' || m.rows !== 25 || m.miss !== 3 || m.once !== 3 || m.out !== 0) throw new Error('390 下第 3 章宝箱卡不对：' + JSON.stringify(m));
+      if (m.sw !== 390 || m.cols !== 'auto' || m.rows !== 25 || m.miss !== 3 || m.once !== 3 || m.out !== 0) throw new Error('390 下第 3 章宝箱卡不对：' + JSON.stringify(m));
       if (m1.errors.length) throw new Error(m1.errors.join('; '));
     } finally { await m1.close(); }
     const m2 = await open('checklist.html#tab-chest', 390, 844, true);

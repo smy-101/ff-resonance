@@ -94,8 +94,10 @@
       ])
     ]);
     dlg.appendChild(el('div', { class: 'shot-lb__in' }, [
+      /* 工具栏三组：缩放（− 百分比 ＋）/ 还原与原图 / 关闭。窄屏（320 宽）放不下一排时「还原 / 原图」整组换到第二排，关闭按钮始终留在第一排最右、不被挤出弹层 */
       el('div', { class: 'shot-lb__bar' }, [
-        el('div', { class: 'shot-lb__tools', role: 'group', 'aria-label': '缩放' }, [outBtn, pct, inBtn, resetBtn, origLink]),
+        el('div', { class: 'shot-lb__tools', role: 'group', 'aria-label': '缩放' }, [outBtn, pct, inBtn]),
+        el('div', { class: 'shot-lb__aux', role: 'group', 'aria-label': '查看' }, [resetBtn, origLink]),
         close
       ]),
       el('div', { class: 'shot-lb__body' }, [stage, meta])
@@ -311,24 +313,22 @@
     }
   }
   function slateThumbEl(key, label, note) { return shotThumbEl(slateShotSlot(key), label, note); }
-  /* 按图位 key 生成定位图缩略图按钮（石板碎片 / 宝箱共用）：有图 = 懒加载缩略图 + 点开放大；没图 = 占位框 */
+  /* 按图位 key 生成定位图缩略图（石板碎片 / 宝箱共用）：有图 = 懒加载缩略图按钮 + 点开放大；
+     没图 = 一枚不可点的小标「定位图待补」（不是按钮、不进 Tab 顺序；保留 data-slot 给图位清单） */
   function shotThumbEl(slot, label, note) {
     var im = A.imageFor(slot);
-    var btn = el('button', { type: 'button', class: 'slate-thumb ph' + (im ? ' ph--img' : ''), 'data-slot': slot, 'data-size': im ? (im.w + 'x' + im.h) : '640x360',
-      'aria-label': (im ? '放大定位图：' : '定位图待补：') + label });
-    if (im) {
-      btn.setAttribute('data-credit', im.credit || '');
-      var thumb = im.srcset && im.srcset.length ? im.srcset[im.srcset.length - 1][0] : im.src;
-      btn.appendChild(el('img', { src: thumb, width: String(im.w), height: String(im.h), alt: label + ' 定位图缩略图（日文界面）', loading: 'lazy', decoding: 'async' }));
-      btn.appendChild(el('span', { class: 'ph__credit sr-only', 'aria-hidden': 'true' }, [im.credit || '']));
-      btn.addEventListener('click', function () { openShot(slot, label, note, btn); });
-    } else {
-      btn.appendChild(el('span', { class: 'slate-thumb__ph', 'aria-hidden': 'true' }, [ico('i-picture', 'ico ico--sm')]));
-    }
+    if (!im) return el('span', { class: 'slate-thumb slate-thumb--ph', 'data-slot': slot, 'data-size': '640x360', title: '定位图待补：' + label, 'aria-hidden': 'true' }, [ico('i-picture', 'ico ico--sm'), '定位图待补']);
+    var btn = el('button', { type: 'button', class: 'slate-thumb ph ph--img', 'data-slot': slot, 'data-size': im.w + 'x' + im.h,
+      'aria-label': '放大定位图：' + label });
+    btn.setAttribute('data-credit', im.credit || '');
+    var thumb = im.srcset && im.srcset.length ? im.srcset[im.srcset.length - 1][0] : im.src;
+    btn.appendChild(el('img', { src: thumb, width: String(im.w), height: String(im.h), alt: label + ' 定位图缩略图（日文界面）', loading: 'lazy', decoding: 'async' }));
+    btn.appendChild(el('span', { class: 'ph__credit sr-only', 'aria-hidden': 'true' }, [im.credit || '']));
+    btn.addEventListener('click', function () { openShot(slot, label, note, btn); });
     return btn;
   }
   /* 宝箱（research/25）那一行共用的两段，章节页「宝箱」卡与收集清单「宝箱」页签都用：
-     chestLabel = 无障碍名称；chestTextEl = 内容物 ×数量 + 走法 + 标记（可错过 / 一次性区域 / 走法待补） */
+     chestLabel = 无障碍名称；chestTextEl = 内容物 ×数量 + 走法 + 标记（可错过 / 一次性区域 / 走法待补——三种标记文字、颜色、实虚线都不同，不靠颜色单独区分） */
   function chestLabel(p, x) {
     return '第 ' + p.chapter + ' 章 ' + (p.region === '水晶塔' ? '' : p.region + ' · ') + p.place + ' 第 ' + x.n + ' 个宝箱（' + x.item + (x.qty > 1 ? '×' + x.qty : '') + '）';
   }
@@ -336,11 +336,15 @@
     var span = el('span', { class: 'slate-place__txt col-chests__txt' });
     span.appendChild(el('b', { class: 'col-chests__item' }, [x.item + (x.qty > 1 ? '×' + x.qty : '')]));
     span.appendChild(document.createTextNode('：' + (x.note || '位置待补')));
-    if (x.miss) span.appendChild(el('span', { class: 'tag tag--hint' }, ['可错过']));
-    if (x.once) span.appendChild(el('span', { class: 'tag' }, ['一次性区域']));
-    if (x.tbd) span.appendChild(el('span', { class: 'tag' }, ['走法待补']));
+    if (x.miss) span.appendChild(el('span', { class: 'tag tag--miss' }, ['可错过']));
+    if (x.once) span.appendChild(el('span', { class: 'tag tag--once' }, ['一次性区域']));
+    if (x.tbd) span.appendChild(el('span', { class: 'tag tag--tbd' }, ['走法待补']));
     return span;
   }
+  /* 一处地点一个定位截图都没有（忘却之宫 25、第 2 章开头海滩 2 …）：地点下只写一句「没有定位截图」，每行不再重复挂「定位图待补」小标
+     （图位节点仍在，只是不显示，图位清单照旧导出） */
+  var CHEST_NOSHOT = '没有定位截图，按走法找。';
+  function chestPlaceNoShot(p) { return p.chests.every(function (x) { return !A.imageFor(chestShotSlot(p.key + '-' + x.n)); }); }
 
   /* =====================================================================
      0. 数据整理：把手写补充（meta.js）并入自动生成的首领 / 幻兽
@@ -962,8 +966,9 @@
   function renderChapterCollect(host, c) {
     host.textContent = '';
     var grid = el('div', { class: 'collect-grid collect-grid--3' });
-    /* 宝箱（research/25）：按 地区 → 地点，每个宝箱一行 = 编号 + 内容物与走法 + 定位截图（没截图的只写走法）；
-       一处地点超过 12 个（只有忘却之宫）折起来，免得第 1 章的卡太长 */
+    /* 宝箱（research/25）：按 地区 → 地点，每个宝箱一行 = 编号 + 内容物与走法 + 定位截图（没截图的只写走法 + 一枚「定位图待补」小标）；
+       和石板碎片卡一样通栏、单列（章节页的主栏只有 630px 左右，分两栏时每栏不到 300px，缩略图一占说明就只剩十来个字一行，
+       地区标题还会和它的地点分到两栏）；一处地点超过 12 个（只有忘却之宫）折起来，免得第 1 章的卡太长 */
     var chestPlaces = (((D.chests25 || {}).places) || []).filter(function (p) { return p.chapter === c.n && p.chests && p.chests.length; });
     if (chestPlaces.length) {
       var chestN = chestPlaces.reduce(function (a, p) { return a + p.chests.length; }, 0);
@@ -979,7 +984,8 @@
         cByRegion[r].forEach(function (p) {
           var blk = el('div', { class: 'col-slate__place' });
           var head = el('p', { class: 'col-slate__p' }, [el('b', null, [p.place]), el('small', null, ['×' + p.chests.length])]);
-          var ol = el('ol', { class: 'col-slate__notes', 'data-chest-place': p.key });
+          var noShot = chestPlaceNoShot(p);
+          var ol = el('ol', { class: 'col-slate__notes' + (noShot ? ' is-noshot' : ''), 'data-chest-place': p.key });
           p.chests.forEach(function (x) {
             var lab = chestLabel(p, x);
             ol.appendChild(el('li', { class: 'has-thumb' + (x.miss ? ' is-miss' : ''), 'data-chest-n': String(x.n) }, [
@@ -989,24 +995,29 @@
             ]));
           });
           if (p.chests.length > 12) {
-            /* 折起来：地点名当标题，里面是地点说明 + 逐个宝箱 */
+            /* 折起来：地点名 + 个数当标题，地点说明直接放在摘要行里（不点开也知道里面是什么、为什么折着），里面是逐个宝箱 */
             var det = el('details', { class: 'fold col-chests__fold' });
-            det.appendChild(el('summary', { class: 'spoil__sum' }, [el('span', { class: 'spoil__t' }, [p.place + ' ×' + p.chests.length]), ico('i-chevron', 'ico spoil__chev')]));
+            det.appendChild(el('summary', { class: 'spoil__sum' }, [
+              el('span', { class: 'col-chests__sumt' }, [el('b', null, [p.place]), el('small', null, [p.chests.length + ' 个宝箱 · 展开逐个看'])]),
+              el('span', { class: 'col-chests__sumd' }, [p.note || '']),
+              ico('i-chevron', 'ico spoil__chev')
+            ]));
             var body = el('div', { class: 'spoil__body' });
-            if (p.note) body.appendChild(el('p', { class: 'col-chests__note' }, [p.note]));
+            if (noShot) body.appendChild(el('p', { class: 'col-chests__noshot' }, [CHEST_NOSHOT]));
             body.appendChild(ol);
             det.appendChild(body);
             blk.appendChild(det);
           } else {
             blk.appendChild(head);
             if (p.note) blk.appendChild(el('p', { class: 'col-chests__note' }, [p.note]));
+            if (noShot) blk.appendChild(el('p', { class: 'col-chests__note col-chests__noshot' }, [CHEST_NOSHOT]));
             blk.appendChild(ol);
           }
           grp.appendChild(blk);
         });
         cl.appendChild(grp);
       });
-      cl.appendChild(el('p', { class: 'col-slate__src' }, ['定位截图：game8.jp（日文界面），点缩略图可放大对照；没截图的只写走法。「可错过」= 错过就拿不到，「一次性区域」= 之后回不去。']));
+      cl.appendChild(el('p', { class: 'col-slate__src' }, ['定位截图：game8.jp（日文界面），点缩略图可放大对照；没截图的只写走法。「可错过」= 错过就拿不到，「一次性区域」= 之后回不去，「走法待补」= 具体位置资料里还没有。']));
       chestCard.appendChild(cl);
       chestCard.appendChild(el('a', { class: 'btn btn-text', href: 'checklist.html#tab-chest' }, ['去收集清单勾选宝箱', ico('i-chevron-r', 'ico ico--sm')]));
       grid.appendChild(chestCard);
@@ -2637,7 +2648,9 @@
             el('span', { class: 'slate-place__n', 'data-chest-place': p.key }, ['0 / ' + p.chests.length])
           ]));
           if (p.note) row.appendChild(el('p', { class: 'slate-place__pnote' }, [p.note]));
-          var nlist = el('ol', { class: 'slate-place__notes', 'data-chest-notes': p.key });
+          var noShot = chestPlaceNoShot(p);
+          if (noShot) row.appendChild(el('p', { class: 'slate-place__pnote' }, [CHEST_NOSHOT]));
+          var nlist = el('ol', { class: 'slate-place__notes' + (noShot ? ' is-noshot' : ''), 'data-chest-notes': p.key });
           p.chests.forEach(function (x) {
             var key = p.key + '-' + x.n;
             var lab = chestLabel(p, x);
