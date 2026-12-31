@@ -3112,6 +3112,20 @@ html.shot-lb-open, html.shot-lb-open body { overflow: hidden; }
 .m-name b { display: block; font: 700 15px/1.35 var(--font-body); color: var(--text); }
 .m-name small, .m-region small { display: block; font-size: var(--fs-small); line-height: 1.4; color: var(--muted); }
 .m-name .tag { margin-left: 6px; vertical-align: middle; }
+/* 怪物图鉴配图（第二十四轮）：名称格左侧 40px 小图；图标是透明底菱形，截图裁成小方图；没图的「图待补」小标 */
+.m-name__row { display: flex; align-items: flex-start; gap: 8px; }
+.m-name__txt { min-width: 0; }
+.m-ico { flex: none; width: 40px; height: 40px; display: inline-flex; align-items: center; justify-content: center; }
+.m-ico img { width: 40px; height: 40px; display: block; }
+.m-ico--icon img { object-fit: contain; }
+.m-ico--shot img { object-fit: cover; border-radius: 6px; background: var(--surface-3); }
+.m-ico--tbd .tag { padding: 1px 3px; font-size: 10px; line-height: 1.25; white-space: nowrap; }
+.m-fig { margin: 10px 16px 0; }
+.m-fig .slate-thumb { width: 320px; max-width: 100%; }
+.m-fig--ico img { display: block; width: 128px; height: 128px; }
+.m-fig__cap { margin: 4px 0 0; font-size: 12px; line-height: 1.5; color: var(--muted); }
+.m-fig--tbd { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; font-size: 13px; color: var(--muted); }
+@media (max-width: 640px) { .m-fig { margin-left: 8px; margin-right: 8px; } }
 .m-weak .attr-chip { height: 22px; margin: 1px 3px 1px 0; }
 .m-region span { display: block; }
 /* 详情行 */

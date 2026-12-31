@@ -250,6 +250,7 @@ const SLOTS = `((FILE) => {
     if (sp) return '收集清单 · ' + txt(sp.querySelector('.slate-place__name')) + ' 第 ' + (n.getAttribute('data-slot') || '').split('-').pop() + ' 个';
     const cs = n.closest('.col-slate__place');
     if (cs) return '章节收集 · ' + txt(cs.querySelector('.col-slate__p b') || cs.querySelector('.col-chests__sumt b')) + ' 第 ' + (n.getAttribute('data-slot') || '').split('-').pop() + ' 个';
+    if (n.closest('.m-name')) return '怪物图鉴 · ' + txt(n.closest('tr').querySelector('.m-name b'));
     if (n.closest('#char-spoiler')) return '剧透折叠区 · 立绘' + (n.classList.contains('ph--portrait') ? '（角色卡的半身像）' : '（整张）');
     const step = n.closest('.step');
     if (step) return '目标时间线 · 第 ' + txt(step.querySelector('.step__num')) + ' 步 ' + txt(step.querySelector('.step__goal'));
@@ -1023,7 +1024,7 @@ async function interactions(port, site) {
   /* 收尾：收集清单 / 通关 / 章节页的可见文案不带维护者出处（research/NN，2026-12-31 起也不带来源名 wiki / game8 / g8 / IndieTome / 游民 / 巴哈…）：
      石板提示与魔石规则是玩家话；来源名只允许出现在署名处（缩略图与截图的「截图：××」、页脚资料来源、石板提示里那句「三家交叉核对」） */
   await test('可见文案不带 research/NN 与来源名：收集清单（全部页签）+ 通关 + 八张章节页的正文、title / aria-label / alt 里都没有 research/数字，也没有 wiki / game8 / g8 / IndieTome / 游民 / 巴哈 等来源名（署名处除外）；石板提示与魔石补录规则是玩家话', async () => {
-    const SCAN = "(function(){ document.querySelectorAll('details').forEach(function (d) { d.open = true; }); document.querySelectorAll('[role=tabpanel]').forEach(function (n) { n.hidden = false; }); var re = /research\\/\\d+/, src = /wiki|game8|\\bg8\\b|indietome|游民|巴哈姆特哈啦|fextralife|gamersky|juyev|questnotes|vaagame|原站|原表/i; var allow = '#slate-notes li:last-child', skip = 'script,style,noscript,#search-index,.footer,.ph__credit,.col-slate__src,#shot-lb,.shot__src'; function clean(s) { return String(s).replace(/定位截图[：:][^。]*。?/g, '').replace(/[（(]?截图[：:]\\s*game8\\.jp[^）)]*[）)]?/g, ''); } var hits = []; var w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT), n; while ((n = w.nextNode())) { var el = n.parentElement; if (!el || el.closest(skip + ',' + allow)) continue; var v = clean(n.nodeValue), m = v.search(re) >= 0 ? v.search(re) : v.search(src); if (m < 0) continue; hits.push((el.tagName.toLowerCase() + (typeof el.className === 'string' && el.className ? '.' + el.className.trim().split(/\\s+/)[0] : '')) + ' …' + v.replace(/\\s+/g, ' ').slice(Math.max(0, m - 16), m + 26)); } document.querySelectorAll('body [title], body [aria-label], body [alt]').forEach(function (x) { if (x.closest(skip) || x.matches('img, [data-slot], .shot, .ph') || x.closest('img, [data-slot], .shot, .ph, figure')) return; ['title', 'aria-label', 'alt'].forEach(function (a) { var v = clean(x.getAttribute(a) || ''); var m = v.search(re) >= 0 ? v.search(re) : v.search(src); if (m >= 0) hits.push('ATTR ' + a + ' …' + v.replace(/\\s+/g, ' ').slice(Math.max(0, m - 16), m + 26)); }); }); return JSON.stringify({ hits: hits, slateNote: (document.querySelector('#slate-notes li:last-child') || {}).textContent || '', rules: Array.from(document.querySelectorAll('#magicite-rules li')).map(function (x) { return x.textContent; }), notes: Array.from(document.querySelectorAll('#tab-magicite .mag-item__note')).map(function (x) { return x.textContent; }).join(' ') }); })()";
+    const SCAN = "(function(){ document.querySelectorAll('details').forEach(function (d) { d.open = true; }); document.querySelectorAll('[role=tabpanel]').forEach(function (n) { n.hidden = false; }); var re = /research\\/\\d+/, src = /wiki|game8|\\bg8\\b|indietome|游民|巴哈姆特哈啦|fextralife|gamersky|juyev|questnotes|vaagame|原站|原表/i; var allow = '#slate-notes li:last-child', skip = 'script,style,noscript,#search-index,.footer,.ph__credit,.col-slate__src,#shot-lb,.shot__src,.m-fig__cap'; function clean(s) { return String(s).replace(/定位截图[：:][^。]*。?/g, '').replace(/[（(]?截图[：:]\\s*game8\\.jp[^）)]*[）)]?/g, ''); } var hits = []; var w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT), n; while ((n = w.nextNode())) { var el = n.parentElement; if (!el || el.closest(skip + ',' + allow)) continue; var v = clean(n.nodeValue), m = v.search(re) >= 0 ? v.search(re) : v.search(src); if (m < 0) continue; hits.push((el.tagName.toLowerCase() + (typeof el.className === 'string' && el.className ? '.' + el.className.trim().split(/\\s+/)[0] : '')) + ' …' + v.replace(/\\s+/g, ' ').slice(Math.max(0, m - 16), m + 26)); } document.querySelectorAll('body [title], body [aria-label], body [alt]').forEach(function (x) { if (x.closest(skip) || x.matches('img, [data-slot], .shot, .ph') || x.closest('img, [data-slot], .shot, .ph, figure')) return; ['title', 'aria-label', 'alt'].forEach(function (a) { var v = clean(x.getAttribute(a) || ''); var m = v.search(re) >= 0 ? v.search(re) : v.search(src); if (m >= 0) hits.push('ATTR ' + a + ' …' + v.replace(/\\s+/g, ' ').slice(Math.max(0, m - 16), m + 26)); }); }); return JSON.stringify({ hits: hits, slateNote: (document.querySelector('#slate-notes li:last-child') || {}).textContent || '', rules: Array.from(document.querySelectorAll('#magicite-rules li')).map(function (x) { return x.textContent; }), notes: Array.from(document.querySelectorAll('#tab-magicite .mag-item__note')).map(function (x) { return x.textContent; }).join(' ') }); })()";
     const files = ['checklist.html', 'endgame.html', 'chapter-1.html', 'chapter-2.html', 'chapter-3.html', 'chapter-4.html', 'chapter-5.html', 'chapter-6.html', 'chapter-7.html', 'chapter-8.html'];
     const bad = [];
     let first = null;
@@ -1741,6 +1742,51 @@ async function interactions(port, site) {
       if (e.errors.length) throw new Error(e.errors.join('; '));
     } finally { await e.close(); }
     return '219 个 / 51 处 / 8 章，定位图 186，可错过 7（城堡 2 + 旧市区 3 + 海滩 2），走法待补 5；第 1 章卡 71 行 41 图，390 一栏不横滚；勾选 1 → 1/219，总进度仍 0/189，刷新后仍在';
+  });
+
+  /* 第二十四轮：怪物图鉴配图——每种怪物要么有图（图标 / 首领截图 / 复用首领头图），要么标「图待补」，没有第三种状态 */
+  await test('第二十四轮 · 怪物图鉴配图：413 行每行要么有图（378）要么标「图待补」（35）；列表 40px 小图无 alt，详情里图标 128px 原尺寸 / 战斗截图点开弹层看原图 / 没图写图待补；没图标的 boss 复用首领头图；390 不横滚', async () => {
+    const p = await open('monsters.html', 1280, 900, false);
+    try {
+      await sleep(900);
+      const st = JSON.parse(await p.ev("(function(){ var rows = Array.from(document.querySelectorAll('#m-table tbody tr[data-m]')); var withImg = 0, tbd = 0, other = 0, altBad = [], kinds = { icon: 0, shot: 0, tbd: 0 }; rows.forEach(function (tr) { var ic = tr.querySelector('.m-ico'); if (!ic) { other++; return; } if (ic.classList.contains('ph--img')) { withImg++; kinds[ic.classList.contains('m-ico--icon') ? 'icon' : 'shot']++; var img = ic.querySelector('img'); if (!img || img.getAttribute('alt') !== '') altBad.push(tr.id); } else if (ic.classList.contains('m-ico--tbd') && ic.querySelector('.tag--none') && ic.querySelector('.tag--none').textContent === '图待补') { tbd++; kinds.tbd++; } else other++; }); return JSON.stringify({ rows: rows.length, withImg: withImg, tbd: tbd, other: other, kinds: kinds, altBad: altBad.length, chipImg: document.querySelector('[data-m-img]').textContent, chipTbd: document.querySelector('[data-m-tbd]').textContent, slots: document.querySelectorAll('#m-table .m-ico[data-slot]').length, creditOk: document.querySelectorAll('#m-table .m-ico[data-credit]').length === document.querySelectorAll('#m-table .m-ico[data-credit] .ph__credit').length }); })()"));
+      if (st.rows !== 413 || st.withImg + st.tbd !== 413 || st.other !== 0) throw new Error('每行应是「有图」或「图待补」两种之一，没有第三种：' + JSON.stringify(st));
+      if (st.withImg !== 378 || st.tbd !== 35 || st.kinds.icon !== 332 || st.kinds.shot !== 46) throw new Error('有图 / 图待补 / 图标 / 截图的数目不对：' + JSON.stringify(st));
+      if (st.chipImg !== '378' || st.chipTbd !== '35') throw new Error('页头「有图 / 图待补」计数不对：' + JSON.stringify(st));
+      if (st.slots !== 378 || !st.creditOk) throw new Error('有图的行应带 data-slot 与署名：' + JSON.stringify(st));
+      if (st.altBad) throw new Error('有图的行图不应带 alt（装饰性小图）：' + st.altBad + ' 行');
+      /* 详情：只有图标的（士兵 m-1）128px 图标、不是弹层按钮；有截图的（暗黑巴哈姆特 m-460）16:9 缩略图 + 弹层看原图；图待补的（灵魂 m-45）写「图待补」无图 */
+      await p.ev("document.getElementById('m-1').click()"); await sleep(250);
+      const d1 = JSON.parse(await p.ev("(function(){ var f = document.querySelector('#m-1-d .m-fig'); return JSON.stringify({ ico: !!f && f.classList.contains('m-fig--ico'), img: !!(f && f.querySelector('img[width=\"128\"]')), cap: f ? (f.querySelector('.m-fig__cap') || {}).textContent : '', btn: !!(f && f.querySelector('button.slate-thumb')) }); })()"));
+      if (!d1.ico || !d1.img || !/游戏内敌人图标/.test(d1.cap || '') || d1.btn) throw new Error('只有图标的怪物详情不对：' + JSON.stringify(d1));
+      await p.ev("document.getElementById('m-1').click(); document.getElementById('m-460').scrollIntoView(); document.getElementById('m-460').click()"); await sleep(600);
+      const d2 = JSON.parse(await p.ev("(function(){ var f = document.querySelector('#m-460-d .m-fig'); var b = f && f.querySelector('button.slate-thumb.ph--img'); return JSON.stringify({ shot: !!f && !f.classList.contains('m-fig--ico'), btn: !!b, slot: b && b.getAttribute('data-slot'), cap: f ? (f.querySelector('.m-fig__cap') || {}).textContent : '' }); })()"));
+      if (!d2.shot || !d2.btn || d2.slot !== 'enemy-shot-m-460' || !/game8\.jp/.test(d2.cap || '')) throw new Error('有战斗截图的怪物详情不对：' + JSON.stringify(d2));
+      await p.ev("document.querySelector('#m-460-d .m-fig button.slate-thumb').click()"); await sleep(900);
+      const lb = JSON.parse(await p.ev("(function(){ var d = document.getElementById('shot-lb'); var im = d.querySelector('.shot-lb__img'); return JSON.stringify({ open: d.open, cap: d.querySelector('.shot-lb__cap').textContent, src: d.querySelector('.shot-lb__src').textContent, orig: d.querySelector('[data-zoom=orig]').getAttribute('href'), w: (+(im.getAttribute('width') || 0)) || im.naturalWidth }); })()"));
+      if (!lb.open || !/暗黑巴哈姆特.*战斗截图/.test(lb.cap) || !/images\/external\/game8\/enemy-shot-m-460\.webp/.test(lb.orig || '') || lb.w < 800) throw new Error('怪物截图弹层不对：' + JSON.stringify(lb));
+      await p.ev("document.getElementById('shot-lb').close(); document.getElementById('m-460').click(); document.getElementById('m-45').scrollIntoView(); document.getElementById('m-45').click()"); await sleep(400);
+      const d3 = JSON.parse(await p.ev("(function(){ var f = document.querySelector('#m-45-d .m-fig--tbd'); var d = document.getElementById('m-45-d'); return JSON.stringify({ tbd: !!f, txt: f ? f.textContent : '', imgs: d.querySelectorAll('.m-fig img').length }); })()"));
+      if (!d3.tbd || !/图待补/.test(d3.txt) || d3.imgs !== 0) throw new Error('图待补的怪物详情不对：' + JSON.stringify(d3));
+      if (p.errors.length) throw new Error(p.errors.join('; '));
+    } finally { await p.close(); }
+    /* 复用：常暗之维利亚斯（m-400）没有图标，行里与详情里都用首领头图 boss-veritas-dark */
+    const p2 = await open('monsters.html', 1280, 900, false);
+    try {
+      await sleep(600);
+      await p2.ev("document.getElementById('m-400').scrollIntoView(); document.getElementById('m-400').click()"); await sleep(400);
+      const r = JSON.parse(await p2.ev("(function(){ var f = document.querySelector('#m-400-d .m-fig button.slate-thumb'); return JSON.stringify({ slot: f && f.getAttribute('data-slot'), row: document.querySelector('#m-400 .m-ico').getAttribute('data-slot') }); })()"));
+      if (r.slot !== 'boss-veritas-dark' || r.row !== 'boss-veritas-dark') throw new Error('没有图标的 boss 应复用首领头图 boss-veritas-dark：' + JSON.stringify(r));
+    } finally { await p2.close(); }
+    /* 390：一行一图不撑破 */
+    const m = await open('monsters.html', 390, 844, true);
+    try {
+      await sleep(700);
+      const x = JSON.parse(await m.ev("(function(){ var r = document.querySelector('#m-table .m-ico').getBoundingClientRect(); return JSON.stringify({ sw: document.documentElement.scrollWidth, ico: [Math.round(r.width), Math.round(r.height)] }); })()"));
+      if (x.sw !== 390 || x.ico[0] !== 40 || x.ico[1] !== 40) throw new Error('390 下怪物图鉴配图不对：' + JSON.stringify(x));
+      if (m.errors.length) throw new Error(m.errors.join('; '));
+    } finally { await m.close(); }
+    return '413 行 = 有图 378（图标 332 + 首领截图 46，其中 30 张是新增战斗截图、16 种复用首领头图）+ 图待补 35；详情图标 128px / 截图弹层看原图 / 图待补 都对；复用 boss-veritas-dark；390 小图 40px 不横滚';
   });
 
   await test('第八轮 · 对话选项：8 处（5 + 折叠 3）、勾选写入本机、合计与角色页永久加成同步', async () => {

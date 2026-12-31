@@ -4230,6 +4230,15 @@
     var C = {}; CHAPTERS.forEach(function (c) { C[c.n] = c; });
     var fmtN = function (n) { return n == null ? '—' : fmt(n); };
     var akey = function (k) { return String(k).toLowerCase(); };
+    /* 第二十四轮：怪物配图。图位三种：enemy-icon-<k>（游戏内敌人图标 128×128 透明底）、enemy-shot-<k>（没有图标的首领用战斗截图 640×360）、
+       boss-<id>（站内已有的首领头图，按首领弱点表同名行复用）。列表里优先图标（40px 认得出来），详情里优先截图（点开放大）；都没有的标「图待补」 */
+    function speciesImgs(g) {
+      var ic = A.imageFor('enemy-icon-' + g.k), sh = A.imageFor('enemy-shot-' + g.k);
+      var icon = ic ? { slot: 'enemy-icon-' + g.k, im: ic } : null, shot = sh ? { slot: 'enemy-shot-' + g.k, im: sh } : null;
+      if (!shot) { var rows = (g.site && g.site.rows) || []; for (var i = 0; i < rows.length; i++) { var bs = 'boss-' + rows[i].id, bm = A.imageFor(bs); if (bm) { shot = { slot: bs, im: bm }; break; } } }
+      return { icon: icon, shot: shot, main: icon || shot || null };
+    }
+    var nImg = 0, nTbd = 0;
     var RES_LC = RES.map(akey);
     var mapName = function (m) { var x = MAPS[m] || {}; return x.zh || m; };
     var regionZh = function (r) { return (REG[r] || {}).zh || r; };
@@ -4257,7 +4266,7 @@
       g._chs.sort(); g._infSrcZh = (g.isrc || []).map(function (k) { return (EN.infer && EN.infer.srcZh || {})[k] || k; });
       R[g.k] = g;
     });
-    A.setText('[data-m-total]', String(groups.length)); A.setText('[data-m-total2]', String(groups.length));
+    A.setText('[data-m-total]', String(groups.length)); A.setText('[data-m-total2]', String(groups.length)); (function () { var c = $('[data-m-count]'); if (c) c.textContent = String(groups.length); })();
     A.setText('[data-m-boss]', String(groups.filter(function (g) { return g.b; }).length));
     A.setText('[data-m-pending]', String((EN.counts || {}).pendingRegion || 0));
     var infEl = $('[data-m-infer]'); if (infEl && EN.infer) infEl.textContent = EN.infer.pendingInferredSpecies + ' 种已按其他证据推出章节（标「按…推断」），' + EN.infer.stillPending.length + ' 种仍待关联';
@@ -4282,9 +4291,25 @@
     A.diffOn(function () { applyDiffLabels(); diffCells.forEach(function (f) { f(); }); Object.keys(detailOf).forEach(function (k) { var d = detailOf[k]; if (d && !d.hidden && d._draw) d._draw(); }); });
     groups.forEach(function (g) {
       var tr = el('tr', { id: g.k, 'data-m': g.k, tabindex: '0', role: 'button', 'aria-expanded': 'false', 'aria-controls': g.k + '-d' });
-      var nameTd = el('td', { class: 'm-name' }, [el('b', null, [g.n])]);
-      nameTd.appendChild(el('small', null, [[g.e || '', g.j && g.j !== g.n ? g.j : ''].filter(Boolean).join(' · ') || '—']));
-      if (g.vs.length > 1) nameTd.appendChild(el('span', { class: 'tag tag-cyan' }, [g.vs.length + ' 个变体']));
+      var gImg = speciesImgs(g);
+      if (gImg.main) nImg++; else nTbd++;
+      var nameTd = el('td', { class: 'm-name' });
+      var nrow = el('div', { class: 'm-name__row' });
+      if (gImg.main) {
+        var nic = el('span', { class: 'm-ico ph--img ' + (gImg.main === gImg.icon ? 'm-ico--icon' : 'm-ico--shot'), 'data-slot': gImg.main.slot, 'data-size': gImg.main.im.w + 'x' + gImg.main.im.h, 'data-credit': gImg.main.im.credit || '', 'aria-hidden': 'true' }, [
+          el('img', { src: gImg.main.im.src, width: '40', height: '40', alt: '', loading: 'lazy', decoding: 'async' }),
+          el('span', { class: 'ph__credit sr-only', 'aria-hidden': 'true' }, [gImg.main.im.credit || ''])
+        ]);
+        nrow.appendChild(nic);
+      } else {
+        nrow.appendChild(el('span', { class: 'm-ico m-ico--tbd' }, [el('span', { class: 'tag tag--none' }, ['图待补'])]));
+      }
+      var ntxt = el('span', { class: 'm-name__txt' });
+      ntxt.appendChild(el('b', null, [g.n]));
+      ntxt.appendChild(el('small', null, [[g.e || '', g.j && g.j !== g.n ? g.j : ''].filter(Boolean).join(' · ') || '—']));
+      if (g.vs.length > 1) ntxt.appendChild(el('span', { class: 'tag tag-cyan' }, [g.vs.length + ' 个变体']));
+      nrow.appendChild(ntxt);
+      nameTd.appendChild(nrow);
       tr.appendChild(nameTd);
       tr.appendChild(el('td', { class: 'tn' }, [range(g, function (v) { return v.lv; })]));
       tr.appendChild(cellDiff(el('td', { class: 'tn' }), function () { return diffRange('hp', g.vs.map(function (v) { return v.hp; })); }));
@@ -4309,6 +4334,7 @@
       rows.push({ el: tr, sort: { name: g.n, lv: lvMin(g), hp: Math.max.apply(null, g.vs.map(function (v) { return v.hp; })), br: Math.max.apply(null, g.vs.map(function (v) { return v.br; })), race: RACES[g.r] || g.r, region: chs.length ? chs[0] : 99, weak: g._weak.length ? -g._weak.length : 0 } });
     });
 
+    A.setText('[data-m-img]', String(nImg)); A.setText('[data-m-tbd]', String(nTbd));
     /* ---------- 详情（第一次展开时构建） ---------- */
     var cur = {}; /* 每组当前选中的变体序号 */
     function toggle(g, open) {
@@ -4339,6 +4365,21 @@
           g.tr.length ? el('ul', { class: 'm-traits' }, g.tr.map(function (t) { return el('li', null, [ico('i-info', 'ico ico--sm tips__mark'), el('span', null, [t])]); })) : el('p', { class: 'mute' }, ['图鉴里没有特性说明'])
         ]);
         inner.appendChild(head);
+        /* 配图：有首领截图就 16:9 缩略图（点开走定位图弹层，可缩放看原图）；只有图标就 128px 原尺寸平铺；都没有写「图待补」 */
+        var gi = speciesImgs(g);
+        if (gi.shot) {
+          var fobj = el('figure', { class: 'm-fig' });
+          fobj.appendChild(shotThumbEl(gi.shot.slot, g.n + (g.j && g.j !== g.n ? '（' + g.j + '）' : '') + ' · 战斗截图', '', null));
+          fobj.appendChild(el('figcaption', { class: 'm-fig__cap' }, [gi.shot.im.credit || '截图：game8.jp（日文界面）']));
+          inner.appendChild(fobj);
+        } else if (gi.icon) {
+          var fico = el('figure', { class: 'm-fig m-fig--ico' });
+          fico.appendChild(el('img', { src: gi.icon.im.src, width: '128', height: '128', alt: g.n + ' 的图标', loading: 'lazy', decoding: 'async' }));
+          fico.appendChild(el('figcaption', { class: 'm-fig__cap' }, ['游戏内敌人图标 · ' + (gi.icon.im.source || '')]));
+          inner.appendChild(fico);
+        } else {
+          inner.appendChild(el('p', { class: 'm-fig m-fig--tbd' }, [el('span', { class: 'tag tag--none' }, ['图待补']), ' 这只怪物还没有图片（游戏内图标与战斗截图都没找到）。']));
+        }
         /* 变体选择 */
         if (g.vs.length > 1) {
           var chips = el('div', { class: 'm-variants', role: 'tablist', 'aria-label': '变体' });

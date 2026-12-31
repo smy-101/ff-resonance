@@ -179,11 +179,12 @@ try{var K=["easy","normal","hard"],d=localStorage.getItem("ffrs-difficulty");if(
   </nav>
   <h1 class="page-head__title">怪物图鉴</h1>
   <p class="page-head__alias">敌人 596 条记录 · 按名称合并为 413 种 · 同名变体展开</p>
-  <p class="page-head__lead">每种敌人一行：等级、HP、破防槽、种族、地区（对应章节）、弱点、是否首领。点开看变体、8 属性相性、17 项状态耐性、特性原文、经验 / 金币、掉落与偷窃、出现地点和技能。打首领仍以<a href="bosses.html">首领弱点表</a>为准，详情里两边并排对照。</p>
+  <p class="page-head__lead">每种敌人一行：等级、HP、破防槽、种族、地区（对应章节）、弱点、是否首领；有图的带 40px 小图（普通敌人是游戏内图标，首领是战斗截图，点开详情可放大）。点开看变体、8 属性相性、17 项状态耐性、特性原文、经验 / 金币、掉落与偷窃、出现地点和技能。打首领仍以<a href="bosses.html">首领弱点表</a>为准，详情里两边并排对照。</p>
   <ul class="page-head__meta">
     <li class="chip"><span class="dot" aria-hidden="true"></span><span data-m-total>413</span> 种</li>
     <li class="chip"><span class="dot" aria-hidden="true"></span>首领 <span data-m-boss>—</span> 种</li>
     <li class="chip"><span class="dot" aria-hidden="true"></span>12 个种族</li>
+    <li class="chip"><span class="dot" aria-hidden="true"></span>有图 <span data-m-img>—</span> · 图待补 <span data-m-tbd>—</span></li>
     <li class="chip chip--gold"><span class="dot dot--gold" aria-hidden="true"></span>掉落 / 偷窃反查</li>
   </ul>
 </header>
@@ -194,6 +195,7 @@ try{var K=["easy","normal","hard"],d=localStorage.getItem("ffrs-difficulty");if(
     <summary>数据与来源</summary>
     <div class="more__body">
       <p>数值来自游戏内的配置数据（IndieTome 整理）。种族是暂定译名。状态耐性里的数字是配置里的耐性值，100 表示免疫。普通难度之外的两档可在顶栏切换，换算规则见顶栏的「换算说明」。</p>
+      <p>图片：普通敌人用游戏内敌人图标，没有图标的首领用战斗截图（游戏画面，日文界面），已有首带头图的直接复用；同一只怪的不同变体、多个形态共用一张。没找到图的标「图待补」。逐张来源与许可见页脚资料来源与 docs/image-credits.md。</p>
       <p><a href="library.html#db">数据来源与口径</a></p>
     </div>
   </details>
@@ -281,6 +283,7 @@ try{var K=["easy","normal","hard"],d=localStorage.getItem("ffrs-difficulty");if(
           <li><a href="https://juyev.com/zh/games/ffrs/" target="_blank" rel="noopener noreferrer">juyev 资料库（BOSS 99、装备 112、怪物 320、幻影 26、召唤兽 9）<svg class="ico ico--sm" aria-hidden="true"><use href="#i-external"/></svg><span class="sr-only">（新窗口打开）</span></a></li>
           <li><a href="https://h1g.jp/ffrs/" target="_blank" rel="noopener noreferrer">ヘイグ h1g（MediaWiki 有志 wiki，3,320+ 页：任务、怪物、ロール、状态异常、奖杯 / Steam 成就）<svg class="ico ico--sm" aria-hidden="true"><use href="#i-external"/></svg><span class="sr-only">（新窗口打开）</span></a></li>
           <li><a href="https://game8.jp/ffrs" target="_blank" rel="noopener noreferrer">game8.jp（日文最全、更新最勤；最强榜 / 石板 / 魔石 / アダマンタイト / 古びた装備）<svg class="ico ico--sm" aria-hidden="true"><use href="#i-external"/></svg><span class="sr-only">（新窗口打开）</span></a></li>
+          <li><a href="https://game8.jp/ffrs/821719" target="_blank" rel="noopener noreferrer">game8.jp 敵一覧と弱点（敌人图标）与各首领 / 试炼 / 洞窟 / 竞技场的攻略页（战斗截图）<svg class="ico ico--sm" aria-hidden="true"><use href="#i-external"/></svg><span class="sr-only">（新窗口打开）</span></a></li>
         </ul>
       </section>
       <div class="footer__meta">
