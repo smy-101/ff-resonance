@@ -238,9 +238,18 @@ const SETTLE_IMAGES = `(async () => {
     if (i.complete && i.naturalWidth) res();
   }));
   await Promise.race([Promise.all(wait), new Promise(r => setTimeout(r, 15000))]);
-  const broken = imgs.filter(i => !i.complete || !i.naturalWidth).map(i => i.getAttribute('src'));
+  /* 还没加载完的（线上核对时几百张图一起排队、CDN 刚重新部署时尤其慢）：只要每轮都有进展就再等，最多两轮、每轮 15 秒。
+     真坏掉的图会立刻触发 error（complete 且 naturalWidth 为 0），不受影响 */
+  const pending = () => imgs.filter(i => !i.complete);
+  for (let round = 0; round < 2 && pending().length; round++) {
+    const before = pending().length;
+    await Promise.race([Promise.all(pending().map(i => new Promise(res => { i.addEventListener('load', res, { once: true }); i.addEventListener('error', res, { once: true }); }))), new Promise(r => setTimeout(r, 15000))]);
+    if (pending().length >= before) break;
+  }
+  const broken = imgs.filter(i => i.complete && !i.naturalWidth).map(i => i.getAttribute('src'));
+  const still = pending().map(i => i.getAttribute('src'));
   closed.forEach(d => { d.open = false; });
-  return { broken, count: imgs.length };
+  return { broken, still, count: imgs.length };
 })()`;
 
 const SLOTS = `((FILE) => {
@@ -408,6 +417,8 @@ async function main() {
         if (overflow) { problems.push(file + ' @' + w + '：横向滚动（scrollW ' + p.scrollW + ' > ' + p.clientW + '）'); p.offenders.forEach(o => console.log('      溢出元素：' + o)); if (p.offenderCount > p.offenders.length) console.log('      …共 ' + p.offenderCount + ' 个'); }
         errors.forEach(e => { console.log('      ' + e); problems.push(file + ' @' + w + '：' + e); });
         if (imgState.broken && imgState.broken.length) { console.log('      图片没有加载出来：' + imgState.broken.join('、')); problems.push(file + ' @' + w + '：图片没有加载出来 ' + imgState.broken.join('、')); }
+        /* 等满了还在加载的：线上（网络）只记一行不判失败，本地 file:// 等于加载不出来 */
+        if (imgState.still && imgState.still.length) { console.log('      等满 45 秒仍在加载（未判失败，网络慢）：' + imgState.still.slice(0, 4).join('、') + (imgState.still.length > 4 ? ' …共 ' + imgState.still.length + ' 张' : '')); if (!OPT.url) problems.push(file + ' @' + w + '：图片 45 秒内没有加载完 ' + imgState.still.join('、')); }
         if (p.noCredit) { console.log('      有 ' + p.noCredit + ' 张图缺 © 标注'); problems.push(file + ' @' + w + '：' + p.noCredit + ' 张图缺 © 标注'); }
         if (p.unmarked && p.unmarked.length) { console.log('      官方图没有标注版权：' + p.unmarked.join('、')); problems.push(file + ' @' + w + '：官方图没有标注版权 ' + p.unmarked.join('、')); }
         if (p.sizeMismatch && p.sizeMismatch.length) { console.log('      图位声明的尺寸与 slotSpecs 不一致：' + p.sizeMismatch.join('、')); problems.push(file + ' @' + w + '：图位尺寸与 slotSpecs 不一致 ' + p.sizeMismatch.join('、')); }
