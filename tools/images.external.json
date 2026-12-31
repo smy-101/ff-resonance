@@ -1,6 +1,6 @@
 {
  "_note": "由 tools/fetch-images.js 生成（外部配图 → 图位映射）。from 相对 images/external/；url 为原图 URL；alt 为来源页 alt 原文。规则见 tools/image-match.json。不要手改本文件。",
- "generated": "2026-12-28",
+ "generated": "2026-12-31",
  "entries": {
   "battle-resonance": {
    "from": "ps/ps-07.jpg",
@@ -752,6 +752,1494 @@
     517
    ],
    "url": "https://www.jp.square-enix.com/FFRS/assets/img/character/09/archive.webp"
+  },
+  "chest-shot-1-1-1": {
+   "from": "game8/chest-1-1-1.webp",
+   "site": "game8",
+   "alt": "グランシェルト城火遁の巻物・壱見た目",
+   "url": "https://img.game8.jp/13081872/321fffdc959d5f52cfb1bfb19ea5b1b5.webp/original",
+   "title": "第 1 章 · 格兰谢尔特城 第 1 个宝箱（火遁卷轴·壹×2）· game8.jp 位置截图（日文界面）",
+   "page": "https://game8.jp/ffrs/830056"
+  },
+  "chest-shot-1-1-2": {
+   "from": "game8/chest-1-1-2.webp",
+   "site": "game8",
+   "alt": "グランシェルト城火遁の巻物・壱見た目",
+   "url": "https://img.game8.jp/13081867/92abf97100840066ae963b398e138474.webp/original",
+   "title": "第 1 章 · 格兰谢尔特城 第 2 个宝箱（火遁卷轴·壹×3）· game8.jp 位置截图（日文界面）",
+   "page": "https://game8.jp/ffrs/830056"
+  },
+  "chest-shot-1-1-3": {
+   "from": "game8/chest-1-1-3.webp",
+   "site": "game8",
+   "alt": "グランシェルト城毒消し草見た目",
+   "url": "https://img.game8.jp/13081869/b3d562461b4ceb54907cc79fec7396ef.webp/original",
+   "title": "第 1 章 · 格兰谢尔特城 第 3 个宝箱（解毒草×4）· game8.jp 位置截图（日文界面）",
+   "page": "https://game8.jp/ffrs/830056"
+  },
+  "chest-shot-1-1-4": {
+   "from": "game8/chest-1-1-4.webp",
+   "site": "game8",
+   "alt": "グランシェルト城フェニックスの尾見た目",
+   "url": "https://img.game8.jp/13081873/7b45b3bb3b7c7534e3030bc2160939d0.webp/original",
+   "title": "第 1 章 · 格兰谢尔特城 第 4 个宝箱（不死鸟之尾）· game8.jp 位置截图（日文界面）",
+   "page": "https://game8.jp/ffrs/830056"
+  },
+  "chest-shot-1-1-5": {
+   "from": "game8/chest-1-1-5.webp",
+   "site": "game8",
+   "alt": "グランシェルト城黒装束見た目",
+   "url": "https://img.game8.jp/13081870/bfc269423fadd1f0efb8af6500542787.webp/original",
+   "title": "第 1 章 · 格兰谢尔特城 第 5 个宝箱（黑装束）· game8.jp 位置截图（日文界面）",
+   "page": "https://game8.jp/ffrs/830056"
+  },
+  "chest-shot-1-1-8": {
+   "from": "game8/chest-1-1-8.webp",
+   "site": "game8",
+   "alt": "グランシェルト城フェニックスの尾見た目",
+   "url": "https://img.game8.jp/13096380/1fecbb932c43e9e5205b4d7975f03d9f.webp/original",
+   "title": "第 1 章 · 格兰谢尔特城 第 8 个宝箱（不死鸟之尾×2）· game8.jp 位置截图（日文界面）",
+   "page": "https://game8.jp/ffrs/830056"
+  },
+  "chest-shot-1-10-1": {
+   "from": "game8/chest-1-10-1.webp",
+   "site": "game8",
+   "alt": "コロボス遺跡エーテル見た目",
+   "url": "https://img.game8.jp/13081817/dad9813bf8ecf6a19bb2cb7398499345.webp/original",
+   "title": "第 1 章 · 克罗伯斯遗迹 第 1 个宝箱（以太×2）· game8.jp 位置截图（日文界面）",
+   "page": "https://game8.jp/ffrs/830055"
+  },
+  "chest-shot-1-10-2": {
+   "from": "game8/chest-1-10-2.webp",
+   "site": "game8",
+   "alt": "コロボス遺跡毒消し草見た目",
+   "url": "https://img.game8.jp/13081822/39592c31ec18f6573ce67b551c070f61.webp/original",
+   "title": "第 1 章 · 克罗伯斯遗迹 第 2 个宝箱（解毒草×3）· game8.jp 位置截图（日文界面）",
+   "page": "https://game8.jp/ffrs/830055"
+  },
+  "chest-shot-1-10-3": {
+   "from": "game8/chest-1-10-3.webp",
+   "site": "game8",
+   "alt": "コロボス遺跡毒ナイフ見た目",
+   "url": "https://img.game8.jp/13081818/5194c4cc2c1c383ce02303e92bd91b0b.webp/original",
+   "title": "第 1 章 · 克罗伯斯遗迹 第 3 个宝箱（毒匕首×2）· game8.jp 位置截图（日文界面）",
+   "page": "https://game8.jp/ffrs/830055"
+  },
+  "chest-shot-1-10-4": {
+   "from": "game8/chest-1-10-4.webp",
+   "site": "game8",
+   "alt": "コロボス遺跡茨の拘束着見た目",
+   "url": "https://img.game8.jp/13081820/53dbcbf3e13af39d0e82bfb29f3976c8.webp/original",
+   "title": "第 1 章 · 克罗伯斯遗迹 第 4 个宝箱（荆棘束缚衣）· game8.jp 位置截图（日文界面）",
+   "page": "https://game8.jp/ffrs/830055"
+  },
+  "chest-shot-1-11-1": {
+   "from": "game8/chest-1-11-1.webp",
+   "site": "game8",
+   "alt": "ナシャトの町氷遁の巻物・壱見た目",
+   "url": "https://img.game8.jp/13081854/ada516fa52d2d11114d40eca1afdfdf7.webp/original",
+   "title": "第 1 章 · 纳夏特镇 第 1 个宝箱（冰遁卷轴·壹×2）· game8.jp 位置截图（日文界面）",
+   "page": "https://game8.jp/ffrs/830049"
+  },
+  "chest-shot-1-11-2": {
+   "from": "game8/chest-1-11-2.webp",
+   "site": "game8",
+   "alt": "ナシャトの町テント見た目",
+   "url": "https://img.game8.jp/13081852/24ff695c6539a74d8552c8f345c09db4.webp/original",
+   "title": "第 1 章 · 纳夏特镇 第 2 个宝箱（帐篷）· game8.jp 位置截图（日文界面）",
+   "page": "https://game8.jp/ffrs/830049"
+  },
+  "chest-shot-1-11-4": {
+   "from": "game8/chest-1-11-4.webp",
+   "site": "game8",
+   "alt": "ナシャトの町ユニコーンの角見た目",
+   "url": "https://img.game8.jp/13081853/d7a3b1d208614548e2a0f742a4145c00.webp/original",
+   "title": "第 1 章 · 纳夏特镇 第 4 个宝箱（独角兽之角×2）· game8.jp 位置截图（日文界面）",
+   "page": "https://game8.jp/ffrs/830049"
+  },
+  "chest-shot-1-2-1": {
+   "from": "game8/chest-1-2-1.webp",
+   "site": "game8",
+   "alt": "ミトラの町フェニックスの尾見た目",
+   "url": "https://img.game8.jp/13081911/ec3fcf57af336e13c472ec855f64464f.webp/original",
+   "title": "第 1 章 · 米特拉镇 第 1 个宝箱（不死鸟之尾）· game8.jp 位置截图（日文界面）",
+   "page": "https://game8.jp/ffrs/830051"
+  },
+  "chest-shot-1-2-2": {
+   "from": "game8/chest-1-2-2.webp",
+   "site": "game8",
+   "alt": "ミトラの町エーテル見た目",
+   "url": "https://img.game8.jp/13081907/97a675744e558c1af5cbf07a0b4cfb6e.webp/original",
+   "title": "第 1 章 · 米特拉镇 第 2 个宝箱（以太）· game8.jp 位置截图（日文界面）",
+   "page": "https://game8.jp/ffrs/830051"
+  },
+  "chest-shot-1-2-3": {
+   "from": "game8/chest-1-2-3.webp",
+   "site": "game8",
+   "alt": "ミトラの町エーテル見た目",
+   "url": "https://img.game8.jp/13081910/c7ec42edf49773f09c45f6160ef93506.webp/original",
+   "title": "第 1 章 · 米特拉镇 第 3 个宝箱（以太）· game8.jp 位置截图（日文界面）",
+   "page": "https://game8.jp/ffrs/830051"
+  },
+  "chest-shot-1-2-4": {
+   "from": "game8/chest-1-2-4.webp",
+   "site": "game8",
+   "alt": "ミトラの町フェニックスの尾見た目",
+   "url": "https://img.game8.jp/13081909/a3e1978f5f4e19f492425400c0593362.webp/original",
+   "title": "第 1 章 · 米特拉镇 第 4 个宝箱（不死鸟之尾×3）· game8.jp 位置截图（日文界面）",
+   "page": "https://game8.jp/ffrs/830051"
+  },
+  "chest-shot-1-3-1": {
+   "from": "game8/chest-1-3-1.webp",
+   "site": "game8",
+   "alt": "王都グランシェルト回復の泉見た目",
+   "url": "https://img.game8.jp/13081915/7ff35ac54bff02d7e7301a81904f3bee.webp/original",
+   "title": "第 1 章 · 商业区 第 1 个宝箱（恢复之泉）· game8.jp 位置截图（日文界面）",
+   "page": "https://game8.jp/ffrs/830056"
+  },
+  "chest-shot-1-3-2": {
+   "from": "game8/chest-1-3-2.webp",
+   "site": "game8",
+   "alt": "グランシェルト城ギル見た目",
+   "url": "https://img.game8.jp/13081871/ddae37aca8a91fc80c94e4ce6a0d2040.webp/original",
+   "title": "第 1 章 · 商业区 第 2 个宝箱（300金币）· game8.jp 位置截图（日文界面）",
+   "page": "https://game8.jp/ffrs/830056"
+  },
+  "chest-shot-1-3-3": {
+   "from": "game8/chest-1-3-3.webp",
+   "site": "game8",
+   "alt": "王都グランシェルトギル見た目",
+   "url": "https://img.game8.jp/13081917/5e446b50dfb12ad449138c2a4e91c478.webp/original",
+   "title": "第 1 章 · 商业区 第 3 个宝箱（300金币）· game8.jp 位置截图（日文界面）",
+   "page": "https://game8.jp/ffrs/830056"
+  },
+  "chest-shot-1-4-1": {
+   "from": "game8/chest-1-4-1.webp",
+   "site": "game8",
+   "alt": "土の神殿ポーション見た目",
+   "url": "https://img.game8.jp/13081805/9cc67b3257e73ca457416eb1b11ec67b.webp/original",
+   "title": "第 1 章 · 土之神殿 第 1 个宝箱（恢复药）· game8.jp 位置截图（日文界面）",
+   "page": "https://game8.jp/ffrs/830057"
+  },
+  "chest-shot-1-4-2": {
+   "from": "game8/chest-1-4-2.webp",
+   "site": "game8",
+   "alt": "土の神殿エーテル見た目",
+   "url": "https://img.game8.jp/13081810/77574c444a3ebc41258a19f32f44bdf3.webp/original",
+   "title": "第 1 章 · 土之神殿 第 2 个宝箱（以太）· game8.jp 位置截图（日文界面）",
+   "page": "https://game8.jp/ffrs/830057"
+  },
+  "chest-shot-1-4-3": {
+   "from": "game8/chest-1-4-3.webp",
+   "site": "game8",
+   "alt": "土の神殿フェニックスの尾見た目",
+   "url": "https://img.game8.jp/13081808/46e125779472abeba5db046c6779bf44.webp/original",
+   "title": "第 1 章 · 土之神殿 第 3 个宝箱（不死鸟之尾）· game8.jp 位置截图（日文界面）",
+   "page": "https://game8.jp/ffrs/830057"
+  },
+  "chest-shot-1-4-4": {
+   "from": "game8/chest-1-4-4.webp",
+   "site": "game8",
+   "alt": "土の神殿火遁の巻物・壱見た目",
+   "url": "https://img.game8.jp/13081809/9b990d3cce9e010ed34a4cf03c767bb9.webp/original",
+   "title": "第 1 章 · 土之神殿 第 4 个宝箱（火遁卷轴·壹×2）· game8.jp 位置截图（日文界面）",
+   "page": "https://game8.jp/ffrs/830057"
+  },
+  "chest-shot-1-4-5": {
+   "from": "game8/chest-1-4-5.webp",
+   "site": "game8",
+   "alt": "土の神殿野太刀見た目",
+   "url": "https://img.game8.jp/13081804/410fc2e09744747a8e629e49464a650a.webp/original",
+   "title": "第 1 章 · 土之神殿 第 5 个宝箱（野太刀）· game8.jp 位置截图（日文界面）",
+   "page": "https://game8.jp/ffrs/830057"
+  },
+  "chest-shot-1-4-6": {
+   "from": "game8/chest-1-4-6.webp",
+   "site": "game8",
+   "alt": "土の神殿ポーション見た目",
+   "url": "https://img.game8.jp/13081806/869f82bc5b588ac4f2a0e6d36abe49c5.webp/original",
+   "title": "第 1 章 · 土之神殿 第 6 个宝箱（恢复药×3）· game8.jp 位置截图（日文界面）",
+   "page": "https://game8.jp/ffrs/830057"
+  },
+  "chest-shot-1-4-7": {
+   "from": "game8/chest-1-4-7.webp",
+   "site": "game8",
+   "alt": "土の神殿防弾チョッキ見た目",
+   "url": "https://img.game8.jp/13081811/41a6a51eef11eae373f99d3a8b389bb8.webp/original",
+   "title": "第 1 章 · 土之神殿 第 7 个宝箱（防弹背心）· game8.jp 位置截图（日文界面）",
+   "page": "https://game8.jp/ffrs/830057"
+  },
+  "chest-shot-1-4-8": {
+   "from": "game8/chest-1-4-8.webp",
+   "site": "game8",
+   "alt": "土の神殿ギル見た目",
+   "url": "https://img.game8.jp/13081807/61ea9ce72ada9729521b86fe31380584.webp/original",
+   "title": "第 1 章 · 土之神殿 第 8 个宝箱（400金币）· game8.jp 位置截图（日文界面）",
+   "page": "https://game8.jp/ffrs/830057"
+  },
+  "chest-shot-1-5-1": {
+   "from": "game8/chest-1-5-1.webp",
+   "site": "game8",
+   "alt": "グランシェルト城フェニックスの尾見た目",
+   "url": "https://img.game8.jp/13081868/bf54605e74306c1486a8e9841f4bc316.webp/original",
+   "title": "第 1 章 · 王都格兰谢尔特 第 1 个宝箱（不死鸟之尾×3）· game8.jp 位置截图（日文界面）",
+   "page": "https://game8.jp/ffrs/830056"
+  },
+  "chest-shot-1-5-2": {
+   "from": "game8/chest-1-5-2.webp",
+   "site": "game8",
+   "alt": "グランシェルト城ギル見た目",
+   "url": "https://img.game8.jp/13081871/ddae37aca8a91fc80c94e4ce6a0d2040.webp/original",
+   "title": "第 1 章 · 王都格兰谢尔特 第 2 个宝箱（400金币）· game8.jp 位置截图（日文界面）",
+   "page": "https://game8.jp/ffrs/830056"
+  },
+  "chest-shot-1-6-1": {
+   "from": "game8/chest-1-6-1.webp",
+   "site": "game8",
+   "alt": "港町グランポート雷遁の巻物・壱見た目",
+   "url": "https://img.game8.jp/13081862/82d7fac9a55ed20c54c67548cca2768a.webp/original",
+   "title": "第 1 章 · 港都格兰珀特 第 1 个宝箱（雷遁卷轴·壹×2）· game8.jp 位置截图（日文界面）",
+   "page": "https://game8.jp/ffrs/830048"
+  },
+  "chest-shot-1-6-2": {
+   "from": "game8/chest-1-6-2.webp",
+   "site": "game8",
+   "alt": "港町グランポートけむりだま見た目",
+   "url": "https://img.game8.jp/13081860/9e168613618e64ed98113a03b45c6f18.webp/original",
+   "title": "第 1 章 · 港都格兰珀特 第 2 个宝箱（烟雾弹×2）· game8.jp 位置截图（日文界面）",
+   "page": "https://game8.jp/ffrs/830048"
+  },
+  "chest-shot-1-7-1": {
+   "from": "game8/chest-1-7-1.webp",
+   "site": "game8",
+   "alt": "コルの村テント見た目",
+   "url": "https://img.game8.jp/13081926/0fb8a9d67023be9843eca03e2769c092.webp/original",
+   "title": "第 1 章 · 柯尔村 第 1 个宝箱（帐篷）· game8.jp 位置截图（日文界面）",
+   "page": "https://game8.jp/ffrs/830050"
+  },
+  "chest-shot-1-7-2": {
+   "from": "game8/chest-1-7-2.webp",
+   "site": "game8",
+   "alt": "コルの村毒消し草見た目",
+   "url": "https://img.game8.jp/13081925/e39c1e3acf5edbf7778a4a1132edf8f4.webp/original",
+   "title": "第 1 章 · 柯尔村 第 2 个宝箱（解毒草×3）· game8.jp 位置截图（日文界面）",
+   "page": "https://game8.jp/ffrs/830050"
+  },
+  "chest-shot-1-8-1": {
+   "from": "game8/chest-1-8-1.webp",
+   "site": "game8",
+   "alt": "セイレーンの塔源氏の小手見た目",
+   "url": "https://img.game8.jp/13081842/f6634c093b8e1c12d2e34e4cf8fff28d.webp/original",
+   "title": "第 1 章 · 塞壬之塔 第 1 个宝箱（源氏护手（陷阱））· game8.jp 位置截图（日文界面）",
+   "page": "https://game8.jp/ffrs/830054"
+  },
+  "chest-shot-1-8-2": {
+   "from": "game8/chest-1-8-2.webp",
+   "site": "game8",
+   "alt": "セイレーンの塔桜吹雪見た目",
+   "url": "https://img.game8.jp/13081833/cfb576e54ef4fc2efaf77fd5fe073a33.webp/original",
+   "title": "第 1 章 · 塞壬之塔 第 2 个宝箱（樱吹雪）· game8.jp 位置截图（日文界面）",
+   "page": "https://game8.jp/ffrs/830054"
+  },
+  "chest-shot-1-8-3": {
+   "from": "game8/chest-1-8-3.webp",
+   "site": "game8",
+   "alt": "セイレーンの塔魔石の欠片見た目",
+   "url": "https://img.game8.jp/13081839/2ef7b71ca29861635cce1612dcb7b974.webp/original",
+   "title": "第 1 章 · 塞壬之塔 第 3 个宝箱（魔石碎片）· game8.jp 位置截图（日文界面）",
+   "page": "https://game8.jp/ffrs/830054"
+  },
+  "chest-shot-1-8-4": {
+   "from": "game8/chest-1-8-4.webp",
+   "site": "game8",
+   "alt": "セイレーンの塔僧侶の数珠見た目",
+   "url": "https://img.game8.jp/13081838/65e8d47eeb1b1d96ae0206607a643d63.webp/original",
+   "title": "第 1 章 · 塞壬之塔 第 4 个宝箱（僧侣念珠）· game8.jp 位置截图（日文界面）",
+   "page": "https://game8.jp/ffrs/830054"
+  },
+  "chest-shot-1-8-5": {
+   "from": "game8/chest-1-8-5.webp",
+   "site": "game8",
+   "alt": "セイレーンの塔エーテル見た目",
+   "url": "https://img.game8.jp/13081834/e459fff63cefc1fbd66771979a45398a.webp/original",
+   "title": "第 1 章 · 塞壬之塔 第 5 个宝箱（以太）· game8.jp 位置截图（日文界面）",
+   "page": "https://game8.jp/ffrs/830054"
+  },
+  "chest-shot-1-8-6": {
+   "from": "game8/chest-1-8-6.webp",
+   "site": "game8",
+   "alt": "セイレーンの塔エーテル見た目",
+   "url": "https://img.game8.jp/13081836/645d08b8472bbf120d3574ef25cba7fc.webp/original",
+   "title": "第 1 章 · 塞壬之塔 第 6 个宝箱（以太×2）· game8.jp 位置截图（日文界面）",
+   "page": "https://game8.jp/ffrs/830054"
+  },
+  "chest-shot-1-8-7": {
+   "from": "game8/chest-1-8-7.webp",
+   "site": "game8",
+   "alt": "セイレーンの塔やまびこ草見た目",
+   "url": "https://img.game8.jp/13081840/ccbec834ec2bf07a1339c2449fc2bc6e.webp/original",
+   "title": "第 1 章 · 塞壬之塔 第 7 个宝箱（山彦草×2）· game8.jp 位置截图（日文界面）",
+   "page": "https://game8.jp/ffrs/830054"
+  },
+  "chest-shot-2-1-1": {
+   "from": "game8/chest-2-1-1.webp",
+   "site": "game8",
+   "alt": "ドワーフの工房スレッジハンマー見た目",
+   "url": "https://img.game8.jp/13137849/e1a7c723ea2de1423b2b19af226af45d.webp/original",
+   "title": "第 2 章 · 矮人的工坊 第 1 个宝箱（大锤）· game8.jp 位置截图（日文界面）",
+   "page": "https://game8.jp/ffrs/837192"
+  },
+  "chest-shot-2-1-2": {
+   "from": "game8/chest-2-1-2.webp",
+   "site": "game8",
+   "alt": "ドワーフの工房ハチマキ見た目",
+   "url": "https://img.game8.jp/13137853/2f3ccb17b2633739c0ff5730fbffbba9.webp/original",
+   "title": "第 2 章 · 矮人的工坊 第 2 个宝箱（头巾）· game8.jp 位置截图（日文界面）",
+   "page": "https://game8.jp/ffrs/837192"
+  },
+  "chest-shot-2-1-3": {
+   "from": "game8/chest-2-1-3.webp",
+   "site": "game8",
+   "alt": "ドワーフの工房フェニックスの尾見た目",
+   "url": "https://img.game8.jp/13137851/c50ffa24b60e388c65e79d1947ce2249.webp/original",
+   "title": "第 2 章 · 矮人的工坊 第 3 个宝箱（不死鸟之尾×3）· game8.jp 位置截图（日文界面）",
+   "page": "https://game8.jp/ffrs/837192"
+  },
+  "chest-shot-2-2-1": {
+   "from": "game8/chest-2-2-1.webp",
+   "site": "game8",
+   "alt": "風の神殿月夜の太刀見た目",
+   "url": "https://img.game8.jp/13119815/db44e304b93e9325a4c0270fd8b6038c.webp/original",
+   "title": "第 2 章 · 风之神殿 第 1 个宝箱（月夜太刀）· game8.jp 位置截图（日文界面）",
+   "page": "https://game8.jp/ffrs/834044"
+  },
+  "chest-shot-2-2-2": {
+   "from": "game8/chest-2-2-2.webp",
+   "site": "game8",
+   "alt": "風の神殿ミストハイポーション見た目",
+   "url": "https://img.game8.jp/13119814/1ff47e2adb8c1b67ee7657f5e6800ce4.webp/original",
+   "title": "第 2 章 · 风之神殿 第 2 个宝箱（魔雾高级恢复药）· game8.jp 位置截图（日文界面）",
+   "page": "https://game8.jp/ffrs/834044"
+  },
+  "chest-shot-2-2-3": {
+   "from": "game8/chest-2-2-3.webp",
+   "site": "game8",
+   "alt": "風の神殿魔石の欠片見た目",
+   "url": "https://img.game8.jp/13119816/2a15cef1990f316563e65b1a880bb699.webp/original",
+   "title": "第 2 章 · 风之神殿 第 3 个宝箱（魔石碎片）· game8.jp 位置截图（日文界面）",
+   "page": "https://game8.jp/ffrs/834044"
+  },
+  "chest-shot-2-2-4": {
+   "from": "game8/chest-2-2-4.webp",
+   "site": "game8",
+   "alt": "風の神殿ウィンドアーマー見た目",
+   "url": "https://img.game8.jp/13119819/24e19f19c37daeba1c81bb56c94b394d.webp/original",
+   "title": "第 2 章 · 风之神殿 第 4 个宝箱（风之铠甲）· game8.jp 位置截图（日文界面）",
+   "page": "https://game8.jp/ffrs/834044"
+  },
+  "chest-shot-2-3-1": {
+   "from": "game8/chest-2-3-1.webp",
+   "site": "game8",
+   "alt": "ディルマギア工業都市絶縁グローブ見た目",
+   "url": "https://img.game8.jp/13118677/c13276b2aa94e4f9b200bc158f8a11df.webp/original",
+   "title": "第 2 章 · 工业都市迪尔马基亚 第 1 个宝箱（绝缘手套）· game8.jp 位置截图（日文界面）",
+   "page": "https://game8.jp/ffrs/837181"
+  },
+  "chest-shot-2-3-2": {
+   "from": "game8/chest-2-3-2.webp",
+   "site": "game8",
+   "alt": "ディルマギア工業都市ギル見た目",
+   "url": "https://img.game8.jp/13118675/fc953271e670fc6ed3c4af65fec48579.webp/original",
+   "title": "第 2 章 · 工业都市迪尔马基亚 第 2 个宝箱（500金币）· game8.jp 位置截图（日文界面）",
+   "page": "https://game8.jp/ffrs/837181"
+  },
+  "chest-shot-2-3-3": {
+   "from": "game8/chest-2-3-3.webp",
+   "site": "game8",
+   "alt": "ディルマギア工業都市ギル見た目",
+   "url": "https://img.game8.jp/13118680/846229da7425808ead6424f140c40ace.webp/original",
+   "title": "第 2 章 · 工业都市迪尔马基亚 第 3 个宝箱（500金币）· game8.jp 位置截图（日文界面）",
+   "page": "https://game8.jp/ffrs/837181"
+  },
+  "chest-shot-2-4-1": {
+   "from": "game8/chest-2-4-1.webp",
+   "site": "game8",
+   "alt": "雷鳴山雷獣のマント見た目",
+   "url": "https://img.game8.jp/13118683/fce02864e267a1b1233e0a694969f5eb.webp/original",
+   "title": "第 2 章 · 雷鸣山 第 1 个宝箱（雷兽披风）· game8.jp 位置截图（日文界面）",
+   "page": "https://game8.jp/ffrs/834073"
+  },
+  "chest-shot-2-4-2": {
+   "from": "game8/chest-2-4-2.webp",
+   "site": "game8",
+   "alt": "雷鳴山パワーリスト見た目",
+   "url": "https://img.game8.jp/13120092/186f2e648eda768134337b58b16659ba.webp/original",
+   "title": "第 2 章 · 雷鸣山 第 2 个宝箱（威力护腕）· game8.jp 位置截图（日文界面）",
+   "page": "https://game8.jp/ffrs/834073"
+  },
+  "chest-shot-2-4-3": {
+   "from": "game8/chest-2-4-3.webp",
+   "site": "game8",
+   "alt": "雷鳴山ギル見た目",
+   "url": "https://img.game8.jp/13120091/c1d8d07d39fcbd29568f9d6768cf5b04.webp/original",
+   "title": "第 2 章 · 雷鸣山 第 3 个宝箱（800金币）· game8.jp 位置截图（日文界面）",
+   "page": "https://game8.jp/ffrs/834073"
+  },
+  "chest-shot-2-4-4": {
+   "from": "game8/chest-2-4-4.webp",
+   "site": "game8",
+   "alt": "雷鳴山ムーンセイバー見た目",
+   "url": "https://img.game8.jp/13120093/b14306673b855708cff21de3ff942630.webp/original",
+   "title": "第 2 章 · 雷鸣山 第 4 个宝箱（月华军刀）· game8.jp 位置截图（日文界面）",
+   "page": "https://game8.jp/ffrs/834073"
+  },
+  "chest-shot-2-5-1": {
+   "from": "game8/chest-2-5-1.webp",
+   "site": "game8",
+   "alt": "モブリズ飛空艇工場チョコボの羽飾り見た目",
+   "url": "https://img.game8.jp/13117759/372fb606372d911e48f752e39e22ad3a.webp/original",
+   "title": "第 2 章 · 莫布里兹飞空艇工厂 第 1 个宝箱（陆行鸟羽饰）· game8.jp 位置截图（日文界面）",
+   "page": "https://game8.jp/ffrs/834008"
+  },
+  "chest-shot-2-5-2": {
+   "from": "game8/chest-2-5-2.webp",
+   "site": "game8",
+   "alt": "モブリズ飛空艇工場目薬見た目",
+   "url": "https://img.game8.jp/13117761/4b2bf9d97555d4b7e1094e4484e21fc4.webp/original",
+   "title": "第 2 章 · 莫布里兹飞空艇工厂 第 2 个宝箱（眼药×3）· game8.jp 位置截图（日文界面）",
+   "page": "https://game8.jp/ffrs/834008"
+  },
+  "chest-shot-2-5-3": {
+   "from": "game8/chest-2-5-3.webp",
+   "site": "game8",
+   "alt": "モブリズ飛空艇工場雷遁の巻物・壱見た目",
+   "url": "https://img.game8.jp/13117762/fee706db228a3e75fd344a957c19cb58.webp/original",
+   "title": "第 2 章 · 莫布里兹飞空艇工厂 第 3 个宝箱（雷遁卷轴·壹×2）· game8.jp 位置截图（日文界面）",
+   "page": "https://game8.jp/ffrs/834008"
+  },
+  "chest-shot-2-5-4": {
+   "from": "game8/chest-2-5-4.webp",
+   "site": "game8",
+   "alt": "モブリズ飛空艇工場護身の外套見た目",
+   "url": "https://img.game8.jp/13117756/e1e7f3cfc931dd22363c34de9212b344.webp/original",
+   "title": "第 2 章 · 莫布里兹飞空艇工厂 第 4 个宝箱（护身外套）· game8.jp 位置截图（日文界面）",
+   "page": "https://game8.jp/ffrs/834008"
+  },
+  "chest-shot-2-6-1": {
+   "from": "game8/chest-2-6-1.webp",
+   "site": "game8",
+   "alt": "ディルマギア工業都市アンチマジックギア見た目",
+   "url": "https://img.game8.jp/13118676/6b03a4c492169bec6e349ddddbb27ce3.webp/original",
+   "title": "第 2 章 · 造船厂 第 1 个宝箱（反魔兵装）· game8.jp 位置截图（日文界面）",
+   "page": "https://game8.jp/ffrs/837181"
+  },
+  "chest-shot-2-6-2": {
+   "from": "game8/chest-2-6-2.webp",
+   "site": "game8",
+   "alt": "ディルマギア工業都市ギル見た目",
+   "url": "https://img.game8.jp/13118675/fc953271e670fc6ed3c4af65fec48579.webp/original",
+   "title": "第 2 章 · 造船厂 第 2 个宝箱（500金币）· game8.jp 位置截图（日文界面）",
+   "page": "https://game8.jp/ffrs/837181"
+  },
+  "chest-shot-3-1-1": {
+   "from": "game8/chest-3-1-1.webp",
+   "site": "game8",
+   "alt": "アムールの町モーニングスター見た目",
+   "url": "https://img.game8.jp/13139381/f09d972b2f35f82ea0eeba96f222e8e0.webp/original",
+   "title": "第 3 章 · 阿穆尔镇 第 1 个宝箱（晨星锤）· game8.jp 位置截图（日文界面）",
+   "page": "https://game8.jp/ffrs/837608"
+  },
+  "chest-shot-3-1-2": {
+   "from": "game8/chest-3-1-2.webp",
+   "site": "game8",
+   "alt": "アムールの町水遁の巻物・壱見た目",
+   "url": "https://img.game8.jp/13139380/116a765c152d36006d2ce2b8523e412b.webp/original",
+   "title": "第 3 章 · 阿穆尔镇 第 2 个宝箱（水遁卷轴·壹×2）· game8.jp 位置截图（日文界面）",
+   "page": "https://game8.jp/ffrs/837608"
+  },
+  "chest-shot-3-1-3": {
+   "from": "game8/chest-3-1-3.webp",
+   "site": "game8",
+   "alt": "アムールの町イージスローブ見た目",
+   "url": "https://img.game8.jp/13139383/1dd8e392f882d6331ec6514a22ac8a57.webp/original",
+   "title": "第 3 章 · 阿穆尔镇 第 3 个宝箱（神盾法袍）· game8.jp 位置截图（日文界面）",
+   "page": "https://game8.jp/ffrs/837608"
+  },
+  "chest-shot-3-2-1": {
+   "from": "game8/chest-3-2-1.webp",
+   "site": "game8",
+   "alt": "オルデリオン旧市街雷遁の巻物・壱見た目",
+   "url": "https://img.game8.jp/13120465/d9b3252e8e27c19434ee8b99b0e278df.webp/original",
+   "title": "第 3 章 · 奥尔德里昂旧市区 第 1 个宝箱（雷遁卷轴·壹×3）· game8.jp 位置截图（日文界面）",
+   "page": "https://game8.jp/ffrs/834097"
+  },
+  "chest-shot-3-2-2": {
+   "from": "game8/chest-3-2-2.webp",
+   "site": "game8",
+   "alt": "オルデリオン旧市街ミストハイポーション見た目",
+   "url": "https://img.game8.jp/13120466/c2777a5f84f5c178a8b9ed2fbe3ea211.webp/original",
+   "title": "第 3 章 · 奥尔德里昂旧市区 第 2 个宝箱（魔雾高级恢复药）· game8.jp 位置截图（日文界面）",
+   "page": "https://game8.jp/ffrs/834097"
+  },
+  "chest-shot-3-2-3": {
+   "from": "game8/chest-3-2-3.webp",
+   "site": "game8",
+   "alt": "オルデリオン旧市街エーテル見た目",
+   "url": "https://img.game8.jp/13120467/f1ef81b29dd0c87199147d98dcfd9356.webp/original",
+   "title": "第 3 章 · 奥尔德里昂旧市区 第 3 个宝箱（以太）· game8.jp 位置截图（日文界面）",
+   "page": "https://game8.jp/ffrs/834097"
+  },
+  "chest-shot-3-3-1": {
+   "from": "game8/chest-3-3-1.webp",
+   "site": "game8",
+   "alt": "滝の回廊フェニックスの羽見た目",
+   "url": "https://img.game8.jp/13120870/0677cb16b466020852fef5a022657324.webp/original",
+   "title": "第 3 章 · 瀑布回廊 第 1 个宝箱（不死鸟羽毛）· game8.jp 位置截图（日文界面）",
+   "page": "https://game8.jp/ffrs/834107"
+  },
+  "chest-shot-3-3-2": {
+   "from": "game8/chest-3-3-2.webp",
+   "site": "game8",
+   "alt": "滝の回廊修験者の鎧見た目",
+   "url": "https://img.game8.jp/13120873/b41e7d4c7c973eef370c22a836419d34.webp/original",
+   "title": "第 3 章 · 瀑布回廊 第 2 个宝箱（修验者之铠）· game8.jp 位置截图（日文界面）",
+   "page": "https://game8.jp/ffrs/834107"
+  },
+  "chest-shot-3-3-3": {
+   "from": "game8/chest-3-3-3.webp",
+   "site": "game8",
+   "alt": "滝の回廊目薬見た目",
+   "url": "https://img.game8.jp/13120875/4b6dce863abd13a7bd41141c718d4ec2.webp/original",
+   "title": "第 3 章 · 瀑布回廊 第 3 个宝箱（眼药×2）· game8.jp 位置截图（日文界面）",
+   "page": "https://game8.jp/ffrs/834107"
+  },
+  "chest-shot-3-3-4": {
+   "from": "game8/chest-3-3-4.webp",
+   "site": "game8",
+   "alt": "滝の回廊水のヴェール見た目",
+   "url": "https://img.game8.jp/13120869/c35faf0c87e76f600c7d786e7a834292.webp/original",
+   "title": "第 3 章 · 瀑布回廊 第 4 个宝箱（水之面纱）· game8.jp 位置截图（日文界面）",
+   "page": "https://game8.jp/ffrs/834107"
+  },
+  "chest-shot-3-3-5": {
+   "from": "game8/chest-3-3-5.webp",
+   "site": "game8",
+   "alt": "滝の回廊ガーディアンソード見た目",
+   "url": "https://img.game8.jp/13120871/b360aaad38e9038c707e0e6b66301032.webp/original",
+   "title": "第 3 章 · 瀑布回廊 第 5 个宝箱（守护者之剑）· game8.jp 位置截图（日文界面）",
+   "page": "https://game8.jp/ffrs/834107"
+  },
+  "chest-shot-3-4-1": {
+   "from": "game8/chest-3-4-1.webp",
+   "site": "game8",
+   "alt": "水都オルデリオン幻影の羽衣見た目",
+   "url": "https://img.game8.jp/13137898/0976bee382838fa1431b574fdc920ebd.webp/original",
+   "title": "第 3 章 · 水都奥尔德里昂 第 1 个宝箱（幻影羽衣）· game8.jp 位置截图（日文界面）",
+   "page": "https://game8.jp/ffrs/837531"
+  },
+  "chest-shot-3-4-2": {
+   "from": "game8/chest-3-4-2.webp",
+   "site": "game8",
+   "alt": "水都オルデリオン削岩弓見た目",
+   "url": "https://img.game8.jp/13137901/a57c66a4ff2c105ab12a494c3c3efe6d.webp/original",
+   "title": "第 3 章 · 水都奥尔德里昂 第 2 个宝箱（削岩弓）· game8.jp 位置截图（日文界面）",
+   "page": "https://game8.jp/ffrs/837531"
+  },
+  "chest-shot-3-4-3": {
+   "from": "game8/chest-3-4-3.webp",
+   "site": "game8",
+   "alt": "水都オルデリオンジュエルリング見た目",
+   "url": "https://img.game8.jp/13137900/8e5c2e4202b97267840eda4b5ccd2bbd.webp/original",
+   "title": "第 3 章 · 水都奥尔德里昂 第 3 个宝箱（宝石指环）· game8.jp 位置截图（日文界面）",
+   "page": "https://game8.jp/ffrs/837531"
+  },
+  "chest-shot-3-5-1": {
+   "from": "game8/chest-3-5-1.webp",
+   "site": "game8",
+   "alt": "水の洞窟魔石の欠片見た目",
+   "url": "https://img.game8.jp/13120270/47307a2c59ee7f1b4d40eccc07972f75.webp/original",
+   "title": "第 3 章 · 水之洞窟 第 1 个宝箱（魔石碎片）· game8.jp 位置截图（日文界面）",
+   "page": "https://game8.jp/ffrs/834092"
+  },
+  "chest-shot-3-5-2": {
+   "from": "game8/chest-3-5-2.webp",
+   "site": "game8",
+   "alt": "水の洞窟操体全書見た目",
+   "url": "https://img.game8.jp/13120275/cf384b79b6602f6a71cdc1a705191694.webp/original",
+   "title": "第 3 章 · 水之洞窟 第 2 个宝箱（御身全书）· game8.jp 位置截图（日文界面）",
+   "page": "https://game8.jp/ffrs/834092"
+  },
+  "chest-shot-3-5-3": {
+   "from": "game8/chest-3-5-3.webp",
+   "site": "game8",
+   "alt": "水の洞窟しゅりけん見た目",
+   "url": "https://img.game8.jp/13120274/c443f9d0b903a8044cb5e571ba797e2a.webp/original",
+   "title": "第 3 章 · 水之洞窟 第 3 个宝箱（手里剑×3）· game8.jp 位置截图（日文界面）",
+   "page": "https://game8.jp/ffrs/834092"
+  },
+  "chest-shot-3-5-4": {
+   "from": "game8/chest-3-5-4.webp",
+   "site": "game8",
+   "alt": "水の洞窟忍装束見た目",
+   "url": "https://img.game8.jp/13120272/96f40278367718e10aa70548936955fc.webp/original",
+   "title": "第 3 章 · 水之洞窟 第 4 个宝箱（忍者装束）· game8.jp 位置截图（日文界面）",
+   "page": "https://game8.jp/ffrs/834092"
+  },
+  "chest-shot-3-5-5": {
+   "from": "game8/chest-3-5-5.webp",
+   "site": "game8",
+   "alt": "水の洞窟氷遁の巻物・壱見た目",
+   "url": "https://img.game8.jp/13120271/a03e22a0c5e33d614f3e7e20e1181ff6.webp/original",
+   "title": "第 3 章 · 水之洞窟 第 5 个宝箱（冰遁卷轴·壹×2）· game8.jp 位置截图（日文界面）",
+   "page": "https://game8.jp/ffrs/834092"
+  },
+  "chest-shot-3-6-1": {
+   "from": "game8/chest-3-6-1.webp",
+   "site": "game8",
+   "alt": "水の神殿ピアッシングメイス見た目",
+   "url": "https://img.game8.jp/13122208/6f9b0a0c4e6381367ce232214fad5c88.webp/original",
+   "title": "第 3 章 · 水之神殿 第 1 个宝箱（穿刺钉锤）· game8.jp 位置截图（日文界面）",
+   "page": "https://game8.jp/ffrs/834253"
+  },
+  "chest-shot-3-6-2": {
+   "from": "game8/chest-3-6-2.webp",
+   "site": "game8",
+   "alt": "水の神殿冷静の腕輪見た目",
+   "url": "https://img.game8.jp/13122207/21665834f40cc7ebfede735672a44931.webp/original",
+   "title": "第 3 章 · 水之神殿 第 2 个宝箱（冷静手镯）· game8.jp 位置截图（日文界面）",
+   "page": "https://game8.jp/ffrs/834253"
+  },
+  "chest-shot-3-6-3": {
+   "from": "game8/chest-3-6-3.webp",
+   "site": "game8",
+   "alt": "水の神殿雷遁の巻物・壱見た目",
+   "url": "https://img.game8.jp/13122206/be303c30707049eb845c9d5c52129d19.webp/original",
+   "title": "第 3 章 · 水之神殿 第 3 个宝箱（雷遁卷轴·壹×3）· game8.jp 位置截图（日文界面）",
+   "page": "https://game8.jp/ffrs/834253"
+  },
+  "chest-shot-3-6-4": {
+   "from": "game8/chest-3-6-4.webp",
+   "site": "game8",
+   "alt": "水の神殿ルルイエ異本見た目",
+   "url": "https://img.game8.jp/13122230/173c9de3efcaebb83c7663b6b4e67407.webp/original",
+   "title": "第 3 章 · 水之神殿 第 4 个宝箱（拉莱耶异本）· game8.jp 位置截图（日文界面）",
+   "page": "https://game8.jp/ffrs/834253"
+  },
+  "chest-shot-3-6-5": {
+   "from": "game8/chest-3-6-5.webp",
+   "site": "game8",
+   "alt": "水の神殿スケイルメイル見た目",
+   "url": "https://img.game8.jp/13122205/25b78f8baa0bea77123545cf3a4be8d1.webp/original",
+   "title": "第 3 章 · 水之神殿 第 5 个宝箱（鳞甲）· game8.jp 位置截图（日文界面）",
+   "page": "https://game8.jp/ffrs/834253"
+  },
+  "chest-shot-3-6-6": {
+   "from": "game8/chest-3-6-6.webp",
+   "site": "game8",
+   "alt": "水の神殿魔石の欠片見た目",
+   "url": "https://img.game8.jp/13122209/87d0a7f0d401ba365e18e6bd62b58628.webp/original",
+   "title": "第 3 章 · 水之神殿 第 6 个宝箱（魔石碎片）· game8.jp 位置截图（日文界面）",
+   "page": "https://game8.jp/ffrs/834253"
+  },
+  "chest-shot-4-1-1": {
+   "from": "game8/chest-4-1-1.webp",
+   "site": "game8",
+   "alt": "兵器工場魔石見た目",
+   "url": "https://img.game8.jp/13124645/368dcae5f61b57ff4614cb29b436510b.webp/original",
+   "title": "第 4 章 · 兵器工厂 第 1 个宝箱（魔石）· game8.jp 位置截图（日文界面）",
+   "page": "https://game8.jp/ffrs/834403"
+  },
+  "chest-shot-4-1-2": {
+   "from": "game8/chest-4-1-2.webp",
+   "site": "game8",
+   "alt": "兵器工場欺きの衣見た目",
+   "url": "https://img.game8.jp/13124648/a69dc7161eca76fe07c323eb3f1f7672.webp/original",
+   "title": "第 4 章 · 兵器工厂 第 2 个宝箱（欺诈之衣）· game8.jp 位置截图（日文界面）",
+   "page": "https://game8.jp/ffrs/834403"
+  },
+  "chest-shot-4-1-3": {
+   "from": "game8/chest-4-1-3.webp",
+   "site": "game8",
+   "alt": "兵器工場暗闇ナイフ見た目",
+   "url": "https://img.game8.jp/13124646/3a8bbe09aada14522c91412c864dd288.webp/original",
+   "title": "第 4 章 · 兵器工厂 第 3 个宝箱（失明匕首×3）· game8.jp 位置截图（日文界面）",
+   "page": "https://game8.jp/ffrs/834403"
+  },
+  "chest-shot-4-1-4": {
+   "from": "game8/chest-4-1-4.webp",
+   "site": "game8",
+   "alt": "兵器工場雷遁の巻物・壱見た目",
+   "url": "https://img.game8.jp/13124650/259b7f9e2b5ed441ba67ede8de7ad8d3.webp/original",
+   "title": "第 4 章 · 兵器工厂 第 4 个宝箱（雷遁卷轴·壹×3）· game8.jp 位置截图（日文界面）",
+   "page": "https://game8.jp/ffrs/834403"
+  },
+  "chest-shot-4-2-1": {
+   "from": "game8/chest-4-2-1.webp",
+   "site": "game8",
+   "alt": "地下牢パルスカノン見た目",
+   "url": "https://img.game8.jp/13124823/2cc725a925be66db22193fb2b567510b.webp/original",
+   "title": "第 4 章 · 地牢 第 1 个宝箱（脉冲加农炮）· game8.jp 位置截图（日文界面）",
+   "page": "https://game8.jp/ffrs/834408"
+  },
+  "chest-shot-4-2-2": {
+   "from": "game8/chest-4-2-2.webp",
+   "site": "game8",
+   "alt": "地下牢フェニックスの羽見た目",
+   "url": "https://img.game8.jp/13124826/e4c9dbb4ad3f5449a8bdbd536d0c2519.webp/original",
+   "title": "第 4 章 · 地牢 第 2 个宝箱（不死鸟羽毛）· game8.jp 位置截图（日文界面）",
+   "page": "https://game8.jp/ffrs/834408"
+  },
+  "chest-shot-4-2-3": {
+   "from": "game8/chest-4-2-3.webp",
+   "site": "game8",
+   "alt": "地下牢エーテルターボ見た目",
+   "url": "https://img.game8.jp/13124825/21c2eae3196f78ec2faff8dd2d1dd85c.webp/original",
+   "title": "第 4 章 · 地牢 第 3 个宝箱（高级以太）· game8.jp 位置截图（日文界面）",
+   "page": "https://game8.jp/ffrs/834408"
+  },
+  "chest-shot-4-2-4": {
+   "from": "game8/chest-4-2-4.webp",
+   "site": "game8",
+   "alt": "地下牢フェニックスの羽見た目",
+   "url": "https://img.game8.jp/13124824/5bfc042836e0abbde2640ed2bdde600b.webp/original",
+   "title": "第 4 章 · 地牢 第 4 个宝箱（不死鸟羽毛×2）· game8.jp 位置截图（日文界面）",
+   "page": "https://game8.jp/ffrs/834408"
+  },
+  "chest-shot-4-3-1": {
+   "from": "game8/chest-4-3-1.webp",
+   "site": "game8",
+   "alt": "地下隧道ミストエーテルターボ見た目",
+   "url": "https://img.game8.jp/13124675/34908e739064a003f8b93146866b88f5.webp/original",
+   "title": "第 4 章 · 地下隧道 第 1 个宝箱（魔雾高级以太）· game8.jp 位置截图（日文界面）",
+   "page": "https://game8.jp/ffrs/834402"
+  },
+  "chest-shot-4-3-2": {
+   "from": "game8/chest-4-3-2.webp",
+   "site": "game8",
+   "alt": "地下隧道魔石の欠片見た目",
+   "url": "https://img.game8.jp/13124679/27c37ac145f54a603781908e96d14894.webp/original",
+   "title": "第 4 章 · 地下隧道 第 2 个宝箱（魔石碎片）· game8.jp 位置截图（日文界面）",
+   "page": "https://game8.jp/ffrs/834402"
+  },
+  "chest-shot-4-3-3": {
+   "from": "game8/chest-4-3-3.webp",
+   "site": "game8",
+   "alt": "地下隧道幸運の鈴見た目",
+   "url": "https://img.game8.jp/13124676/601ad82d729a18439e9c21a52893e524.webp/original",
+   "title": "第 4 章 · 地下隧道 第 3 个宝箱（幸运之铃）· game8.jp 位置截图（日文界面）",
+   "page": "https://game8.jp/ffrs/834402"
+  },
+  "chest-shot-4-3-4": {
+   "from": "game8/chest-4-3-4.webp",
+   "site": "game8",
+   "alt": "地下隧道エーテル見た目",
+   "url": "https://img.game8.jp/13124678/06a4be36e035e32f45e968697adf482a.webp/original",
+   "title": "第 4 章 · 地下隧道 第 4 个宝箱（以太×2）· game8.jp 位置截图（日文界面）",
+   "page": "https://game8.jp/ffrs/834402"
+  },
+  "chest-shot-4-3-5": {
+   "from": "game8/chest-4-3-5.webp",
+   "site": "game8",
+   "alt": "地下隧道ミストハイポーション見た目",
+   "url": "https://img.game8.jp/13124681/4c4215bcc0835ee154d37e6e76ca97c8.webp/original",
+   "title": "第 4 章 · 地下隧道 第 5 个宝箱（魔雾高级恢复药×2）· game8.jp 位置截图（日文界面）",
+   "page": "https://game8.jp/ffrs/834402"
+  },
+  "chest-shot-4-4-1": {
+   "from": "game8/chest-4-4-1.webp",
+   "site": "game8",
+   "alt": "帝都ゾルダードフェニックスの羽見た目",
+   "url": "https://img.game8.jp/13139742/bbdd4797f8bce817a45def8c20f9011d.webp/original",
+   "title": "第 4 章 · 帝都居住区 第 1 个宝箱（不死鸟羽毛）· game8.jp 位置截图（日文界面）",
+   "page": "https://game8.jp/ffrs/837616"
+  },
+  "chest-shot-4-5-1": {
+   "from": "game8/chest-4-5-1.webp",
+   "site": "game8",
+   "alt": "帝都ゾルダード回復の泉見た目",
+   "url": "https://img.game8.jp/13139739/19a9fc9c9ec358dd1cb1486dff9ac905.webp/original",
+   "title": "第 4 章 · 帝都佐尔达多 第 1 个宝箱（恢复之泉×2）· game8.jp 位置截图（日文界面）",
+   "page": "https://game8.jp/ffrs/837616"
+  },
+  "chest-shot-4-6-1": {
+   "from": "game8/chest-4-6-1.webp",
+   "site": "game8",
+   "alt": "反乱軍のアジト薔薇のローブ見た目",
+   "url": "https://img.game8.jp/13139935/15aa71616c90c0eaa36d05c0ef14aee1.webp/original",
+   "title": "第 4 章 · 反叛军的基地 第 1 个宝箱（玫瑰法袍）· game8.jp 位置截图（日文界面）",
+   "page": "https://game8.jp/ffrs/837635"
+  },
+  "chest-shot-4-6-2": {
+   "from": "game8/chest-4-6-2.webp",
+   "site": "game8",
+   "alt": "反乱軍のアジトフェニックスの羽見た目",
+   "url": "https://img.game8.jp/13139934/6a7b630a65d21eab17b548a041dd652d.webp/original",
+   "title": "第 4 章 · 反叛军的基地 第 2 个宝箱（不死鸟羽毛）· game8.jp 位置截图（日文界面）",
+   "page": "https://game8.jp/ffrs/837635"
+  },
+  "chest-shot-4-6-3": {
+   "from": "game8/chest-4-6-3.webp",
+   "site": "game8",
+   "alt": "反乱軍のアジト万能薬見た目",
+   "url": "https://img.game8.jp/13139932/69b0bcc9a97b80c92346097ffff8576a.webp/original",
+   "title": "第 4 章 · 反叛军的基地 第 3 个宝箱（万能药）· game8.jp 位置截图（日文界面）",
+   "page": "https://game8.jp/ffrs/837635"
+  },
+  "chest-shot-4-7-1": {
+   "from": "game8/chest-4-7-1.webp",
+   "site": "game8",
+   "alt": "ゾルダード城鬼哭穿牙見た目",
+   "url": "https://img.game8.jp/13125065/2f3112786b6be7c0e0b2e27552fffac6.webp/original",
+   "title": "第 4 章 · 佐尔达多城 第 1 个宝箱（鬼哭穿牙）· game8.jp 位置截图（日文界面）",
+   "page": "https://game8.jp/ffrs/834862"
+  },
+  "chest-shot-4-7-2": {
+   "from": "game8/chest-4-7-2.webp",
+   "site": "game8",
+   "alt": "ゾルダード城エクスポーション見た目",
+   "url": "https://img.game8.jp/13125062/f40f1d2302c13dc6b29e07b1fda15c5a.webp/original",
+   "title": "第 4 章 · 佐尔达多城 第 2 个宝箱（特级恢复药）· game8.jp 位置截图（日文界面）",
+   "page": "https://game8.jp/ffrs/834862"
+  },
+  "chest-shot-4-7-3": {
+   "from": "game8/chest-4-7-3.webp",
+   "site": "game8",
+   "alt": "ゾルダード城カイザーソード見た目",
+   "url": "https://img.game8.jp/13125066/a93e06f892315e2b96f79ed1d6c2aa42.webp/original",
+   "title": "第 4 章 · 佐尔达多城 第 3 个宝箱（帝皇之剑）· game8.jp 位置截图（日文界面）",
+   "page": "https://game8.jp/ffrs/834862"
+  },
+  "chest-shot-4-7-4": {
+   "from": "game8/chest-4-7-4.webp",
+   "site": "game8",
+   "alt": "ゾルダード城ミストエーテルターボ見た目",
+   "url": "https://img.game8.jp/13125063/1cd9515463384ebcc54d0db3ced3961a.webp/original",
+   "title": "第 4 章 · 佐尔达多城 第 4 个宝箱（魔雾高级以太）· game8.jp 位置截图（日文界面）",
+   "page": "https://game8.jp/ffrs/834862"
+  },
+  "chest-shot-5-2-1": {
+   "from": "game8/chest-5-2-1.webp",
+   "site": "game8",
+   "alt": "フィーナの精神世界ルナウィップ見た目",
+   "url": "https://img.game8.jp/13127776/85dbf343290ff50d706bb477b5d16eaf.webp/original",
+   "title": "第 5 章 · 菲娜的精神世界 第 1 个宝箱（月光鞭）· game8.jp 位置截图（日文界面）",
+   "page": "https://game8.jp/ffrs/836083"
+  },
+  "chest-shot-5-2-2": {
+   "from": "game8/chest-5-2-2.webp",
+   "site": "game8",
+   "alt": "フィーナの精神世界バレルファイア見た目",
+   "url": "https://img.game8.jp/13127775/da81ad8b6dbd101b592d7238b55b4a53.webp/original",
+   "title": "第 5 章 · 菲娜的精神世界 第 2 个宝箱（膛焰）· game8.jp 位置截图（日文界面）",
+   "page": "https://game8.jp/ffrs/836083"
+  },
+  "chest-shot-5-2-3": {
+   "from": "game8/chest-5-2-3.webp",
+   "site": "game8",
+   "alt": "フィーナの精神世界ミストハイポーション見た目",
+   "url": "https://img.game8.jp/13127774/805c4afc7cd18cfadffb607027c91b33.webp/original",
+   "title": "第 5 章 · 菲娜的精神世界 第 3 个宝箱（魔雾高级恢复药×2）· game8.jp 位置截图（日文界面）",
+   "page": "https://game8.jp/ffrs/836083"
+  },
+  "chest-shot-5-3-1": {
+   "from": "game8/chest-5-3-1.webp",
+   "site": "game8",
+   "alt": "ミシディアの塔守勢の法衣見た目",
+   "url": "https://img.game8.jp/13127823/22fd155b9e5f39349cb8389d447a8526.webp/original",
+   "title": "第 5 章 · 密西迪亚塔 第 1 个宝箱（守势法衣）· game8.jp 位置截图（日文界面）",
+   "page": "https://game8.jp/ffrs/836091"
+  },
+  "chest-shot-5-3-2": {
+   "from": "game8/chest-5-3-2.webp",
+   "site": "game8",
+   "alt": "ミシディアの塔魔石見た目",
+   "url": "https://img.game8.jp/13127827/3f67055bcae41893f9a108cc35fc98c5.webp/original",
+   "title": "第 5 章 · 密西迪亚塔 第 2 个宝箱（魔石）· game8.jp 位置截图（日文界面）",
+   "page": "https://game8.jp/ffrs/836091"
+  },
+  "chest-shot-5-3-3": {
+   "from": "game8/chest-5-3-3.webp",
+   "site": "game8",
+   "alt": "ミシディアの塔ターゲットクラブ見た目",
+   "url": "https://img.game8.jp/13127825/6169d7d1b46ac314b99f196e3cefd2f7.webp/original",
+   "title": "第 5 章 · 密西迪亚塔 第 3 个宝箱（标靶棒）· game8.jp 位置截图（日文界面）",
+   "page": "https://game8.jp/ffrs/836091"
+  },
+  "chest-shot-5-3-4": {
+   "from": "game8/chest-5-3-4.webp",
+   "site": "game8",
+   "alt": "ミシディアの塔気付け薬見た目",
+   "url": "https://img.game8.jp/13127824/390276a9188f41c90837bf9ca1dbf07f.webp/original",
+   "title": "第 5 章 · 密西迪亚塔 第 4 个宝箱（清醒药×3）· game8.jp 位置截图（日文界面）",
+   "page": "https://game8.jp/ffrs/836091"
+  },
+  "chest-shot-5-4-1": {
+   "from": "game8/chest-5-4-1.webp",
+   "site": "game8",
+   "alt": "魔道都市ミシディアナイトソード見た目",
+   "url": "https://img.game8.jp/13141132/16e96e738168022839ae1d34e2aab981.webp/original",
+   "title": "第 5 章 · 魔道都市密西迪亚 第 1 个宝箱（骑士之剑）· game8.jp 位置截图（日文界面）",
+   "page": "https://game8.jp/ffrs/838134"
+  },
+  "chest-shot-5-4-2": {
+   "from": "game8/chest-5-4-2.webp",
+   "site": "game8",
+   "alt": "魔道都市ミシディアセラフィムボウ見た目",
+   "url": "https://img.game8.jp/13141136/67c40b98b961ae51d67a44c2f2930b5e.webp/original",
+   "title": "第 5 章 · 魔道都市密西迪亚 第 2 个宝箱（炽天使之弓）· game8.jp 位置截图（日文界面）",
+   "page": "https://game8.jp/ffrs/838134"
+  },
+  "chest-shot-5-4-3": {
+   "from": "game8/chest-5-4-3.webp",
+   "site": "game8",
+   "alt": "魔道都市ミシディア沈黙ナイフ見た目",
+   "url": "https://img.game8.jp/13141139/fc9891feacb6108acbf113a85d30c2e5.webp/original",
+   "title": "第 5 章 · 魔道都市密西迪亚 第 3 个宝箱（沉默匕首×3）· game8.jp 位置截图（日文界面）",
+   "page": "https://game8.jp/ffrs/838134"
+  },
+  "chest-shot-5-4-4": {
+   "from": "game8/chest-5-4-4.webp",
+   "site": "game8",
+   "alt": "魔道都市ミシディア回復の泉見た目",
+   "url": "https://img.game8.jp/13141138/197ac63be5812ac1400ce97393413986.webp/original",
+   "title": "第 5 章 · 魔道都市密西迪亚 第 4 个宝箱（恢复之泉×2）· game8.jp 位置截图（日文界面）",
+   "page": "https://game8.jp/ffrs/838134"
+  },
+  "chest-shot-5-4-5": {
+   "from": "game8/chest-5-4-5.webp",
+   "site": "game8",
+   "alt": "魔道都市ミシディア雷帝のイヤリング見た目",
+   "url": "https://img.game8.jp/13141134/10bc5470264d3486e31e7b56d81d1274.webp/original",
+   "title": "第 5 章 · 魔道都市密西迪亚 第 5 个宝箱（雷帝耳环）· game8.jp 位置截图（日文界面）",
+   "page": "https://game8.jp/ffrs/838134"
+  },
+  "chest-shot-5-5-1": {
+   "from": "game8/chest-5-5-1.webp",
+   "site": "game8",
+   "alt": "魔道図書館暗闇ナイフ見た目",
+   "url": "https://img.game8.jp/13127107/97b3cab6d18ea7d873fa1d3b2d725563.webp/original",
+   "title": "第 5 章 · 魔道图书馆 第 1 个宝箱（失明匕首×2）· game8.jp 位置截图（日文界面）",
+   "page": "https://game8.jp/ffrs/835825"
+  },
+  "chest-shot-5-5-2": {
+   "from": "game8/chest-5-5-2.webp",
+   "site": "game8",
+   "alt": "魔道図書館幻魔刀見た目",
+   "url": "https://img.game8.jp/13127105/4c55043368c2e0e5ab675843eaf11908.webp/original",
+   "title": "第 5 章 · 魔道图书馆 第 2 个宝箱（幻魔刀）· game8.jp 位置截图（日文界面）",
+   "page": "https://game8.jp/ffrs/835825"
+  },
+  "chest-shot-5-5-3": {
+   "from": "game8/chest-5-5-3.webp",
+   "site": "game8",
+   "alt": "魔道図書館ミストポーション見た目",
+   "url": "https://img.game8.jp/13127109/2dbb1489358a478bf2664dc06e34b658.webp/original",
+   "title": "第 5 章 · 魔道图书馆 第 3 个宝箱（魔雾恢复药×3）· game8.jp 位置截图（日文界面）",
+   "page": "https://game8.jp/ffrs/835825"
+  },
+  "chest-shot-5-5-4": {
+   "from": "game8/chest-5-5-4.webp",
+   "site": "game8",
+   "alt": "魔道図書館剛力の書見た目",
+   "url": "https://img.game8.jp/13127104/bc7330d7789fc32ad1625ff9a1fbe6ad.webp/original",
+   "title": "第 5 章 · 魔道图书馆 第 4 个宝箱（巨力之书）· game8.jp 位置截图（日文界面）",
+   "page": "https://game8.jp/ffrs/835825"
+  },
+  "chest-shot-5-5-5": {
+   "from": "game8/chest-5-5-5.webp",
+   "site": "game8",
+   "alt": "魔道図書館ミストエーテル見た目",
+   "url": "https://img.game8.jp/13127106/7a7d27294bfd2c0301ad30b4d7945a90.webp/original",
+   "title": "第 5 章 · 魔道图书馆 第 5 个宝箱（魔雾以太×3）· game8.jp 位置截图（日文界面）",
+   "page": "https://game8.jp/ffrs/835825"
+  },
+  "chest-shot-5-6-1": {
+   "from": "game8/chest-5-6-1.webp",
+   "site": "game8",
+   "alt": "スニウ村アルカナコート見た目",
+   "url": "https://img.game8.jp/13141801/08bb37b7aadfe6ea06ceacc4c5742f2c.webp/original",
+   "title": "第 5 章 · 苏尼乌村 第 1 个宝箱（奥秘外套）· game8.jp 位置截图（日文界面）",
+   "page": "https://game8.jp/ffrs/838182"
+  },
+  "chest-shot-5-6-2": {
+   "from": "game8/chest-5-6-2.webp",
+   "site": "game8",
+   "alt": "スニウ村共振の杖見た目",
+   "url": "https://img.game8.jp/13141798/02e33cdd3ea866c1ff05b43ea289844a.webp/original",
+   "title": "第 5 章 · 苏尼乌村 第 2 个宝箱（共振之杖）· game8.jp 位置截图（日文界面）",
+   "page": "https://game8.jp/ffrs/838182"
+  },
+  "chest-shot-5-6-3": {
+   "from": "game8/chest-5-6-3.webp",
+   "site": "game8",
+   "alt": "スニウ村ふうましゅりけん見た目",
+   "url": "https://img.game8.jp/13141797/a3b1ceba947e4d156aa69a33bdc2cc5d.webp/original",
+   "title": "第 5 章 · 苏尼乌村 第 3 个宝箱（风魔手里剑×2）· game8.jp 位置截图（日文界面）",
+   "page": "https://game8.jp/ffrs/838182"
+  },
+  "chest-shot-5-6-4": {
+   "from": "game8/chest-5-6-4.webp",
+   "site": "game8",
+   "alt": "スニウ村水遁の巻物・弐見た目",
+   "url": "https://img.game8.jp/13141796/7c11fcc6b0d9ecd88a71a0229da3912e.webp/original",
+   "title": "第 5 章 · 苏尼乌村 第 4 个宝箱（水遁卷轴·贰×2）· game8.jp 位置截图（日文界面）",
+   "page": "https://game8.jp/ffrs/838182"
+  },
+  "chest-shot-5-6-5": {
+   "from": "game8/chest-5-6-5.webp",
+   "site": "game8",
+   "alt": "スニウ村フェニックスの羽見た目",
+   "url": "https://img.game8.jp/13141795/207d7a190b061c1cd23e7b96f6122948.webp/original",
+   "title": "第 5 章 · 苏尼乌村 第 5 个宝箱（不死鸟羽毛×2）· game8.jp 位置截图（日文界面）",
+   "page": "https://game8.jp/ffrs/838182"
+  },
+  "chest-shot-5-7-1": {
+   "from": "game8/chest-5-7-1.webp",
+   "site": "game8",
+   "alt": "名もなき古城インパクトワンド見た目",
+   "url": "https://img.game8.jp/13126049/1987085c7737b17ca4d1dfc88d0129eb.webp/original",
+   "title": "第 5 章 · 无名古城 第 1 个宝箱（冲击魔杖）· game8.jp 位置截图（日文界面）",
+   "page": "https://game8.jp/ffrs/835807"
+  },
+  "chest-shot-5-7-2": {
+   "from": "game8/chest-5-7-2.webp",
+   "site": "game8",
+   "alt": "名もなき古城テュールの鎧見た目",
+   "url": "https://img.game8.jp/13126047/6e493c43e382860c2494e4af788854e5.webp/original",
+   "title": "第 5 章 · 无名古城 第 2 个宝箱（战神之铠）· game8.jp 位置截图（日文界面）",
+   "page": "https://game8.jp/ffrs/835807"
+  },
+  "chest-shot-5-7-3": {
+   "from": "game8/chest-5-7-3.webp",
+   "site": "game8",
+   "alt": "名もなき古城マジックブラスター見た目",
+   "url": "https://img.game8.jp/13126048/a458ae51ea8a74e9d76c744a46bad207.webp/original",
+   "title": "第 5 章 · 无名古城 第 3 个宝箱（魔法爆能炮）· game8.jp 位置截图（日文界面）",
+   "page": "https://game8.jp/ffrs/835807"
+  },
+  "chest-shot-5-7-4": {
+   "from": "game8/chest-5-7-4.webp",
+   "site": "game8",
+   "alt": "名もなき古城回復の泉見た目",
+   "url": "https://img.game8.jp/13126046/4f7b59346c2285ed4eada2d5a643dd8a.webp/original",
+   "title": "第 5 章 · 无名古城 第 4 个宝箱（恢复之泉×3）· game8.jp 位置截图（日文界面）",
+   "page": "https://game8.jp/ffrs/835807"
+  },
+  "chest-shot-5-7-5": {
+   "from": "game8/chest-5-7-5.webp",
+   "site": "game8",
+   "alt": "名もなき古城魔石見た目",
+   "url": "https://img.game8.jp/13126044/c31789d6f4b7a38f2d6a334153e953b3.webp/original",
+   "title": "第 5 章 · 无名古城 第 5 个宝箱（魔石）· game8.jp 位置截图（日文界面）",
+   "page": "https://game8.jp/ffrs/835807"
+  },
+  "chest-shot-6-1-1": {
+   "from": "game8/chest-6-1-1.webp",
+   "site": "game8",
+   "alt": "ダグルの町エクスポーション見た目",
+   "url": "https://img.game8.jp/13142126/b9f280640e1aab24fe9bc91c828955da.webp/original",
+   "title": "第 6 章 · 达古尔镇 第 1 个宝箱（特级恢复药×2）· game8.jp 位置截图（日文界面）",
+   "page": "https://game8.jp/ffrs/838211"
+  },
+  "chest-shot-6-1-2": {
+   "from": "game8/chest-6-1-2.webp",
+   "site": "game8",
+   "alt": "ダグルの町ふうましゅりけん見た目",
+   "url": "https://img.game8.jp/13142127/40d4d5f60f5c632163f3c58edb0b06e4.webp/original",
+   "title": "第 6 章 · 达古尔镇 第 2 个宝箱（风魔手里剑×2）· game8.jp 位置截图（日文界面）",
+   "page": "https://game8.jp/ffrs/838211"
+  },
+  "chest-shot-6-2-1": {
+   "from": "game8/chest-6-2-1.webp",
+   "site": "game8",
+   "alt": "地下の町ガベラダふうましゅりけん見た目",
+   "url": "https://img.game8.jp/13142021/a25d22d47f9fafa9d431e9fd86f01b5e.webp/original",
+   "title": "第 6 章 · 地下城镇伽贝拉达 第 1 个宝箱（风魔手里剑×3）· game8.jp 位置截图（日文界面）",
+   "page": "https://game8.jp/ffrs/838209"
+  },
+  "chest-shot-6-2-2": {
+   "from": "game8/chest-6-2-2.webp",
+   "site": "game8",
+   "alt": "地下の町ガベラダ万能薬見た目",
+   "url": "https://img.game8.jp/13142017/35c0086ce051b78471478b483c20a30b.webp/original",
+   "title": "第 6 章 · 地下城镇伽贝拉达 第 2 个宝箱（万能药）· game8.jp 位置截图（日文界面）",
+   "page": "https://game8.jp/ffrs/838209"
+  },
+  "chest-shot-6-2-3": {
+   "from": "game8/chest-6-2-3.webp",
+   "site": "game8",
+   "alt": "地下の町ガベラダフェニックスの羽見た目",
+   "url": "https://img.game8.jp/13142019/196761876fcef70d6aa46ff9c4245997.webp/original",
+   "title": "第 6 章 · 地下城镇伽贝拉达 第 3 个宝箱（不死鸟羽毛）· game8.jp 位置截图（日文界面）",
+   "page": "https://game8.jp/ffrs/838209"
+  },
+  "chest-shot-6-3-1": {
+   "from": "game8/chest-6-3-1.webp",
+   "site": "game8",
+   "alt": "ゴロノア神殿フォーカスロッド見た目",
+   "url": "https://img.game8.jp/13129885/1a286449dce34d90cfde16d3971fb380.webp/original",
+   "title": "第 6 章 · 格罗诺亚神殿 第 1 个宝箱（聚能长杖）· game8.jp 位置截图（日文界面）",
+   "page": "https://game8.jp/ffrs/836340"
+  },
+  "chest-shot-6-3-2": {
+   "from": "game8/chest-6-3-2.webp",
+   "site": "game8",
+   "alt": "ゴロノア神殿ミストエーテルスーパー見た目",
+   "url": "https://img.game8.jp/13129883/18b206cac34957813743c1df95936c00.webp/original",
+   "title": "第 6 章 · 格罗诺亚神殿 第 2 个宝箱（魔雾特级以太）· game8.jp 位置截图（日文界面）",
+   "page": "https://game8.jp/ffrs/836340"
+  },
+  "chest-shot-6-3-3": {
+   "from": "game8/chest-6-3-3.webp",
+   "site": "game8",
+   "alt": "ゴロノア神殿魔石の結晶見た目",
+   "url": "https://img.game8.jp/13129888/28c05a9a4513a6aa1ecd171fa741c1be.webp/original",
+   "title": "第 6 章 · 格罗诺亚神殿 第 3 个宝箱（魔石结晶）· game8.jp 位置截图（日文界面）",
+   "page": "https://game8.jp/ffrs/836340"
+  },
+  "chest-shot-6-3-4": {
+   "from": "game8/chest-6-3-4.webp",
+   "site": "game8",
+   "alt": "ゴロノア神殿エルメスの靴見た目",
+   "url": "https://img.game8.jp/13129884/a2e10ee6eba1fc9941a9b3de7ee5f519.webp/original",
+   "title": "第 6 章 · 格罗诺亚神殿 第 4 个宝箱（赫密士靴）· game8.jp 位置截图（日文界面）",
+   "page": "https://game8.jp/ffrs/836340"
+  },
+  "chest-shot-6-4-1": {
+   "from": "game8/chest-6-4-1.webp",
+   "site": "game8",
+   "alt": "荒れ果てた山道火遁の巻物・弐見た目",
+   "url": "https://img.game8.jp/13129872/70c2fa692867bb753133f2938f128bbc.webp/original",
+   "title": "第 6 章 · 荒废的山路 第 1 个宝箱（火遁卷轴·贰）· game8.jp 位置截图（日文界面）",
+   "page": "https://game8.jp/ffrs/836299"
+  },
+  "chest-shot-6-4-2": {
+   "from": "game8/chest-6-4-2.webp",
+   "site": "game8",
+   "alt": "荒れ果てた山道アダマンタイト見た目",
+   "url": "https://img.game8.jp/13129873/21ced81230c737be1ce1531664f7d001.webp/original",
+   "title": "第 6 章 · 荒废的山路 第 2 个宝箱（坚钢石）· game8.jp 位置截图（日文界面）",
+   "page": "https://game8.jp/ffrs/836299"
+  },
+  "chest-shot-6-4-3": {
+   "from": "game8/chest-6-4-3.webp",
+   "site": "game8",
+   "alt": "荒れ果てた山道雲走見た目",
+   "url": "https://img.game8.jp/13129871/848c925a26088d689d4f202bf0098d77.webp/original",
+   "title": "第 6 章 · 荒废的山路 第 3 个宝箱（云走）· game8.jp 位置截图（日文界面）",
+   "page": "https://game8.jp/ffrs/836299"
+  },
+  "chest-shot-6-5-1": {
+   "from": "game8/chest-6-5-1.webp",
+   "site": "game8",
+   "alt": "研究所廃墟ユニコーンの角見た目",
+   "url": "https://img.game8.jp/13128460/2607062dcd0593009a4416b61b2202a9.webp/original",
+   "title": "第 6 章 · 研究所废墟 第 1 个宝箱（独角兽之角×3）· game8.jp 位置截图（日文界面）",
+   "page": "https://game8.jp/ffrs/836267"
+  },
+  "chest-shot-6-5-2": {
+   "from": "game8/chest-6-5-2.webp",
+   "site": "game8",
+   "alt": "研究所廃墟魔石見た目",
+   "url": "https://img.game8.jp/13128464/2c8c8d770066f2d547b5343652d0826b.webp/original",
+   "title": "第 6 章 · 研究所废墟 第 2 个宝箱（魔石）· game8.jp 位置截图（日文界面）",
+   "page": "https://game8.jp/ffrs/836267"
+  },
+  "chest-shot-6-5-3": {
+   "from": "game8/chest-6-5-3.webp",
+   "site": "game8",
+   "alt": "研究所廃墟フォートレスギア見た目",
+   "url": "https://img.game8.jp/13128463/e2475ff1258a51b57019092511f8c0d4.webp/original",
+   "title": "第 6 章 · 研究所废墟 第 3 个宝箱（堡垒兵装）· game8.jp 位置截图（日文界面）",
+   "page": "https://game8.jp/ffrs/836267"
+  },
+  "chest-shot-6-5-4": {
+   "from": "game8/chest-6-5-4.webp",
+   "site": "game8",
+   "alt": "研究所廃墟ミストエーテルターボ見た目",
+   "url": "https://img.game8.jp/13128468/105d52cb2b387376217c860f8ef45a54.webp/original",
+   "title": "第 6 章 · 研究所废墟 第 4 个宝箱（魔雾高级以太×2）· game8.jp 位置截图（日文界面）",
+   "page": "https://game8.jp/ffrs/836267"
+  },
+  "chest-shot-6-5-5": {
+   "from": "game8/chest-6-5-5.webp",
+   "site": "game8",
+   "alt": "研究所廃墟アークロングスコープ見た目",
+   "url": "https://img.game8.jp/13128461/394e443f765f7b6d5c599fc1b12c7b37.webp/original",
+   "title": "第 6 章 · 研究所废墟 第 5 个宝箱（方舟长距瞄准镜）· game8.jp 位置截图（日文界面）",
+   "page": "https://game8.jp/ffrs/836267"
+  },
+  "chest-shot-6-5-6": {
+   "from": "game8/chest-6-5-6.webp",
+   "site": "game8",
+   "alt": "研究所廃墟雷遁の巻物・弐見た目",
+   "url": "https://img.game8.jp/13128462/97daa5378216d999216016408cde9ea2.webp/original",
+   "title": "第 6 章 · 研究所废墟 第 6 个宝箱（雷遁卷轴·贰）· game8.jp 位置截图（日文界面）",
+   "page": "https://game8.jp/ffrs/836267"
+  },
+  "chest-shot-6-6-1": {
+   "from": "game8/chest-6-6-1.webp",
+   "site": "game8",
+   "alt": "至聖殿勇者の剣見た目",
+   "url": "https://img.game8.jp/13131144/84c52b5dd1317126710bd1d1ca895986.webp/original",
+   "title": "第 6 章 · 至圣殿 第 1 个宝箱（勇者之剑）· game8.jp 位置截图（日文界面）",
+   "page": "https://game8.jp/ffrs/836349"
+  },
+  "chest-shot-6-6-2": {
+   "from": "game8/chest-6-6-2.webp",
+   "site": "game8",
+   "alt": "至聖殿衰縛鞭見た目",
+   "url": "https://img.game8.jp/13131142/1889019f28ace1f3d3ac6dda0cad931b.webp/original",
+   "title": "第 6 章 · 至圣殿 第 2 个宝箱（衰缚鞭）· game8.jp 位置截图（日文界面）",
+   "page": "https://game8.jp/ffrs/836349"
+  },
+  "chest-shot-7-1-1": {
+   "from": "game8/chest-7-1-1.webp",
+   "site": "game8",
+   "alt": "空き小屋古びたロッド見た目",
+   "url": "https://img.game8.jp/13124451/8445477b68f0854b8e34144cf0efac05.webp/original",
+   "title": "第 7 章 · 空置小屋 第 1 个宝箱（古老的魔棒）· game8.jp 位置截图（日文界面）",
+   "page": "https://game8.jp/ffrs/838274"
+  },
+  "chest-shot-7-2-1": {
+   "from": "game8/chest-7-2-1.webp",
+   "site": "game8",
+   "alt": "林道ほうちょう見た目",
+   "url": "https://img.game8.jp/13133093/7ca7a9a2eca40c4b737c57c04442768b.webp/original",
+   "title": "第 7 章 · 林间道路 第 1 个宝箱（菜刀×2）· game8.jp 位置截图（日文界面）",
+   "page": "https://game8.jp/ffrs/836409"
+  },
+  "chest-shot-7-2-2": {
+   "from": "game8/chest-7-2-2.webp",
+   "site": "game8",
+   "alt": "林道ラストエリクサー見た目",
+   "url": "https://img.game8.jp/13133094/6d43c77ea267ac06e7f43f69889f2435.webp/original",
+   "title": "第 7 章 · 林间道路 第 2 个宝箱（终极圣灵药）· game8.jp 位置截图（日文界面）",
+   "page": "https://game8.jp/ffrs/836409"
+  },
+  "chest-shot-7-3-1": {
+   "from": "game8/chest-7-3-1.webp",
+   "site": "game8",
+   "alt": "レイホウ山エーテルスーパー見た目",
+   "url": "https://img.game8.jp/13131683/002dda0963a5ff5905ccb609fe695a03.webp/original",
+   "title": "第 7 章 · 灵峰山 第 1 个宝箱（特级以太×2）· game8.jp 位置截图（日文界面）",
+   "page": "https://game8.jp/ffrs/836394"
+  },
+  "chest-shot-7-3-2": {
+   "from": "game8/chest-7-3-2.webp",
+   "site": "game8",
+   "alt": "レイホウ山魔石の結晶見た目",
+   "url": "https://img.game8.jp/13131684/7d5a2ef70f969d5d83aa707ae35b3e51.webp/original",
+   "title": "第 7 章 · 灵峰山 第 2 个宝箱（魔石结晶）· game8.jp 位置截图（日文界面）",
+   "page": "https://game8.jp/ffrs/836394"
+  },
+  "chest-shot-7-3-3": {
+   "from": "game8/chest-7-3-3.webp",
+   "site": "game8",
+   "alt": "レイホウ山アナライズハンマー見た目",
+   "url": "https://img.game8.jp/13131685/67e81166e3e4b0d60f7120055829bf8e.webp/original",
+   "title": "第 7 章 · 灵峰山 第 3 个宝箱（解析锤）· game8.jp 位置截图（日文界面）",
+   "page": "https://game8.jp/ffrs/836394"
+  },
+  "chest-shot-7-3-4": {
+   "from": "game8/chest-7-3-4.webp",
+   "site": "game8",
+   "alt": "レイホウ山共鳴石見た目",
+   "url": "https://img.game8.jp/13131682/31850dca66622fdef68599a0ade6866c.webp/original",
+   "title": "第 7 章 · 灵峰山 第 4 个宝箱（共鸣石）· game8.jp 位置截图（日文界面）",
+   "page": "https://game8.jp/ffrs/836394"
+  },
+  "chest-shot-7-4-1": {
+   "from": "game8/chest-7-4-1.webp",
+   "site": "game8",
+   "alt": "龍のアギトアナライズハンマー見た目",
+   "url": "https://img.game8.jp/13137612/d235df7f222c673c14f8d5b46804d3a4.webp/original",
+   "title": "第 7 章 · 龙之颚 第 1 个宝箱（解析锤）· game8.jp 位置截图（日文界面）",
+   "page": "https://game8.jp/ffrs/837173"
+  },
+  "chest-shot-7-4-2": {
+   "from": "game8/chest-7-4-2.webp",
+   "site": "game8",
+   "alt": "龍のアギトほうちょう見た目",
+   "url": "https://img.game8.jp/13137613/a40af2994a797643744c9594216f387e.webp/original",
+   "title": "第 7 章 · 龙之颚 第 2 个宝箱（菜刀×3）· game8.jp 位置截图（日文界面）",
+   "page": "https://game8.jp/ffrs/837173"
+  },
+  "chest-shot-7-4-3": {
+   "from": "game8/chest-7-4-3.webp",
+   "site": "game8",
+   "alt": "龍のアギトエリクサー見た目",
+   "url": "https://img.game8.jp/13137609/e620aef82aeee9f09a80ee9ed3154cbc.webp/original",
+   "title": "第 7 章 · 龙之颚 第 3 个宝箱（圣灵药×2）· game8.jp 位置截图（日文界面）",
+   "page": "https://game8.jp/ffrs/837173"
+  },
+  "chest-shot-7-4-4": {
+   "from": "game8/chest-7-4-4.webp",
+   "site": "game8",
+   "alt": "龍のアギトエクスカリバー見た目",
+   "url": "https://img.game8.jp/13137614/9d9ad6d6343626c4f460627e9e95b07b.webp/original",
+   "title": "第 7 章 · 龙之颚 第 4 个宝箱（王者之剑）· game8.jp 位置截图（日文界面）",
+   "page": "https://game8.jp/ffrs/837173"
+  },
+  "chest-shot-7-4-5": {
+   "from": "game8/chest-7-4-5.webp",
+   "site": "game8",
+   "alt": "龍のアギトスナイパーアイ見た目",
+   "url": "https://img.game8.jp/13137610/6f0e9212e09ec6f06c35830c23007a80.webp/original",
+   "title": "第 7 章 · 龙之颚 第 5 个宝箱（狙击之眼）· game8.jp 位置截图（日文界面）",
+   "page": "https://game8.jp/ffrs/837173"
+  },
+  "chest-shot-7-4-6": {
+   "from": "game8/chest-7-4-6.webp",
+   "site": "game8",
+   "alt": "龍のアギト正宗見た目",
+   "url": "https://img.game8.jp/13137615/796d44e1368297208fe1b14cc20a012a.webp/original",
+   "title": "第 7 章 · 龙之颚 第 6 个宝箱（正宗）· game8.jp 位置截图（日文界面）",
+   "page": "https://game8.jp/ffrs/837173"
+  },
+  "chest-shot-7-4-7": {
+   "from": "game8/chest-7-4-7.webp",
+   "site": "game8",
+   "alt": "龍のアギト魔石の結晶見た目",
+   "url": "https://img.game8.jp/13137611/a03eaf2cf34a64edc480dd88ccc86caa.webp/original",
+   "title": "第 7 章 · 龙之颚 第 7 个宝箱（魔石结晶）· game8.jp 位置截图（日文界面）",
+   "page": "https://game8.jp/ffrs/837173"
+  },
+  "chest-shot-7-5-1": {
+   "from": "game8/chest-7-5-1.webp",
+   "site": "game8",
+   "alt": "浮遊大陸エリクサー見た目",
+   "url": "https://img.game8.jp/13133237/9f38717a0aa5de1e544e88d4968cc03f.webp/original",
+   "title": "第 7 章 · 漂浮大陆 第 1 个宝箱（圣灵药）· game8.jp 位置截图（日文界面）",
+   "page": "https://game8.jp/ffrs/836410"
+  },
+  "chest-shot-7-5-2": {
+   "from": "game8/chest-7-5-2.webp",
+   "site": "game8",
+   "alt": "浮遊大陸銀の鍵見た目",
+   "url": "https://img.game8.jp/13133235/f83349aec8bcc4361a5db8d45ac90939.webp/original",
+   "title": "第 7 章 · 漂浮大陆 第 2 个宝箱（银之键）· game8.jp 位置截图（日文界面）",
+   "page": "https://game8.jp/ffrs/836410"
+  },
+  "chest-shot-7-6-1": {
+   "from": "game8/chest-7-6-1.webp",
+   "site": "game8",
+   "alt": "シアンの町ミストハイポーション見た目",
+   "url": "https://img.game8.jp/13142618/fc399e40f7147261dc77aaffe249c9b2.webp/original",
+   "title": "第 7 章 · 紫安镇 第 1 个宝箱（魔雾高级恢复药×2）· game8.jp 位置截图（日文界面）",
+   "page": "https://game8.jp/ffrs/838227"
+  },
+  "chest-shot-7-6-2": {
+   "from": "game8/chest-7-6-2.webp",
+   "site": "game8",
+   "alt": "シアンの町ふうましゅりけん見た目",
+   "url": "https://img.game8.jp/13142619/d7a188129d9d193b007d89ea9ac17920.webp/original",
+   "title": "第 7 章 · 紫安镇 第 2 个宝箱（风魔手里剑×2）· game8.jp 位置截图（日文界面）",
+   "page": "https://game8.jp/ffrs/838227"
+  },
+  "chest-shot-7-6-3": {
+   "from": "game8/chest-7-6-3.webp",
+   "site": "game8",
+   "alt": "シアンの町ミストエーテルターボ見た目",
+   "url": "https://img.game8.jp/13142621/78fd8ee38b1c49418c548b2bbbe138bf.webp/original",
+   "title": "第 7 章 · 紫安镇 第 3 个宝箱（魔雾高级以太）· game8.jp 位置截图（日文界面）",
+   "page": "https://game8.jp/ffrs/838227"
+  },
+  "chest-shot-7-6-4": {
+   "from": "game8/chest-7-6-4.webp",
+   "site": "game8",
+   "alt": "シアンの町フェニックスの羽見た目",
+   "url": "https://img.game8.jp/13142622/6e99e3cc0204c5a4ab6d3fce40e289fd.webp/original",
+   "title": "第 7 章 · 紫安镇 第 4 个宝箱（不死鸟羽毛×3）· game8.jp 位置截图（日文界面）",
+   "page": "https://game8.jp/ffrs/838227"
+  },
+  "chest-shot-8-1-1": {
+   "from": "game8/chest-8-1-1.webp",
+   "site": "game8",
+   "alt": "クリスタルタワー古びた刀見た目",
+   "url": "https://img.game8.jp/13134095/8136e293225b0466a9c124e409bc73e8.webp/original",
+   "title": "第 8 章 · 水晶塔 第 1 个宝箱（古老的刀）· game8.jp 位置截图（日文界面）",
+   "page": "https://game8.jp/ffrs/836543"
+  },
+  "chest-shot-8-1-10": {
+   "from": "game8/chest-8-1-10.webp",
+   "site": "game8",
+   "alt": "クリスタルタワー竜の髭見た目",
+   "url": "https://img.game8.jp/13134098/6c034e59f9fd08696e2345e09856727f.webp/original",
+   "title": "第 8 章 · 水晶塔 第 10 个宝箱（龙须）· game8.jp 位置截图（日文界面）",
+   "page": "https://game8.jp/ffrs/836543"
+  },
+  "chest-shot-8-1-11": {
+   "from": "game8/chest-8-1-11.webp",
+   "site": "game8",
+   "alt": "クリスタルタワーエイボンの書見た目",
+   "url": "https://img.game8.jp/13134093/2bf01f7757062a8d89f727e46107cbea.webp/original",
+   "title": "第 8 章 · 水晶塔 第 11 个宝箱（伊波恩之书）· game8.jp 位置截图（日文界面）",
+   "page": "https://game8.jp/ffrs/836543"
+  },
+  "chest-shot-8-1-2": {
+   "from": "game8/chest-8-1-2.webp",
+   "site": "game8",
+   "alt": "クリスタルタワーラストエリクサー見た目",
+   "url": "https://img.game8.jp/13134094/68ce7e90a8dfef807beca842e70de467.webp/original",
+   "title": "第 8 章 · 水晶塔 第 2 个宝箱（终极圣灵药）· game8.jp 位置截图（日文界面）",
+   "page": "https://game8.jp/ffrs/836543"
+  },
+  "chest-shot-8-1-3": {
+   "from": "game8/chest-8-1-3.webp",
+   "site": "game8",
+   "alt": "クリスタルタワーレーヴァテイン見た目",
+   "url": "https://img.game8.jp/13134090/4ce0ed4b3e976f8fec21776e4cdff964.webp/original",
+   "title": "第 8 章 · 水晶塔 第 3 个宝箱（灾厄之杖）· game8.jp 位置截图（日文界面）",
+   "page": "https://game8.jp/ffrs/836543"
+  },
+  "chest-shot-8-1-4": {
+   "from": "game8/chest-8-1-4.webp",
+   "site": "game8",
+   "alt": "クリスタルタワーパイルバンカー見た目",
+   "url": "https://img.game8.jp/13134092/7bb1229245430826710c311ebac5758b.webp/original",
+   "title": "第 8 章 · 水晶塔 第 4 个宝箱（冲击桩）· game8.jp 位置截图（日文界面）",
+   "page": "https://game8.jp/ffrs/836543"
+  },
+  "chest-shot-8-1-5": {
+   "from": "game8/chest-8-1-5.webp",
+   "site": "game8",
+   "alt": "クリスタルタワーほうちょう見た目",
+   "url": "https://img.game8.jp/13134099/729d3e5e8212c4cae195a3c435a15ed4.webp/original",
+   "title": "第 8 章 · 水晶塔 第 5 个宝箱（菜刀×2）· game8.jp 位置截图（日文界面）",
+   "page": "https://game8.jp/ffrs/836543"
+  },
+  "chest-shot-8-1-6": {
+   "from": "game8/chest-8-1-6.webp",
+   "site": "game8",
+   "alt": "クリスタルタワー妖精の弓見た目",
+   "url": "https://img.game8.jp/13134091/0df1b44c8d4d8141a338480301f0d1b9.webp/original",
+   "title": "第 8 章 · 水晶塔 第 6 个宝箱（妖精之弓）· game8.jp 位置截图（日文界面）",
+   "page": "https://game8.jp/ffrs/836543"
+  },
+  "chest-shot-8-1-7": {
+   "from": "game8/chest-8-1-7.webp",
+   "site": "game8",
+   "alt": "クリスタルタワー魔石の結晶見た目",
+   "url": "https://img.game8.jp/13134101/92d201247be4ca8f569d2c8f0c4fd709.webp/original",
+   "title": "第 8 章 · 水晶塔 第 7 个宝箱（魔石结晶）· game8.jp 位置截图（日文界面）",
+   "page": "https://game8.jp/ffrs/836543"
+  },
+  "chest-shot-8-1-8": {
+   "from": "game8/chest-8-1-8.webp",
+   "site": "game8",
+   "alt": "クリスタルタワーハスターロングバレル見た目",
+   "url": "https://img.game8.jp/13134096/6979f7464b320444c92b913eeb874592.webp/original",
+   "title": "第 8 章 · 水晶塔 第 8 个宝箱（哈斯塔长铳）· game8.jp 位置截图（日文界面）",
+   "page": "https://game8.jp/ffrs/836543"
+  },
+  "chest-shot-8-1-9": {
+   "from": "game8/chest-8-1-9.webp",
+   "site": "game8",
+   "alt": "クリスタルタワーアポカリプス見た目",
+   "url": "https://img.game8.jp/13134097/b0e58c7bf6e19e107729f5809ce92c5a.webp/original",
+   "title": "第 8 章 · 水晶塔 第 9 个宝箱（天启剑）· game8.jp 位置截图（日文界面）",
+   "page": "https://game8.jp/ffrs/836543"
   },
   "esper-bahamut": {
    "from": "game8/esper-bahamut.webp",

@@ -1,6 +1,6 @@
 {
   "note": "由 tools/check/run.js --slots 导出：页面上全部图位 key、尺寸与当前使用的图",
-  "exported": "2026-12-29",
+  "exported": "2026-12-31",
   "slots": [
     {
       "key": "battle-command",
@@ -941,6 +941,2415 @@
       "img": "images/official/se/top_character_chara2.webp",
       "credit": "© SQUARE ENIX",
       "where": "页头 · 立绘"
+    },
+    {
+      "key": "chest-shot-1-1-1",
+      "size": "640×360",
+      "pages": [
+        "chapter-1.html",
+        "checklist.html"
+      ],
+      "img": "images/external/game8/chest-1-1-1.webp",
+      "credit": "截图：game8.jp（日文界面）",
+      "where": "章节收集 · 格兰谢尔特城 第 1 个"
+    },
+    {
+      "key": "chest-shot-1-1-2",
+      "size": "640×360",
+      "pages": [
+        "chapter-1.html",
+        "checklist.html"
+      ],
+      "img": "images/external/game8/chest-1-1-2.webp",
+      "credit": "截图：game8.jp（日文界面）",
+      "where": "章节收集 · 格兰谢尔特城 第 2 个"
+    },
+    {
+      "key": "chest-shot-1-1-3",
+      "size": "640×360",
+      "pages": [
+        "chapter-1.html",
+        "checklist.html"
+      ],
+      "img": "images/external/game8/chest-1-1-3.webp",
+      "credit": "截图：game8.jp（日文界面）",
+      "where": "章节收集 · 格兰谢尔特城 第 3 个"
+    },
+    {
+      "key": "chest-shot-1-1-4",
+      "size": "640×360",
+      "pages": [
+        "chapter-1.html",
+        "checklist.html"
+      ],
+      "img": "images/external/game8/chest-1-1-4.webp",
+      "credit": "截图：game8.jp（日文界面）",
+      "where": "章节收集 · 格兰谢尔特城 第 4 个"
+    },
+    {
+      "key": "chest-shot-1-1-5",
+      "size": "640×360",
+      "pages": [
+        "chapter-1.html",
+        "checklist.html"
+      ],
+      "img": "images/external/game8/chest-1-1-5.webp",
+      "credit": "截图：game8.jp（日文界面）",
+      "where": "章节收集 · 格兰谢尔特城 第 5 个"
+    },
+    {
+      "key": "chest-shot-1-1-6",
+      "size": "640×360",
+      "pages": [
+        "chapter-1.html",
+        "checklist.html"
+      ],
+      "img": "",
+      "credit": "",
+      "where": "章节收集 · 格兰谢尔特城 第 6 个"
+    },
+    {
+      "key": "chest-shot-1-1-7",
+      "size": "640×360",
+      "pages": [
+        "chapter-1.html",
+        "checklist.html"
+      ],
+      "img": "",
+      "credit": "",
+      "where": "章节收集 · 格兰谢尔特城 第 7 个"
+    },
+    {
+      "key": "chest-shot-1-1-8",
+      "size": "640×360",
+      "pages": [
+        "chapter-1.html",
+        "checklist.html"
+      ],
+      "img": "images/external/game8/chest-1-1-8.webp",
+      "credit": "截图：game8.jp（日文界面）",
+      "where": "章节收集 · 格兰谢尔特城 第 8 个"
+    },
+    {
+      "key": "chest-shot-1-1-9",
+      "size": "640×360",
+      "pages": [
+        "chapter-1.html",
+        "checklist.html"
+      ],
+      "img": "",
+      "credit": "",
+      "where": "章节收集 · 格兰谢尔特城 第 9 个"
+    },
+    {
+      "key": "chest-shot-1-2-1",
+      "size": "640×360",
+      "pages": [
+        "chapter-1.html",
+        "checklist.html"
+      ],
+      "img": "images/external/game8/chest-1-2-1.webp",
+      "credit": "截图：game8.jp（日文界面）",
+      "where": "章节收集 · 米特拉镇 第 1 个"
+    },
+    {
+      "key": "chest-shot-1-2-2",
+      "size": "640×360",
+      "pages": [
+        "chapter-1.html",
+        "checklist.html"
+      ],
+      "img": "images/external/game8/chest-1-2-2.webp",
+      "credit": "截图：game8.jp（日文界面）",
+      "where": "章节收集 · 米特拉镇 第 2 个"
+    },
+    {
+      "key": "chest-shot-1-2-3",
+      "size": "640×360",
+      "pages": [
+        "chapter-1.html",
+        "checklist.html"
+      ],
+      "img": "images/external/game8/chest-1-2-3.webp",
+      "credit": "截图：game8.jp（日文界面）",
+      "where": "章节收集 · 米特拉镇 第 3 个"
+    },
+    {
+      "key": "chest-shot-1-2-4",
+      "size": "640×360",
+      "pages": [
+        "chapter-1.html",
+        "checklist.html"
+      ],
+      "img": "images/external/game8/chest-1-2-4.webp",
+      "credit": "截图：game8.jp（日文界面）",
+      "where": "章节收集 · 米特拉镇 第 4 个"
+    },
+    {
+      "key": "chest-shot-1-2-5",
+      "size": "640×360",
+      "pages": [
+        "chapter-1.html",
+        "checklist.html"
+      ],
+      "img": "",
+      "credit": "",
+      "where": "章节收集 · 米特拉镇 第 5 个"
+    },
+    {
+      "key": "chest-shot-1-3-1",
+      "size": "640×360",
+      "pages": [
+        "chapter-1.html",
+        "checklist.html"
+      ],
+      "img": "images/external/game8/chest-1-3-1.webp",
+      "credit": "截图：game8.jp（日文界面）",
+      "where": "章节收集 · 商业区 第 1 个"
+    },
+    {
+      "key": "chest-shot-1-3-2",
+      "size": "640×360",
+      "pages": [
+        "chapter-1.html",
+        "checklist.html"
+      ],
+      "img": "images/external/game8/chest-1-3-2.webp",
+      "credit": "截图：game8.jp（日文界面）",
+      "where": "章节收集 · 商业区 第 2 个"
+    },
+    {
+      "key": "chest-shot-1-3-3",
+      "size": "640×360",
+      "pages": [
+        "chapter-1.html",
+        "checklist.html"
+      ],
+      "img": "images/external/game8/chest-1-3-3.webp",
+      "credit": "截图：game8.jp（日文界面）",
+      "where": "章节收集 · 商业区 第 3 个"
+    },
+    {
+      "key": "chest-shot-1-4-1",
+      "size": "640×360",
+      "pages": [
+        "chapter-1.html",
+        "checklist.html"
+      ],
+      "img": "images/external/game8/chest-1-4-1.webp",
+      "credit": "截图：game8.jp（日文界面）",
+      "where": "章节收集 · 土之神殿 第 1 个"
+    },
+    {
+      "key": "chest-shot-1-4-2",
+      "size": "640×360",
+      "pages": [
+        "chapter-1.html",
+        "checklist.html"
+      ],
+      "img": "images/external/game8/chest-1-4-2.webp",
+      "credit": "截图：game8.jp（日文界面）",
+      "where": "章节收集 · 土之神殿 第 2 个"
+    },
+    {
+      "key": "chest-shot-1-4-3",
+      "size": "640×360",
+      "pages": [
+        "chapter-1.html",
+        "checklist.html"
+      ],
+      "img": "images/external/game8/chest-1-4-3.webp",
+      "credit": "截图：game8.jp（日文界面）",
+      "where": "章节收集 · 土之神殿 第 3 个"
+    },
+    {
+      "key": "chest-shot-1-4-4",
+      "size": "640×360",
+      "pages": [
+        "chapter-1.html",
+        "checklist.html"
+      ],
+      "img": "images/external/game8/chest-1-4-4.webp",
+      "credit": "截图：game8.jp（日文界面）",
+      "where": "章节收集 · 土之神殿 第 4 个"
+    },
+    {
+      "key": "chest-shot-1-4-5",
+      "size": "640×360",
+      "pages": [
+        "chapter-1.html",
+        "checklist.html"
+      ],
+      "img": "images/external/game8/chest-1-4-5.webp",
+      "credit": "截图：game8.jp（日文界面）",
+      "where": "章节收集 · 土之神殿 第 5 个"
+    },
+    {
+      "key": "chest-shot-1-4-6",
+      "size": "640×360",
+      "pages": [
+        "chapter-1.html",
+        "checklist.html"
+      ],
+      "img": "images/external/game8/chest-1-4-6.webp",
+      "credit": "截图：game8.jp（日文界面）",
+      "where": "章节收集 · 土之神殿 第 6 个"
+    },
+    {
+      "key": "chest-shot-1-4-7",
+      "size": "640×360",
+      "pages": [
+        "chapter-1.html",
+        "checklist.html"
+      ],
+      "img": "images/external/game8/chest-1-4-7.webp",
+      "credit": "截图：game8.jp（日文界面）",
+      "where": "章节收集 · 土之神殿 第 7 个"
+    },
+    {
+      "key": "chest-shot-1-4-8",
+      "size": "640×360",
+      "pages": [
+        "chapter-1.html",
+        "checklist.html"
+      ],
+      "img": "images/external/game8/chest-1-4-8.webp",
+      "credit": "截图：game8.jp（日文界面）",
+      "where": "章节收集 · 土之神殿 第 8 个"
+    },
+    {
+      "key": "chest-shot-1-5-1",
+      "size": "640×360",
+      "pages": [
+        "chapter-1.html",
+        "checklist.html"
+      ],
+      "img": "images/external/game8/chest-1-5-1.webp",
+      "credit": "截图：game8.jp（日文界面）",
+      "where": "章节收集 · 王都格兰谢尔特 第 1 个"
+    },
+    {
+      "key": "chest-shot-1-5-2",
+      "size": "640×360",
+      "pages": [
+        "chapter-1.html",
+        "checklist.html"
+      ],
+      "img": "images/external/game8/chest-1-5-2.webp",
+      "credit": "截图：game8.jp（日文界面）",
+      "where": "章节收集 · 王都格兰谢尔特 第 2 个"
+    },
+    {
+      "key": "chest-shot-1-6-1",
+      "size": "640×360",
+      "pages": [
+        "chapter-1.html",
+        "checklist.html"
+      ],
+      "img": "images/external/game8/chest-1-6-1.webp",
+      "credit": "截图：game8.jp（日文界面）",
+      "where": "章节收集 · 港都格兰珀特 第 1 个"
+    },
+    {
+      "key": "chest-shot-1-6-2",
+      "size": "640×360",
+      "pages": [
+        "chapter-1.html",
+        "checklist.html"
+      ],
+      "img": "images/external/game8/chest-1-6-2.webp",
+      "credit": "截图：game8.jp（日文界面）",
+      "where": "章节收集 · 港都格兰珀特 第 2 个"
+    },
+    {
+      "key": "chest-shot-1-7-1",
+      "size": "640×360",
+      "pages": [
+        "chapter-1.html",
+        "checklist.html"
+      ],
+      "img": "images/external/game8/chest-1-7-1.webp",
+      "credit": "截图：game8.jp（日文界面）",
+      "where": "章节收集 · 柯尔村 第 1 个"
+    },
+    {
+      "key": "chest-shot-1-7-2",
+      "size": "640×360",
+      "pages": [
+        "chapter-1.html",
+        "checklist.html"
+      ],
+      "img": "images/external/game8/chest-1-7-2.webp",
+      "credit": "截图：game8.jp（日文界面）",
+      "where": "章节收集 · 柯尔村 第 2 个"
+    },
+    {
+      "key": "chest-shot-1-8-1",
+      "size": "640×360",
+      "pages": [
+        "chapter-1.html",
+        "checklist.html"
+      ],
+      "img": "images/external/game8/chest-1-8-1.webp",
+      "credit": "截图：game8.jp（日文界面）",
+      "where": "章节收集 · 塞壬之塔 第 1 个"
+    },
+    {
+      "key": "chest-shot-1-8-2",
+      "size": "640×360",
+      "pages": [
+        "chapter-1.html",
+        "checklist.html"
+      ],
+      "img": "images/external/game8/chest-1-8-2.webp",
+      "credit": "截图：game8.jp（日文界面）",
+      "where": "章节收集 · 塞壬之塔 第 2 个"
+    },
+    {
+      "key": "chest-shot-1-8-3",
+      "size": "640×360",
+      "pages": [
+        "chapter-1.html",
+        "checklist.html"
+      ],
+      "img": "images/external/game8/chest-1-8-3.webp",
+      "credit": "截图：game8.jp（日文界面）",
+      "where": "章节收集 · 塞壬之塔 第 3 个"
+    },
+    {
+      "key": "chest-shot-1-8-4",
+      "size": "640×360",
+      "pages": [
+        "chapter-1.html",
+        "checklist.html"
+      ],
+      "img": "images/external/game8/chest-1-8-4.webp",
+      "credit": "截图：game8.jp（日文界面）",
+      "where": "章节收集 · 塞壬之塔 第 4 个"
+    },
+    {
+      "key": "chest-shot-1-8-5",
+      "size": "640×360",
+      "pages": [
+        "chapter-1.html",
+        "checklist.html"
+      ],
+      "img": "images/external/game8/chest-1-8-5.webp",
+      "credit": "截图：game8.jp（日文界面）",
+      "where": "章节收集 · 塞壬之塔 第 5 个"
+    },
+    {
+      "key": "chest-shot-1-8-6",
+      "size": "640×360",
+      "pages": [
+        "chapter-1.html",
+        "checklist.html"
+      ],
+      "img": "images/external/game8/chest-1-8-6.webp",
+      "credit": "截图：game8.jp（日文界面）",
+      "where": "章节收集 · 塞壬之塔 第 6 个"
+    },
+    {
+      "key": "chest-shot-1-8-7",
+      "size": "640×360",
+      "pages": [
+        "chapter-1.html",
+        "checklist.html"
+      ],
+      "img": "images/external/game8/chest-1-8-7.webp",
+      "credit": "截图：game8.jp（日文界面）",
+      "where": "章节收集 · 塞壬之塔 第 7 个"
+    },
+    {
+      "key": "chest-shot-1-9-1",
+      "size": "640×360",
+      "pages": [
+        "chapter-1.html",
+        "checklist.html"
+      ],
+      "img": "",
+      "credit": "",
+      "where": "章节收集 ·  第 1 个"
+    },
+    {
+      "key": "chest-shot-1-9-2",
+      "size": "640×360",
+      "pages": [
+        "chapter-1.html",
+        "checklist.html"
+      ],
+      "img": "",
+      "credit": "",
+      "where": "章节收集 ·  第 2 个"
+    },
+    {
+      "key": "chest-shot-1-9-3",
+      "size": "640×360",
+      "pages": [
+        "chapter-1.html",
+        "checklist.html"
+      ],
+      "img": "",
+      "credit": "",
+      "where": "章节收集 ·  第 3 个"
+    },
+    {
+      "key": "chest-shot-1-9-4",
+      "size": "640×360",
+      "pages": [
+        "chapter-1.html",
+        "checklist.html"
+      ],
+      "img": "",
+      "credit": "",
+      "where": "章节收集 ·  第 4 个"
+    },
+    {
+      "key": "chest-shot-1-9-5",
+      "size": "640×360",
+      "pages": [
+        "chapter-1.html",
+        "checklist.html"
+      ],
+      "img": "",
+      "credit": "",
+      "where": "章节收集 ·  第 5 个"
+    },
+    {
+      "key": "chest-shot-1-9-6",
+      "size": "640×360",
+      "pages": [
+        "chapter-1.html",
+        "checklist.html"
+      ],
+      "img": "",
+      "credit": "",
+      "where": "章节收集 ·  第 6 个"
+    },
+    {
+      "key": "chest-shot-1-9-7",
+      "size": "640×360",
+      "pages": [
+        "chapter-1.html",
+        "checklist.html"
+      ],
+      "img": "",
+      "credit": "",
+      "where": "章节收集 ·  第 7 个"
+    },
+    {
+      "key": "chest-shot-1-9-8",
+      "size": "640×360",
+      "pages": [
+        "chapter-1.html",
+        "checklist.html"
+      ],
+      "img": "",
+      "credit": "",
+      "where": "章节收集 ·  第 8 个"
+    },
+    {
+      "key": "chest-shot-1-9-9",
+      "size": "640×360",
+      "pages": [
+        "chapter-1.html",
+        "checklist.html"
+      ],
+      "img": "",
+      "credit": "",
+      "where": "章节收集 ·  第 9 个"
+    },
+    {
+      "key": "chest-shot-1-9-10",
+      "size": "640×360",
+      "pages": [
+        "chapter-1.html",
+        "checklist.html"
+      ],
+      "img": "",
+      "credit": "",
+      "where": "章节收集 ·  第 10 个"
+    },
+    {
+      "key": "chest-shot-1-9-11",
+      "size": "640×360",
+      "pages": [
+        "chapter-1.html",
+        "checklist.html"
+      ],
+      "img": "",
+      "credit": "",
+      "where": "章节收集 ·  第 11 个"
+    },
+    {
+      "key": "chest-shot-1-9-12",
+      "size": "640×360",
+      "pages": [
+        "chapter-1.html",
+        "checklist.html"
+      ],
+      "img": "",
+      "credit": "",
+      "where": "章节收集 ·  第 12 个"
+    },
+    {
+      "key": "chest-shot-1-9-13",
+      "size": "640×360",
+      "pages": [
+        "chapter-1.html",
+        "checklist.html"
+      ],
+      "img": "",
+      "credit": "",
+      "where": "章节收集 ·  第 13 个"
+    },
+    {
+      "key": "chest-shot-1-9-14",
+      "size": "640×360",
+      "pages": [
+        "chapter-1.html",
+        "checklist.html"
+      ],
+      "img": "",
+      "credit": "",
+      "where": "章节收集 ·  第 14 个"
+    },
+    {
+      "key": "chest-shot-1-9-15",
+      "size": "640×360",
+      "pages": [
+        "chapter-1.html",
+        "checklist.html"
+      ],
+      "img": "",
+      "credit": "",
+      "where": "章节收集 ·  第 15 个"
+    },
+    {
+      "key": "chest-shot-1-9-16",
+      "size": "640×360",
+      "pages": [
+        "chapter-1.html",
+        "checklist.html"
+      ],
+      "img": "",
+      "credit": "",
+      "where": "章节收集 ·  第 16 个"
+    },
+    {
+      "key": "chest-shot-1-9-17",
+      "size": "640×360",
+      "pages": [
+        "chapter-1.html",
+        "checklist.html"
+      ],
+      "img": "",
+      "credit": "",
+      "where": "章节收集 ·  第 17 个"
+    },
+    {
+      "key": "chest-shot-1-9-18",
+      "size": "640×360",
+      "pages": [
+        "chapter-1.html",
+        "checklist.html"
+      ],
+      "img": "",
+      "credit": "",
+      "where": "章节收集 ·  第 18 个"
+    },
+    {
+      "key": "chest-shot-1-9-19",
+      "size": "640×360",
+      "pages": [
+        "chapter-1.html",
+        "checklist.html"
+      ],
+      "img": "",
+      "credit": "",
+      "where": "章节收集 ·  第 19 个"
+    },
+    {
+      "key": "chest-shot-1-9-20",
+      "size": "640×360",
+      "pages": [
+        "chapter-1.html",
+        "checklist.html"
+      ],
+      "img": "",
+      "credit": "",
+      "where": "章节收集 ·  第 20 个"
+    },
+    {
+      "key": "chest-shot-1-9-21",
+      "size": "640×360",
+      "pages": [
+        "chapter-1.html",
+        "checklist.html"
+      ],
+      "img": "",
+      "credit": "",
+      "where": "章节收集 ·  第 21 个"
+    },
+    {
+      "key": "chest-shot-1-9-22",
+      "size": "640×360",
+      "pages": [
+        "chapter-1.html",
+        "checklist.html"
+      ],
+      "img": "",
+      "credit": "",
+      "where": "章节收集 ·  第 22 个"
+    },
+    {
+      "key": "chest-shot-1-9-23",
+      "size": "640×360",
+      "pages": [
+        "chapter-1.html",
+        "checklist.html"
+      ],
+      "img": "",
+      "credit": "",
+      "where": "章节收集 ·  第 23 个"
+    },
+    {
+      "key": "chest-shot-1-9-24",
+      "size": "640×360",
+      "pages": [
+        "chapter-1.html",
+        "checklist.html"
+      ],
+      "img": "",
+      "credit": "",
+      "where": "章节收集 ·  第 24 个"
+    },
+    {
+      "key": "chest-shot-1-9-25",
+      "size": "640×360",
+      "pages": [
+        "chapter-1.html",
+        "checklist.html"
+      ],
+      "img": "",
+      "credit": "",
+      "where": "章节收集 ·  第 25 个"
+    },
+    {
+      "key": "chest-shot-1-10-1",
+      "size": "640×360",
+      "pages": [
+        "chapter-1.html",
+        "checklist.html"
+      ],
+      "img": "images/external/game8/chest-1-10-1.webp",
+      "credit": "截图：game8.jp（日文界面）",
+      "where": "章节收集 · 克罗伯斯遗迹 第 1 个"
+    },
+    {
+      "key": "chest-shot-1-10-2",
+      "size": "640×360",
+      "pages": [
+        "chapter-1.html",
+        "checklist.html"
+      ],
+      "img": "images/external/game8/chest-1-10-2.webp",
+      "credit": "截图：game8.jp（日文界面）",
+      "where": "章节收集 · 克罗伯斯遗迹 第 2 个"
+    },
+    {
+      "key": "chest-shot-1-10-3",
+      "size": "640×360",
+      "pages": [
+        "chapter-1.html",
+        "checklist.html"
+      ],
+      "img": "images/external/game8/chest-1-10-3.webp",
+      "credit": "截图：game8.jp（日文界面）",
+      "where": "章节收集 · 克罗伯斯遗迹 第 3 个"
+    },
+    {
+      "key": "chest-shot-1-10-4",
+      "size": "640×360",
+      "pages": [
+        "chapter-1.html",
+        "checklist.html"
+      ],
+      "img": "images/external/game8/chest-1-10-4.webp",
+      "credit": "截图：game8.jp（日文界面）",
+      "where": "章节收集 · 克罗伯斯遗迹 第 4 个"
+    },
+    {
+      "key": "chest-shot-1-11-1",
+      "size": "640×360",
+      "pages": [
+        "chapter-1.html",
+        "checklist.html"
+      ],
+      "img": "images/external/game8/chest-1-11-1.webp",
+      "credit": "截图：game8.jp（日文界面）",
+      "where": "章节收集 · 纳夏特镇 第 1 个"
+    },
+    {
+      "key": "chest-shot-1-11-2",
+      "size": "640×360",
+      "pages": [
+        "chapter-1.html",
+        "checklist.html"
+      ],
+      "img": "images/external/game8/chest-1-11-2.webp",
+      "credit": "截图：game8.jp（日文界面）",
+      "where": "章节收集 · 纳夏特镇 第 2 个"
+    },
+    {
+      "key": "chest-shot-1-11-3",
+      "size": "640×360",
+      "pages": [
+        "chapter-1.html",
+        "checklist.html"
+      ],
+      "img": "",
+      "credit": "",
+      "where": "章节收集 · 纳夏特镇 第 3 个"
+    },
+    {
+      "key": "chest-shot-1-11-4",
+      "size": "640×360",
+      "pages": [
+        "chapter-1.html",
+        "checklist.html"
+      ],
+      "img": "images/external/game8/chest-1-11-4.webp",
+      "credit": "截图：game8.jp（日文界面）",
+      "where": "章节收集 · 纳夏特镇 第 4 个"
+    },
+    {
+      "key": "chest-shot-2-1-1",
+      "size": "640×360",
+      "pages": [
+        "chapter-2.html",
+        "checklist.html"
+      ],
+      "img": "images/external/game8/chest-2-1-1.webp",
+      "credit": "截图：game8.jp（日文界面）",
+      "where": "章节收集 · 矮人的工坊 第 1 个"
+    },
+    {
+      "key": "chest-shot-2-1-2",
+      "size": "640×360",
+      "pages": [
+        "chapter-2.html",
+        "checklist.html"
+      ],
+      "img": "images/external/game8/chest-2-1-2.webp",
+      "credit": "截图：game8.jp（日文界面）",
+      "where": "章节收集 · 矮人的工坊 第 2 个"
+    },
+    {
+      "key": "chest-shot-2-1-3",
+      "size": "640×360",
+      "pages": [
+        "chapter-2.html",
+        "checklist.html"
+      ],
+      "img": "images/external/game8/chest-2-1-3.webp",
+      "credit": "截图：game8.jp（日文界面）",
+      "where": "章节收集 · 矮人的工坊 第 3 个"
+    },
+    {
+      "key": "chest-shot-2-2-1",
+      "size": "640×360",
+      "pages": [
+        "chapter-2.html",
+        "checklist.html"
+      ],
+      "img": "images/external/game8/chest-2-2-1.webp",
+      "credit": "截图：game8.jp（日文界面）",
+      "where": "章节收集 · 风之神殿 第 1 个"
+    },
+    {
+      "key": "chest-shot-2-2-2",
+      "size": "640×360",
+      "pages": [
+        "chapter-2.html",
+        "checklist.html"
+      ],
+      "img": "images/external/game8/chest-2-2-2.webp",
+      "credit": "截图：game8.jp（日文界面）",
+      "where": "章节收集 · 风之神殿 第 2 个"
+    },
+    {
+      "key": "chest-shot-2-2-3",
+      "size": "640×360",
+      "pages": [
+        "chapter-2.html",
+        "checklist.html"
+      ],
+      "img": "images/external/game8/chest-2-2-3.webp",
+      "credit": "截图：game8.jp（日文界面）",
+      "where": "章节收集 · 风之神殿 第 3 个"
+    },
+    {
+      "key": "chest-shot-2-2-4",
+      "size": "640×360",
+      "pages": [
+        "chapter-2.html",
+        "checklist.html"
+      ],
+      "img": "images/external/game8/chest-2-2-4.webp",
+      "credit": "截图：game8.jp（日文界面）",
+      "where": "章节收集 · 风之神殿 第 4 个"
+    },
+    {
+      "key": "chest-shot-2-3-1",
+      "size": "640×360",
+      "pages": [
+        "chapter-2.html",
+        "checklist.html"
+      ],
+      "img": "images/external/game8/chest-2-3-1.webp",
+      "credit": "截图：game8.jp（日文界面）",
+      "where": "章节收集 · 工业都市迪尔马基亚 第 1 个"
+    },
+    {
+      "key": "chest-shot-2-3-2",
+      "size": "640×360",
+      "pages": [
+        "chapter-2.html",
+        "checklist.html"
+      ],
+      "img": "images/external/game8/chest-2-3-2.webp",
+      "credit": "截图：game8.jp（日文界面）",
+      "where": "章节收集 · 工业都市迪尔马基亚 第 2 个"
+    },
+    {
+      "key": "chest-shot-2-3-3",
+      "size": "640×360",
+      "pages": [
+        "chapter-2.html",
+        "checklist.html"
+      ],
+      "img": "images/external/game8/chest-2-3-3.webp",
+      "credit": "截图：game8.jp（日文界面）",
+      "where": "章节收集 · 工业都市迪尔马基亚 第 3 个"
+    },
+    {
+      "key": "chest-shot-2-4-1",
+      "size": "640×360",
+      "pages": [
+        "chapter-2.html",
+        "checklist.html"
+      ],
+      "img": "images/external/game8/chest-2-4-1.webp",
+      "credit": "截图：game8.jp（日文界面）",
+      "where": "章节收集 · 雷鸣山 第 1 个"
+    },
+    {
+      "key": "chest-shot-2-4-2",
+      "size": "640×360",
+      "pages": [
+        "chapter-2.html",
+        "checklist.html"
+      ],
+      "img": "images/external/game8/chest-2-4-2.webp",
+      "credit": "截图：game8.jp（日文界面）",
+      "where": "章节收集 · 雷鸣山 第 2 个"
+    },
+    {
+      "key": "chest-shot-2-4-3",
+      "size": "640×360",
+      "pages": [
+        "chapter-2.html",
+        "checklist.html"
+      ],
+      "img": "images/external/game8/chest-2-4-3.webp",
+      "credit": "截图：game8.jp（日文界面）",
+      "where": "章节收集 · 雷鸣山 第 3 个"
+    },
+    {
+      "key": "chest-shot-2-4-4",
+      "size": "640×360",
+      "pages": [
+        "chapter-2.html",
+        "checklist.html"
+      ],
+      "img": "images/external/game8/chest-2-4-4.webp",
+      "credit": "截图：game8.jp（日文界面）",
+      "where": "章节收集 · 雷鸣山 第 4 个"
+    },
+    {
+      "key": "chest-shot-2-5-1",
+      "size": "640×360",
+      "pages": [
+        "chapter-2.html",
+        "checklist.html"
+      ],
+      "img": "images/external/game8/chest-2-5-1.webp",
+      "credit": "截图：game8.jp（日文界面）",
+      "where": "章节收集 · 莫布里兹飞空艇工厂 第 1 个"
+    },
+    {
+      "key": "chest-shot-2-5-2",
+      "size": "640×360",
+      "pages": [
+        "chapter-2.html",
+        "checklist.html"
+      ],
+      "img": "images/external/game8/chest-2-5-2.webp",
+      "credit": "截图：game8.jp（日文界面）",
+      "where": "章节收集 · 莫布里兹飞空艇工厂 第 2 个"
+    },
+    {
+      "key": "chest-shot-2-5-3",
+      "size": "640×360",
+      "pages": [
+        "chapter-2.html",
+        "checklist.html"
+      ],
+      "img": "images/external/game8/chest-2-5-3.webp",
+      "credit": "截图：game8.jp（日文界面）",
+      "where": "章节收集 · 莫布里兹飞空艇工厂 第 3 个"
+    },
+    {
+      "key": "chest-shot-2-5-4",
+      "size": "640×360",
+      "pages": [
+        "chapter-2.html",
+        "checklist.html"
+      ],
+      "img": "images/external/game8/chest-2-5-4.webp",
+      "credit": "截图：game8.jp（日文界面）",
+      "where": "章节收集 · 莫布里兹飞空艇工厂 第 4 个"
+    },
+    {
+      "key": "chest-shot-2-6-1",
+      "size": "640×360",
+      "pages": [
+        "chapter-2.html",
+        "checklist.html"
+      ],
+      "img": "images/external/game8/chest-2-6-1.webp",
+      "credit": "截图：game8.jp（日文界面）",
+      "where": "章节收集 · 造船厂 第 1 个"
+    },
+    {
+      "key": "chest-shot-2-6-2",
+      "size": "640×360",
+      "pages": [
+        "chapter-2.html",
+        "checklist.html"
+      ],
+      "img": "images/external/game8/chest-2-6-2.webp",
+      "credit": "截图：game8.jp（日文界面）",
+      "where": "章节收集 · 造船厂 第 2 个"
+    },
+    {
+      "key": "chest-shot-2-7-1",
+      "size": "640×360",
+      "pages": [
+        "chapter-2.html",
+        "checklist.html"
+      ],
+      "img": "",
+      "credit": "",
+      "where": "章节收集 · 第2章开头的海滩 第 1 个"
+    },
+    {
+      "key": "chest-shot-2-7-2",
+      "size": "640×360",
+      "pages": [
+        "chapter-2.html",
+        "checklist.html"
+      ],
+      "img": "",
+      "credit": "",
+      "where": "章节收集 · 第2章开头的海滩 第 2 个"
+    },
+    {
+      "key": "chest-shot-3-1-1",
+      "size": "640×360",
+      "pages": [
+        "chapter-3.html",
+        "checklist.html"
+      ],
+      "img": "images/external/game8/chest-3-1-1.webp",
+      "credit": "截图：game8.jp（日文界面）",
+      "where": "章节收集 · 阿穆尔镇 第 1 个"
+    },
+    {
+      "key": "chest-shot-3-1-2",
+      "size": "640×360",
+      "pages": [
+        "chapter-3.html",
+        "checklist.html"
+      ],
+      "img": "images/external/game8/chest-3-1-2.webp",
+      "credit": "截图：game8.jp（日文界面）",
+      "where": "章节收集 · 阿穆尔镇 第 2 个"
+    },
+    {
+      "key": "chest-shot-3-1-3",
+      "size": "640×360",
+      "pages": [
+        "chapter-3.html",
+        "checklist.html"
+      ],
+      "img": "images/external/game8/chest-3-1-3.webp",
+      "credit": "截图：game8.jp（日文界面）",
+      "where": "章节收集 · 阿穆尔镇 第 3 个"
+    },
+    {
+      "key": "chest-shot-3-2-1",
+      "size": "640×360",
+      "pages": [
+        "chapter-3.html",
+        "checklist.html"
+      ],
+      "img": "images/external/game8/chest-3-2-1.webp",
+      "credit": "截图：game8.jp（日文界面）",
+      "where": "章节收集 · 奥尔德里昂旧市区 第 1 个"
+    },
+    {
+      "key": "chest-shot-3-2-2",
+      "size": "640×360",
+      "pages": [
+        "chapter-3.html",
+        "checklist.html"
+      ],
+      "img": "images/external/game8/chest-3-2-2.webp",
+      "credit": "截图：game8.jp（日文界面）",
+      "where": "章节收集 · 奥尔德里昂旧市区 第 2 个"
+    },
+    {
+      "key": "chest-shot-3-2-3",
+      "size": "640×360",
+      "pages": [
+        "chapter-3.html",
+        "checklist.html"
+      ],
+      "img": "images/external/game8/chest-3-2-3.webp",
+      "credit": "截图：game8.jp（日文界面）",
+      "where": "章节收集 · 奥尔德里昂旧市区 第 3 个"
+    },
+    {
+      "key": "chest-shot-3-3-1",
+      "size": "640×360",
+      "pages": [
+        "chapter-3.html",
+        "checklist.html"
+      ],
+      "img": "images/external/game8/chest-3-3-1.webp",
+      "credit": "截图：game8.jp（日文界面）",
+      "where": "章节收集 · 瀑布回廊 第 1 个"
+    },
+    {
+      "key": "chest-shot-3-3-2",
+      "size": "640×360",
+      "pages": [
+        "chapter-3.html",
+        "checklist.html"
+      ],
+      "img": "images/external/game8/chest-3-3-2.webp",
+      "credit": "截图：game8.jp（日文界面）",
+      "where": "章节收集 · 瀑布回廊 第 2 个"
+    },
+    {
+      "key": "chest-shot-3-3-3",
+      "size": "640×360",
+      "pages": [
+        "chapter-3.html",
+        "checklist.html"
+      ],
+      "img": "images/external/game8/chest-3-3-3.webp",
+      "credit": "截图：game8.jp（日文界面）",
+      "where": "章节收集 · 瀑布回廊 第 3 个"
+    },
+    {
+      "key": "chest-shot-3-3-4",
+      "size": "640×360",
+      "pages": [
+        "chapter-3.html",
+        "checklist.html"
+      ],
+      "img": "images/external/game8/chest-3-3-4.webp",
+      "credit": "截图：game8.jp（日文界面）",
+      "where": "章节收集 · 瀑布回廊 第 4 个"
+    },
+    {
+      "key": "chest-shot-3-3-5",
+      "size": "640×360",
+      "pages": [
+        "chapter-3.html",
+        "checklist.html"
+      ],
+      "img": "images/external/game8/chest-3-3-5.webp",
+      "credit": "截图：game8.jp（日文界面）",
+      "where": "章节收集 · 瀑布回廊 第 5 个"
+    },
+    {
+      "key": "chest-shot-3-4-1",
+      "size": "640×360",
+      "pages": [
+        "chapter-3.html",
+        "checklist.html"
+      ],
+      "img": "images/external/game8/chest-3-4-1.webp",
+      "credit": "截图：game8.jp（日文界面）",
+      "where": "章节收集 · 水都奥尔德里昂 第 1 个"
+    },
+    {
+      "key": "chest-shot-3-4-2",
+      "size": "640×360",
+      "pages": [
+        "chapter-3.html",
+        "checklist.html"
+      ],
+      "img": "images/external/game8/chest-3-4-2.webp",
+      "credit": "截图：game8.jp（日文界面）",
+      "where": "章节收集 · 水都奥尔德里昂 第 2 个"
+    },
+    {
+      "key": "chest-shot-3-4-3",
+      "size": "640×360",
+      "pages": [
+        "chapter-3.html",
+        "checklist.html"
+      ],
+      "img": "images/external/game8/chest-3-4-3.webp",
+      "credit": "截图：game8.jp（日文界面）",
+      "where": "章节收集 · 水都奥尔德里昂 第 3 个"
+    },
+    {
+      "key": "chest-shot-3-5-1",
+      "size": "640×360",
+      "pages": [
+        "chapter-3.html",
+        "checklist.html"
+      ],
+      "img": "images/external/game8/chest-3-5-1.webp",
+      "credit": "截图：game8.jp（日文界面）",
+      "where": "章节收集 · 水之洞窟 第 1 个"
+    },
+    {
+      "key": "chest-shot-3-5-2",
+      "size": "640×360",
+      "pages": [
+        "chapter-3.html",
+        "checklist.html"
+      ],
+      "img": "images/external/game8/chest-3-5-2.webp",
+      "credit": "截图：game8.jp（日文界面）",
+      "where": "章节收集 · 水之洞窟 第 2 个"
+    },
+    {
+      "key": "chest-shot-3-5-3",
+      "size": "640×360",
+      "pages": [
+        "chapter-3.html",
+        "checklist.html"
+      ],
+      "img": "images/external/game8/chest-3-5-3.webp",
+      "credit": "截图：game8.jp（日文界面）",
+      "where": "章节收集 · 水之洞窟 第 3 个"
+    },
+    {
+      "key": "chest-shot-3-5-4",
+      "size": "640×360",
+      "pages": [
+        "chapter-3.html",
+        "checklist.html"
+      ],
+      "img": "images/external/game8/chest-3-5-4.webp",
+      "credit": "截图：game8.jp（日文界面）",
+      "where": "章节收集 · 水之洞窟 第 4 个"
+    },
+    {
+      "key": "chest-shot-3-5-5",
+      "size": "640×360",
+      "pages": [
+        "chapter-3.html",
+        "checklist.html"
+      ],
+      "img": "images/external/game8/chest-3-5-5.webp",
+      "credit": "截图：game8.jp（日文界面）",
+      "where": "章节收集 · 水之洞窟 第 5 个"
+    },
+    {
+      "key": "chest-shot-3-6-1",
+      "size": "640×360",
+      "pages": [
+        "chapter-3.html",
+        "checklist.html"
+      ],
+      "img": "images/external/game8/chest-3-6-1.webp",
+      "credit": "截图：game8.jp（日文界面）",
+      "where": "章节收集 · 水之神殿 第 1 个"
+    },
+    {
+      "key": "chest-shot-3-6-2",
+      "size": "640×360",
+      "pages": [
+        "chapter-3.html",
+        "checklist.html"
+      ],
+      "img": "images/external/game8/chest-3-6-2.webp",
+      "credit": "截图：game8.jp（日文界面）",
+      "where": "章节收集 · 水之神殿 第 2 个"
+    },
+    {
+      "key": "chest-shot-3-6-3",
+      "size": "640×360",
+      "pages": [
+        "chapter-3.html",
+        "checklist.html"
+      ],
+      "img": "images/external/game8/chest-3-6-3.webp",
+      "credit": "截图：game8.jp（日文界面）",
+      "where": "章节收集 · 水之神殿 第 3 个"
+    },
+    {
+      "key": "chest-shot-3-6-4",
+      "size": "640×360",
+      "pages": [
+        "chapter-3.html",
+        "checklist.html"
+      ],
+      "img": "images/external/game8/chest-3-6-4.webp",
+      "credit": "截图：game8.jp（日文界面）",
+      "where": "章节收集 · 水之神殿 第 4 个"
+    },
+    {
+      "key": "chest-shot-3-6-5",
+      "size": "640×360",
+      "pages": [
+        "chapter-3.html",
+        "checklist.html"
+      ],
+      "img": "images/external/game8/chest-3-6-5.webp",
+      "credit": "截图：game8.jp（日文界面）",
+      "where": "章节收集 · 水之神殿 第 5 个"
+    },
+    {
+      "key": "chest-shot-3-6-6",
+      "size": "640×360",
+      "pages": [
+        "chapter-3.html",
+        "checklist.html"
+      ],
+      "img": "images/external/game8/chest-3-6-6.webp",
+      "credit": "截图：game8.jp（日文界面）",
+      "where": "章节收集 · 水之神殿 第 6 个"
+    },
+    {
+      "key": "chest-shot-4-1-1",
+      "size": "640×360",
+      "pages": [
+        "chapter-4.html",
+        "checklist.html"
+      ],
+      "img": "images/external/game8/chest-4-1-1.webp",
+      "credit": "截图：game8.jp（日文界面）",
+      "where": "章节收集 · 兵器工厂 第 1 个"
+    },
+    {
+      "key": "chest-shot-4-1-2",
+      "size": "640×360",
+      "pages": [
+        "chapter-4.html",
+        "checklist.html"
+      ],
+      "img": "images/external/game8/chest-4-1-2.webp",
+      "credit": "截图：game8.jp（日文界面）",
+      "where": "章节收集 · 兵器工厂 第 2 个"
+    },
+    {
+      "key": "chest-shot-4-1-3",
+      "size": "640×360",
+      "pages": [
+        "chapter-4.html",
+        "checklist.html"
+      ],
+      "img": "images/external/game8/chest-4-1-3.webp",
+      "credit": "截图：game8.jp（日文界面）",
+      "where": "章节收集 · 兵器工厂 第 3 个"
+    },
+    {
+      "key": "chest-shot-4-1-4",
+      "size": "640×360",
+      "pages": [
+        "chapter-4.html",
+        "checklist.html"
+      ],
+      "img": "images/external/game8/chest-4-1-4.webp",
+      "credit": "截图：game8.jp（日文界面）",
+      "where": "章节收集 · 兵器工厂 第 4 个"
+    },
+    {
+      "key": "chest-shot-4-2-1",
+      "size": "640×360",
+      "pages": [
+        "chapter-4.html",
+        "checklist.html"
+      ],
+      "img": "images/external/game8/chest-4-2-1.webp",
+      "credit": "截图：game8.jp（日文界面）",
+      "where": "章节收集 · 地牢 第 1 个"
+    },
+    {
+      "key": "chest-shot-4-2-2",
+      "size": "640×360",
+      "pages": [
+        "chapter-4.html",
+        "checklist.html"
+      ],
+      "img": "images/external/game8/chest-4-2-2.webp",
+      "credit": "截图：game8.jp（日文界面）",
+      "where": "章节收集 · 地牢 第 2 个"
+    },
+    {
+      "key": "chest-shot-4-2-3",
+      "size": "640×360",
+      "pages": [
+        "chapter-4.html",
+        "checklist.html"
+      ],
+      "img": "images/external/game8/chest-4-2-3.webp",
+      "credit": "截图：game8.jp（日文界面）",
+      "where": "章节收集 · 地牢 第 3 个"
+    },
+    {
+      "key": "chest-shot-4-2-4",
+      "size": "640×360",
+      "pages": [
+        "chapter-4.html",
+        "checklist.html"
+      ],
+      "img": "images/external/game8/chest-4-2-4.webp",
+      "credit": "截图：game8.jp（日文界面）",
+      "where": "章节收集 · 地牢 第 4 个"
+    },
+    {
+      "key": "chest-shot-4-3-1",
+      "size": "640×360",
+      "pages": [
+        "chapter-4.html",
+        "checklist.html"
+      ],
+      "img": "images/external/game8/chest-4-3-1.webp",
+      "credit": "截图：game8.jp（日文界面）",
+      "where": "章节收集 · 地下隧道 第 1 个"
+    },
+    {
+      "key": "chest-shot-4-3-2",
+      "size": "640×360",
+      "pages": [
+        "chapter-4.html",
+        "checklist.html"
+      ],
+      "img": "images/external/game8/chest-4-3-2.webp",
+      "credit": "截图：game8.jp（日文界面）",
+      "where": "章节收集 · 地下隧道 第 2 个"
+    },
+    {
+      "key": "chest-shot-4-3-3",
+      "size": "640×360",
+      "pages": [
+        "chapter-4.html",
+        "checklist.html"
+      ],
+      "img": "images/external/game8/chest-4-3-3.webp",
+      "credit": "截图：game8.jp（日文界面）",
+      "where": "章节收集 · 地下隧道 第 3 个"
+    },
+    {
+      "key": "chest-shot-4-3-4",
+      "size": "640×360",
+      "pages": [
+        "chapter-4.html",
+        "checklist.html"
+      ],
+      "img": "images/external/game8/chest-4-3-4.webp",
+      "credit": "截图：game8.jp（日文界面）",
+      "where": "章节收集 · 地下隧道 第 4 个"
+    },
+    {
+      "key": "chest-shot-4-3-5",
+      "size": "640×360",
+      "pages": [
+        "chapter-4.html",
+        "checklist.html"
+      ],
+      "img": "images/external/game8/chest-4-3-5.webp",
+      "credit": "截图：game8.jp（日文界面）",
+      "where": "章节收集 · 地下隧道 第 5 个"
+    },
+    {
+      "key": "chest-shot-4-4-1",
+      "size": "640×360",
+      "pages": [
+        "chapter-4.html",
+        "checklist.html"
+      ],
+      "img": "images/external/game8/chest-4-4-1.webp",
+      "credit": "截图：game8.jp（日文界面）",
+      "where": "章节收集 · 帝都居住区 第 1 个"
+    },
+    {
+      "key": "chest-shot-4-5-1",
+      "size": "640×360",
+      "pages": [
+        "chapter-4.html",
+        "checklist.html"
+      ],
+      "img": "images/external/game8/chest-4-5-1.webp",
+      "credit": "截图：game8.jp（日文界面）",
+      "where": "章节收集 · 帝都佐尔达多 第 1 个"
+    },
+    {
+      "key": "chest-shot-4-6-1",
+      "size": "640×360",
+      "pages": [
+        "chapter-4.html",
+        "checklist.html"
+      ],
+      "img": "images/external/game8/chest-4-6-1.webp",
+      "credit": "截图：game8.jp（日文界面）",
+      "where": "章节收集 · 反叛军的基地 第 1 个"
+    },
+    {
+      "key": "chest-shot-4-6-2",
+      "size": "640×360",
+      "pages": [
+        "chapter-4.html",
+        "checklist.html"
+      ],
+      "img": "images/external/game8/chest-4-6-2.webp",
+      "credit": "截图：game8.jp（日文界面）",
+      "where": "章节收集 · 反叛军的基地 第 2 个"
+    },
+    {
+      "key": "chest-shot-4-6-3",
+      "size": "640×360",
+      "pages": [
+        "chapter-4.html",
+        "checklist.html"
+      ],
+      "img": "images/external/game8/chest-4-6-3.webp",
+      "credit": "截图：game8.jp（日文界面）",
+      "where": "章节收集 · 反叛军的基地 第 3 个"
+    },
+    {
+      "key": "chest-shot-4-7-1",
+      "size": "640×360",
+      "pages": [
+        "chapter-4.html",
+        "checklist.html"
+      ],
+      "img": "images/external/game8/chest-4-7-1.webp",
+      "credit": "截图：game8.jp（日文界面）",
+      "where": "章节收集 · 佐尔达多城 第 1 个"
+    },
+    {
+      "key": "chest-shot-4-7-2",
+      "size": "640×360",
+      "pages": [
+        "chapter-4.html",
+        "checklist.html"
+      ],
+      "img": "images/external/game8/chest-4-7-2.webp",
+      "credit": "截图：game8.jp（日文界面）",
+      "where": "章节收集 · 佐尔达多城 第 2 个"
+    },
+    {
+      "key": "chest-shot-4-7-3",
+      "size": "640×360",
+      "pages": [
+        "chapter-4.html",
+        "checklist.html"
+      ],
+      "img": "images/external/game8/chest-4-7-3.webp",
+      "credit": "截图：game8.jp（日文界面）",
+      "where": "章节收集 · 佐尔达多城 第 3 个"
+    },
+    {
+      "key": "chest-shot-4-7-4",
+      "size": "640×360",
+      "pages": [
+        "chapter-4.html",
+        "checklist.html"
+      ],
+      "img": "images/external/game8/chest-4-7-4.webp",
+      "credit": "截图：game8.jp（日文界面）",
+      "where": "章节收集 · 佐尔达多城 第 4 个"
+    },
+    {
+      "key": "chest-shot-5-1-1",
+      "size": "640×360",
+      "pages": [
+        "chapter-5.html",
+        "checklist.html"
+      ],
+      "img": "",
+      "credit": "",
+      "where": "章节收集 · 岩场洞窟 第 1 个"
+    },
+    {
+      "key": "chest-shot-5-2-1",
+      "size": "640×360",
+      "pages": [
+        "chapter-5.html",
+        "checklist.html"
+      ],
+      "img": "images/external/game8/chest-5-2-1.webp",
+      "credit": "截图：game8.jp（日文界面）",
+      "where": "章节收集 · 菲娜的精神世界 第 1 个"
+    },
+    {
+      "key": "chest-shot-5-2-2",
+      "size": "640×360",
+      "pages": [
+        "chapter-5.html",
+        "checklist.html"
+      ],
+      "img": "images/external/game8/chest-5-2-2.webp",
+      "credit": "截图：game8.jp（日文界面）",
+      "where": "章节收集 · 菲娜的精神世界 第 2 个"
+    },
+    {
+      "key": "chest-shot-5-2-3",
+      "size": "640×360",
+      "pages": [
+        "chapter-5.html",
+        "checklist.html"
+      ],
+      "img": "images/external/game8/chest-5-2-3.webp",
+      "credit": "截图：game8.jp（日文界面）",
+      "where": "章节收集 · 菲娜的精神世界 第 3 个"
+    },
+    {
+      "key": "chest-shot-5-3-1",
+      "size": "640×360",
+      "pages": [
+        "chapter-5.html",
+        "checklist.html"
+      ],
+      "img": "images/external/game8/chest-5-3-1.webp",
+      "credit": "截图：game8.jp（日文界面）",
+      "where": "章节收集 · 密西迪亚塔 第 1 个"
+    },
+    {
+      "key": "chest-shot-5-3-2",
+      "size": "640×360",
+      "pages": [
+        "chapter-5.html",
+        "checklist.html"
+      ],
+      "img": "images/external/game8/chest-5-3-2.webp",
+      "credit": "截图：game8.jp（日文界面）",
+      "where": "章节收集 · 密西迪亚塔 第 2 个"
+    },
+    {
+      "key": "chest-shot-5-3-3",
+      "size": "640×360",
+      "pages": [
+        "chapter-5.html",
+        "checklist.html"
+      ],
+      "img": "images/external/game8/chest-5-3-3.webp",
+      "credit": "截图：game8.jp（日文界面）",
+      "where": "章节收集 · 密西迪亚塔 第 3 个"
+    },
+    {
+      "key": "chest-shot-5-3-4",
+      "size": "640×360",
+      "pages": [
+        "chapter-5.html",
+        "checklist.html"
+      ],
+      "img": "images/external/game8/chest-5-3-4.webp",
+      "credit": "截图：game8.jp（日文界面）",
+      "where": "章节收集 · 密西迪亚塔 第 4 个"
+    },
+    {
+      "key": "chest-shot-5-4-1",
+      "size": "640×360",
+      "pages": [
+        "chapter-5.html",
+        "checklist.html"
+      ],
+      "img": "images/external/game8/chest-5-4-1.webp",
+      "credit": "截图：game8.jp（日文界面）",
+      "where": "章节收集 · 魔道都市密西迪亚 第 1 个"
+    },
+    {
+      "key": "chest-shot-5-4-2",
+      "size": "640×360",
+      "pages": [
+        "chapter-5.html",
+        "checklist.html"
+      ],
+      "img": "images/external/game8/chest-5-4-2.webp",
+      "credit": "截图：game8.jp（日文界面）",
+      "where": "章节收集 · 魔道都市密西迪亚 第 2 个"
+    },
+    {
+      "key": "chest-shot-5-4-3",
+      "size": "640×360",
+      "pages": [
+        "chapter-5.html",
+        "checklist.html"
+      ],
+      "img": "images/external/game8/chest-5-4-3.webp",
+      "credit": "截图：game8.jp（日文界面）",
+      "where": "章节收集 · 魔道都市密西迪亚 第 3 个"
+    },
+    {
+      "key": "chest-shot-5-4-4",
+      "size": "640×360",
+      "pages": [
+        "chapter-5.html",
+        "checklist.html"
+      ],
+      "img": "images/external/game8/chest-5-4-4.webp",
+      "credit": "截图：game8.jp（日文界面）",
+      "where": "章节收集 · 魔道都市密西迪亚 第 4 个"
+    },
+    {
+      "key": "chest-shot-5-4-5",
+      "size": "640×360",
+      "pages": [
+        "chapter-5.html",
+        "checklist.html"
+      ],
+      "img": "images/external/game8/chest-5-4-5.webp",
+      "credit": "截图：game8.jp（日文界面）",
+      "where": "章节收集 · 魔道都市密西迪亚 第 5 个"
+    },
+    {
+      "key": "chest-shot-5-5-1",
+      "size": "640×360",
+      "pages": [
+        "chapter-5.html",
+        "checklist.html"
+      ],
+      "img": "images/external/game8/chest-5-5-1.webp",
+      "credit": "截图：game8.jp（日文界面）",
+      "where": "章节收集 · 魔道图书馆 第 1 个"
+    },
+    {
+      "key": "chest-shot-5-5-2",
+      "size": "640×360",
+      "pages": [
+        "chapter-5.html",
+        "checklist.html"
+      ],
+      "img": "images/external/game8/chest-5-5-2.webp",
+      "credit": "截图：game8.jp（日文界面）",
+      "where": "章节收集 · 魔道图书馆 第 2 个"
+    },
+    {
+      "key": "chest-shot-5-5-3",
+      "size": "640×360",
+      "pages": [
+        "chapter-5.html",
+        "checklist.html"
+      ],
+      "img": "images/external/game8/chest-5-5-3.webp",
+      "credit": "截图：game8.jp（日文界面）",
+      "where": "章节收集 · 魔道图书馆 第 3 个"
+    },
+    {
+      "key": "chest-shot-5-5-4",
+      "size": "640×360",
+      "pages": [
+        "chapter-5.html",
+        "checklist.html"
+      ],
+      "img": "images/external/game8/chest-5-5-4.webp",
+      "credit": "截图：game8.jp（日文界面）",
+      "where": "章节收集 · 魔道图书馆 第 4 个"
+    },
+    {
+      "key": "chest-shot-5-5-5",
+      "size": "640×360",
+      "pages": [
+        "chapter-5.html",
+        "checklist.html"
+      ],
+      "img": "images/external/game8/chest-5-5-5.webp",
+      "credit": "截图：game8.jp（日文界面）",
+      "where": "章节收集 · 魔道图书馆 第 5 个"
+    },
+    {
+      "key": "chest-shot-5-6-1",
+      "size": "640×360",
+      "pages": [
+        "chapter-5.html",
+        "checklist.html"
+      ],
+      "img": "images/external/game8/chest-5-6-1.webp",
+      "credit": "截图：game8.jp（日文界面）",
+      "where": "章节收集 · 苏尼乌村 第 1 个"
+    },
+    {
+      "key": "chest-shot-5-6-2",
+      "size": "640×360",
+      "pages": [
+        "chapter-5.html",
+        "checklist.html"
+      ],
+      "img": "images/external/game8/chest-5-6-2.webp",
+      "credit": "截图：game8.jp（日文界面）",
+      "where": "章节收集 · 苏尼乌村 第 2 个"
+    },
+    {
+      "key": "chest-shot-5-6-3",
+      "size": "640×360",
+      "pages": [
+        "chapter-5.html",
+        "checklist.html"
+      ],
+      "img": "images/external/game8/chest-5-6-3.webp",
+      "credit": "截图：game8.jp（日文界面）",
+      "where": "章节收集 · 苏尼乌村 第 3 个"
+    },
+    {
+      "key": "chest-shot-5-6-4",
+      "size": "640×360",
+      "pages": [
+        "chapter-5.html",
+        "checklist.html"
+      ],
+      "img": "images/external/game8/chest-5-6-4.webp",
+      "credit": "截图：game8.jp（日文界面）",
+      "where": "章节收集 · 苏尼乌村 第 4 个"
+    },
+    {
+      "key": "chest-shot-5-6-5",
+      "size": "640×360",
+      "pages": [
+        "chapter-5.html",
+        "checklist.html"
+      ],
+      "img": "images/external/game8/chest-5-6-5.webp",
+      "credit": "截图：game8.jp（日文界面）",
+      "where": "章节收集 · 苏尼乌村 第 5 个"
+    },
+    {
+      "key": "chest-shot-5-7-1",
+      "size": "640×360",
+      "pages": [
+        "chapter-5.html",
+        "checklist.html"
+      ],
+      "img": "images/external/game8/chest-5-7-1.webp",
+      "credit": "截图：game8.jp（日文界面）",
+      "where": "章节收集 · 无名古城 第 1 个"
+    },
+    {
+      "key": "chest-shot-5-7-2",
+      "size": "640×360",
+      "pages": [
+        "chapter-5.html",
+        "checklist.html"
+      ],
+      "img": "images/external/game8/chest-5-7-2.webp",
+      "credit": "截图：game8.jp（日文界面）",
+      "where": "章节收集 · 无名古城 第 2 个"
+    },
+    {
+      "key": "chest-shot-5-7-3",
+      "size": "640×360",
+      "pages": [
+        "chapter-5.html",
+        "checklist.html"
+      ],
+      "img": "images/external/game8/chest-5-7-3.webp",
+      "credit": "截图：game8.jp（日文界面）",
+      "where": "章节收集 · 无名古城 第 3 个"
+    },
+    {
+      "key": "chest-shot-5-7-4",
+      "size": "640×360",
+      "pages": [
+        "chapter-5.html",
+        "checklist.html"
+      ],
+      "img": "images/external/game8/chest-5-7-4.webp",
+      "credit": "截图：game8.jp（日文界面）",
+      "where": "章节收集 · 无名古城 第 4 个"
+    },
+    {
+      "key": "chest-shot-5-7-5",
+      "size": "640×360",
+      "pages": [
+        "chapter-5.html",
+        "checklist.html"
+      ],
+      "img": "images/external/game8/chest-5-7-5.webp",
+      "credit": "截图：game8.jp（日文界面）",
+      "where": "章节收集 · 无名古城 第 5 个"
+    },
+    {
+      "key": "chest-shot-6-1-1",
+      "size": "640×360",
+      "pages": [
+        "chapter-6.html",
+        "checklist.html"
+      ],
+      "img": "images/external/game8/chest-6-1-1.webp",
+      "credit": "截图：game8.jp（日文界面）",
+      "where": "章节收集 · 达古尔镇 第 1 个"
+    },
+    {
+      "key": "chest-shot-6-1-2",
+      "size": "640×360",
+      "pages": [
+        "chapter-6.html",
+        "checklist.html"
+      ],
+      "img": "images/external/game8/chest-6-1-2.webp",
+      "credit": "截图：game8.jp（日文界面）",
+      "where": "章节收集 · 达古尔镇 第 2 个"
+    },
+    {
+      "key": "chest-shot-6-2-1",
+      "size": "640×360",
+      "pages": [
+        "chapter-6.html",
+        "checklist.html"
+      ],
+      "img": "images/external/game8/chest-6-2-1.webp",
+      "credit": "截图：game8.jp（日文界面）",
+      "where": "章节收集 · 地下城镇伽贝拉达 第 1 个"
+    },
+    {
+      "key": "chest-shot-6-2-2",
+      "size": "640×360",
+      "pages": [
+        "chapter-6.html",
+        "checklist.html"
+      ],
+      "img": "images/external/game8/chest-6-2-2.webp",
+      "credit": "截图：game8.jp（日文界面）",
+      "where": "章节收集 · 地下城镇伽贝拉达 第 2 个"
+    },
+    {
+      "key": "chest-shot-6-2-3",
+      "size": "640×360",
+      "pages": [
+        "chapter-6.html",
+        "checklist.html"
+      ],
+      "img": "images/external/game8/chest-6-2-3.webp",
+      "credit": "截图：game8.jp（日文界面）",
+      "where": "章节收集 · 地下城镇伽贝拉达 第 3 个"
+    },
+    {
+      "key": "chest-shot-6-3-1",
+      "size": "640×360",
+      "pages": [
+        "chapter-6.html",
+        "checklist.html"
+      ],
+      "img": "images/external/game8/chest-6-3-1.webp",
+      "credit": "截图：game8.jp（日文界面）",
+      "where": "章节收集 · 格罗诺亚神殿 第 1 个"
+    },
+    {
+      "key": "chest-shot-6-3-2",
+      "size": "640×360",
+      "pages": [
+        "chapter-6.html",
+        "checklist.html"
+      ],
+      "img": "images/external/game8/chest-6-3-2.webp",
+      "credit": "截图：game8.jp（日文界面）",
+      "where": "章节收集 · 格罗诺亚神殿 第 2 个"
+    },
+    {
+      "key": "chest-shot-6-3-3",
+      "size": "640×360",
+      "pages": [
+        "chapter-6.html",
+        "checklist.html"
+      ],
+      "img": "images/external/game8/chest-6-3-3.webp",
+      "credit": "截图：game8.jp（日文界面）",
+      "where": "章节收集 · 格罗诺亚神殿 第 3 个"
+    },
+    {
+      "key": "chest-shot-6-3-4",
+      "size": "640×360",
+      "pages": [
+        "chapter-6.html",
+        "checklist.html"
+      ],
+      "img": "images/external/game8/chest-6-3-4.webp",
+      "credit": "截图：game8.jp（日文界面）",
+      "where": "章节收集 · 格罗诺亚神殿 第 4 个"
+    },
+    {
+      "key": "chest-shot-6-4-1",
+      "size": "640×360",
+      "pages": [
+        "chapter-6.html",
+        "checklist.html"
+      ],
+      "img": "images/external/game8/chest-6-4-1.webp",
+      "credit": "截图：game8.jp（日文界面）",
+      "where": "章节收集 · 荒废的山路 第 1 个"
+    },
+    {
+      "key": "chest-shot-6-4-2",
+      "size": "640×360",
+      "pages": [
+        "chapter-6.html",
+        "checklist.html"
+      ],
+      "img": "images/external/game8/chest-6-4-2.webp",
+      "credit": "截图：game8.jp（日文界面）",
+      "where": "章节收集 · 荒废的山路 第 2 个"
+    },
+    {
+      "key": "chest-shot-6-4-3",
+      "size": "640×360",
+      "pages": [
+        "chapter-6.html",
+        "checklist.html"
+      ],
+      "img": "images/external/game8/chest-6-4-3.webp",
+      "credit": "截图：game8.jp（日文界面）",
+      "where": "章节收集 · 荒废的山路 第 3 个"
+    },
+    {
+      "key": "chest-shot-6-5-1",
+      "size": "640×360",
+      "pages": [
+        "chapter-6.html",
+        "checklist.html"
+      ],
+      "img": "images/external/game8/chest-6-5-1.webp",
+      "credit": "截图：game8.jp（日文界面）",
+      "where": "章节收集 · 研究所废墟 第 1 个"
+    },
+    {
+      "key": "chest-shot-6-5-2",
+      "size": "640×360",
+      "pages": [
+        "chapter-6.html",
+        "checklist.html"
+      ],
+      "img": "images/external/game8/chest-6-5-2.webp",
+      "credit": "截图：game8.jp（日文界面）",
+      "where": "章节收集 · 研究所废墟 第 2 个"
+    },
+    {
+      "key": "chest-shot-6-5-3",
+      "size": "640×360",
+      "pages": [
+        "chapter-6.html",
+        "checklist.html"
+      ],
+      "img": "images/external/game8/chest-6-5-3.webp",
+      "credit": "截图：game8.jp（日文界面）",
+      "where": "章节收集 · 研究所废墟 第 3 个"
+    },
+    {
+      "key": "chest-shot-6-5-4",
+      "size": "640×360",
+      "pages": [
+        "chapter-6.html",
+        "checklist.html"
+      ],
+      "img": "images/external/game8/chest-6-5-4.webp",
+      "credit": "截图：game8.jp（日文界面）",
+      "where": "章节收集 · 研究所废墟 第 4 个"
+    },
+    {
+      "key": "chest-shot-6-5-5",
+      "size": "640×360",
+      "pages": [
+        "chapter-6.html",
+        "checklist.html"
+      ],
+      "img": "images/external/game8/chest-6-5-5.webp",
+      "credit": "截图：game8.jp（日文界面）",
+      "where": "章节收集 · 研究所废墟 第 5 个"
+    },
+    {
+      "key": "chest-shot-6-5-6",
+      "size": "640×360",
+      "pages": [
+        "chapter-6.html",
+        "checklist.html"
+      ],
+      "img": "images/external/game8/chest-6-5-6.webp",
+      "credit": "截图：game8.jp（日文界面）",
+      "where": "章节收集 · 研究所废墟 第 6 个"
+    },
+    {
+      "key": "chest-shot-6-6-1",
+      "size": "640×360",
+      "pages": [
+        "chapter-6.html",
+        "checklist.html"
+      ],
+      "img": "images/external/game8/chest-6-6-1.webp",
+      "credit": "截图：game8.jp（日文界面）",
+      "where": "章节收集 · 至圣殿 第 1 个"
+    },
+    {
+      "key": "chest-shot-6-6-2",
+      "size": "640×360",
+      "pages": [
+        "chapter-6.html",
+        "checklist.html"
+      ],
+      "img": "images/external/game8/chest-6-6-2.webp",
+      "credit": "截图：game8.jp（日文界面）",
+      "where": "章节收集 · 至圣殿 第 2 个"
+    },
+    {
+      "key": "chest-shot-7-1-1",
+      "size": "640×360",
+      "pages": [
+        "chapter-7.html",
+        "checklist.html"
+      ],
+      "img": "images/external/game8/chest-7-1-1.webp",
+      "credit": "截图：game8.jp（日文界面）",
+      "where": "章节收集 · 空置小屋 第 1 个"
+    },
+    {
+      "key": "chest-shot-7-2-1",
+      "size": "640×360",
+      "pages": [
+        "chapter-7.html",
+        "checklist.html"
+      ],
+      "img": "images/external/game8/chest-7-2-1.webp",
+      "credit": "截图：game8.jp（日文界面）",
+      "where": "章节收集 · 林间道路 第 1 个"
+    },
+    {
+      "key": "chest-shot-7-2-2",
+      "size": "640×360",
+      "pages": [
+        "chapter-7.html",
+        "checklist.html"
+      ],
+      "img": "images/external/game8/chest-7-2-2.webp",
+      "credit": "截图：game8.jp（日文界面）",
+      "where": "章节收集 · 林间道路 第 2 个"
+    },
+    {
+      "key": "chest-shot-7-3-1",
+      "size": "640×360",
+      "pages": [
+        "chapter-7.html",
+        "checklist.html"
+      ],
+      "img": "images/external/game8/chest-7-3-1.webp",
+      "credit": "截图：game8.jp（日文界面）",
+      "where": "章节收集 · 灵峰山 第 1 个"
+    },
+    {
+      "key": "chest-shot-7-3-2",
+      "size": "640×360",
+      "pages": [
+        "chapter-7.html",
+        "checklist.html"
+      ],
+      "img": "images/external/game8/chest-7-3-2.webp",
+      "credit": "截图：game8.jp（日文界面）",
+      "where": "章节收集 · 灵峰山 第 2 个"
+    },
+    {
+      "key": "chest-shot-7-3-3",
+      "size": "640×360",
+      "pages": [
+        "chapter-7.html",
+        "checklist.html"
+      ],
+      "img": "images/external/game8/chest-7-3-3.webp",
+      "credit": "截图：game8.jp（日文界面）",
+      "where": "章节收集 · 灵峰山 第 3 个"
+    },
+    {
+      "key": "chest-shot-7-3-4",
+      "size": "640×360",
+      "pages": [
+        "chapter-7.html",
+        "checklist.html"
+      ],
+      "img": "images/external/game8/chest-7-3-4.webp",
+      "credit": "截图：game8.jp（日文界面）",
+      "where": "章节收集 · 灵峰山 第 4 个"
+    },
+    {
+      "key": "chest-shot-7-4-1",
+      "size": "640×360",
+      "pages": [
+        "chapter-7.html",
+        "checklist.html"
+      ],
+      "img": "images/external/game8/chest-7-4-1.webp",
+      "credit": "截图：game8.jp（日文界面）",
+      "where": "章节收集 · 龙之颚 第 1 个"
+    },
+    {
+      "key": "chest-shot-7-4-2",
+      "size": "640×360",
+      "pages": [
+        "chapter-7.html",
+        "checklist.html"
+      ],
+      "img": "images/external/game8/chest-7-4-2.webp",
+      "credit": "截图：game8.jp（日文界面）",
+      "where": "章节收集 · 龙之颚 第 2 个"
+    },
+    {
+      "key": "chest-shot-7-4-3",
+      "size": "640×360",
+      "pages": [
+        "chapter-7.html",
+        "checklist.html"
+      ],
+      "img": "images/external/game8/chest-7-4-3.webp",
+      "credit": "截图：game8.jp（日文界面）",
+      "where": "章节收集 · 龙之颚 第 3 个"
+    },
+    {
+      "key": "chest-shot-7-4-4",
+      "size": "640×360",
+      "pages": [
+        "chapter-7.html",
+        "checklist.html"
+      ],
+      "img": "images/external/game8/chest-7-4-4.webp",
+      "credit": "截图：game8.jp（日文界面）",
+      "where": "章节收集 · 龙之颚 第 4 个"
+    },
+    {
+      "key": "chest-shot-7-4-5",
+      "size": "640×360",
+      "pages": [
+        "chapter-7.html",
+        "checklist.html"
+      ],
+      "img": "images/external/game8/chest-7-4-5.webp",
+      "credit": "截图：game8.jp（日文界面）",
+      "where": "章节收集 · 龙之颚 第 5 个"
+    },
+    {
+      "key": "chest-shot-7-4-6",
+      "size": "640×360",
+      "pages": [
+        "chapter-7.html",
+        "checklist.html"
+      ],
+      "img": "images/external/game8/chest-7-4-6.webp",
+      "credit": "截图：game8.jp（日文界面）",
+      "where": "章节收集 · 龙之颚 第 6 个"
+    },
+    {
+      "key": "chest-shot-7-4-7",
+      "size": "640×360",
+      "pages": [
+        "chapter-7.html",
+        "checklist.html"
+      ],
+      "img": "images/external/game8/chest-7-4-7.webp",
+      "credit": "截图：game8.jp（日文界面）",
+      "where": "章节收集 · 龙之颚 第 7 个"
+    },
+    {
+      "key": "chest-shot-7-5-1",
+      "size": "640×360",
+      "pages": [
+        "chapter-7.html",
+        "checklist.html"
+      ],
+      "img": "images/external/game8/chest-7-5-1.webp",
+      "credit": "截图：game8.jp（日文界面）",
+      "where": "章节收集 · 漂浮大陆 第 1 个"
+    },
+    {
+      "key": "chest-shot-7-5-2",
+      "size": "640×360",
+      "pages": [
+        "chapter-7.html",
+        "checklist.html"
+      ],
+      "img": "images/external/game8/chest-7-5-2.webp",
+      "credit": "截图：game8.jp（日文界面）",
+      "where": "章节收集 · 漂浮大陆 第 2 个"
+    },
+    {
+      "key": "chest-shot-7-6-1",
+      "size": "640×360",
+      "pages": [
+        "chapter-7.html",
+        "checklist.html"
+      ],
+      "img": "images/external/game8/chest-7-6-1.webp",
+      "credit": "截图：game8.jp（日文界面）",
+      "where": "章节收集 · 紫安镇 第 1 个"
+    },
+    {
+      "key": "chest-shot-7-6-2",
+      "size": "640×360",
+      "pages": [
+        "chapter-7.html",
+        "checklist.html"
+      ],
+      "img": "images/external/game8/chest-7-6-2.webp",
+      "credit": "截图：game8.jp（日文界面）",
+      "where": "章节收集 · 紫安镇 第 2 个"
+    },
+    {
+      "key": "chest-shot-7-6-3",
+      "size": "640×360",
+      "pages": [
+        "chapter-7.html",
+        "checklist.html"
+      ],
+      "img": "images/external/game8/chest-7-6-3.webp",
+      "credit": "截图：game8.jp（日文界面）",
+      "where": "章节收集 · 紫安镇 第 3 个"
+    },
+    {
+      "key": "chest-shot-7-6-4",
+      "size": "640×360",
+      "pages": [
+        "chapter-7.html",
+        "checklist.html"
+      ],
+      "img": "images/external/game8/chest-7-6-4.webp",
+      "credit": "截图：game8.jp（日文界面）",
+      "where": "章节收集 · 紫安镇 第 4 个"
+    },
+    {
+      "key": "chest-shot-8-1-1",
+      "size": "640×360",
+      "pages": [
+        "chapter-8.html",
+        "checklist.html"
+      ],
+      "img": "images/external/game8/chest-8-1-1.webp",
+      "credit": "截图：game8.jp（日文界面）",
+      "where": "章节收集 · 水晶塔 第 1 个"
+    },
+    {
+      "key": "chest-shot-8-1-2",
+      "size": "640×360",
+      "pages": [
+        "chapter-8.html",
+        "checklist.html"
+      ],
+      "img": "images/external/game8/chest-8-1-2.webp",
+      "credit": "截图：game8.jp（日文界面）",
+      "where": "章节收集 · 水晶塔 第 2 个"
+    },
+    {
+      "key": "chest-shot-8-1-3",
+      "size": "640×360",
+      "pages": [
+        "chapter-8.html",
+        "checklist.html"
+      ],
+      "img": "images/external/game8/chest-8-1-3.webp",
+      "credit": "截图：game8.jp（日文界面）",
+      "where": "章节收集 · 水晶塔 第 3 个"
+    },
+    {
+      "key": "chest-shot-8-1-4",
+      "size": "640×360",
+      "pages": [
+        "chapter-8.html",
+        "checklist.html"
+      ],
+      "img": "images/external/game8/chest-8-1-4.webp",
+      "credit": "截图：game8.jp（日文界面）",
+      "where": "章节收集 · 水晶塔 第 4 个"
+    },
+    {
+      "key": "chest-shot-8-1-5",
+      "size": "640×360",
+      "pages": [
+        "chapter-8.html",
+        "checklist.html"
+      ],
+      "img": "images/external/game8/chest-8-1-5.webp",
+      "credit": "截图：game8.jp（日文界面）",
+      "where": "章节收集 · 水晶塔 第 5 个"
+    },
+    {
+      "key": "chest-shot-8-1-6",
+      "size": "640×360",
+      "pages": [
+        "chapter-8.html",
+        "checklist.html"
+      ],
+      "img": "images/external/game8/chest-8-1-6.webp",
+      "credit": "截图：game8.jp（日文界面）",
+      "where": "章节收集 · 水晶塔 第 6 个"
+    },
+    {
+      "key": "chest-shot-8-1-7",
+      "size": "640×360",
+      "pages": [
+        "chapter-8.html",
+        "checklist.html"
+      ],
+      "img": "images/external/game8/chest-8-1-7.webp",
+      "credit": "截图：game8.jp（日文界面）",
+      "where": "章节收集 · 水晶塔 第 7 个"
+    },
+    {
+      "key": "chest-shot-8-1-8",
+      "size": "640×360",
+      "pages": [
+        "chapter-8.html",
+        "checklist.html"
+      ],
+      "img": "images/external/game8/chest-8-1-8.webp",
+      "credit": "截图：game8.jp（日文界面）",
+      "where": "章节收集 · 水晶塔 第 8 个"
+    },
+    {
+      "key": "chest-shot-8-1-9",
+      "size": "640×360",
+      "pages": [
+        "chapter-8.html",
+        "checklist.html"
+      ],
+      "img": "images/external/game8/chest-8-1-9.webp",
+      "credit": "截图：game8.jp（日文界面）",
+      "where": "章节收集 · 水晶塔 第 9 个"
+    },
+    {
+      "key": "chest-shot-8-1-10",
+      "size": "640×360",
+      "pages": [
+        "chapter-8.html",
+        "checklist.html"
+      ],
+      "img": "images/external/game8/chest-8-1-10.webp",
+      "credit": "截图：game8.jp（日文界面）",
+      "where": "章节收集 · 水晶塔 第 10 个"
+    },
+    {
+      "key": "chest-shot-8-1-11",
+      "size": "640×360",
+      "pages": [
+        "chapter-8.html",
+        "checklist.html"
+      ],
+      "img": "images/external/game8/chest-8-1-11.webp",
+      "credit": "截图：game8.jp（日文界面）",
+      "where": "章节收集 · 水晶塔 第 11 个"
     },
     {
       "key": "equipment-menu",
