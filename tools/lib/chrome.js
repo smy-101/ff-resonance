@@ -11,6 +11,10 @@
    - 结束时先 Browser.close；之后无论关没关掉，都按 PID 清一遍「命令行里带本次
      TAG」的 chrome 进程（Windows 侧的 chrome.exe 不一定随 WSL 侧的启动器退出）。
    - 绝不按进程名结束 chrome：只按 PID，而且只结束命令行里带本次 TAG 的那些。
+   - 被 timeout / Ctrl+C 这类信号打断时，进程退出事件不会触发，所以在 SIGINT / SIGTERM / SIGHUP 里
+     也走一遍同样的清理；被 SIGKILL 这类拦不住的方式结束的，下一次 launch() 会先清掉上一次留下的、
+     属主进程已经不在的 ffrs-*-<pid> 无头 Chrome（TAG 里带着启动它的 node 进程号；属主还活着的可能是
+     正在跑的另一个自检 / 建图，不碰）。
    - 找不到 Chrome 时用环境变量 FFRS_CHROME=/路径/to/chrome 指定；需要额外启动参数时用
      FFRS_CHROME_ARGS="--no-sandbox --disable-dev-shm-usage"（空格分隔；GitHub Actions 的 ubuntu runner 上
      无头 Chrome 常因 AppArmor 限制起不来，需要 --no-sandbox）。以 root 身份运行时自动加 --no-sandbox。
@@ -108,6 +112,35 @@ function sweepWin(tag) {
   catch (e) { return 0; }
 }
 
+/* 属主进程（TAG 里的那个 Linux 进程号）还在不在：在 = 可能是正在跑的另一个工具，不能动 */
+function ownerAlive(pid) {
+  if (!pid || pid === process.pid) return true;
+  try { process.kill(pid, 0); return true; } catch (e) { return e.code === 'EPERM'; }
+}
+/* 上一次运行留下的无头 Chrome：命令行里 --user-data-dir 带 ffrs-<前缀>-<数字>（TAG = 前缀 + 启动它的 node 进程号），
+   而那个进程号已经不在了（被 timeout / SIGKILL 结束、WSL 重启过等，来不及走 close()）。只按 PID 结束这些，
+   绝不碰主人自己的 Chrome（命令行里没有 ffrs-）、也不碰属主还活着的。返回结束掉的进程数；只在 Windows 下有用。 */
+function sweepOrphansWin() {
+  if (!WIN) return 0;
+  const ps = '$p = Get-CimInstance Win32_Process -Filter "Name=\'chrome.exe\'" | Where-Object { $_.CommandLine -like \'*--user-data-dir=*ffrs-*\' }; ' +
+    '$p | ForEach-Object { "{0}|{1}" -f $_.ProcessId, $_.CommandLine }';
+  let lines = [];
+  try {
+    lines = execFileSync('powershell.exe', ['-NoProfile', '-Command', ps], { encoding: 'utf8', cwd: '/mnt/c/Windows', stdio: ['ignore', 'pipe', 'ignore'] }).split(/\r?\n/).filter(Boolean);
+  } catch (e) { return 0; }
+  const dead = new Set();
+  lines.forEach(l => {
+    const i = l.indexOf('|'); if (i < 1) return;
+    const m = l.slice(i + 1).match(/--user-data-dir=.{0,300}?(ffrs-[A-Za-z0-9]+-(\d+))/); /* 路径可能带引号、用户名里可能有空格，所以不用 \S */
+    if (!m || ownerAlive(Number(m[2]))) return;
+    const winPid = Number(l.slice(0, i)); if (winPid) dead.add(winPid);
+  });
+  if (!dead.size) return 0;
+  const kill = '$ids = @(' + Array.from(dead).join(',') + '); $ids | ForEach-Object { Stop-Process -Id $_ -Force -ErrorAction SilentlyContinue }; Write-Output $ids.Count';
+  try { return Number(execFileSync('powershell.exe', ['-NoProfile', '-Command', kill], { encoding: 'utf8', cwd: '/mnt/c/Windows', stdio: ['ignore', 'pipe', 'ignore'] }).trim()) || 0; }
+  catch (e) { return 0; }
+}
+
 const CHROME = findChrome();
 const WIN = CHROME.toLowerCase().endsWith('.exe');
 
@@ -121,6 +154,8 @@ async function launch(tagPrefix) {
   if (extra) baseArgs = baseArgs.concat(extra.split(/\s+/).filter(Boolean));
   if (!WIN && typeof process.getuid === 'function' && process.getuid() === 0 && !baseArgs.includes('--no-sandbox')) baseArgs.push('--no-sandbox'); /* root 下 Chrome 沙箱起不来 */
   let child = null, port = 0, ver = null;
+  const orphans = sweepOrphansWin();
+  if (orphans) console.log('  清掉上一次运行留下的 ' + orphans + ' 个无头 Chrome 进程（属主进程已结束）');
   /* 端口被占时换一个重来，最多 6 次。镜像网络下 Windows 侧有不少端口绑不上，
      所以一看到 Chrome 报 bind() 失败就立刻换端口，不干等。 */
   for (let attempt = 1; attempt <= 6; attempt++) {
@@ -210,7 +245,7 @@ async function launch(tagPrefix) {
      避免留下无头实例。只碰命令行里带本次 TAG 的进程，绝不按进程名结束 chrome。 */
   let closed = false;
   const realClose = api.close;
-  api.close = async function () { closed = true; await realClose(); };
+  /* close() 在下面再包一层（顺带摘掉信号处理） */
   let onExitHook = () => {
     if (closed) return;
     try { if (child && child.exitCode === null) child.kill('SIGKILL'); } catch (e) { /* ignore */ }
@@ -221,6 +256,10 @@ async function launch(tagPrefix) {
     } catch (e) { /* ignore */ }
   };
   process.on('exit', onExitHook);
+  /* 被 timeout / Ctrl+C 打断：Node 收到信号直接退出，不会触发 exit 事件，这里补同一套清理（同步，清完再退） */
+  const onSignal = function () { onExitHook(); process.exit(130); };
+  ['SIGINT', 'SIGTERM', 'SIGHUP'].forEach(sig => process.on(sig, onSignal));
+  api.close = async function () { closed = true; ['SIGINT', 'SIGTERM', 'SIGHUP'].forEach(sig => process.off(sig, onSignal)); await realClose(); };
   return api;
 }
 

@@ -2751,7 +2751,8 @@ html.shot-lb-open, html.shot-lb-open body { overflow: hidden; }
   .chest-list { grid-template-columns: minmax(0, 1fr); }
   .pending-row { grid-template-columns: minmax(0, 1fr); }
   .pending-row > span:last-child { grid-column: 1; }
-  .tabs-wrap [role="tabpanel"] { scroll-margin-top: 190px; }
+  /* 装备与能力页（.tabs-wrap）手机上 7 个页签两列四排 = 4×44 + 3×8 = 200px：topbar 56 + 16 + 200 = 272，与收集清单同款、与 JS 校正的落点一致；首帧不再先落在 190（页签第一排被顶栏吃掉）再往下跳 82px（2026-12-31：原 190） */
+  .tabs-wrap [role="tabpanel"] { scroll-margin-top: 272px; }
   /* 收集清单（8 个页签两列四排 = 4×44 + 3×8 = 200px）：topbar 56 + 16 + 200 = 272，与 JS 校正的落点一致，首帧不再跳（2026-12-31 第二十六轮审查：原 240） */
   .check-layout [role="tabpanel"] { scroll-margin-top: 272px; }
   .attr-chip { height: 26px; }

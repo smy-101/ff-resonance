@@ -1955,6 +1955,17 @@ async function interactions(port, site) {
       await p.ev("document.getElementById('i-clear').click()");
       if (p.errors.length) throw new Error(p.errors.join('; '));
     } finally { await p.close(); }
+    /* 手机 390 / 320：装备页 7 个页签两列四排（200px），带 #tab-xxx 直达时面板的落点应是 topbar 56 + 16 + 200 = 272
+       （2026-12-31：原 190，首帧页签第一排被顶栏吃掉，再靠 JS 往下跳 82px） */
+    for (const w of [390, 320]) {
+      const m = await open('equipment.html#tab-ability', w, 844, true);
+      try {
+        await sleep(500);
+        const r = JSON.parse(await m.ev("(function(){ document.documentElement.style.scrollBehavior = 'auto'; var pn = document.getElementById('tab-ability'); var tl = document.querySelector('[role=tablist]'); var bar = document.querySelector('.topbar'); pn.scrollIntoView({ block: 'start' }); var tb = tl.getBoundingClientRect(); return JSON.stringify({ sm: getComputedStyle(pn).scrollMarginTop, tlH: Math.round(tb.height), cols: getComputedStyle(tl).gridTemplateColumns.split(' ').length, tlTop: Math.round(tb.top), barB: Math.round(bar.getBoundingClientRect().bottom), pnTop: Math.round(pn.getBoundingClientRect().top) }); })()"));
+        if (r.sm !== '272px' || r.tlH !== 200 || r.cols !== 2 || r.pnTop !== 272 || r.tlTop < r.barB + 15) throw new Error(w + ' 下装备页面板的落点应是 272（页签四排 200 + 顶栏 56 + 16）：' + JSON.stringify(r));
+        if (m.errors.length) throw new Error(m.errors.join('; '));
+      } finally { await m.close(); }
+    }
     const s = await open('shops.html', 1280, 900, false);
     try {
       const n = await s.ev("({ cards: document.querySelectorAll('.shop-card').length, total: document.querySelector('[data-sh-total]').textContent, list: document.querySelectorAll('#sh-find-out .mute').length })");
@@ -1968,7 +1979,7 @@ async function interactions(port, site) {
       if (Number(c5.n) < 5 || Number(c5.n) !== c5.shown) throw new Error('按第 5 章筛商店不对：' + JSON.stringify(c5));
       await s.ev("document.getElementById('sh-clear').click()");
       if (s.errors.length) throw new Error(s.errors.join('; '));
-      return '456 + 道具 107、商店 105';
+      return '456 + 道具 107、商店 105；手机装备页 7 个页签四排时面板落点 272';
     } finally { await s.close(); }
   });
 
