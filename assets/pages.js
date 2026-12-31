@@ -277,14 +277,20 @@
   }
   function openSlateShot(key, label, note, opener) { openShot(slateShotSlot(key), label, note, opener); }
   /* 按图位 key 打开定位图（石板碎片 / 宝箱共用）：先放压缩版，原图到了再换 */
-  function openShot(slot, label, note, opener) {
+  /* 「<名字> 的<图>」：名字以括号结尾时不再空格（「暗黑巴哈姆特（ダークバハムート）的战斗截图」），其余保留原来的空格 */
+  function shotAlt(name, kind) { return name + (/）$/.test(name) ? '的' : ' 的') + kind; }
+  function openShot(slot, label, note, opener, opt) {
     var im = A.imageFor(slot);
     if (!im) return;
     var dlg = shotLightbox();
     var b = shotBits();
     var token = ++SHOT_Z.hires;
     SHOT_OPENER = opener || null;
-    b.img.alt = label + ' 的定位图（日文界面）';
+    /* kind / name（可选，opt）：弹层里说的「这是什么图」——石板 / 宝箱定位图是默认；怪物图鉴传「战斗截图」和怪物名（2026-12-31 第二十五轮审查） */
+    var kind = (opt && opt.kind) || '定位图', name = (opt && opt.name) || label;
+    b.img.alt = shotAlt(name, kind) + '（日文界面）';
+    dlg.setAttribute('aria-label', kind + '放大');
+    b.stage.setAttribute('aria-label', kind + '，可缩放查看');
     b.img.removeAttribute('srcset'); b.img.removeAttribute('data-hires');
     b.dlg.removeAttribute('data-hires');
     b.img.src = im.src;
@@ -315,16 +321,17 @@
   function slateThumbEl(key, label, note) { return shotThumbEl(slateShotSlot(key), label, note); }
   /* 按图位 key 生成定位图缩略图（石板碎片 / 宝箱共用）：有图 = 懒加载缩略图按钮 + 点开放大；
      没图 = 一枚不可点的小标「定位图待补」（不是按钮、不进 Tab 顺序；保留 data-slot 给图位清单） */
-  function shotThumbEl(slot, label, note) {
+  function shotThumbEl(slot, label, note, opt) {
     var im = A.imageFor(slot);
     if (!im) return el('span', { class: 'slate-thumb slate-thumb--ph', 'data-slot': slot, 'data-size': '640x360', title: '定位图待补：' + label, 'aria-hidden': 'true' }, [ico('i-picture', 'ico ico--sm'), '定位图待补']);
+    var kind = (opt && opt.kind) || '定位图', name = (opt && opt.name) || label;
     var btn = el('button', { type: 'button', class: 'slate-thumb ph ph--img', 'data-slot': slot, 'data-size': im.w + 'x' + im.h,
-      'aria-label': '放大定位图：' + label });
+      'aria-label': '放大' + kind + '：' + name });
     btn.setAttribute('data-credit', im.credit || '');
     var thumb = im.srcset && im.srcset.length ? im.srcset[im.srcset.length - 1][0] : im.src;
-    btn.appendChild(el('img', { src: thumb, width: String(im.w), height: String(im.h), alt: label + ' 定位图缩略图（日文界面）', loading: 'lazy', decoding: 'async' }));
+    btn.appendChild(el('img', { src: thumb, width: String(im.w), height: String(im.h), alt: shotAlt(name, kind) + '缩略图（日文界面）', loading: 'lazy', decoding: 'async' }));
     btn.appendChild(el('span', { class: 'ph__credit sr-only', 'aria-hidden': 'true' }, [im.credit || '']));
-    btn.addEventListener('click', function () { openShot(slot, label, note, btn); });
+    btn.addEventListener('click', function () { openShot(slot, label, note, btn, opt); });
     return btn;
   }
   /* 宝箱（research/25）那一行共用的两段，章节页「宝箱」卡与收集清单「宝箱」页签都用：
@@ -4296,7 +4303,8 @@
       var nameTd = el('td', { class: 'm-name' });
       var nrow = el('div', { class: 'm-name__row' });
       if (gImg.main) {
-        var nic = el('span', { class: 'm-ico ph--img ' + (gImg.main === gImg.icon ? 'm-ico--icon' : 'm-ico--shot'), 'data-slot': gImg.main.slot, 'data-size': gImg.main.im.w + 'x' + gImg.main.im.h, 'data-credit': gImg.main.im.credit || '', 'aria-hidden': 'true' }, [
+        /* 带 .ph 基类走站内「图位有图」口径（.ph--img img 全部加载、署名齐全）；图标是透明底，加 ph--alpha；40px 小图不要占位框的描边 / 角标 / 底色（样式见 .m-ico） */
+        var nic = el('span', { class: 'm-ico ph ph--img ' + (gImg.main === gImg.icon ? 'm-ico--icon ph--alpha' : 'm-ico--shot'), 'data-slot': gImg.main.slot, 'data-size': gImg.main.im.w + 'x' + gImg.main.im.h, 'data-credit': gImg.main.im.credit || '', 'aria-hidden': 'true' }, [
           el('img', { src: gImg.main.im.src, width: '40', height: '40', alt: '', loading: 'lazy', decoding: 'async' }),
           el('span', { class: 'ph__credit sr-only', 'aria-hidden': 'true' }, [gImg.main.im.credit || ''])
         ]);
@@ -4359,27 +4367,26 @@
       function draw() {
         var v = g.vs[cur[g.k]];
         inner.textContent = '';
-        var head = el('div', { class: 'm-detail__head' }, [
-          el('div', null, [el('h3', { class: 'm-detail__name' }, [g.n, g.b ? el('span', { class: 'tag tag-gold' }, ['首领']) : null, el('span', { class: 'tag' }, [RACES[g.r] || g.r])]),
-            el('p', { class: 'm-detail__alias' }, [[g.e, g.j].filter(Boolean).join(' / ') || '英文名待核'])]),
-          g.tr.length ? el('ul', { class: 'm-traits' }, g.tr.map(function (t) { return el('li', null, [ico('i-info', 'ico ico--sm tips__mark'), el('span', null, [t])]); })) : el('p', { class: 'mute' }, ['图鉴里没有特性说明'])
-        ]);
-        inner.appendChild(head);
-        /* 配图：有首领截图就 16:9 缩略图（点开走定位图弹层，可缩放看原图）；只有图标就 128px 原尺寸平铺；都没有写「图待补」 */
+        /* 配图（第二十五轮审查后并进标题行，三种形态结构相同）：图在名字左边；说明（署名 / 图待补）是名字块的第三行。
+           有战斗截图 → 16:9 缩略图，点开走定位图弹层（可缩放看原图）；只有图标 → 128px 原尺寸（源图只有 128，再大会糊，所以不进弹层）；都没有 → 不放图、第三行写「图待补」 */
         var gi = speciesImgs(g);
+        var head = el('div', { class: 'm-detail__head' });
         if (gi.shot) {
-          var fobj = el('figure', { class: 'm-fig' });
-          fobj.appendChild(shotThumbEl(gi.shot.slot, g.n + (g.j && g.j !== g.n ? '（' + g.j + '）' : '') + ' · 战斗截图', '', null));
-          fobj.appendChild(el('figcaption', { class: 'm-fig__cap' }, [gi.shot.im.credit || '截图：game8.jp（日文界面）']));
-          inner.appendChild(fobj);
+          var nameJ = g.n + (g.j && g.j !== g.n ? '（' + g.j + '）' : '');
+          head.appendChild(el('div', { class: 'm-fig m-fig--shot' }, [shotThumbEl(gi.shot.slot, nameJ + ' · 战斗截图', '', { kind: '战斗截图', name: nameJ })]));
         } else if (gi.icon) {
-          var fico = el('figure', { class: 'm-fig m-fig--ico' });
-          fico.appendChild(el('img', { src: gi.icon.im.src, width: '128', height: '128', alt: g.n + ' 的图标', loading: 'lazy', decoding: 'async' }));
-          fico.appendChild(el('figcaption', { class: 'm-fig__cap' }, ['游戏内敌人图标 · ' + (gi.icon.im.source || '')]));
-          inner.appendChild(fico);
-        } else {
-          inner.appendChild(el('p', { class: 'm-fig m-fig--tbd' }, [el('span', { class: 'tag tag--none' }, ['图待补']), ' 这只怪物还没有图片（游戏内图标与战斗截图都没找到）。']));
+          head.appendChild(el('div', { class: 'm-fig m-fig--ico' }, [el('img', { src: gi.icon.im.src, width: '128', height: '128', alt: g.n + '的游戏内图标', loading: 'lazy', decoding: 'async' })]));
         }
+        var idBlock = el('div', { class: 'm-detail__id' }, [
+          el('h3', { class: 'm-detail__name' }, [g.n, g.b ? el('span', { class: 'tag tag-gold' }, ['首领']) : null, el('span', { class: 'tag' }, [RACES[g.r] || g.r])]),
+          el('p', { class: 'm-detail__alias' }, [[g.e, g.j].filter(Boolean).join(' / ') || '英文名待核'])
+        ]);
+        if (gi.shot) idBlock.appendChild(el('p', { class: 'm-fig__cap' }, [gi.shot.im.credit || '截图：game8.jp（日文界面）']));
+        else if (gi.icon) idBlock.appendChild(el('p', { class: 'm-fig__cap' }, ['游戏内敌人图标 · ' + (gi.icon.im.source || '')]));
+        else idBlock.appendChild(el('p', { class: 'm-fig m-fig--tbd' }, [el('span', { class: 'tag tag--none' }, ['图待补']), ' 这只怪物还没有图片（游戏内图标与战斗截图都没找到）。']));
+        head.appendChild(idBlock);
+        head.appendChild(g.tr.length ? el('ul', { class: 'm-traits' }, g.tr.map(function (t) { return el('li', null, [ico('i-info', 'ico ico--sm tips__mark'), el('span', null, [t])]); })) : el('p', { class: 'mute' }, ['图鉴里没有特性说明']));
+        inner.appendChild(head);
         /* 变体选择 */
         if (g.vs.length > 1) {
           var chips = el('div', { class: 'm-variants', role: 'tablist', 'aria-label': '变体' });

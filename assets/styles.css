@@ -3112,26 +3112,42 @@ html.shot-lb-open, html.shot-lb-open body { overflow: hidden; }
 .m-name b { display: block; font: 700 15px/1.35 var(--font-body); color: var(--text); }
 .m-name small, .m-region small { display: block; font-size: var(--fs-small); line-height: 1.4; color: var(--muted); }
 .m-name .tag { margin-left: 6px; vertical-align: middle; }
-/* 怪物图鉴配图（第二十四轮）：名称格左侧 40px 小图；图标是透明底菱形，截图裁成小方图；没图的「图待补」小标 */
+/* 怪物图鉴配图（第二十四轮；第二十五轮审查修正）：名称格左侧 40px 小图；图标是透明底菱形，截图裁成小方图；没图的「图待补」小标。
+   .m-ico 带 .ph / .ph--img 是为了走站内「图位有图」口径（.ph--img img 全部加载、署名齐全）；.ph--img img 是 absolute 定位、靠 .ph 基类的 relative 约束——
+   第二十四轮只写了 ph--img 没写 ph，小图全部贴到名称格（sticky 的 td）左上角、压到上一行；这里补上 ph 并显式给 position: relative。
+   40px 小图也不要占位框的描边 / 角标 / 底色 / 阴影 */
 .m-name__row { display: flex; align-items: flex-start; gap: 8px; }
 .m-name__txt { min-width: 0; }
-.m-ico { flex: none; width: 40px; height: 40px; display: inline-flex; align-items: center; justify-content: center; }
-.m-ico img { width: 40px; height: 40px; display: block; }
+.m-ico { flex: none; position: relative; width: 40px; height: 40px; display: inline-flex; align-items: center; justify-content: center; border: 0; border-radius: 0; background: none; box-shadow: none; }
+.m-ico::before { display: none; }
+.m-ico img { position: static; width: 40px; height: 40px; display: block; }
 .m-ico--icon img { object-fit: contain; }
-.m-ico--shot img { object-fit: cover; border-radius: 6px; background: var(--surface-3); }
-.m-ico--tbd .tag { padding: 1px 3px; font-size: 10px; line-height: 1.25; white-space: nowrap; }
-.m-fig { margin: 10px 16px 0; }
+.m-ico--shot img { object-fit: cover; border-radius: var(--r); }
+/* 「图待补」小标：和名字第一行同一行高（20px）、左缘与小图对齐；12px 站内标签字号、虚线框弱化色，不是按钮、不进 Tab 顺序 */
+.m-ico--tbd { align-items: flex-start; }
+.m-ico--tbd .tag { height: 20px; margin: 0; padding: 0 2px; font-size: var(--fs-label); line-height: 1.2; white-space: nowrap; }
+/* 详情标题行（第二十五轮审查：配图并进标题行，三种形态结构相同）：图在名字左边，名字块吃掉剩余宽度，特性说明留在最右（放不下整块换行）；
+   署名 / 「图待补」说明是名字块的第三行。手机上：截图整宽在名字上方、名字块与特性说明各自整宽；128px 图标放得下时仍与名字块并排（390），放不下（320）整块换行 */
+.m-detail__head { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 12px 20px; padding: 18px 16px 0; }
+.m-detail__id { flex: 1 1 200px; min-width: 0; }   /* 基准 200：截图 320 + 名字块 + 特性说明在 1280 下多数能排成一行，放不下时特性说明整块换行 */
+.m-fig { flex: none; max-width: 100%; }
 .m-fig .slate-thumb { width: 320px; max-width: 100%; }
-.m-fig--ico img { display: block; width: 128px; height: 128px; }
-.m-fig__cap { margin: 4px 0 0; font-size: 12px; line-height: 1.5; color: var(--muted); }
-.m-fig--tbd { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; font-size: 13px; color: var(--muted); }
-@media (max-width: 640px) { .m-fig { margin-left: 8px; margin-right: 8px; } }
+.m-fig--ico img { display: block; width: 128px; height: 128px; }   /* 源图只有 128，原尺寸最清楚 */
+.m-fig__cap { margin: 6px 0 0; font-size: 12px; line-height: 1.5; color: var(--muted); }
+/* 「图待补」说明按行内排（小标后接文字、窄屏自然折行），不用 flex——flex 里文字是匿名项目，放不下会整段掉到小标下一行 */
+.m-fig--tbd { display: block; margin: 6px 0 0; font-size: 13px; line-height: 1.5; color: var(--muted); }
+.m-fig--tbd .tag { margin-right: 6px; vertical-align: -3px; }
+@media (max-width: 760px) {
+  .m-detail__head { margin: 0; padding-left: 8px; padding-right: 8px; }   /* 手机上其他块都是 8px 边距，标题行（含配图）用 8px 内边距与它们左缘对齐（不再吃下面那几条的 8px 外边距） */
+  .m-detail__id { flex-basis: 160px; }   /* 图标 128 + 名字块在 390 下并排（放不下时名字块整宽换行，如 320） */
+  .m-detail__head .m-traits, .m-detail__head .mute, .m-fig--shot { flex: 1 1 100%; }
+  .m-fig--shot .slate-thumb { width: 100%; }
+}
 .m-weak .attr-chip { height: 22px; margin: 1px 3px 1px 0; }
 .m-region span { display: block; }
 /* 详情行 */
 .m-detail > td { padding: 0; background: var(--surface-2); }
 .m-detail[hidden] { display: none; }
-.m-detail__head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: start; gap: 12px 20px; padding: 18px 16px 0; }
 .m-detail__name { margin: 0; font: 700 22px/1.2 var(--font-display); color: var(--text); display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
 .m-detail__alias { margin: 4px 0 0; font-size: 13px; color: var(--muted); }
 .m-traits { list-style: none; display: grid; gap: 4px; margin: 0; padding: 0; max-width: 46ch; font-size: 14px; line-height: 1.55; color: var(--text-2); }
@@ -3189,7 +3205,7 @@ html.shot-lb-open, html.shot-lb-open body { overflow: hidden; }
 @media (max-width: 760px) {
   .rs-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
   .m-stats { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-  .m-detail__head, .m-variants, .m-stats, .rs-grid, .m-status__list, .m-drops__list, .m-skills__list, .m-locs__list, .m-cmp, .m-sub, .m-meta { margin-left: 8px; margin-right: 8px; }
+  .m-variants, .m-stats, .rs-grid, .m-status__list, .m-drops__list, .m-skills__list, .m-locs__list, .m-cmp, .m-sub, .m-meta { margin-left: 8px; margin-right: 8px; }
 }
 /* ---- 能力索引 ---- */
 .table--ab { min-width: 1180px; }
@@ -3265,7 +3281,7 @@ html.shot-lb-open, html.shot-lb-open body { overflow: hidden; }
 .m-detail > td { position: sticky; left: 0; padding: 0; }
 .m-detail__in { position: sticky; left: 0; width: 100cqw; max-width: 100cqw; box-sizing: border-box; padding: 0 0 4px; background: var(--surface-2); }
 @media (max-width: 760px) {
-  .m-detail__head, .m-variants, .m-stats, .m-meta, .rs-grid, .m-status, .m-drops, .m-locs, .m-skills, .m-cmp { margin-left: 8px; margin-right: 8px; }
+  .m-variants, .m-stats, .m-meta, .rs-grid, .m-status, .m-drops, .m-locs, .m-skills, .m-cmp { margin-left: 8px; margin-right: 8px; }
   .m-sub { margin-left: 8px; margin-right: 8px; }
 }
 /* 能力说明：来源标签与日文原文折叠 */
