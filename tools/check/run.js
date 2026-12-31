@@ -2156,17 +2156,23 @@ async function interactions(port, site) {
       await sleep(250);
       const k = JSON.parse(await p.ev("(function(){ return JSON.stringify({ tabn: document.querySelector('[data-tabn=field]').textContent, sum: document.querySelector('[data-sum-field]').textContent, ch1: document.querySelector('[data-field-chn=\\\"1\\\"]').textContent, place: document.querySelector('[data-field-place=\\\"field-1-1\\\"]').textContent, pct: document.querySelector('[data-ckp=field]').textContent, total: document.querySelector('[data-sum-done]').textContent + '/' + document.querySelector('[data-sum-total]').textContent, slate: document.querySelector('[data-sum-slate]').textContent, chest: document.querySelector('[data-sum-chest]').textContent }); })()"));
       if (k.tabn !== '1/94' || k.sum !== '1 / 94' || k.ch1 !== '1 / 22' || k.place !== '1 / 11' || k.pct !== '1' || k.total !== '0/189' || k.slate !== '0 / 99' || k.chest !== '0 / 219') throw new Error('勾选一个野外道具后的计数不对：' + JSON.stringify(k));
+      /* 刷新后还在：同一标签页里重载（不依赖跨标签页的本机存储，CI 上也稳），计数应仍是 1/94 */
+      await p.cdp.send('Page.reload', {});
+      await sleep(400);
+      await ready(p);
+      await sleep(200);
+      const k2 = JSON.parse(await p.ev("(function(){ return JSON.stringify({ tabn: document.querySelector('[data-tabn=field]').textContent, checked: document.querySelectorAll('#field-groups input:checked').length, sum: document.querySelector('[data-sum-field]').textContent, sel: document.getElementById('tabbtn-field').getAttribute('aria-selected'), total: document.querySelector('[data-sum-done]').textContent + '/' + document.querySelector('[data-sum-total]').textContent }); })()"));
+      if (k2.tabn !== '1/94' || k2.checked !== 1 || k2.sum !== '1 / 94' || k2.sel !== 'true' || k2.total !== '0/189') throw new Error('刷新后野外道具勾选没保住：' + JSON.stringify(k2));
+      /* 摘要里的「野外道具（单独计）」按钮切到页签：先切去宝箱页签，再点它回来 */
+      await p.ev("document.querySelector('[data-goto=chest]').click()"); await sleep(200);
+      const s1 = await p.ev("document.getElementById('tabbtn-chest').getAttribute('aria-selected')");
+      if (s1 !== 'true') throw new Error('摘要里的宝箱按钮没切到宝箱页签：' + s1);
+      await p.ev("document.querySelector('[data-goto=field]').click()"); await sleep(250);
+      const s2 = JSON.parse(await p.ev("(function(){ return JSON.stringify({ sel: document.getElementById('tabbtn-field').getAttribute('aria-selected'), hash: location.hash, sum: document.querySelector('[data-sum-field]').textContent }); })()"));
+      if (s2.sel !== 'true' || s2.hash !== '#tab-field' || s2.sum !== '1 / 94') throw new Error('摘要里的野外道具按钮没切到页签：' + JSON.stringify(s2));
+      await p.ev("try{localStorage.removeItem(FFRS.KEYS.ck)}catch(e){}");
       if (p.errors.length) throw new Error(p.errors.join('; '));
     } finally { await p.close(); }
-    /* 刷新后还在（同一份本机存储）；摘要里的「野外道具（单独计）」跳到页签；然后清掉 */
-    const p2 = await open('checklist.html', 1280, 900, false);
-    try {
-      await ready(p2);
-      await p2.ev("document.querySelector('[data-goto=field]').click()"); await sleep(200);
-      const k2 = JSON.parse(await p2.ev("(function(){ return JSON.stringify({ tabn: document.querySelector('[data-tabn=field]').textContent, checked: document.querySelectorAll('#field-groups input:checked').length, sum: document.querySelector('[data-sum-field]').textContent, sel: document.getElementById('tabbtn-field').getAttribute('aria-selected'), hash: location.hash }); })()"));
-      if (k2.tabn !== '1/94' || k2.checked !== 1 || k2.sum !== '1 / 94' || k2.sel !== 'true' || k2.hash !== '#tab-field') throw new Error('刷新后野外道具勾选没保住 / 摘要按钮没切到页签：' + JSON.stringify(k2));
-      await p2.ev("try{localStorage.removeItem(FFRS.KEYS.ck)}catch(e){}");
-    } finally { await p2.close(); }
     /* 第 1 章页：单独一张「野外道具」卡（通栏），默认折起来，摘要写 22 个 / 3 地区 / 需要飞空艇 3；展开后 22 行 22 张缩略图，点开是弹层；宝箱卡仍是 71 行 */
     const p1 = await open('chapter-1.html', 1280, 900, false);
     try {
