@@ -1697,20 +1697,22 @@ async function interactions(port, site) {
       await sleep(250);
       const k = JSON.parse(await p.ev("JSON.stringify({ tabn: document.querySelector('[data-tabn=chest]').textContent, sum: document.querySelector('[data-sum-chest]').textContent, ch1: document.querySelector('[data-chest-chn=\"1\"]').textContent, place: document.querySelector('[data-chest-place=\"chest-1-1\"]').textContent, pct: document.querySelector('[data-ckp=chest]').textContent, total: document.querySelector('[data-sum-done]').textContent + '/' + document.querySelector('[data-sum-total]').textContent, slate: document.querySelector('[data-tabn=slate]').textContent })"));
       if (k.tabn !== '1/219' || k.sum !== '1 / 219' || k.ch1 !== '1 / 71' || k.place !== '1 / 9' || k.pct !== '0' || k.total !== '0/189' || k.slate !== '0/99') throw new Error('勾选一个宝箱后的计数不对：' + JSON.stringify(k));
+      /* 刷新后还在：同一标签页里重载后核对（2026-12-31 改。原来另开一个标签页读本机存储——CI 的无头 Chrome 上跨标签页
+         读 file:// 的本机存储偶尔读到空的，本机读得到；第二十六轮那一项也是为此改的），等 219 个勾选框渲染出来再读 */
+      await p.cdp.send('Page.reload', {});
+      await sleep(400);
+      for (let i = 0; i < 60 && (await p.ev("document.querySelectorAll('#chest-groups input[type=checkbox]').length")) !== 219; i++) await sleep(100);
+      await sleep(200);
+      const k2 = JSON.parse(await p.ev("JSON.stringify({ tabn: document.querySelector('[data-tabn=chest]').textContent, checked: document.querySelectorAll('#chest-groups input:checked').length, sum: document.querySelector('[data-sum-chest]').textContent })"));
+      if (k2.tabn !== '1/219' || k2.checked !== 1 || k2.sum !== '1 / 219') throw new Error('刷新后宝箱勾选没保住：' + JSON.stringify(k2));
+      /* 汇总里的「宝箱（单独计）」跳到页签：先切去石板碎片页签，再点宝箱回来 */
+      await p.ev("document.querySelector('[data-goto=slate]').click()"); await sleep(200);
+      await p.ev("document.querySelector('[data-goto=chest]').click()"); await sleep(200);
+      const h = await p.ev("JSON.stringify({ sel: document.getElementById('tabbtn-chest').getAttribute('aria-selected'), hash: location.hash })");
+      if (h !== '{"sel":"true","hash":"#tab-chest"}') throw new Error('摘要里的宝箱按钮没切到页签：' + h);
+      await p.ev("try{localStorage.removeItem(FFRS.KEYS.ck)}catch(e){}");
       if (p.errors.length) throw new Error(p.errors.join('; '));
     } finally { await p.close(); }
-    /* 刷新后还在（同一份本机存储），然后清掉 */
-    const p2 = await open('checklist.html#tab-chest', 1280, 900, false);
-    try {
-      await sleep(500);
-      const k2 = JSON.parse(await p2.ev("JSON.stringify({ tabn: document.querySelector('[data-tabn=chest]').textContent, checked: document.querySelectorAll('#chest-groups input:checked').length, sum: document.querySelector('[data-sum-chest]').textContent })"));
-      if (k2.tabn !== '1/219' || k2.checked !== 1 || k2.sum !== '1 / 219') throw new Error('刷新后宝箱勾选没保住：' + JSON.stringify(k2));
-      /* 汇总里的「宝箱（单独计）」跳到页签 */
-      await p2.ev("document.querySelector('[data-goto=chest]').click()"); await sleep(150);
-      const h = await p2.ev("JSON.stringify({ sel: document.getElementById('tabbtn-chest').getAttribute('aria-selected'), hash: location.hash })");
-      if (h !== '{"sel":"true","hash":"#tab-chest"}') throw new Error('摘要里的宝箱按钮没切到页签：' + h);
-      await p2.ev("try{localStorage.removeItem(FFRS.KEYS.ck)}catch(e){}");
-    } finally { await p2.close(); }
     /* 1440：栏宽到顶（772px），8 个页签也是 4 列格子两排（与 1280 一样约 104px；不随字体换排，首帧不跳） */
     const pw = await open('checklist.html#tab-chest', 1440, 900, false);
     try {
