@@ -521,6 +521,24 @@ async function interactions(port, site) {
     try { const note = await fn(); console.log('  ✓ ' + name + (note ? '　' + note : '')); }
     catch (e) { console.log('  ✗ ' + name + '　' + e.message); fails.push('交互：' + name + ' — ' + e.message); }
   }
+  /* 等一次本机存储的写入真正落到浏览器进程再往下走。写是同步的 setItem，但渲染进程到浏览器进程的提交是异步的：
+     重页（收集清单）的主线程忙着建行 / 加载图时这一步会晚；紧接着重载或关掉这个标签页，新文档启动时读到的就是空的
+     （CI 上 Pages run 52943610243 / 52953515053 / 52972005295 / 52973848113 四次都败在这里，本机读得到）。
+     做法是另开一个轻页面（404.html，同一个 file:// 源，渲染进程里没有缓存）反复读 localStorage，读到 needle 为止（上限 8 秒）；
+     读不到返回 false，由调用方判失败——那才是真的没写进去。 */
+  async function waitStored(needle, ms) {
+    const probe = await open('404.html', 640, 480, false);
+    try {
+      const expr = "(function(){ var n = " + JSON.stringify(needle) + "; return Object.keys(localStorage).some(function (k) { return (localStorage.getItem(k) || '').indexOf(n) >= 0; }); })()";
+      const t0 = Date.now();
+      while (Date.now() - t0 < (ms || 8000)) {
+        const ok = await probe.ev(expr).catch(() => false);
+        if (ok) return true;
+        await sleep(100);
+      }
+      return false;
+    } finally { await probe.close(); }
+  }
   const CK = 'JSON.parse(localStorage.getItem(Object.keys(localStorage).filter(k => /check|collect|ck/i.test(k))[0] || "") || "{}")';
 
   /* 手机抽屉 */
@@ -1263,6 +1281,8 @@ async function interactions(port, site) {
       await sleep(120);
       const st = await p.ev("(function(){ var m = {}; Object.keys(localStorage).forEach(function (k) { try { var v = JSON.parse(localStorage.getItem(k)); if (v && typeof v === 'object') Object.keys(v).forEach(function (x) { if (/^quest-/.test(x)) m[x] = 1; }); } catch (e) {} }); return { keys: Object.keys(m).join(','), done: document.querySelector('[data-q-done]').textContent, g1: document.querySelector('[data-qg=\"1\"]').textContent }; })()");
       if (st.keys !== 'quest-1' || st.done !== '1' || st.g1 !== '1 / 4') throw new Error('勾选状态不对：' + JSON.stringify(st));
+      /* 关掉这个标签页之前，等勾选真正落到浏览器进程（见 waitStored），否则下一个页面启动时可能读到空的 */
+      if (!(await waitStored('"quest-1"'))) throw new Error('支线勾选没有写进本机存储');
       if (p.errors.length) throw new Error(p.errors.join('; '));
     } finally { await p.close(); }
     const h = await open('checklist.html', 1280, 900, false);
@@ -1698,7 +1718,9 @@ async function interactions(port, site) {
       const k = JSON.parse(await p.ev("JSON.stringify({ tabn: document.querySelector('[data-tabn=chest]').textContent, sum: document.querySelector('[data-sum-chest]').textContent, ch1: document.querySelector('[data-chest-chn=\"1\"]').textContent, place: document.querySelector('[data-chest-place=\"chest-1-1\"]').textContent, pct: document.querySelector('[data-ckp=chest]').textContent, total: document.querySelector('[data-sum-done]').textContent + '/' + document.querySelector('[data-sum-total]').textContent, slate: document.querySelector('[data-tabn=slate]').textContent })"));
       if (k.tabn !== '1/219' || k.sum !== '1 / 219' || k.ch1 !== '1 / 71' || k.place !== '1 / 9' || k.pct !== '0' || k.total !== '0/189' || k.slate !== '0/99') throw new Error('勾选一个宝箱后的计数不对：' + JSON.stringify(k));
       /* 刷新后还在：同一标签页里重载后核对（2026-12-31 改。原来另开一个标签页读本机存储——CI 的无头 Chrome 上跨标签页
-         读 file:// 的本机存储偶尔读到空的，本机读得到；第二十六轮那一项也是为此改的），等 219 个勾选框渲染出来再读 */
+         读 file:// 的本机存储偶尔读到空的，本机读得到；第二十六轮那一项也是为此改的），等 219 个勾选框渲染出来再读；
+         重载前先等这次勾选真正落到浏览器进程（见 waitStored），否则重页上刚写完就重载会读到空的 */
+      if (!(await waitStored('"chest-1-1-1"'))) throw new Error('勾选的宝箱没有写进本机存储');
       await p.cdp.send('Page.reload', {});
       await sleep(400);
       for (let i = 0; i < 60 && (await p.ev("document.querySelectorAll('#chest-groups input[type=checkbox]').length")) !== 219; i++) await sleep(100);
@@ -2187,7 +2209,8 @@ async function interactions(port, site) {
       await sleep(250);
       const k = JSON.parse(await p.ev("(function(){ return JSON.stringify({ tabn: document.querySelector('[data-tabn=field]').textContent, sum: document.querySelector('[data-sum-field]').textContent, ch1: document.querySelector('[data-field-chn=\\\"1\\\"]').textContent, place: document.querySelector('[data-field-place=\\\"field-1-1\\\"]').textContent, pct: document.querySelector('[data-ckp=field]').textContent, total: document.querySelector('[data-sum-done]').textContent + '/' + document.querySelector('[data-sum-total]').textContent, slate: document.querySelector('[data-sum-slate]').textContent, chest: document.querySelector('[data-sum-chest]').textContent }); })()"));
       if (k.tabn !== '1/94' || k.sum !== '1 / 94' || k.ch1 !== '1 / 22' || k.place !== '1 / 11' || k.pct !== '1' || k.total !== '0/189' || k.slate !== '0 / 99' || k.chest !== '0 / 219') throw new Error('勾选一个野外道具后的计数不对：' + JSON.stringify(k));
-      /* 刷新后还在：同一标签页里重载（不依赖跨标签页的本机存储，CI 上也稳），计数应仍是 1/94 */
+      /* 刷新后还在：同一标签页里重载后计数应仍是 1/94；重载前先等这次勾选真正落到浏览器进程（见 waitStored） */
+      if (!(await waitStored('"field-1-1-1"'))) throw new Error('勾选的野外道具没有写进本机存储');
       await p.cdp.send('Page.reload', {});
       await sleep(400);
       await ready(p);
