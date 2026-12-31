@@ -57,8 +57,10 @@
      键盘 + / - / 0（放大后方向键平移）、Esc 关闭；关闭时重置缩放与平移，焦点回到点开的那张缩略图。
      布局：工具栏固定在上，舞台 + 说明在下方；视口太矮时舞台让出高度（图在舞台里居中留边），说明区自己滚动，
      平移范围按图的实际边界算（16:9 舞台时与原来的 [-(s-1)·边长, 0] 相同）。
-     图位 key = slate-shot-<碎片 key>（如 slate-shot-1-3-1），清单与章节页共用同一批图。 */
+     图位 key = slate-shot-<碎片 key>（如 slate-shot-1-3-1），清单与章节页共用同一批图。
+     宝箱定位图走同一套弹层与缩略图：图位 key = chest-shot-<章>-<地点序>-<箱序>（如 chest-shot-1-4-5），见 shotThumbEl / openShot。 */
   function slateShotSlot(key) { return 'slate-shot-' + String(key).replace(/^slate-/, ''); }
+  function chestShotSlot(key) { return 'chest-shot-' + String(key).replace(/^chest-/, ''); }
   var SHOT_LB = null, SHOT_OPENER = null;
   var SHOT_Z = { s: 1, x: 0, y: 0, min: 1, max: 4, step: 0.5, pointers: {}, drag: null, pinch: null, hires: 0 };
   /* 工具栏的 − / ＋ 用和站内图标同规格的线稿（24 网格、2px 方头描边），不用字体里的加减号 */
@@ -71,7 +73,7 @@
   }
   function shotLightbox() {
     if (SHOT_LB) return SHOT_LB;
-    var dlg = el('dialog', { class: 'shot-lb', id: 'shot-lb', 'aria-label': '石板碎片定位图放大' });
+    var dlg = el('dialog', { class: 'shot-lb', id: 'shot-lb', 'aria-label': '定位图放大' });
     var outBtn = el('button', { type: 'button', class: 'shot-lb__zoom', 'data-zoom': 'out', 'aria-label': '缩小' }, [shotGlyph('M5 12h14')]);
     var pct = el('output', { class: 'shot-lb__pct', 'aria-live': 'polite', 'aria-label': '当前缩放比例' }, ['100%']);
     var inBtn = el('button', { type: 'button', class: 'shot-lb__zoom', 'data-zoom': 'in', 'aria-label': '放大' }, [shotGlyph('M12 5v14M5 12h14')]);
@@ -271,8 +273,10 @@
     var op = SHOT_OPENER; SHOT_OPENER = null;
     if (op && document.contains(op)) { try { op.focus({ preventScroll: true }); } catch (err) { op.focus(); } }
   }
-  function openSlateShot(key, label, note, opener) {
-    var im = A.imageFor(slateShotSlot(key));
+  function openSlateShot(key, label, note, opener) { openShot(slateShotSlot(key), label, note, opener); }
+  /* 按图位 key 打开定位图（石板碎片 / 宝箱共用）：先放压缩版，原图到了再换 */
+  function openShot(slot, label, note, opener) {
+    var im = A.imageFor(slot);
     if (!im) return;
     var dlg = shotLightbox();
     var b = shotBits();
@@ -306,8 +310,9 @@
       hi.src = im.orig;
     }
   }
-  function slateThumbEl(key, label, note) {
-    var slot = slateShotSlot(key);
+  function slateThumbEl(key, label, note) { return shotThumbEl(slateShotSlot(key), label, note); }
+  /* 按图位 key 生成定位图缩略图按钮（石板碎片 / 宝箱共用）：有图 = 懒加载缩略图 + 点开放大；没图 = 占位框 */
+  function shotThumbEl(slot, label, note) {
     var im = A.imageFor(slot);
     var btn = el('button', { type: 'button', class: 'slate-thumb ph' + (im ? ' ph--img' : ''), 'data-slot': slot, 'data-size': im ? (im.w + 'x' + im.h) : '640x360',
       'aria-label': (im ? '放大定位图：' : '定位图待补：') + label });
@@ -316,11 +321,25 @@
       var thumb = im.srcset && im.srcset.length ? im.srcset[im.srcset.length - 1][0] : im.src;
       btn.appendChild(el('img', { src: thumb, width: String(im.w), height: String(im.h), alt: label + ' 定位图缩略图（日文界面）', loading: 'lazy', decoding: 'async' }));
       btn.appendChild(el('span', { class: 'ph__credit sr-only', 'aria-hidden': 'true' }, [im.credit || '']));
-      btn.addEventListener('click', function () { openSlateShot(key, label, note, btn); });
+      btn.addEventListener('click', function () { openShot(slot, label, note, btn); });
     } else {
       btn.appendChild(el('span', { class: 'slate-thumb__ph', 'aria-hidden': 'true' }, [ico('i-picture', 'ico ico--sm')]));
     }
     return btn;
+  }
+  /* 宝箱（research/25）那一行共用的两段，章节页「宝箱」卡与收集清单「宝箱」页签都用：
+     chestLabel = 无障碍名称；chestTextEl = 内容物 ×数量 + 走法 + 标记（可错过 / 一次性区域 / 走法待补） */
+  function chestLabel(p, x) {
+    return '第 ' + p.chapter + ' 章 ' + (p.region === '水晶塔' ? '' : p.region + ' · ') + p.place + ' 第 ' + x.n + ' 个宝箱（' + x.item + (x.qty > 1 ? '×' + x.qty : '') + '）';
+  }
+  function chestTextEl(p, x) {
+    var span = el('span', { class: 'slate-place__txt col-chests__txt' });
+    span.appendChild(el('b', { class: 'col-chests__item' }, [x.item + (x.qty > 1 ? '×' + x.qty : '')]));
+    span.appendChild(document.createTextNode('：' + (x.note || '位置待补')));
+    if (x.miss) span.appendChild(el('span', { class: 'tag tag--hint' }, ['可错过']));
+    if (x.once) span.appendChild(el('span', { class: 'tag' }, ['一次性区域']));
+    if (x.tbd) span.appendChild(el('span', { class: 'tag' }, ['走法待补']));
+    return span;
   }
 
   /* =====================================================================
@@ -943,6 +962,55 @@
   function renderChapterCollect(host, c) {
     host.textContent = '';
     var grid = el('div', { class: 'collect-grid collect-grid--3' });
+    /* 宝箱（research/25）：按 地区 → 地点，每个宝箱一行 = 编号 + 内容物与走法 + 定位截图（没截图的只写走法）；
+       一处地点超过 12 个（只有忘却之宫）折起来，免得第 1 章的卡太长 */
+    var chestPlaces = (((D.chests25 || {}).places) || []).filter(function (p) { return p.chapter === c.n && p.chests && p.chests.length; });
+    if (chestPlaces.length) {
+      var chestN = chestPlaces.reduce(function (a, p) { return a + p.chests.length; }, 0);
+      var chestMiss = chestPlaces.reduce(function (a, p) { return a + p.chests.filter(function (x) { return x.miss; }).length; }, 0);
+      var chestCard = el('article', { class: 'panel col-card col-card--chests', id: 'ch-chests' });
+      chestCard.appendChild(el('h3', { class: 'col-card__title' }, ['宝箱', el('small', { class: 'col-card__n' }, [chestN + ' 个 · ' + chestPlaces.length + ' 处地点' + (chestMiss ? ' · 可错过 ' + chestMiss : '')])]));
+      var cl = el('div', { class: 'col-slate col-chests' });
+      var cByRegion = {};
+      chestPlaces.forEach(function (p) { (cByRegion[p.region] = cByRegion[p.region] || []).push(p); });
+      Object.keys(cByRegion).forEach(function (r) {
+        var grp = el('div', { class: 'col-slate__region' });
+        if (chestPlaces.length > 1) grp.appendChild(el('p', { class: 'col-slate__r' }, [r]));
+        cByRegion[r].forEach(function (p) {
+          var blk = el('div', { class: 'col-slate__place' });
+          var head = el('p', { class: 'col-slate__p' }, [el('b', null, [p.place]), el('small', null, ['×' + p.chests.length])]);
+          var ol = el('ol', { class: 'col-slate__notes', 'data-chest-place': p.key });
+          p.chests.forEach(function (x) {
+            var lab = chestLabel(p, x);
+            ol.appendChild(el('li', { class: 'has-thumb' + (x.miss ? ' is-miss' : ''), 'data-chest-n': String(x.n) }, [
+              el('span', { class: 'col-slate__n', 'aria-hidden': 'true' }, [String(x.n)]),
+              chestTextEl(p, x),
+              shotThumbEl(chestShotSlot(p.key + '-' + x.n), lab, x.note)
+            ]));
+          });
+          if (p.chests.length > 12) {
+            /* 折起来：地点名当标题，里面是地点说明 + 逐个宝箱 */
+            var det = el('details', { class: 'fold col-chests__fold' });
+            det.appendChild(el('summary', { class: 'spoil__sum' }, [el('span', { class: 'spoil__t' }, [p.place + ' ×' + p.chests.length]), ico('i-chevron', 'ico spoil__chev')]));
+            var body = el('div', { class: 'spoil__body' });
+            if (p.note) body.appendChild(el('p', { class: 'col-chests__note' }, [p.note]));
+            body.appendChild(ol);
+            det.appendChild(body);
+            blk.appendChild(det);
+          } else {
+            blk.appendChild(head);
+            if (p.note) blk.appendChild(el('p', { class: 'col-chests__note' }, [p.note]));
+            blk.appendChild(ol);
+          }
+          grp.appendChild(blk);
+        });
+        cl.appendChild(grp);
+      });
+      cl.appendChild(el('p', { class: 'col-slate__src' }, ['定位截图：game8.jp（日文界面），点缩略图可放大对照；没截图的只写走法。「可错过」= 错过就拿不到，「一次性区域」= 之后回不去。']));
+      chestCard.appendChild(cl);
+      chestCard.appendChild(el('a', { class: 'btn btn-text', href: 'checklist.html#tab-chest' }, ['去收集清单勾选宝箱', ico('i-chevron-r', 'ico ico--sm')]));
+      grid.appendChild(chestCard);
+    }
     /* 石板 */
     var places = ((D.slate || {}).places || []).filter(function (p) { return p.chapter === c.n; });
     var slateCard = el('article', { class: 'panel col-card col-card--slate' });
@@ -2542,6 +2610,55 @@
       det.appendChild(body);
       slateGrid.appendChild(det);
     });
+    /* 宝箱（research/25）：按 章 → 地区 → 地点 分组，每个宝箱一行 = 编号格子 + 内容物与走法 + 定位截图；用同一份存储、单独计 */
+    var chestGrid = byId('chest-groups');
+    var chestByCh = {};
+    (((D.chests25 || {}).places) || []).forEach(function (p) { (chestByCh[p.chapter] = chestByCh[p.chapter] || []).push(p); });
+    if (chestGrid) Object.keys(chestByCh).map(Number).sort(function (a, b) { return a - b; }).forEach(function (n) {
+      var ps = chestByCh[n];
+      var total = ps.reduce(function (a, p) { return a + p.chests.length; }, 0);
+      var det = el('details', { class: 'slate-ch', 'data-ch': String(n) });
+      det.appendChild(el('summary', { class: 'slate-ch__sum' }, [
+        el('b', { class: 'num', 'aria-hidden': 'true' }, [pad2(n)]),
+        el('span', { class: 'slate-ch__t' }, [CHAPTER[n].title]),
+        el('span', { class: 'slate-ch__n', 'data-chest-chn': String(n) }, ['0 / ' + total]),
+        el('span', { class: 'bar slate-ch__bar', role: 'progressbar', 'aria-label': '第 ' + n + ' 章宝箱进度', 'aria-valuemin': '0', 'aria-valuemax': String(total), 'aria-valuenow': '0', 'data-chest-chb': String(n) }, [el('span', { class: 'bar__fill' })]),
+        ico('i-chevron', 'ico slate-ch__chev')
+      ]));
+      var body = el('div', { class: 'slate-ch__body' });
+      var cByRegion = {};
+      ps.forEach(function (p) { (cByRegion[p.region] = cByRegion[p.region] || []).push(p); });
+      Object.keys(cByRegion).forEach(function (r) {
+        if (ps.length > 1) body.appendChild(el('p', { class: 'slate-region' }, [r]));
+        cByRegion[r].forEach(function (p) {
+          var row = el('div', { class: 'slate-place', role: 'group', 'aria-label': r + ' ' + p.place + '，' + p.chests.length + ' 个宝箱' });
+          row.appendChild(el('div', { class: 'slate-place__head' }, [
+            el('span', { class: 'slate-place__name' }, [p.place]),
+            el('span', { class: 'slate-place__n', 'data-chest-place': p.key }, ['0 / ' + p.chests.length])
+          ]));
+          if (p.note) row.appendChild(el('p', { class: 'slate-place__pnote' }, [p.note]));
+          var nlist = el('ol', { class: 'slate-place__notes', 'data-chest-notes': p.key });
+          p.chests.forEach(function (x) {
+            var key = p.key + '-' + x.n;
+            var lab = chestLabel(p, x);
+            var input = el('input', { type: 'checkbox', class: 'vh', id: 'ck-' + key, 'data-key': key });
+            var label = el('label', { class: 'cell', 'data-key': key, title: p.place + ' 第 ' + x.n + ' 个：' + x.item + (x.qty > 1 ? '×' + x.qty : '') + (x.note ? '——' + x.note : '') }, [
+              input,
+              el('span', { class: 'cell__box', 'aria-hidden': 'true' }),
+              el('span', { class: 'cell__n', 'aria-hidden': 'true' }, [String(x.n)]),
+              el('span', { class: 'sr-only' }, [lab]),
+              ico('i-check', 'ico ico--sm')
+            ]);
+            inputs[key] = A.wireCheck(label, input, key, function () { refresh(true); });
+            nlist.appendChild(el('li', { class: 'has-thumb' + (x.miss ? ' is-miss' : ''), 'data-chest-n': String(x.n) }, [label, chestTextEl(p, x), shotThumbEl(chestShotSlot(key), lab, x.note)]));
+          });
+          row.appendChild(nlist);
+          body.appendChild(row);
+        });
+      });
+      det.appendChild(body);
+      chestGrid.appendChild(det);
+    });
     /* 里程碑 */
     var miles = byId('slate-miles');
     if (miles) (D.slateMilestones || []).forEach(function (m) {
@@ -2715,14 +2832,25 @@
     var statusTimer = null;
     function refresh(saved) {
       var map = A.readCollection();
-      var c = { slate: A.countGroup(map, 'slate'), vision: A.countGroup(map, 'vision'), esper: A.countGroup(map, 'esper'), ach: A.countGroup(map, 'ach'), cave: A.countGroup(map, 'cave') };
+      var c = { slate: A.countGroup(map, 'slate'), vision: A.countGroup(map, 'vision'), esper: A.countGroup(map, 'esper'), ach: A.countGroup(map, 'ach'), cave: A.countGroup(map, 'cave'), chest: A.countGroup(map, 'chest') };
       var done = c.slate + c.vision + c.esper + c.ach + c.cave;
+      A.setText('[data-sum-chest]', c.chest + ' / ' + A.CK.chestTotal);
+      /* 宝箱：按章 / 按地点（单独计，不进总进度） */
+      var perCCh = {}, perCPlace = {};
+      A.CK.groups.chest.forEach(function (it) { if (map[it.key] === true) { perCCh[it.place.chapter] = (perCCh[it.place.chapter] || 0) + 1; perCPlace[it.place.key] = (perCPlace[it.place.key] || 0) + 1; } });
+      Object.keys(chestByCh).forEach(function (n) {
+        n = Number(n);
+        var sub = chestByCh[n].reduce(function (a, p) { return a + p.chests.length; }, 0);
+        A.setText('[data-chest-chn="' + n + '"]', (perCCh[n] || 0) + ' / ' + sub);
+        A.setBar($('[data-chest-chb="' + n + '"]'), perCCh[n] || 0, sub);
+        chestByCh[n].forEach(function (p) { A.setText('[data-chest-place="' + p.key + '"]', (perCPlace[p.key] || 0) + ' / ' + p.chests.length); });
+      });
       var pct = A.setBar($('[data-sum-bar]'), done, A.CK.total);
       A.setText('[data-sum-pct]', String(pct));
       A.setText('[data-sum-done]', String(done));
       A.setText('[data-sum-total]', String(A.CK.total));
       A.setText('[data-sum-quest]', A.countGroup(map, 'quest') + ' / ' + A.CK.questTotal);
-      ['slate', 'vision', 'esper', 'ach', 'cave'].forEach(function (g) {
+      ['slate', 'vision', 'esper', 'ach', 'cave', 'chest'].forEach(function (g) {
         var n = A.CK.groups[g].length;
         var p = A.setBar($('[data-ckb="' + g + '"]'), c[g], n);
         A.setText('[data-sum-' + g + ']', c[g] + ' / ' + n);

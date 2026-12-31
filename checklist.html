@@ -56,6 +56,7 @@ try{var K=["easy","normal","hard"],d=localStorage.getItem("ffrs-difficulty");if(
 <script src="assets/data/visions.js" defer></script>
 <script src="assets/data/gen/caves20.js" defer></script>
 <script src="assets/data/gen/chests07.js" defer></script>
+<script src="assets/data/gen/chests25.js" defer></script>
 <script src="assets/app.js" defer></script>
 <script src="assets/pages.js" defer></script>
 </head>
@@ -179,11 +180,12 @@ try{var K=["easy","normal","hard"],d=localStorage.getItem("ffrs-difficulty");if(
     </ol>
   </nav>
   <h1 class="page-head__title">收集清单</h1>
-  <p class="page-head__lead">勾一下就记下，进度自动保存在这台设备的浏览器里，不上传、不用登录。石板碎片按「章 → 地区 → 地点」分组，每个格子是一个碎片；成就是 40 个奖杯；33 个<a href="quests.html">支线任务</a>在单独的页面勾选，进度共用同一份本机存储。</p>
+  <p class="page-head__lead">勾一下就记下，进度自动保存在这台设备的浏览器里，不上传、不用登录。石板碎片按「章 → 地区 → 地点」分组，每个格子是一个碎片；成就是 40 个奖杯；33 个<a href="quests.html">支线任务</a>在单独的页面勾选，进度共用同一份本机存储。宝箱 219 个按「章 → 地区 → 地点」逐个列出内容物与位置走法，可勾选、单独计，不进总进度。</p>
   <ul class="page-head__meta">
     <li class="chip"><span class="dot" aria-hidden="true"></span>可勾选 174 项</li>
     <li class="chip"><span class="dot" aria-hidden="true"></span>石板 99 · 幻兵 26 · 幻兽 9 · 成就 40</li>
     <li class="chip"><span class="dot" aria-hidden="true"></span>支线 33 · 单独计</li>
+    <li class="chip"><span class="dot" aria-hidden="true"></span>宝箱 219 · 单独计</li>
     <li class="chip"><span class="dot" aria-hidden="true"></span>魔石来源 逐章可查</li>
     <li class="chip chip--gold"><span class="dot dot--gold" aria-hidden="true"></span>本机保存</li>
   </ul>
@@ -202,6 +204,7 @@ try{var K=["easy","normal","hard"],d=localStorage.getItem("ffrs-difficulty");if(
         <li><button type="button" data-goto="esper"><span>幻兽</span><span data-sum-esper>0 / 9</span></button></li>
         <li><button type="button" data-goto="cave"><span>洞窟之主</span><span data-sum-cave>0 / 15</span></button></li>
         <li><button type="button" data-goto="ach"><span>成就</span><span data-sum-ach>0 / 40</span></button></li>
+        <li class="summary__ext"><button type="button" data-goto="chest"><span>宝箱（单独计）</span><span data-sum-chest>0 / 219</span></button></li>
         <li class="summary__ext"><a href="quests.html"><span>支线任务（单独计）</span><span data-sum-quest>0 / 33</span></a></li>
       </ul>
       <p class="summary__note">进度只保存在当前浏览器；换设备或清缓存会丢失。</p>
@@ -211,12 +214,13 @@ try{var K=["easy","normal","hard"],d=localStorage.getItem("ffrs-difficulty");if(
   </aside>
 
   <div class="check-main">
-    <div class="tabs" role="tablist" aria-label="收集类别">
+    <div class="tabs tabs--wrap" role="tablist" aria-label="收集类别">
       <button type="button" role="tab" id="tabbtn-slate" data-tab="slate" aria-selected="true" aria-controls="tab-slate" tabindex="0">石板碎片<span class="tabs__n" data-tabn="slate">0/99</span></button>
       <button type="button" role="tab" id="tabbtn-vision" data-tab="vision" aria-selected="false" aria-controls="tab-vision" tabindex="-1">幻兵<span class="tabs__n" data-tabn="vision">0/26</span></button>
       <button type="button" role="tab" id="tabbtn-esper" data-tab="esper" aria-selected="false" aria-controls="tab-esper" tabindex="-1">幻兽<span class="tabs__n" data-tabn="esper">0/9</span></button>
       <button type="button" role="tab" id="tabbtn-cave" data-tab="cave" aria-selected="false" aria-controls="tab-cave" tabindex="-1">洞窟之主<span class="tabs__n" data-tabn="cave">0/15</span></button>
       <button type="button" role="tab" id="tabbtn-ach" data-tab="ach" aria-selected="false" aria-controls="tab-ach" tabindex="-1">成就<span class="tabs__n" data-tabn="ach">0/40</span></button>
+      <button type="button" role="tab" id="tabbtn-chest" data-tab="chest" aria-selected="false" aria-controls="tab-chest" tabindex="-1">宝箱<span class="tabs__n" data-tabn="chest">0/219</span></button>
       <button type="button" role="tab" id="tabbtn-magicite" data-tab="magicite" aria-selected="false" aria-controls="tab-magicite" tabindex="-1">魔石来源</button>
     </div>
 
@@ -261,6 +265,16 @@ try{var K=["easy","normal","hard"],d=localStorage.getItem("ffrs-difficulty");if(
       </header>
       <p class="tpanel__note">取得流程：城镇传闻 → 地图上显示幻兽住处 → 前往挑战 → 缔结。另有「幻兽试炼」。</p>
       <ul class="ck-list" id="esper-check" data-only-list="esper"></ul>
+    </section>
+
+    <section class="tpanel" role="tabpanel" id="tab-chest" aria-labelledby="tabbtn-chest" hidden>
+      <header class="tpanel__head">
+        <h2 class="tpanel__title">宝箱</h2>
+        <p class="tpanel__count">已勾选 <b data-ck="chest">0</b> / 219 · <span data-ckp="chest">0</span>%</p>
+        <div class="bar" role="progressbar" aria-label="宝箱收集进度" aria-valuemin="0" aria-valuemax="219" aria-valuenow="0" data-ckb="chest"><span class="bar__fill"></span></div>
+      </header>
+      <p class="tpanel__note">共 219 个，分布在 51 处地点（含忘却之宫 25 个、第 2 章开头海滩 2 个），按「章 → 地区 → 地点」分组。每个宝箱一行：点编号格子勾选，旁边是内容物、位置走法和定位截图（截图：game8.jp，日文界面；没截图的只写走法）。<b>可错过</b> = 错过就拿不到，<b>一次性区域</b> = 之后回不去；这一页单独计进度，不进上面的总进度。各章页面也有同一份清单。</p>
+      <div class="slate-chs" id="chest-groups"></div>
     </section>
 
     <section class="tpanel" role="tabpanel" id="tab-magicite" aria-labelledby="tabbtn-magicite" hidden>
@@ -337,6 +351,9 @@ try{var K=["easy","normal","hard"],d=localStorage.getItem("ffrs-difficulty");if(
           <li><a href="https://forum.gamer.com.tw/C.php?bsn=179&amp;snA=92354" target="_blank" rel="noopener noreferrer">巴哈姆特哈啦板「石板碎片全位置」（编号 1–99，附影片时间点）<svg class="ico ico--sm" aria-hidden="true"><use href="#i-external"/></svg><span class="sr-only">（新窗口打开）</span></a></li>
           <li><a href="https://game8.jp/ffrs/822512" target="_blank" rel="noopener noreferrer">game8.jp 石板のカケラの場所一覧（全 99 个逐条位置）<svg class="ico ico--sm" aria-hidden="true"><use href="#i-external"/></svg><span class="sr-only">（新窗口打开）</span></a></li>
           <li><a href="https://game8.jp/ffrs/829993" target="_blank" rel="noopener noreferrer">game8.jp 魔石 / 坚钢石 / 古びた装備 / 隠された宝 入手一覧<svg class="ico ico--sm" aria-hidden="true"><use href="#i-external"/></svg><span class="sr-only">（新窗口打开）</span></a></li>
+          <li><a href="https://game8.jp/ffrs/821771" target="_blank" rel="noopener noreferrer">game8.jp マップ攻略一覧（各区域的标注地图、宝箱位置、攻略チャート与逐宝箱截图）<svg class="ico ico--sm" aria-hidden="true"><use href="#i-external"/></svg><span class="sr-only">（新窗口打开）</span></a></li>
+          <li><a href="https://indietome.com/zh-cn/games/final-fantasy-resonance/section-17/" target="_blank" rel="noopener noreferrer">IndieTome 全地图宝箱、闪光拾取点与石板编号明细表（结构化数据 17.rows.json）<svg class="ico ico--sm" aria-hidden="true"><use href="#i-external"/></svg><span class="sr-only">（新窗口打开）</span></a></li>
+          <li><a href="https://ffresonance.wiki/zh-hans/world/map/chests/" target="_blank" rel="noopener noreferrer">ffresonance.wiki 简中「宝箱清单」<svg class="ico ico--sm" aria-hidden="true"><use href="#i-external"/></svg><span class="sr-only">（新窗口打开）</span></a></li>
         </ul>
       </section>
       <div class="footer__meta">

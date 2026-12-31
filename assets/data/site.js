@@ -75,37 +75,37 @@
       sources: ['se-jp', 'ps-hk', 'steam', 'ffwiki-zh', 'indietome', 'ithome-launch'],
       search: ['概览', '数字速览', '游戏概览', '快速入口', '章节一览', '八章', '全章节'] },
 
-    { file: 'chapter-1.html', title: '第 1 章 · 探究的开端', nav: 'ch1', crumb: [W, '第 1 章 · 探究的开端'], chapter: 1, scripts: ['assets/data/gen/tips19.js'],
+    { file: 'chapter-1.html', title: '第 1 章 · 探究的开端', nav: 'ch1', crumb: [W, '第 1 章 · 探究的开端'], chapter: 1, scripts: ['assets/data/gen/tips19.js', 'assets/data/gen/chests25.js'],
       desc: '《最终幻想：共鸣》第 1 章「探究的开端」首领弱点表、目标时间线、首领卡与收集触发点。',
-      sources: ['indietome-8', 'indietome-ch1', 'vaagame', 'ffwiki-zh-walkthrough', 'gamersky-walkthrough', 'ffwiki-zh-tips', 'gamersky-shards', 'bahamut-shards', 'game8-jp-shards'],
+      sources: ['indietome-8', 'indietome-ch1', 'vaagame', 'ffwiki-zh-walkthrough', 'gamersky-walkthrough', 'ffwiki-zh-tips', 'gamersky-shards', 'bahamut-shards', 'game8-jp-shards', 'game8-jp-maps', 'indietome-map-points', 'ffwiki-zh-chests'],
       search: ['Tailing the Truth', '探求のはじまり', '第1章', '第一章', '流程', '攻略', 'walkthrough'] },
-    { file: 'chapter-2.html', title: '第 2 章 · 天空永远是如此湛蓝', nav: 'ch2', crumb: [W, '第 2 章 · 天空永远是如此湛蓝'], chapter: 2, scripts: ['assets/data/gen/tips19.js'],
+    { file: 'chapter-2.html', title: '第 2 章 · 天空永远是如此湛蓝', nav: 'ch2', crumb: [W, '第 2 章 · 天空永远是如此湛蓝'], chapter: 2, scripts: ['assets/data/gen/tips19.js', 'assets/data/gen/chests25.js'],
       desc: '《最终幻想：共鸣》第 2 章「天空永远是如此湛蓝」首领弱点表、路线摘要与本章收集。',
-      sources: ['indietome-8', 'vaagame', 'ffwiki-zh-guides', 'ffwiki-zh-walkthrough', 'gamersky-walkthrough', 'gamersky-shards', 'bahamut-shards', 'game8-jp-shards'],
+      sources: ['indietome-8', 'vaagame', 'ffwiki-zh-guides', 'ffwiki-zh-walkthrough', 'gamersky-walkthrough', 'gamersky-shards', 'bahamut-shards', 'game8-jp-shards', 'game8-jp-maps', 'indietome-map-points', 'ffwiki-zh-chests'],
       search: ['Eternal Blue', '空の青さは変わらない', '第2章', '第二章', '迪尔纳特', '迪尔马基亚', '天风之维利亚斯'] },
-    { file: 'chapter-3.html', title: '第 3 章 · 水都的守护者们', nav: 'ch3', crumb: [W, '第 3 章 · 水都的守护者们'], chapter: 3, scripts: ['assets/data/gen/tips19.js'],
+    { file: 'chapter-3.html', title: '第 3 章 · 水都的守护者们', nav: 'ch3', crumb: [W, '第 3 章 · 水都的守护者们'], chapter: 3, scripts: ['assets/data/gen/tips19.js', 'assets/data/gen/chests25.js'],
       desc: '《最终幻想：共鸣》第 3 章「水都的守护者们」首领弱点表、路线摘要与本章收集。',
-      sources: ['indietome-8', 'vaagame', 'ffwiki-zh-guides', 'ffwiki-zh-walkthrough', 'gamersky-walkthrough', 'gamersky-shards', 'bahamut-shards', 'game8-jp-shards'],
+      sources: ['indietome-8', 'vaagame', 'ffwiki-zh-guides', 'ffwiki-zh-walkthrough', 'gamersky-walkthrough', 'gamersky-shards', 'bahamut-shards', 'game8-jp-shards', 'game8-jp-maps', 'indietome-map-points', 'ffwiki-zh-chests'],
       search: ['Wardens of the Aquapolis', '水の都を守る者', '第3章', '第三章', '奥尔德里昂', '水都', '利维亚桑', '水华之维利亚斯'] },
-    { file: 'chapter-4.html', title: '第 4 章 · 向这面旗帜起誓', nav: 'ch4', crumb: [W, '第 4 章 · 向这面旗帜起誓'], chapter: 4, scripts: ['assets/data/gen/tips19.js'],
+    { file: 'chapter-4.html', title: '第 4 章 · 向这面旗帜起誓', nav: 'ch4', crumb: [W, '第 4 章 · 向这面旗帜起誓'], chapter: 4, scripts: ['assets/data/gen/tips19.js', 'assets/data/gen/chests25.js'],
       desc: '《最终幻想：共鸣》第 4 章「向这面旗帜起誓」首领弱点表、路线摘要与本章收集。',
-      sources: ['indietome-8', 'vaagame', 'ffwiki-zh-guides', 'ffwiki-zh-walkthrough', 'gamersky-walkthrough', 'gamersky-shards', 'bahamut-shards', 'game8-jp-shards'],
+      sources: ['indietome-8', 'vaagame', 'ffwiki-zh-guides', 'ffwiki-zh-walkthrough', 'gamersky-walkthrough', 'gamersky-shards', 'bahamut-shards', 'game8-jp-shards', 'game8-jp-maps', 'indietome-map-points', 'ffwiki-zh-chests'],
       search: ['Banner Oath', 'この旗に誓って', '第4章', '第四章', '佐尔达多', '帝都', '劫火之维利亚斯', '杰科'] },
-    { file: 'chapter-5.html', title: '第 5 章 · 时间留下的伤痕', nav: 'ch5', crumb: [W, '第 5 章 · 时间留下的伤痕'], chapter: 5, scripts: ['assets/data/gen/tips19.js'],
+    { file: 'chapter-5.html', title: '第 5 章 · 时间留下的伤痕', nav: 'ch5', crumb: [W, '第 5 章 · 时间留下的伤痕'], chapter: 5, scripts: ['assets/data/gen/tips19.js', 'assets/data/gen/chests25.js'],
       desc: '《最终幻想：共鸣》第 5 章「时间留下的伤痕」首领弱点表、路线摘要与本章收集。',
-      sources: ['indietome-8', 'vaagame', 'ffwiki-zh-guides', 'ffwiki-zh-walkthrough', 'gamersky-walkthrough', 'gamersky-shards', 'bahamut-shards', 'game8-jp-shards'],
+      sources: ['indietome-8', 'vaagame', 'ffwiki-zh-guides', 'ffwiki-zh-walkthrough', 'gamersky-walkthrough', 'gamersky-shards', 'bahamut-shards', 'game8-jp-shards', 'game8-jp-maps', 'indietome-map-points', 'ffwiki-zh-chests'],
       search: ['Scars of Time', '時の爪痕', '第5章', '第五章', '密西迪亚', '王土之维利亚斯', '魔人菲娜'] },
-    { file: 'chapter-6.html', title: '第 6 章 · 明镜', nav: 'ch6', crumb: [W, '第 6 章 · 明镜'], chapter: 6, scripts: ['assets/data/gen/tips19.js'],
+    { file: 'chapter-6.html', title: '第 6 章 · 明镜', nav: 'ch6', crumb: [W, '第 6 章 · 明镜'], chapter: 6, scripts: ['assets/data/gen/tips19.js', 'assets/data/gen/chests25.js'],
       desc: '《最终幻想：共鸣》第 6 章「明镜」首领弱点表、路线摘要与本章收集。',
-      sources: ['indietome-8', 'vaagame', 'ffwiki-zh-guides', 'ffwiki-zh-walkthrough', 'gamersky-walkthrough', 'gamersky-shards', 'bahamut-shards', 'game8-jp-shards'],
+      sources: ['indietome-8', 'vaagame', 'ffwiki-zh-guides', 'ffwiki-zh-walkthrough', 'gamersky-walkthrough', 'gamersky-shards', 'bahamut-shards', 'game8-jp-shards', 'game8-jp-maps', 'indietome-map-points', 'ffwiki-zh-chests'],
       search: ['Tranquility', '明鏡', '第6章', '第六章', '格罗诺亚', '冰刃之维利亚斯', '奥丁的幻影'] },
-    { file: 'chapter-7.html', title: '第 7 章 · 夙愿的尽头', nav: 'ch7', crumb: [W, '第 7 章 · 夙愿的尽头'], chapter: 7, scripts: ['assets/data/gen/tips19.js'],
+    { file: 'chapter-7.html', title: '第 7 章 · 夙愿的尽头', nav: 'ch7', crumb: [W, '第 7 章 · 夙愿的尽头'], chapter: 7, scripts: ['assets/data/gen/tips19.js', 'assets/data/gen/chests25.js'],
       desc: '《最终幻想：共鸣》第 7 章「夙愿的尽头」首领弱点表、路线摘要与本章收集。',
-      sources: ['indietome-8', 'vaagame', 'ffwiki-zh-guides', 'ffwiki-zh-walkthrough', 'gamersky-walkthrough', 'gamersky-shards', 'bahamut-shards', 'game8-jp-shards'],
+      sources: ['indietome-8', 'vaagame', 'ffwiki-zh-guides', 'ffwiki-zh-walkthrough', 'gamersky-walkthrough', 'gamersky-shards', 'bahamut-shards', 'game8-jp-shards', 'game8-jp-maps', 'indietome-map-points', 'ffwiki-zh-chests'],
       search: ['Reckoning', '悲願の果てに', '第7章', '第七章', '法尔姆', '五维利亚斯再战', '水晶塔'] },
-    { file: 'chapter-8.html', title: '第 8 章 · 生命之梦的终结', nav: 'ch8', crumb: [W, '第 8 章 · 生命之梦的终结'], chapter: 8, scripts: ['assets/data/gen/tips19.js'],
+    { file: 'chapter-8.html', title: '第 8 章 · 生命之梦的终结', nav: 'ch8', crumb: [W, '第 8 章 · 生命之梦的终结'], chapter: 8, scripts: ['assets/data/gen/tips19.js', 'assets/data/gen/chests25.js'],
       desc: '《最终幻想：共鸣》第 8 章「生命之梦的终结」首领弱点表、路线摘要与本章收集。',
-      sources: ['indietome-8', 'vaagame', 'ffwiki-zh-guides', 'ffwiki-zh-walkthrough', 'gamersky-walkthrough', 'gamersky-shards', 'bahamut-shards', 'game8-jp-shards'],
+      sources: ['indietome-8', 'vaagame', 'ffwiki-zh-guides', 'ffwiki-zh-walkthrough', 'gamersky-walkthrough', 'gamersky-shards', 'bahamut-shards', 'game8-jp-shards', 'game8-jp-maps', 'indietome-map-points', 'ffwiki-zh-chests'],
       search: ['生命の夢の終わりに', '第8章', '第八章', '水晶塔', '苏尔', '但丁'] },
 
     { file: 'choices.html', title: '对话选项', nav: 'choices', crumb: ['系统与养成', '对话选项'], scripts: ['assets/data/gen/choices17.js'],
@@ -164,16 +164,16 @@
       desc: '《最终幻想：共鸣》刷经验值 / 金币 / MRP：三条规则、各章最佳地点、金属系 / 金币龟系 / 仙人掌系打法、高出现率区域、加速手段、第 1 章购物清单、MR1–9 的 MRP 与 AP。',
       sources: ['ffwiki-zh-guides', 'indietome', 'appmedia', 'kamigame', 'game8-jp', 'gamersky-walkthrough'],
       search: ['刷', '练级', '升级', '经验值', '金币', '金策', 'MRP', '练级地点', '金属仙人掌', '金币龟', '仙人掌怪', '熟练者的手镯', '精通坠饰', '购物清单', 'farming'] },
-    { file: 'checklist.html', title: '收集清单', nav: 'checklist', crumb: ['个人进度', '收集清单'], scripts: ['assets/data/gen/caves20.js', 'assets/data/gen/chests07.js'],
+    { file: 'checklist.html', title: '收集清单', nav: 'checklist', crumb: ['个人进度', '收集清单'], scripts: ['assets/data/gen/caves20.js', 'assets/data/gen/chests07.js', 'assets/data/gen/chests25.js'],
       desc: '《最终幻想：共鸣》收集清单：石板碎片 99（按地点分组，逐片写位置说明 + 99 张 game8.jp 定位图，点开放大）、幻兵 26、幻兽 9、成就 40，进度保存在本机；附魔石来源逐条走法（含两处采集点位置）。',
-      sources: ['ffwiki-zh-db', 'ffwiki-zh-magicite', 'indietome', 'juyev', 'vgtip', 'vaagame', 'kamigame', 'gamersky-shards', 'bahamut-shards', 'game8-jp-shards', 'game8-jp-items'],
+      sources: ['ffwiki-zh-db', 'ffwiki-zh-magicite', 'indietome', 'juyev', 'vgtip', 'vaagame', 'kamigame', 'gamersky-shards', 'bahamut-shards', 'game8-jp-shards', 'game8-jp-items', 'game8-jp-maps', 'indietome-map-points', 'ffwiki-zh-chests'],
       search: ['进度', '勾选', '收集', '石板碎片', '石板位置', '碎片位置', '99个', 'checklist', '成就', '奖杯'] },
     { file: 'quests.html', title: '支线任务', nav: 'quests', crumb: ['图鉴与资料', '支线任务'],
       desc: '《最终幻想：共鸣》支线故事全 33 个：委托人、承接地点、章节与解锁条件、报酬；可按章节筛选并勾选完成（进度存本机，无一错过）。',
       sources: ['ffwiki-zh-guides', 'ffwiki-zh-db', 'indietome', 'juyev', 'gamersky-walkthrough', 'vaagame'],
       search: ['支线', '支线故事', '支线任务', 'quest', '委托', '重拾决心', '机械鸟', '莫古', '炼意者'] },
     { file: 'endgame.html', title: '通关与奖杯', nav: 'endgame', crumb: ['图鉴与资料', '通关与奖杯'], scripts: ['assets/data/gen/tips19.js'],
-      desc: '《最终幻想：共鸣》通关与奖杯：40 个奖杯的条件与参考页、白金路线要点、可错过要素（几乎没有：5 个宝箱 + 飞空艇商店）、三次无法回头、6 个需特殊回去方法的地点、掉落补救、古老武具 12 处、商船 5 艘与密西迪亚雷达 13 处隐藏宝藏（顺序 / 扫描地点 / 素材）。',
+      desc: '《最终幻想：共鸣》通关与奖杯：40 个奖杯的条件与参考页、白金路线要点、可错过要素（几乎没有：7 个宝箱 + 飞空艇商店）、三次无法回头、6 个需特殊回去方法的地点、掉落补救、古老武具 12 处、商船 5 艘与密西迪亚雷达 13 处隐藏宝藏（顺序 / 扫描地点 / 素材）。',
       sources: ['ffwiki-zh-guides', 'ffwiki-zh-db', 'ffwiki-zh-radar', 'game8-jp', 'kamigame', 'h1g', 'game-tier', 'game8-jp-items'],
       search: ['奖杯', '白金', '通关后', '无法回头', '可错过', '掉落补救', 'trophy', '重拾决心', '全面进攻机械鸟'] },
     { file: 'library.html', title: '资料库', nav: 'library', crumb: ['图鉴与资料', '资料库'], scripts: ['assets/data/gen/db-report.js', 'assets/data/gen/tw00.js'],
@@ -232,7 +232,8 @@
     { title: '商店与库存', alias: ['商店', '哪里买', '哪里能买', '库存', '限购'], href: 'shops.html', sum: '105 个商店按地区与城镇列出，可搜「哪里能买 X」' },
     { title: '洞窟之主 15 个', alias: ['洞窟之主', '洞窟'], href: 'bosses.html#caves15', sum: '15 个洞窟之主：洞窟、章节、数值、魔石与要点' },
     { title: '首领打法要点', alias: ['打法要点', '要点', '首领攻略'], href: 'bosses.html#tips-note', sum: '51 篇首领打法页的自写要点，附在首领卡上' },
-    { title: '忘却之宫 25 个宝箱', alias: ['忘却之宫', '宝箱', '石板宝箱'], href: 'checklist.html#slate-chests', sum: '碎片数 → 房间 → 道具，随进度高亮' },
+    { title: '宝箱位置 219 个', alias: ['宝箱', '宝箱位置', '宝箱清单', '隐藏宝箱', '宝箱在哪', 'chest'], href: 'checklist.html#tab-chest', sum: '51 处地点逐个内容物与走法，186 张定位图；可错过 7 个' },
+    { title: '忘却之宫 25 个宝箱', alias: ['忘却之宫', '石板宝箱'], href: 'checklist.html#slate-chests', sum: '碎片数 → 房间 → 道具，随进度高亮' },
     { title: '幻兵精通等级 MR 表', alias: ['MR', '精通等级', 'MRP', '大师能力'], href: 'visions.html#mr', sum: '26 具 × MR1–9 的门槛与能力 / 能力值加成' }
   ];
 
@@ -259,6 +260,7 @@
     { re: '^(vision|esper)-', w: 240, h: 240, desc: '幻兵 / 幻兽头像' },
     { re: '^char-', w: 480, h: 640, desc: '角色立绘（半身）' },
     { re: '^slate-shot-', w: 640, h: 360, variants: [320], desc: '石板碎片定位图（game8.jp 位置截图，日文界面；清单 / 章节页缩略图，点开放大）' },
+    { re: '^chest-shot-', w: 640, h: 360, variants: [320], desc: '宝箱定位图（game8.jp 位置截图，日文界面；章节页 / 收集清单缩略图，点开放大）' },
     { re: '^characters-', w: 720, h: 1163, fit: 'contain', desc: '角色页整张立绘（透明底）' },
     { re: '.', w: 960, h: 540, variants: [640], desc: '页面说明图' }
   ];
@@ -354,6 +356,8 @@
     { id: 'indietome-8', group: 'zh', kind: 'wiki', label: 'IndieTome 八章汇总', url: 'https://indietome.com/zh-cn/games/final-fantasy-resonance/section-19/' },
     { id: 'indietome-ch1', group: 'zh', kind: 'wiki', label: 'IndieTome 第 1 章', url: 'https://indietome.com/zh-cn/games/final-fantasy-resonance/chapter-1/' },
     { id: 'indietome-growth', group: 'zh', kind: 'wiki', label: 'IndieTome 角色成长表', url: 'https://indietome.com/zh-cn/games/final-fantasy-resonance/section-03/' },
+    { id: 'indietome-map-points', group: 'zh', kind: 'wiki', label: 'IndieTome 全地图宝箱、闪光拾取点与石板编号明细表（结构化数据 17.rows.json）', url: 'https://indietome.com/zh-cn/games/final-fantasy-resonance/section-17/', note: '只用来核宝箱的地点与内容物（没有数量与走法）' },
+    { id: 'ffwiki-zh-chests', group: 'zh', kind: 'wiki', label: 'ffresonance.wiki 简中「宝箱清单」', url: 'https://ffresonance.wiki/zh-hans/world/map/chests/', note: '只核事实（每个地点的宝箱数 / 内容物 / 子区域 / 是否可错过），不采文字与图' },
     { id: 'indietome-db', group: 'zh', kind: 'wiki', label: 'IndieTome 资料库公开加载的结构化数据（敌人 / 技能 / 装备 / 首领相性，抓取日期 2026-12-21）', url: 'https://indietome.com/zh-cn/games/final-fantasy-resonance/section-06/',
       note: '原始文件存于 data/raw/indietome/（只读），字段与口径见 research/16；站方注明整理自中日文游戏资料（配置数值），本站只取名称与数值，说明文字自写或用游戏内原文' },
     { id: 'juyev', group: 'zh', kind: 'wiki', label: 'juyev 资料库（BOSS 99、装备 112、怪物 320、幻影 26、召唤兽 9）', url: 'https://juyev.com/zh/games/ffrs/' },
@@ -401,6 +405,7 @@
 
     /* 日文 */
     { id: 'game8-jp', group: 'ja', label: 'game8.jp（日文最全、更新最勤；最强榜 / 石板 / 魔石 / アダマンタイト / 古びた装備）', url: 'https://game8.jp/ffrs' },
+    { id: 'game8-jp-maps', group: 'ja', kind: 'wiki', label: 'game8.jp マップ攻略一覧（各区域的标注地图、宝箱位置、攻略チャート与逐宝箱截图）', url: 'https://game8.jp/ffrs/821771', note: '宝箱位置走法与 186 张定位截图的来源（research/25）' },
     { id: 'game8-jp-shards', group: 'ja', label: 'game8.jp 石板のカケラの場所一覧（全 99 个逐条位置）', url: 'https://game8.jp/ffrs/822512', note: '2026-12-28 用于 research/23 石板碎片逐片核对' },
     { id: 'game8-jp-items', group: 'ja', label: 'game8.jp 魔石 / 坚钢石 / 古びた装備 / 隠された宝 入手一覧', url: 'https://game8.jp/ffrs/829993', note: '魔石两处采集点（魔石の欠片 25 / 26）；坚钢石 8 处 https://game8.jp/ffrs/834864；古びた装備 12 件 https://game8.jp/ffrs/834859；隠された宝 13 处 https://game8.jp/ffrs/834252。2026-12-28 核对' },
     { id: 'kamigame', group: 'ja', label: '神ゲー攻略 kamigame（地图系收集：光の祠、石板のカケラ、魔石、幻獣、アダマンタイト、隠された宝、洞窟；十二武具の間；コロシアム）', url: 'https://kamigame.jp/ffrs/index.html' },
@@ -514,6 +519,11 @@
 
   /* 更新记录 */
   F.changelog = [
+    { date: '2026-12-31', title: '第二十一轮：宝箱位置全清单（219 个，逐个走法 + 定位图）', items: [
+      '新增「宝箱」：全游戏 51 处地点 219 个宝箱逐个列出内容物、数量与位置走法，可错过的 7 个标出来（燃烧中的格兰谢尔特城 2 个、奥尔德里昂旧市区 3 个、第 2 章开头海滩 2 个）；八张章节页各加一张「宝箱」卡，收集清单加「宝箱」页签（逐个勾选，单独计进度，不进总进度）。',
+      '宝箱定位图 186 张：game8.jp 各区域页的逐宝箱游戏截图（日文界面，1920×1080，原图约 19 MB，压缩版 640×360 / 320×180 共 372 个文件），点开可放大、缩放、看原图；没截图的 33 个只写走法（其中 5 个走法待补）。',
+      '通关与奖杯页的「可错过要素」：宝箱由 5 个更正为 7 个（补上第 2 章开头海滩的 2 个）。资料见 research/25-宝箱位置.md；来源 game8.jp 区域页的标注地图与攻略、IndieTome 地图点位数据、ffresonance.wiki 宝箱清单（只核事实）。'
+    ] },
     { date: '2026-12-28', title: '第十八轮：发布到 GitHub Pages（线上地址 smy-101.github.io/ff-resonance）', items: [
       '站点开始公开发布：https://smy-101.github.io/ff-resonance/ （仓库 smy-101/ff-resonance，推送到 main 后由 GitHub Actions 自动重新生成并发布；页面内容与外观不变）。',
       '新增 404 页「页面不存在」：走同一套页面壳，带「回首页」「搜索资料」和几个常去入口；不进导航、不进搜索、不进更新记录。丢错的地址会先跳到它自己的地址再显示，样式与链接不会断。',
@@ -628,7 +638,8 @@
     { t: '99 个石板碎片的具体位置与定位图', s: 'done', d: 'research/23：48 处 99 条逐片位置；research/24：99 张 game8.jp 截图（日文界面），清单与章节页逐片显示、点开放大。' },
     { t: '魔石来源逐条走法', s: 'done', d: 'research/24 §二：39 组 / 86 条逐条说明（game8.jp 与 research/07 对账；10 条 game8 另列来源写入规则补充）。' },
     { t: '密西迪亚雷达 13 处隐藏宝藏', s: 'done', d: 'research/24 §三 + 通关页 #radar：顺序、扫描地点、三档素材；game8 仅一张带大幅徽标的世界地图，未收图。' },
-    { t: '可错过要素', s: 'done', d: '2026-12-28 按 wiki 更新更正 research/12 §三：5 个宝箱 + 飞空艇商店下架商品会错过，其余不会。' },
+    { t: '可错过要素', s: 'done', d: '2026-12-28 按 wiki 更新更正 research/12 §三；2026-12-31 按宝箱全清单（research/25）补上第 2 章开头海滩的 2 个：7 个宝箱 + 飞空艇商店下架商品会错过，其余不会。' },
+    { t: '宝箱位置（全 219 个）', s: 'done', d: 'research/25：51 处地点 219 个宝箱逐个内容物与走法（game8.jp 各区域页的标注地图与攻略、IndieTome 地图点位数据、ffresonance.wiki 宝箱清单核对），186 张 game8.jp 定位图；各章页面与收集清单的「宝箱」页签逐个可勾。还差 5 个走法（格兰谢尔特城 3 个、米特拉镇帐篷、纳夏特镇烟雾弹×2）；世界地图上的闪光拾取点不是宝箱，未收。' },
     { t: '目标时间线的地点与备注', s: 'part', d: '多数步骤只有目标原文；地点、备注与截图位逐步补。' },
     { t: '全部对话选项与永久属性加成表', s: 'done', d: 'research/17 已入库：8 处剧情选项（3 处剧透折叠）+ 8 条支线奖励，见「对话选项」页。' },
     { t: '每具幻兵的性能值与英雄契合度', s: 'part', d: 'MR1–9 表已入库（research/18）；基础能力值与各等级学会能力待采。' },
@@ -645,6 +656,6 @@
     { t: '支线幻兵的英 / 日名、特伦与莉亚的日文名、英雄日文名', s: 'todo', d: '7 具支线幻兵与 7 位英雄的别名待补。' },
     { t: '职能英文名（支援者、阻碍者）与维利亚斯前缀英文', s: 'todo', d: '待核，见术语表。' },
     { t: '官方繁中术语', s: 'todo', d: '术语表繁中列全部待核；可对照 SE 亚洲繁中页。' },
-    { t: '图片', s: 'part', d: '官方公开素材、攻略站截图与 99 张石板定位图已入图位（共 391 个 key）；步骤截图等剩余占位等主人游玩时截图，放图方法见 images/own/README.md。' }
+    { t: '图片', s: 'part', d: '官方公开素材、攻略站截图、99 张石板定位图与 186 张宝箱定位图已入图位（共 577 个 key）；步骤截图等剩余占位等主人游玩时截图，放图方法见 images/own/README.md。' }
   ];
 })();
