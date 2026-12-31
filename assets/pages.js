@@ -355,7 +355,8 @@
   /* 野外道具（research/26）：世界地图闪光拾取点 —— 勾选键 field-<章>-<地区序>-<序号>，定位图位 field-shot-<章>-<地区序>-<序号> */
   function fieldShotSlot(key) { return 'field-shot-' + String(key).replace(/^field-/, ''); }
   function fieldLabel(r, x) {
-    return '第 ' + r.chapter + ' 章 ' + r.region + ' 第 ' + x.n + ' 个野外道具（' + x.item + (x.qty > 1 ? '×' + x.qty : '') + '）';
+    /* 无障碍名称 / 弹层图注 / 勾选格 title：需要飞空艇的也写进去（行里的金色小标在勾选格外面，读屏只读得到格子自己的文字） */
+    return '第 ' + r.chapter + ' 章 ' + r.region + ' 第 ' + x.n + ' 个野外道具（' + x.item + (x.qty > 1 ? '×' + x.qty : '') + '）' + (x.airship ? '，需要飞空艇' : '');
   }
   function fieldTextEl(r, x) {
     var span = el('span', { class: 'slate-place__txt col-chests__txt' });
@@ -364,7 +365,9 @@
     return span;
   }
   function fieldThumbEl(r, x) {
-    return shotThumbEl(fieldShotSlot(r.key + '-' + x.n), fieldLabel(r, x), '', { kind: '定位图', name: r.region + ' 第 ' + x.n + ' 个 · ' + x.item + (x.qty > 1 ? '×' + x.qty : '') + (x.airship ? '（需要飞空艇）' : '') });
+    /* 弹层里的一句说明（与页签说明同一口径）：这是什么、怎么捡；需要飞空艇的多一句 */
+    var note = '世界地图上的闪光拾取点，走近按 A 调查；每个只能拾取一次。' + (x.airship ? '需要飞空艇：第 5 章拿到飞空艇后才到得了。' : '');
+    return shotThumbEl(fieldShotSlot(r.key + '-' + x.n), fieldLabel(r, x), note, { kind: '定位图', name: r.region + ' 第 ' + x.n + ' 个 · ' + x.item + (x.qty > 1 ? '×' + x.qty : '') + (x.airship ? '（需要飞空艇）' : '') });
   }
 
   /* =====================================================================

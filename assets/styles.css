@@ -1725,6 +1725,16 @@ input[type="search"]::-webkit-search-cancel-button { -webkit-appearance: none; a
    12. 收集清单
    --------------------------------------------------------------------- */
 .check-layout { display: grid; grid-template-columns: 292px minmax(0, 1fr); gap: 32px; align-items: start; margin-top: 32px; }
+/* 页头 chip 行限宽 940px（2026-12-31 第二十六轮审查）：第八个 chip「野外道具 94 · 单独计」加上后，7 个 chip 合计 1102px，正好落在栏宽到顶（≥ 1424，1096px）的边上——
+   网页字体换进来的过程中（Noto Sans SC 的 latin 切片先到、数字变窄）会先挤成一排、CJK 切片到了又换回两排，页头在加载后两三秒跳 40px，
+   整页跟着跳，带 #tab-xxx 直达的落点也差 40px（1440 实测）。限宽到 940：两种字体状态下都是 5 + 2（和 1280 一样），不再换排；< 1267 的栏宽本来就不到 940，不受影响 */
+[data-page="checklist"] .page-head__meta { max-width: 940px; }
+/* 侧栏摘要（≥ 1000 是粘性的）：第二十六轮加了「野外道具（单独计）」一行后成了 8 行、整卡 698px，1366×768 这类矮视口里卡片底部的「重置全部进度」被顶出可视区；
+   ≥ 640 把行高 40 → 36、行距 6 → 4，列表块回到 7 行时的 316px、整卡约 652px；手机（≤ 640）的 44px 触控行高不受影响 */
+@media (min-width: 640px) {
+  .check-summary .summary__rows { gap: 4px; }
+  .check-summary .summary__rows button, .check-summary .summary__ext a { min-height: 36px; padding-top: 4px; padding-bottom: 4px; }
+}
 .check-summary { position: sticky; top: calc(var(--topbar-h) + 20px); }
 .summary { display: grid; gap: 12px; padding: 20px 20px 18px; }
 .summary__title { margin: 0; font: 700 18px/1.3 var(--font-display); color: var(--text); }
@@ -1790,21 +1800,28 @@ input[type="search"]::-webkit-search-cancel-button { -webkit-appearance: none; a
   .tabs.tabs--wrap > [role="tab"] { top: auto; justify-content: center; padding: 0 10px; border: 1px solid var(--line-strong); border-radius: var(--r); background: var(--surface); }
   .tabs.tabs--wrap > [role="tab"][aria-selected="true"] { border-color: var(--cyan); background: var(--cyan-soft); }
   .tabs.tabs--wrap > [role="tab"][aria-selected="true"]::before { left: 0; right: 0; top: 0; height: 2px; }
-  .tpanel[role="tabpanel"] { scroll-margin-top: 176px; }
+  /* hash 直达的落点（收集清单）：面板顶对齐时上方要放得下标签条，与 JS 校正的落点一致 = topbar 56 + 16 + 两排格子 104；
+     只给收集清单（.check-main）——装备页的 .tpanel 上面是一排页签（49px），用下面的通用值 121 */
+  .check-main .tpanel[role="tabpanel"] { scroll-margin-top: 176px; }
 }
 /* 手机 2 列格子：页签数是单数时最后一个占满一行，不留孤零零的半个 */
 @media (max-width: 639.98px) { .tabs.tabs--wrap > [role="tab"]:last-child:nth-child(odd) { grid-column: 1 / -1; } }
 
 .tpanel { padding: 20px 0 0; }
-/* hash 直达的落点：面板顶对齐时上方要放得下标签栏，与 JS 校正的落点一致（≥ 640 是 topbar 56 + 16 + 标签条两排 104；
-   手机是 72 + 16 + 8 个页签两列四排 216）。两处算出来的位置相同，谁先谁后都不会再动。 */
-.tpanel[role="tabpanel"] { scroll-margin-top: 304px; }
+/* hash 直达的落点：面板顶对齐时上方要放得下标签栏，与 JS 校正（app.js 的 revealTablist：topbar 高 + 16）一致：
+   一排页签 = 56 + 16 + 49 = 121（装备页）；收集清单 ≥ 640 两排格子 176（上面）、≤ 640 两列四排 272（第 14 节手机汇总里）。
+   两条规则算出来的位置相同，谁先谁后都不会再动。
+   （2026-12-31 第二十六轮审查：这条曾写成 304 放在 @media 之后，≥ 640 的 176 被它盖掉，1280 / 1440 直达 #tab-field 落在离顶 304px 处、
+   上方露出半句导语；装备页的 7 个一排页签也被带着从 121 跳到 304。现在按页分开写。） */
+.tpanel[role="tabpanel"] { scroll-margin-top: 121px; }
 .esper, .ck-group { scroll-margin-top: 88px; }
 .tpanel[hidden] { display: none; }
 .tpanel__head { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px 16px; align-items: baseline; }
 .tpanel__title { margin: 0; font: 700 20px/1.3 var(--font-display); color: var(--text); }
 .tpanel__count { margin: 0; font-size: 14px; line-height: 1.5; color: var(--text-2); font-variant-numeric: tabular-nums; }
 .tpanel__count b { color: var(--text); font-weight: 700; }
+/* 计数后面的口径说明（魔石来源「按下面逐章表枚举，不含 2 处采集点」）：小一号、弱化，三个数字先读到；窄屏放不下时整段掉到数字下一行 */
+.tpanel__count small { display: inline-block; margin-left: 4px; font-size: var(--fs-small); line-height: 1.5; color: var(--muted); }
 .tpanel__head .bar { grid-column: 1 / -1; margin-top: 6px; }
 .tpanel__head .switch { grid-column: 1 / -1; justify-self: start; margin-top: 8px; }
 .tpanel__note { margin: 14px 0 0; max-width: 68ch; font-size: 14px; line-height: 1.6; color: var(--muted); }
@@ -2359,19 +2376,19 @@ a.tag--hint:hover { border-color: var(--cyan); color: var(--cyan); }
 .col-chests__sumt small { font: 500 var(--fs-small)/1.3 var(--font-body); color: var(--muted); }
 .col-chests__sumd { flex: 1 1 auto; min-width: 0; font-size: 13px; line-height: 1.5; color: var(--muted); }
 .col-chests__fold .spoil__body { padding-top: 12px; }
-@media (max-width: 639.98px) {
-  .col-chests__fold > .spoil__sum { flex-wrap: wrap; row-gap: 4px; }
-  .col-chests__sumt { flex: 1 1 auto; }
-  .col-chests__sumd { flex-basis: 100%; }
-}
 /* 野外道具卡（第二十六轮）：通栏、和宝箱卡一样单列列表，默认折起来；「需要飞空艇」的编号格子用金色（与一次性区域的配色一致） */
 .col-card--fields { grid-column: 1 / -1; }
 .col-fields__fold > .spoil__sum { gap: 12px; padding-top: 10px; padding-bottom: 10px; }
 .col-fields__fold .spoil__body { padding-top: 12px; }
 .col-fields .col-slate__notes li.is-air .col-slate__n { border-color: color-mix(in srgb, var(--gold) 55%, transparent); background: var(--gold-soft); color: var(--gold); }
+/* 手机上两种折叠摘要（宝箱的忘却之宫 / 野外道具卡）排成两行：第一行 = 标题 + 右侧的折叠箭头，第二行 = 整宽的地区 / 地点说明。
+   （2026-12-31 第二十六轮审查前是 flex 换行：箭头 margin-left:auto 单独掉到最后一行，390 下多出一行；野外道具卡的标题还因为 nowrap 在 320 下撑出摘要右缘 18px。
+   现在标题放不下时在自己的格子里折行） */
 @media (max-width: 639.98px) {
-  .col-fields__fold > .spoil__sum { flex-wrap: wrap; row-gap: 4px; }
-  .col-fields__fold .col-chests__sumd { flex-basis: 100%; }
+  .col-chests__fold > .spoil__sum, .col-fields__fold > .spoil__sum { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 8px; row-gap: 4px; align-items: center; }
+  .col-chests__fold .col-chests__sumt, .col-fields__fold .col-chests__sumt { grid-column: 1; grid-row: 1; min-width: 0; flex-wrap: wrap; white-space: normal; }
+  .col-chests__fold .spoil__chev, .col-fields__fold .spoil__chev { grid-column: 2; grid-row: 1; margin-left: 0; }
+  .col-chests__fold .col-chests__sumd, .col-fields__fold .col-chests__sumd { grid-column: 1 / -1; grid-row: 2; }
 }
 .col-card__n { margin-left: 8px; font: 500 var(--fs-small)/1.3 var(--font-body); color: var(--muted); white-space: nowrap; }
 .col-list--links span { display: inline; }
@@ -2565,8 +2582,9 @@ a.tag--hint:hover { border-color: var(--cyan); color: var(--cyan); }
 /* 没截图的地点：行里没有第三列（缩略图列），说明整宽 */
 @container slate-line (min-width: 420px) { .col-slate__notes.is-noshot li { grid-template-columns: auto minmax(0, 1fr); } }
 @container slate-line (min-width: 440px) { .slate-place__notes.is-noshot li { grid-template-columns: auto minmax(0, 1fr); } }
-@container slate-line (max-width: 419.98px) { .col-slate__notes .slate-thumb--ph { width: auto; } }
-@container slate-line (max-width: 439.98px) { .slate-place__notes .slate-thumb--ph { width: auto; } }
+/* 行窄时小标按内容宽靠左（它是 grid 项目，width:auto 会被拉伸到整行，要再加 justify-self）：2026-12-31 第二十六轮审查补上，收集清单「野外道具」页签里唯一的小标（克罗伯斯·帐篷）在 390 下不再撑成一整条虚线框 */
+@container slate-line (max-width: 419.98px) { .col-slate__notes .slate-thumb--ph { width: auto; justify-self: start; } }
+@container slate-line (max-width: 439.98px) { .slate-place__notes .slate-thumb--ph { width: auto; justify-self: start; } }
 /* 定位图放大（<dialog>，原生 Esc 关闭；点遮罩关闭；可缩放 / 拖动）
    结构：工具栏（固定在上）→ 舞台 + 说明。视口太矮时舞台让出高度（图在舞台里居中留边），说明区自己滚动，工具栏不会被滚走；
    手机（<640）按钮 44px，桌面 40px；横屏矮窗口时说明放到舞台右侧 */
@@ -2734,7 +2752,8 @@ html.shot-lb-open, html.shot-lb-open body { overflow: hidden; }
   .pending-row { grid-template-columns: minmax(0, 1fr); }
   .pending-row > span:last-child { grid-column: 1; }
   .tabs-wrap [role="tabpanel"] { scroll-margin-top: 190px; }
-  .check-layout [role="tabpanel"] { scroll-margin-top: 240px; }
+  /* 收集清单（8 个页签两列四排 = 4×44 + 3×8 = 200px）：topbar 56 + 16 + 200 = 272，与 JS 校正的落点一致，首帧不再跳（2026-12-31 第二十六轮审查：原 240） */
+  .check-layout [role="tabpanel"] { scroll-margin-top: 272px; }
   .attr-chip { height: 26px; }
   .attr-chip .k { min-width: 15px; height: 15px; }
 }
