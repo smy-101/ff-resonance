@@ -2241,6 +2241,2910 @@
    "title": "第 8 章 · 水晶塔 第 9 个宝箱（天启剑）· game8.jp 位置截图（日文界面）",
    "page": "https://game8.jp/ffrs/836543"
   },
+  "enemy-icon-m-1": {
+   "from": "game8/enemy-icon-m-1.webp",
+   "site": "game8",
+   "alt": "ゾルダード兵画像",
+   "url": "https://img.game8.jp/13138208/6764d9206aea9c8d4fa85a7c74423d53.webp/original",
+   "title": "士兵（兵士）· 敌人图标",
+   "page": "https://game8.jp/ffrs/821719"
+  },
+  "enemy-icon-m-10": {
+   "from": "game8/enemy-icon-m-10.webp",
+   "site": "game8",
+   "alt": "マンドラゴラ画像",
+   "url": "https://img.game8.jp/13097118/778fcd866a99f4887d8382a787742ad2.webp/original",
+   "title": "曼陀罗（マンドラゴラ）· 敌人图标",
+   "page": "https://game8.jp/ffrs/821719"
+  },
+  "enemy-icon-m-100": {
+   "from": "game8/enemy-icon-m-100.webp",
+   "site": "game8",
+   "alt": "シュタール画像",
+   "url": "https://img.game8.jp/13138272/c4331a04ac9419cb2dd7ac48e53fe9e2.webp/original",
+   "title": "钢铁装甲（シュタール）· 敌人图标",
+   "page": "https://game8.jp/ffrs/821719"
+  },
+  "enemy-icon-m-101": {
+   "from": "game8/enemy-icon-m-101.webp",
+   "site": "game8",
+   "alt": "トレント画像",
+   "url": "https://img.game8.jp/13138175/f25e93d7c4d0ecda807060ad604ba388.webp/original",
+   "title": "树精（トレント）· 敌人图标",
+   "page": "https://game8.jp/ffrs/821719"
+  },
+  "enemy-icon-m-102": {
+   "from": "game8/enemy-icon-m-102.webp",
+   "site": "game8",
+   "alt": "ポーン画像",
+   "url": "https://img.game8.jp/13138388/368e8ba2b9f6cc421ced4b40106cee9e.webp/original",
+   "title": "石卒（ポーン）· 敌人图标",
+   "page": "https://game8.jp/ffrs/821719"
+  },
+  "enemy-icon-m-103": {
+   "from": "game8/enemy-icon-m-103.webp",
+   "site": "game8",
+   "alt": "ユピテル画像",
+   "url": "https://img.game8.jp/13138268/0e9b62a65eb6a1d03f640076b9169515.webp/original",
+   "title": "朱庇特（ユピテル）· 敌人图标",
+   "page": "https://game8.jp/ffrs/821719"
+  },
+  "enemy-icon-m-104": {
+   "from": "game8/enemy-icon-m-104.webp",
+   "site": "game8",
+   "alt": "吸血草画像",
+   "url": "https://img.game8.jp/13138316/e7745b730f2a4928d0858fc3d5b15516.webp/original",
+   "title": "吸血草（吸血草）· 敌人图标",
+   "page": "https://game8.jp/ffrs/821719"
+  },
+  "enemy-icon-m-105": {
+   "from": "game8/enemy-icon-m-105.webp",
+   "site": "game8",
+   "alt": "石像獣画像",
+   "url": "https://img.game8.jp/13138376/2e61064ec865ff020526db02be43a090.webp/original",
+   "title": "石像兽（石像獣）· 敌人图标",
+   "page": "https://game8.jp/ffrs/821719"
+  },
+  "enemy-icon-m-107": {
+   "from": "game8/enemy-icon-m-107.webp",
+   "site": "game8",
+   "alt": "アースメデューサ画像",
+   "url": "https://img.game8.jp/13138015/17b872fabe5b528f31fca40eed9d85d0.webp/original",
+   "title": "梅杜莎（メデューサ）· 敌人图标（含变体 メデューサ（図書館）＝ game8 的 アースメデューサ）",
+   "page": "https://game8.jp/ffrs/821719"
+  },
+  "enemy-icon-m-108": {
+   "from": "game8/enemy-icon-m-108.webp",
+   "site": "game8",
+   "alt": "イエローソウル画像",
+   "url": "https://img.game8.jp/13138032/319c66a90f9cfa3013d7190082954ea2.webp/original",
+   "title": "黄之魂（イエローソウル）· 敌人图标",
+   "page": "https://game8.jp/ffrs/821719"
+  },
+  "enemy-icon-m-109": {
+   "from": "game8/enemy-icon-m-109.webp",
+   "site": "game8",
+   "alt": "ガスト画像",
+   "url": "https://img.game8.jp/13138168/cbcf7d1011b7a39c921da0e6c41023dc.webp/original",
+   "title": "妖鬼（ガスト）· 敌人图标",
+   "page": "https://game8.jp/ffrs/821719"
+  },
+  "enemy-icon-m-11": {
+   "from": "game8/enemy-icon-m-11.webp",
+   "site": "game8",
+   "alt": "ダイブイーグル画像",
+   "url": "https://img.game8.jp/13097126/984da543c416197996c1f406fd93db78.webp/original",
+   "title": "俯冲鹰（ダイブイーグル）· 敌人图标",
+   "page": "https://game8.jp/ffrs/821719"
+  },
+  "enemy-icon-m-110": {
+   "from": "game8/enemy-icon-m-110.webp",
+   "site": "game8",
+   "alt": "ダークスケルトン画像",
+   "url": "https://img.game8.jp/13097152/73af2117d54939e02cabfd7b180ecf8b.webp/original",
+   "title": "黑暗骸骨（ダークスケルトン）· 敌人图标",
+   "page": "https://game8.jp/ffrs/821719"
+  },
+  "enemy-icon-m-111": {
+   "from": "game8/enemy-icon-m-111.webp",
+   "site": "game8",
+   "alt": "プラクティ画像",
+   "url": "https://img.game8.jp/13138401/0a8e5d33d2a4981e2bf83e1319cd2e6c.webp/original",
+   "title": "小精怪（プラクティ）· 敌人图标",
+   "page": "https://game8.jp/ffrs/821719"
+  },
+  "enemy-icon-m-112": {
+   "from": "game8/enemy-icon-m-112.webp",
+   "site": "game8",
+   "alt": "グレートリザード画像",
+   "url": "https://img.game8.jp/13138084/7d909f2385a1ea0fd620f158244d374c.webp/original",
+   "title": "大蜥蜴（グレートリザード）· 敌人图标",
+   "page": "https://game8.jp/ffrs/821719"
+  },
+  "enemy-icon-m-113": {
+   "from": "game8/enemy-icon-m-113.webp",
+   "site": "game8",
+   "alt": "ハンガー画像",
+   "url": "https://img.game8.jp/13138227/566e39bfa6a4294bb5aa81e2ba553b60.webp/original",
+   "title": "饿鬼（ハンガー）· 敌人图标",
+   "page": "https://game8.jp/ffrs/821719"
+  },
+  "enemy-icon-m-115": {
+   "from": "game8/enemy-icon-m-115.webp",
+   "site": "game8",
+   "alt": "グシオン画像",
+   "url": "https://img.game8.jp/13138089/d937c83cab47033c15ab8d0f5d0ad6c5.webp/original",
+   "title": "古辛（グシオン）· 敌人图标",
+   "page": "https://game8.jp/ffrs/821719"
+  },
+  "enemy-icon-m-117": {
+   "from": "game8/enemy-icon-m-117.webp",
+   "site": "game8",
+   "alt": "ソウルイーター画像",
+   "url": "https://img.game8.jp/13138295/f625da729c779a8d672453bf3d93b49c.webp/original",
+   "title": "噬魂者（ソウルイーター）· 敌人图标",
+   "page": "https://game8.jp/ffrs/821719"
+  },
+  "enemy-icon-m-118": {
+   "from": "game8/enemy-icon-m-118.webp",
+   "site": "game8",
+   "alt": "カイザーウルフ画像",
+   "url": "https://img.game8.jp/13138078/28c91e32586ef5ac5fc0da6d3797d69b.webp/original",
+   "title": "皇帝狼（カイザーウルフ）· 敌人图标",
+   "page": "https://game8.jp/ffrs/821719"
+  },
+  "enemy-icon-m-119": {
+   "from": "game8/enemy-icon-m-119.webp",
+   "site": "game8",
+   "alt": "デストロイダー画像",
+   "url": "https://img.game8.jp/13138173/ed29cc8b59088d4ca7c363f895e70366.webp/original",
+   "title": "破坏魔（デストロイダー）· 敌人图标",
+   "page": "https://game8.jp/ffrs/821719"
+  },
+  "enemy-icon-m-12": {
+   "from": "game8/enemy-icon-m-12.webp",
+   "site": "game8",
+   "alt": "ポイズントード画像",
+   "url": "https://img.game8.jp/13097154/1ce8488d02cc248f292312ffd0e3c04d.webp/original",
+   "title": "毒蛙（ポイズントード）· 敌人图标",
+   "page": "https://game8.jp/ffrs/821719"
+  },
+  "enemy-icon-m-120": {
+   "from": "game8/enemy-icon-m-120.webp",
+   "site": "game8",
+   "alt": "マッドタイラント画像",
+   "url": "https://img.game8.jp/13138434/807c297cf133eb98635138f1438d6c67.webp/original",
+   "title": "疯狂的暴君（マッドタイラント）· 敌人图标",
+   "page": "https://game8.jp/ffrs/821719"
+  },
+  "enemy-icon-m-121": {
+   "from": "game8/enemy-icon-m-121.webp",
+   "site": "game8",
+   "alt": "ビッグベア画像",
+   "url": "https://img.game8.jp/13138240/dbc1ecb41a16e4e8d930f962338a3387.webp/original",
+   "title": "大熊（ビッグベア）· 敌人图标",
+   "page": "https://game8.jp/ffrs/821719"
+  },
+  "enemy-icon-m-122": {
+   "from": "game8/enemy-icon-m-122.webp",
+   "site": "game8",
+   "alt": "イビルベア画像",
+   "url": "https://img.game8.jp/13138069/ebff10f014cabbade125c95c08cb036f.webp/original",
+   "title": "恶魔熊（イビルベア）· 敌人图标",
+   "page": "https://game8.jp/ffrs/821719"
+  },
+  "enemy-icon-m-123": {
+   "from": "game8/enemy-icon-m-123.webp",
+   "site": "game8",
+   "alt": "クアール画像",
+   "url": "https://img.game8.jp/13138102/2035ab2213c97f78449f313e0a43ff4a.webp/original",
+   "title": "长须豹（クアール）· 敌人图标",
+   "page": "https://game8.jp/ffrs/821719"
+  },
+  "enemy-icon-m-124": {
+   "from": "game8/enemy-icon-m-124.webp",
+   "site": "game8",
+   "alt": "バンデルクアール画像",
+   "url": "https://img.game8.jp/13138332/d44467e3342fb91452e8712f35948311.webp/original",
+   "title": "斑攫豹（バンデルクアール）· 敌人图标",
+   "page": "https://game8.jp/ffrs/821719"
+  },
+  "enemy-icon-m-125": {
+   "from": "game8/enemy-icon-m-125.webp",
+   "site": "game8",
+   "alt": "ステルスクアール画像",
+   "url": "https://img.game8.jp/13138148/356b855bdcde274666f5731ed7b59a15.webp/original",
+   "title": "隐形长须豹（ステルスクアール）· 敌人图标",
+   "page": "https://game8.jp/ffrs/821719"
+  },
+  "enemy-icon-m-126": {
+   "from": "game8/enemy-icon-m-126.webp",
+   "site": "game8",
+   "alt": "キマイラ画像",
+   "url": "https://img.game8.jp/13138157/13672503b0ef350ea0f50e61ed6c8cd5.webp/original",
+   "title": "奇美拉（キマイラ）· 敌人图标",
+   "page": "https://game8.jp/ffrs/821719"
+  },
+  "enemy-icon-m-127": {
+   "from": "game8/enemy-icon-m-127.webp",
+   "site": "game8",
+   "alt": "キマイラブレイン画像",
+   "url": "https://img.game8.jp/13138122/bff03d93a29fa48b7bc23533d3d367f9.webp/original",
+   "title": "智化奇美拉（キマイラブレイン）· 敌人图标",
+   "page": "https://game8.jp/ffrs/821719"
+  },
+  "enemy-icon-m-128": {
+   "from": "game8/enemy-icon-m-128.webp",
+   "site": "game8",
+   "alt": "ドルムキマイラ画像",
+   "url": "https://img.game8.jp/13097144/47bf83a9d24333affcf4096122ef7987.webp/original",
+   "title": "死化奇美拉（ドルムキマイラ）· 敌人图标",
+   "page": "https://game8.jp/ffrs/821719"
+  },
+  "enemy-icon-m-13": {
+   "from": "game8/enemy-icon-m-13.webp",
+   "site": "game8",
+   "alt": "キラーマンティス画像",
+   "url": "https://img.game8.jp/13138147/8d14f47847aed752a27b9f863db53438.webp/original",
+   "title": "杀人螳螂（キラーマンティス）· 敌人图标",
+   "page": "https://game8.jp/ffrs/821719"
+  },
+  "enemy-icon-m-131": {
+   "from": "game8/enemy-icon-m-131.webp",
+   "site": "game8",
+   "alt": "アパンダ画像",
+   "url": "https://img.game8.jp/13138018/5b99bfb5d6081cce474b17880d048c96.webp/original",
+   "title": "阿班达（アパンダ）· 敌人图标",
+   "page": "https://game8.jp/ffrs/821719"
+  },
+  "enemy-icon-m-132": {
+   "from": "game8/enemy-icon-m-132.webp",
+   "site": "game8",
+   "alt": "コカトリス画像",
+   "url": "https://img.game8.jp/13138178/0891a079e65868cdb1706009df8cf4bf.webp/original",
+   "title": "蛇鸡兽（コカトリス）· 敌人图标",
+   "page": "https://game8.jp/ffrs/821719"
+  },
+  "enemy-icon-m-133": {
+   "from": "game8/enemy-icon-m-133.webp",
+   "site": "game8",
+   "alt": "シムルグ画像",
+   "url": "https://img.game8.jp/13138242/5cbae406d281941e06fb5676c63a3843.webp/original",
+   "title": "西牟鸟（シムルグ）· 敌人图标",
+   "page": "https://game8.jp/ffrs/821719"
+  },
+  "enemy-icon-m-134": {
+   "from": "game8/enemy-icon-m-134.webp",
+   "site": "game8",
+   "alt": "ビッグバード画像",
+   "url": "https://img.game8.jp/13138195/f931fdab0e1d960b2969ad9201b6422a.webp/original",
+   "title": "巨鸟（ビッグバード）· 敌人图标",
+   "page": "https://game8.jp/ffrs/821719"
+  },
+  "enemy-icon-m-135": {
+   "from": "game8/enemy-icon-m-135.webp",
+   "site": "game8",
+   "alt": "フォルスラコス画像",
+   "url": "https://img.game8.jp/13138336/9338f49482ac008fff3ce914e892b4f7.webp/original",
+   "title": "恐鹤（フォルスラコス）· 敌人图标",
+   "page": "https://game8.jp/ffrs/821719"
+  },
+  "enemy-icon-m-137": {
+   "from": "game8/enemy-icon-m-137.webp",
+   "site": "game8",
+   "alt": "きょだいちょう画像",
+   "url": "https://img.game8.jp/13138172/a122327e14fd16504a317811cb17e54f.webp/original",
+   "title": "巨型怪鸟（きょだいちょう）· 敌人图标",
+   "page": "https://game8.jp/ffrs/821719"
+  },
+  "enemy-icon-m-138": {
+   "from": "game8/enemy-icon-m-138.webp",
+   "site": "game8",
+   "alt": "シャンタク画像",
+   "url": "https://img.game8.jp/13138149/3e96279a662c5affdc890d5e7d8dccf6.webp/original",
+   "title": "夏塔克鸟（シャンタク）· 敌人图标",
+   "page": "https://game8.jp/ffrs/821719"
+  },
+  "enemy-icon-m-139": {
+   "from": "game8/enemy-icon-m-139.webp",
+   "site": "game8",
+   "alt": "オーガニトード画像",
+   "url": "https://img.game8.jp/13138073/fe0f9d8da9cb6190dd524164323f9c0b.webp/original",
+   "title": "生化蛙（オーガニトード）· 敌人图标",
+   "page": "https://game8.jp/ffrs/821719"
+  },
+  "enemy-icon-m-14": {
+   "from": "game8/enemy-icon-m-14.webp",
+   "site": "game8",
+   "alt": "幽鬼兵画像",
+   "url": "https://img.game8.jp/13097128/982a66a10dd7588143f3f76f3379f929.webp/original",
+   "title": "幽鬼兵（幽鬼兵）· 敌人图标",
+   "page": "https://game8.jp/ffrs/821719"
+  },
+  "enemy-icon-m-140": {
+   "from": "game8/enemy-icon-m-140.webp",
+   "site": "game8",
+   "alt": "イエローゼリー画像",
+   "url": "https://img.game8.jp/13138046/33ba32dd4653aeb0e84c1870e53bff37.webp/original",
+   "title": "黄色胶质怪（イエローゼリー）· 敌人图标",
+   "page": "https://game8.jp/ffrs/821719"
+  },
+  "enemy-icon-m-141": {
+   "from": "game8/enemy-icon-m-141.webp",
+   "site": "game8",
+   "alt": "ブラックプリン画像",
+   "url": "https://img.game8.jp/13138256/83dd5f9851c52320862a54bbcfaffa8a.webp/original",
+   "title": "黑色软糊怪（ブラックプリン）· 敌人图标",
+   "page": "https://game8.jp/ffrs/821719"
+  },
+  "enemy-icon-m-142": {
+   "from": "game8/enemy-icon-m-142.webp",
+   "site": "game8",
+   "alt": "プリンプリンセス画像",
+   "url": "https://img.game8.jp/13138214/13c4135bb8e52d5c5023bca5bf1d47a2.webp/original",
+   "title": "布丁公主（プリンプリンセス）· 敌人图标",
+   "page": "https://game8.jp/ffrs/821719"
+  },
+  "enemy-icon-m-143": {
+   "from": "game8/enemy-icon-m-143.webp",
+   "site": "game8",
+   "alt": "ホワイトムース画像",
+   "url": "https://img.game8.jp/13138364/ba7809012de98eb8c764db8a94c34879.webp/original",
+   "title": "白色慕斯怪（ホワイトムース）· 敌人图标",
+   "page": "https://game8.jp/ffrs/821719"
+  },
+  "enemy-icon-m-144": {
+   "from": "game8/enemy-icon-m-144.webp",
+   "site": "game8",
+   "alt": "レイジングスパイク画像",
+   "url": "https://img.game8.jp/13138277/55ae51c60e8415b9ca91077f90f99735.webp/original",
+   "title": "狂怒鱼龙（レイジングスパイク）· 敌人图标",
+   "page": "https://game8.jp/ffrs/821719"
+  },
+  "enemy-icon-m-145": {
+   "from": "game8/enemy-icon-m-145.webp",
+   "site": "game8",
+   "alt": "マーマン画像",
+   "url": "https://img.game8.jp/13138426/ce745fa4c67542ea71d99a38adf3aa33.webp/original",
+   "title": "半鱼人（マーマン）· 敌人图标",
+   "page": "https://game8.jp/ffrs/821719"
+  },
+  "enemy-icon-m-146": {
+   "from": "game8/enemy-icon-m-146.webp",
+   "site": "game8",
+   "alt": "ブラックシャーク画像",
+   "url": "https://img.game8.jp/13138202/2b7d0f1393a88ac64ec783a12bd0c567.webp/original",
+   "title": "黑鲨（ブラックシャーク）· 敌人图标",
+   "page": "https://game8.jp/ffrs/821719"
+  },
+  "enemy-icon-m-147": {
+   "from": "game8/enemy-icon-m-147.webp",
+   "site": "game8",
+   "alt": "メガロドン画像",
+   "url": "https://img.game8.jp/13138397/a2b31b539430e7a2f443952a4e58ff76.webp/original",
+   "title": "巨齿鲨（メガロドン）· 敌人图标",
+   "page": "https://game8.jp/ffrs/821719"
+  },
+  "enemy-icon-m-148": {
+   "from": "game8/enemy-icon-m-148.webp",
+   "site": "game8",
+   "alt": "マグマントータス画像",
+   "url": "https://img.game8.jp/13138393/f9ab351600e26ddc4c8a56dd0b3e7ec3.webp/original",
+   "title": "熔岩龟（マグマントータス）· 敌人图标",
+   "page": "https://game8.jp/ffrs/821719"
+  },
+  "enemy-icon-m-15": {
+   "from": "game8/enemy-icon-m-15.webp",
+   "site": "game8",
+   "alt": "ワイルドナック画像",
+   "url": "https://img.game8.jp/13138402/d99c686cc81ee0c9521adacf03f83477.webp/original",
+   "title": "野狼（ワイルドナック）· 敌人图标",
+   "page": "https://game8.jp/ffrs/821719"
+  },
+  "enemy-icon-m-150": {
+   "from": "game8/enemy-icon-m-150.webp",
+   "site": "game8",
+   "alt": "アメーボゾア画像",
+   "url": "https://img.game8.jp/13138050/ddec9cbff6654a9aa2a11a2b5730a05e.webp/original",
+   "title": "变形虫（アメーボゾア）· 敌人图标",
+   "page": "https://game8.jp/ffrs/821719"
+  },
+  "enemy-icon-m-151": {
+   "from": "game8/enemy-icon-m-151.webp",
+   "site": "game8",
+   "alt": "ライボソーム画像",
+   "url": "https://img.game8.jp/13138347/6b68318d0e4a7b6848b91823a344cbb4.webp/original",
+   "title": "侵蚀变形虫（ライボソーム）· 敌人图标",
+   "page": "https://game8.jp/ffrs/821719"
+  },
+  "enemy-icon-m-152": {
+   "from": "game8/enemy-icon-m-152.webp",
+   "site": "game8",
+   "alt": "アーリマン画像",
+   "url": "https://img.game8.jp/13138011/5e9befeb1c76ff76e2a282eb9553466c.webp/original",
+   "title": "冥鬼之眼（アーリマン）· 敌人图标",
+   "page": "https://game8.jp/ffrs/821719"
+  },
+  "enemy-icon-m-153": {
+   "from": "game8/enemy-icon-m-153.webp",
+   "site": "game8",
+   "alt": "プレイグ画像",
+   "url": "https://img.game8.jp/13138378/2f878975d54f34025fe253ec5108057a.webp/original",
+   "title": "灾祸之瞳（プレイグ）· 敌人图标",
+   "page": "https://game8.jp/ffrs/821719"
+  },
+  "enemy-icon-m-154": {
+   "from": "game8/enemy-icon-m-154.webp",
+   "site": "game8",
+   "alt": "ブラッディレッド画像",
+   "url": "https://img.game8.jp/13138325/cf9302049b8e7fe9623961aa42529ba1.webp/original",
+   "title": "血色眼（ブラッディレッド）· 敌人图标",
+   "page": "https://game8.jp/ffrs/821719"
+  },
+  "enemy-icon-m-155": {
+   "from": "game8/enemy-icon-m-155.webp",
+   "site": "game8",
+   "alt": "サタナジュニア画像",
+   "url": "https://img.game8.jp/13138235/98f208ba155007616674514d3318d677.webp/original",
+   "title": "小恶魔（サタナジュニア）· 敌人图标",
+   "page": "https://game8.jp/ffrs/821719"
+  },
+  "enemy-icon-m-156": {
+   "from": "game8/enemy-icon-m-156.webp",
+   "site": "game8",
+   "alt": "グレネード画像",
+   "url": "https://img.game8.jp/13138088/a7bac1673976bd84f15a56715b8a91fe.webp/original",
+   "title": "榴弹怪（グレネード）· 敌人图标",
+   "page": "https://game8.jp/ffrs/821719"
+  },
+  "enemy-icon-m-157": {
+   "from": "game8/enemy-icon-m-157.webp",
+   "site": "game8",
+   "alt": "ペイニーボム画像",
+   "url": "https://img.game8.jp/13138383/d2cae3d12f9b665a22d5fddcb76be3f1.webp/original",
+   "title": "痛楚炸弹（ペイニーボム）· 敌人图标",
+   "page": "https://game8.jp/ffrs/821719"
+  },
+  "enemy-icon-m-158": {
+   "from": "game8/enemy-icon-m-158.webp",
+   "site": "game8",
+   "alt": "ピュロボロス画像",
+   "url": "https://img.game8.jp/13138386/42c619afa05df4ff8a7547c7e92d0620.webp/original",
+   "title": "爆破怪（ピュロボロス）· 敌人图标",
+   "page": "https://game8.jp/ffrs/821719"
+  },
+  "enemy-icon-m-159": {
+   "from": "game8/enemy-icon-m-159.webp",
+   "site": "game8",
+   "alt": "ヘルズハーレー画像",
+   "url": "https://img.game8.jp/13138345/35dbfa0ab2e6157af5897e7415aecc93.webp/original",
+   "title": "地狱骑士（ヘルズハーレー）· 敌人图标",
+   "page": "https://game8.jp/ffrs/821719"
+  },
+  "enemy-icon-m-16": {
+   "from": "game8/enemy-icon-m-16.webp",
+   "site": "game8",
+   "alt": "ゴブリンガード画像",
+   "url": "https://img.game8.jp/13097143/fd7fb1bc230e749c45776c6c174bba95.webp/original",
+   "title": "哥布林守卫（ゴブリンガード）· 敌人图标",
+   "page": "https://game8.jp/ffrs/821719"
+  },
+  "enemy-icon-m-160": {
+   "from": "game8/enemy-icon-m-160.webp",
+   "site": "game8",
+   "alt": "トライアライド画像",
+   "url": "https://img.game8.jp/13138194/f992f993d17fa0d47796a60ce375d06a.webp/original",
+   "title": "试炼骑士（トライアライド）· 敌人图标",
+   "page": "https://game8.jp/ffrs/821719"
+  },
+  "enemy-icon-m-161": {
+   "from": "game8/enemy-icon-m-161.webp",
+   "site": "game8",
+   "alt": "ダンテ画像",
+   "url": "https://img.game8.jp/13138187/b1c8a477980fa311b1c976383a6c3deb.webp/original",
+   "title": "但丁（ダンテ）· 敌人图标",
+   "page": "https://game8.jp/ffrs/821719"
+  },
+  "enemy-icon-m-162": {
+   "from": "game8/enemy-icon-m-162.webp",
+   "site": "game8",
+   "alt": "アビサル画像",
+   "url": "https://img.game8.jp/13138031/4e8f2ec5fd655a9d266fb9a9128955f3.webp/original",
+   "title": "深渊恶魔（アビサル）· 敌人图标",
+   "page": "https://game8.jp/ffrs/821719"
+  },
+  "enemy-icon-m-163": {
+   "from": "game8/enemy-icon-m-163.webp",
+   "site": "game8",
+   "alt": "グラトニー画像",
+   "url": "https://img.game8.jp/13138156/e86817042223f2d13f453bbf22f3a639.webp/original",
+   "title": "贪食者（グラトニー）· 敌人图标",
+   "page": "https://game8.jp/ffrs/821719"
+  },
+  "enemy-icon-m-164": {
+   "from": "game8/enemy-icon-m-164.webp",
+   "site": "game8",
+   "alt": "アイスリザード画像",
+   "url": "https://img.game8.jp/13138016/51b361fa5a25bc5ef2b54a62b99ae1bd.webp/original",
+   "title": "寒冰蜥蜴（アイスリザード）· 敌人图标",
+   "page": "https://game8.jp/ffrs/821719"
+  },
+  "enemy-icon-m-166": {
+   "from": "game8/enemy-icon-m-166.webp",
+   "site": "game8",
+   "alt": "ファイアリザード画像",
+   "url": "https://img.game8.jp/13138303/4d25864f5f2886ff05572c342572fb5b.webp/original",
+   "title": "火蜥蜴（ファイアリザード）· 敌人图标",
+   "page": "https://game8.jp/ffrs/821719"
+  },
+  "enemy-icon-m-167": {
+   "from": "game8/enemy-icon-m-167.webp",
+   "site": "game8",
+   "alt": "ゴモリー画像",
+   "url": "https://img.game8.jp/13138181/ed9add62843da50b4da4beeaa9bc6800.webp/original",
+   "title": "戈莫莉（ゴモリー）· 敌人图标",
+   "page": "https://game8.jp/ffrs/821719"
+  },
+  "enemy-icon-m-168": {
+   "from": "game8/enemy-icon-m-168.webp",
+   "site": "game8",
+   "alt": "アースメデューサ画像",
+   "url": "https://img.game8.jp/13138015/17b872fabe5b528f31fca40eed9d85d0.webp/original",
+   "title": "大地梅杜莎（アースメデューサ）· 敌人图标",
+   "page": "https://game8.jp/ffrs/821719"
+  },
+  "enemy-icon-m-169": {
+   "from": "game8/enemy-icon-m-169.webp",
+   "site": "game8",
+   "alt": "アルケニー画像",
+   "url": "https://img.game8.jp/13138076/74b20ede57e33e0f0fcb93792ff3a367.webp/original",
+   "title": "阿剌克涅（アルケニー）· 敌人图标",
+   "page": "https://game8.jp/ffrs/821719"
+  },
+  "enemy-icon-m-17": {
+   "from": "game8/enemy-icon-m-17.webp",
+   "site": "game8",
+   "alt": "サージェント画像",
+   "url": "https://img.game8.jp/13138226/50d54ecf1c91cf13a1bde2ec3707b5a0.webp/original",
+   "title": "中士（サージェント）· 敌人图标",
+   "page": "https://game8.jp/ffrs/821719"
+  },
+  "enemy-icon-m-170": {
+   "from": "game8/enemy-icon-m-170.webp",
+   "site": "game8",
+   "alt": "メーディア画像",
+   "url": "https://img.game8.jp/13138301/646c2fe7c4b8e0d21e65b138392a63e6.webp/original",
+   "title": "美狄亚（メーディア）· 敌人图标",
+   "page": "https://game8.jp/ffrs/821719"
+  },
+  "enemy-icon-m-171": {
+   "from": "game8/enemy-icon-m-171.webp",
+   "site": "game8",
+   "alt": "メッサリーナ画像",
+   "url": "https://img.game8.jp/13138432/15d70c24ea0842777ca3ff39b6eaa800.webp/original",
+   "title": "梅萨里娜（メッサリーナ）· 敌人图标",
+   "page": "https://game8.jp/ffrs/821719"
+  },
+  "enemy-icon-m-172": {
+   "from": "game8/enemy-icon-m-172.webp",
+   "site": "game8",
+   "alt": "ゴブリンプリンス画像",
+   "url": "https://img.game8.jp/13138212/0adee3d8d98ef2919db328fa31a1ace6.webp/original",
+   "title": "哥布林王子（ゴブリンプリンス）· 敌人图标",
+   "page": "https://game8.jp/ffrs/821719"
+  },
+  "enemy-icon-m-173": {
+   "from": "game8/enemy-icon-m-173.webp",
+   "site": "game8",
+   "alt": "ダークウィザード画像",
+   "url": "https://img.game8.jp/13138204/19b743cc6407da675c83b5a26eca4caa.webp/original",
+   "title": "黑暗巫师（ダークウィザード）· 敌人图标",
+   "page": "https://game8.jp/ffrs/821719"
+  },
+  "enemy-icon-m-174": {
+   "from": "game8/enemy-icon-m-174.webp",
+   "site": "game8",
+   "alt": "あんこくまどうし画像",
+   "url": "https://img.game8.jp/13138082/24fbb392b024591124fdbb325a34adc4.webp/original",
+   "title": "暗黑魔道师（あんこくまどうし）· 敌人图标",
+   "page": "https://game8.jp/ffrs/821719"
+  },
+  "enemy-icon-m-175": {
+   "from": "game8/enemy-icon-m-175.webp",
+   "site": "game8",
+   "alt": "スペクター画像",
+   "url": "https://img.game8.jp/13138193/a4d02f4a22b3aa99d9832432df03f226.webp/original",
+   "title": "鬼怪（スペクター）· 敌人图标",
+   "page": "https://game8.jp/ffrs/821719"
+  },
+  "enemy-icon-m-177": {
+   "from": "game8/enemy-icon-m-177.webp",
+   "site": "game8",
+   "alt": "強化幽鬼兵画像",
+   "url": "https://img.game8.jp/13097119/6f745982c0c8392fc3547235e38ed10f.webp/original",
+   "title": "强化幽鬼兵（強化幽鬼兵）· 敌人图标",
+   "page": "https://game8.jp/ffrs/821719"
+  },
+  "enemy-icon-m-178": {
+   "from": "game8/enemy-icon-m-178.webp",
+   "site": "game8",
+   "alt": "ゾルダード兵画像",
+   "url": "https://img.game8.jp/13138208/6764d9206aea9c8d4fa85a7c74423d53.webp/original",
+   "title": "佐尔达多士兵（ゾルダード兵）· 敌人图标",
+   "page": "https://game8.jp/ffrs/821719"
+  },
+  "enemy-icon-m-179": {
+   "from": "game8/enemy-icon-m-179.webp",
+   "site": "game8",
+   "alt": "ルーテナント画像",
+   "url": "https://img.game8.jp/13138276/61ea320162ad2839e189d26c05eb3e70.webp/original",
+   "title": "中尉（ルーテナント）· 敌人图标",
+   "page": "https://game8.jp/ffrs/821719"
+  },
+  "enemy-icon-m-18": {
+   "from": "game8/enemy-icon-m-18.webp",
+   "site": "game8",
+   "alt": "したっぱ画像",
+   "url": "https://img.game8.jp/13097138/18450965b35b36804a593a4a899812c5.webp/original",
+   "title": "小贼（したっぱ）· 敌人图标",
+   "page": "https://game8.jp/ffrs/821719"
+  },
+  "enemy-icon-m-180": {
+   "from": "game8/enemy-icon-m-180.webp",
+   "site": "game8",
+   "alt": "パニッシャー画像",
+   "url": "https://img.game8.jp/13138297/2c4952416e43ec2f82aad1cbfe7c0c5a.webp/original",
+   "title": "惩罚者（パニッシャー）· 敌人图标",
+   "page": "https://game8.jp/ffrs/821719"
+  },
+  "enemy-icon-m-182": {
+   "from": "game8/enemy-icon-m-182.webp",
+   "site": "game8",
+   "alt": "オーガチーフ画像",
+   "url": "https://img.game8.jp/13138085/380315297fa766b23a41d3bff63135d3.webp/original",
+   "title": "上级食人魔（オーガチーフ）· 敌人图标",
+   "page": "https://game8.jp/ffrs/821719"
+  },
+  "enemy-icon-m-183": {
+   "from": "game8/enemy-icon-m-183.webp",
+   "site": "game8",
+   "alt": "バーサオーガ画像",
+   "url": "https://img.game8.jp/13138387/847c7159ba6d3e20c0344fccefc92edf.webp/original",
+   "title": "狂暴食人魔（バーサオーガ）· 敌人图标",
+   "page": "https://game8.jp/ffrs/821719"
+  },
+  "enemy-icon-m-184": {
+   "from": "game8/enemy-icon-m-184.webp",
+   "site": "game8",
+   "alt": "カブラカン画像",
+   "url": "https://img.game8.jp/13138100/e920cf7b8903c4a979f8adc75988dd21.webp/original",
+   "title": "卡布拉冈（カブラカン）· 敌人图标",
+   "page": "https://game8.jp/ffrs/821719"
+  },
+  "enemy-icon-m-185": {
+   "from": "game8/enemy-icon-m-185.webp",
+   "site": "game8",
+   "alt": "ヒルギガース画像",
+   "url": "https://img.game8.jp/13138273/56de00e2f8a67cf758e47b1e0bfba556.webp/original",
+   "title": "山丘基迦巨人（ヒルギガース）· 敌人图标",
+   "page": "https://game8.jp/ffrs/821719"
+  },
+  "enemy-icon-m-186": {
+   "from": "game8/enemy-icon-m-186.webp",
+   "site": "game8",
+   "alt": "サンダーギガース画像",
+   "url": "https://img.game8.jp/13138232/fe3ecf60e6bbb75285bf4b972444fc9c.webp/original",
+   "title": "雷电基迦巨人（サンダーギガース）· 敌人图标",
+   "page": "https://game8.jp/ffrs/821719"
+  },
+  "enemy-icon-m-187": {
+   "from": "game8/enemy-icon-m-187.webp",
+   "site": "game8",
+   "alt": "ジャクルトゥ画像",
+   "url": "https://img.game8.jp/13138246/066b4eb93a217ee21a0ca790fd491899.webp/original",
+   "title": "杰克尔图（ジャクルトゥ）· 敌人图标",
+   "page": "https://game8.jp/ffrs/821719"
+  },
+  "enemy-icon-m-188": {
+   "from": "game8/enemy-icon-m-188.webp",
+   "site": "game8",
+   "alt": "ウォッチャー画像",
+   "url": "https://img.game8.jp/13138067/39ec48b82a860b7738f887dc415c4680.webp/original",
+   "title": "看守者（ウォッチャー）· 敌人图标",
+   "page": "https://game8.jp/ffrs/821719"
+  },
+  "enemy-icon-m-189": {
+   "from": "game8/enemy-icon-m-189.webp",
+   "site": "game8",
+   "alt": "ロストサーチャー画像",
+   "url": "https://img.game8.jp/13138357/1e71024bfd464845bb4940bcc5249c98.webp/original",
+   "title": "迷失搜寻者（ロストサーチャー）· 敌人图标",
+   "page": "https://game8.jp/ffrs/821719"
+  },
+  "enemy-icon-m-19": {
+   "from": "game8/enemy-icon-m-19.webp",
+   "site": "game8",
+   "alt": "ナッツイーター画像",
+   "url": "https://img.game8.jp/13097135/47cd6ea9fcbb4b1a0abcddb78810e7ea.webp/original",
+   "title": "食果花鼠（ナッツイーター）· 敌人图标",
+   "page": "https://game8.jp/ffrs/821719"
+  },
+  "enemy-icon-m-191": {
+   "from": "game8/enemy-icon-m-191.webp",
+   "site": "game8",
+   "alt": "タルヴォス画像",
+   "url": "https://img.game8.jp/13138261/fd7560f057822a399fbe07a936ff3377.webp/original",
+   "title": "土卫二十一（タルヴォス）· 敌人图标",
+   "page": "https://game8.jp/ffrs/821719"
+  },
+  "enemy-icon-m-192": {
+   "from": "game8/enemy-icon-m-192.webp",
+   "site": "game8",
+   "alt": "オベロン画像",
+   "url": "https://img.game8.jp/13138141/1cf702d3627c0e52fc715bedfa443c34.webp/original",
+   "title": "奥伯龙（オベロン）· 敌人图标",
+   "page": "https://game8.jp/ffrs/821719"
+  },
+  "enemy-icon-m-193": {
+   "from": "game8/enemy-icon-m-193.webp",
+   "site": "game8",
+   "alt": "イオ画像",
+   "url": "https://img.game8.jp/13138026/99404f0d96051b14caede2b0f07c0705.webp/original",
+   "title": "伊俄（イオ）· 敌人图标",
+   "page": "https://game8.jp/ffrs/821719"
+  },
+  "enemy-icon-m-194": {
+   "from": "game8/enemy-icon-m-194.webp",
+   "site": "game8",
+   "alt": "エウロペ画像",
+   "url": "https://img.game8.jp/13138079/44c7ee708bed1e098e390d003fb31197.webp/original",
+   "title": "欧罗巴（エウロペ）· 敌人图标",
+   "page": "https://game8.jp/ffrs/821719"
+  },
+  "enemy-icon-m-195": {
+   "from": "game8/enemy-icon-m-195.webp",
+   "site": "game8",
+   "alt": "ディッグアーマー画像",
+   "url": "https://img.game8.jp/13138286/ea58492ef0c19b31e63d2740880f0aad.webp/original",
+   "title": "掘地装甲（ディッグアーマー）· 敌人图标",
+   "page": "https://game8.jp/ffrs/821719"
+  },
+  "enemy-icon-m-196": {
+   "from": "game8/enemy-icon-m-196.webp",
+   "site": "game8",
+   "alt": "ガニメデ画像",
+   "url": "https://img.game8.jp/13138096/ce4ea0f665008f48a400865776069da4.webp/original",
+   "title": "木卫三（ガニメデ）· 敌人图标",
+   "page": "https://game8.jp/ffrs/821719"
+  },
+  "enemy-icon-m-198": {
+   "from": "game8/enemy-icon-m-198.webp",
+   "site": "game8",
+   "alt": "ワイバーン画像",
+   "url": "https://img.game8.jp/13138440/7cceb421bc7ab8f841e15458aaec84e1.webp/original",
+   "title": "飞龙（ワイバーン）· 敌人图标",
+   "page": "https://game8.jp/ffrs/821719"
+  },
+  "enemy-icon-m-199": {
+   "from": "game8/enemy-icon-m-199.webp",
+   "site": "game8",
+   "alt": "レッサーロプロス画像",
+   "url": "https://img.game8.jp/13138415/7ea38db86813f95d4c2b40b21172bd91.webp/original",
+   "title": "小型罗普罗斯（レッサーロプロス）· 敌人图标",
+   "page": "https://game8.jp/ffrs/821719"
+  },
+  "enemy-icon-m-2": {
+   "from": "game8/enemy-icon-m-2.webp",
+   "site": "game8",
+   "alt": "スティールバット画像",
+   "url": "https://img.game8.jp/13097129/54131773cd4e21c4886c709fdf0f6280.webp/original",
+   "title": "钢蝠（スティールバット）· 敌人图标",
+   "page": "https://game8.jp/ffrs/821719"
+  },
+  "enemy-icon-m-20": {
+   "from": "game8/enemy-icon-m-20.webp",
+   "site": "game8",
+   "alt": "イビルプラント画像",
+   "url": "https://img.game8.jp/13097130/66db243ce424f8b986e13e08a7847d61.webp/original",
+   "title": "恶魔植物（イビルプラント）· 敌人图标",
+   "page": "https://game8.jp/ffrs/821719"
+  },
+  "enemy-icon-m-200": {
+   "from": "game8/enemy-icon-m-200.webp",
+   "site": "game8",
+   "alt": "プラチナドラゴン画像",
+   "url": "https://img.game8.jp/13138282/5324ae590bc52aa4740858fa3a0d89a0.webp/original",
+   "title": "白金龙（プラチナドラゴン）· 敌人图标",
+   "page": "https://game8.jp/ffrs/821719"
+  },
+  "enemy-icon-m-2004": {
+   "from": "game8/enemy-icon-m-2004.webp",
+   "site": "game8",
+   "alt": "ハンガーVer2画像",
+   "url": "https://img.game8.jp/13138296/371236d8f4d53389efa649d86678efba.webp/original",
+   "title": "饿鬼Ver2（ハンガーVer2）· 敌人图标",
+   "page": "https://game8.jp/ffrs/821719"
+  },
+  "enemy-icon-m-2005": {
+   "from": "game8/enemy-icon-m-2005.webp",
+   "site": "game8",
+   "alt": "天風の手先［1戦目］画像",
+   "url": "https://img.game8.jp/13138340/ca635a80e22632fa3c4bea82815c988c.webp/original",
+   "title": "天风的手下（天風の手先）· 敌人图标",
+   "page": "https://game8.jp/ffrs/821719"
+  },
+  "enemy-icon-m-2006": {
+   "from": "game8/enemy-icon-m-2006.webp",
+   "site": "game8",
+   "alt": "天風の守護［1戦目］画像",
+   "url": "https://img.game8.jp/13138431/73a950b5982af1ba3300486e9b538fe5.webp/original",
+   "title": "天风的守护者（天風の守護）· 敌人图标",
+   "page": "https://game8.jp/ffrs/821719"
+  },
+  "enemy-icon-m-2007": {
+   "from": "game8/enemy-icon-m-2007.webp",
+   "site": "game8",
+   "alt": "水晶核［1戦目］画像",
+   "url": "https://img.game8.jp/13138360/e5bfcf28b3e4fd8f827c66f43eb69868.webp/original",
+   "title": "水晶核（水晶核）· 敌人图标",
+   "page": "https://game8.jp/ffrs/821719"
+  },
+  "enemy-icon-m-201": {
+   "from": "game8/enemy-icon-m-201.webp",
+   "site": "game8",
+   "alt": "アロサウルス画像",
+   "url": "https://img.game8.jp/13138033/e0f0329630b17551584044c6f96bc65c.webp/original",
+   "title": "异龙（アロサウルス）· 敌人图标",
+   "page": "https://game8.jp/ffrs/821719"
+  },
+  "enemy-icon-m-2012": {
+   "from": "game8/enemy-icon-m-2012.webp",
+   "site": "game8",
+   "alt": "水竜画像",
+   "url": "https://img.game8.jp/13138373/6938fc8cd04da873bdba9fab780ce467.webp/original",
+   "title": "水龙（水竜）· 敌人图标",
+   "page": "https://game8.jp/ffrs/821719"
+  },
+  "enemy-icon-m-2013": {
+   "from": "game8/enemy-icon-m-2013.webp",
+   "site": "game8",
+   "alt": "ウェイブロプロス画像",
+   "url": "https://img.game8.jp/13138112/aba3ed43e8742ad2fd2a5e1e7d7d5001.webp/original",
+   "title": "海浪罗普罗斯（ウェイブロプロス）· 敌人图标",
+   "page": "https://game8.jp/ffrs/821719"
+  },
+  "enemy-icon-m-2014": {
+   "from": "game8/enemy-icon-m-2014.webp",
+   "site": "game8",
+   "alt": "ブルースナッパー画像",
+   "url": "https://img.game8.jp/13138247/2d4847e5f95afea358d7bb279ee6042b.webp/original",
+   "title": "蓝色尖齿鱼（ブルースナッパー）· 敌人图标",
+   "page": "https://game8.jp/ffrs/821719"
+  },
+  "enemy-icon-m-2015": {
+   "from": "game8/enemy-icon-m-2015.webp",
+   "site": "game8",
+   "alt": "光の玉［氷］画像",
+   "url": "https://img.game8.jp/13138318/fd79650f0db848fa464f3d1e8b7f6379.webp/original",
+   "title": "光之石（光の玉）· 敌人图标",
+   "page": "https://game8.jp/ffrs/821719"
+  },
+  "enemy-icon-m-2018": {
+   "from": "game8/enemy-icon-m-2018.webp",
+   "site": "game8",
+   "alt": "ランドスナッパー画像",
+   "url": "https://img.game8.jp/13138321/59800af32e09d2e14b65969db1f9b49b.webp/original",
+   "title": "陆栖尖齿鱼（ランドスナッパー）· 敌人图标",
+   "page": "https://game8.jp/ffrs/821719"
+  },
+  "enemy-icon-m-2019": {
+   "from": "game8/enemy-icon-m-2019.webp",
+   "site": "game8",
+   "alt": "マローダー画像",
+   "url": "https://img.game8.jp/13138385/6d45b291d0b51513759b1a3816dd6e86.webp/original",
+   "title": "劫掠者（マローダー）· 敌人图标",
+   "page": "https://game8.jp/ffrs/821719"
+  },
+  "enemy-icon-m-2020": {
+   "from": "game8/enemy-icon-m-2020.webp",
+   "site": "game8",
+   "alt": "ショゴス画像",
+   "url": "https://img.game8.jp/13138213/c73bb5b06f6707a064444bb128e2c790.webp/original",
+   "title": "修格斯（ショゴス）· 敌人图标",
+   "page": "https://game8.jp/ffrs/821719"
+  },
+  "enemy-icon-m-2025": {
+   "from": "game8/enemy-icon-m-2025.webp",
+   "site": "game8",
+   "alt": "近衛幽鬼兵画像",
+   "url": "https://img.game8.jp/13138421/0b43e8894bf0027221f566bdc0816ded.webp/original",
+   "title": "近卫幽鬼兵（近衛幽鬼兵）· 敌人图标",
+   "page": "https://game8.jp/ffrs/821719"
+  },
+  "enemy-icon-m-2026": {
+   "from": "game8/enemy-icon-m-2026.webp",
+   "site": "game8",
+   "alt": "ルフ画像",
+   "url": "https://img.game8.jp/13138346/1172ad2aad3d40c8c5aa44bcdfc3eefa.webp/original",
+   "title": "鲁克鸟（ルフ）· 敌人图标",
+   "page": "https://game8.jp/ffrs/821719"
+  },
+  "enemy-icon-m-2028": {
+   "from": "game8/enemy-icon-m-2028.webp",
+   "site": "game8",
+   "alt": "マインドフレイア画像",
+   "url": "https://img.game8.jp/13138288/67fc6c6a10716f641794e81620f542e2.webp/original",
+   "title": "夺心魔（マインドフレイア）· 敌人图标",
+   "page": "https://game8.jp/ffrs/821719"
+  },
+  "enemy-icon-m-2029": {
+   "from": "game8/enemy-icon-m-2029.webp",
+   "site": "game8",
+   "alt": "ハンガーVer5画像",
+   "url": "https://img.game8.jp/13138331/48a1692723549e4efa977646ba15929a.webp/original",
+   "title": "饿鬼Ver5（ハンガーVer5）· 敌人图标",
+   "page": "https://game8.jp/ffrs/821719"
+  },
+  "enemy-icon-m-203": {
+   "from": "game8/enemy-icon-m-203.webp",
+   "site": "game8",
+   "alt": "カオスドラゴン画像",
+   "url": "https://img.game8.jp/13138135/49aca924072c62bf82265a3e0965340b.webp/original",
+   "title": "混沌龙（カオスドラゴン）· 敌人图标",
+   "page": "https://game8.jp/ffrs/821719"
+  },
+  "enemy-icon-m-2030": {
+   "from": "game8/enemy-icon-m-2030.webp",
+   "site": "game8",
+   "alt": "実験体9号画像",
+   "url": "https://img.game8.jp/13138366/c9003dce290b0b42c6e73a688afc5173.webp/original",
+   "title": "实验体9号（実験体９号）· 敌人图标",
+   "page": "https://game8.jp/ffrs/821719"
+  },
+  "enemy-icon-m-2031": {
+   "from": "game8/enemy-icon-m-2031.webp",
+   "site": "game8",
+   "alt": "ナンバー999画像",
+   "url": "https://img.game8.jp/13138371/58e7a658f79ddf7e5dc50cc962c5e4c6.webp/original",
+   "title": "999号（ナンバー９９９）· 敌人图标",
+   "page": "https://game8.jp/ffrs/821719"
+  },
+  "enemy-icon-m-2032": {
+   "from": "game8/enemy-icon-m-2032.webp",
+   "site": "game8",
+   "alt": "パイロヴァイパー画像",
+   "url": "https://img.game8.jp/13138290/52ae8ff79ffc248855a583ef7a4e3d53.webp/original",
+   "title": "炎蝮蛇（パイロヴァイパー）· 敌人图标",
+   "page": "https://game8.jp/ffrs/821719"
+  },
+  "enemy-icon-m-2033": {
+   "from": "game8/enemy-icon-m-2033.webp",
+   "site": "game8",
+   "alt": "ゴグマゴグ画像",
+   "url": "https://img.game8.jp/13138207/be4edf3f2b8b8c85dcb45a3b85a59306.webp/original",
+   "title": "歌革玛各（ゴグマゴグ）· 敌人图标",
+   "page": "https://game8.jp/ffrs/821719"
+  },
+  "enemy-icon-m-204": {
+   "from": "game8/enemy-icon-m-204.webp",
+   "site": "game8",
+   "alt": "メルトドラゴン画像",
+   "url": "https://img.game8.jp/13138307/093df7a6fea105426bab38aaffb2ed4f.webp/original",
+   "title": "熔龙（メルトドラゴン）· 敌人图标",
+   "page": "https://game8.jp/ffrs/821719"
+  },
+  "enemy-icon-m-2044": {
+   "from": "game8/enemy-icon-m-2044.webp",
+   "site": "game8",
+   "alt": "サロメ画像",
+   "url": "https://img.game8.jp/13138113/1fc8b9230c881a2cfabad1efabff589b.webp/original",
+   "title": "莎乐美（サロメ）· 敌人图标",
+   "page": "https://game8.jp/ffrs/821719"
+  },
+  "enemy-icon-m-2045": {
+   "from": "game8/enemy-icon-m-2045.webp",
+   "site": "game8",
+   "alt": "ヨートゥン画像",
+   "url": "https://img.game8.jp/13138433/d6accf10c40545f264cc4c7f44ccc809.webp/original",
+   "title": "霜巨人（ヨートゥン）· 敌人图标",
+   "page": "https://game8.jp/ffrs/821719"
+  },
+  "enemy-icon-m-205": {
+   "from": "game8/enemy-icon-m-205.webp",
+   "site": "game8",
+   "alt": "ヒドラ画像",
+   "url": "https://img.game8.jp/13138198/b6ad57f5c4b8b82984db777d6b0b509c.webp/original",
+   "title": "多头巨蛇（ヒドラ）· 敌人图标",
+   "page": "https://game8.jp/ffrs/821719"
+  },
+  "enemy-icon-m-2056": {
+   "from": "game8/enemy-icon-m-2056.webp",
+   "site": "game8",
+   "alt": "ギガース画像",
+   "url": "https://img.game8.jp/13138095/fa52fc7d4835fafff777d0bc7b9201a6.webp/original",
+   "title": "巨人（巨人）· 敌人图标",
+   "page": "https://game8.jp/ffrs/821719"
+  },
+  "enemy-icon-m-2058": {
+   "from": "game8/enemy-icon-m-2058.webp",
+   "site": "game8",
+   "alt": "アークガーゴイル画像",
+   "url": "https://img.game8.jp/13138036/66e2dbce4aa64b1c3ba88976c1816e64.webp/original",
+   "title": "方舟石像鬼（アークガーゴイル）· 敌人图标",
+   "page": "https://game8.jp/ffrs/821719"
+  },
+  "enemy-icon-m-2061": {
+   "from": "game8/enemy-icon-m-2061.webp",
+   "site": "game8",
+   "alt": "モルボル画像",
+   "url": "https://img.game8.jp/13138436/28890aee810ab03f2f25e62edb9b3922.webp/original",
+   "title": "魔界花（モルボル）· 敌人图标",
+   "page": "https://game8.jp/ffrs/821719"
+  },
+  "enemy-icon-m-207": {
+   "from": "game8/enemy-icon-m-207.webp",
+   "site": "game8",
+   "alt": "ミヅチ画像",
+   "url": "https://img.game8.jp/13138428/a8179633de783b2995a2ef0526422e47.webp/original",
+   "title": "弥祁（ミヅチ）· 敌人图标",
+   "page": "https://game8.jp/ffrs/821719"
+  },
+  "enemy-icon-m-2075": {
+   "from": "game8/enemy-icon-m-2075.webp",
+   "site": "game8",
+   "alt": "マインドエレメンタル画像",
+   "url": "https://img.game8.jp/13138245/bcc8de41d1a05dbfbe06d1feb8aaa719.webp/original",
+   "title": "心灵元素（マインドエレメンタル）· 敌人图标",
+   "page": "https://game8.jp/ffrs/821719"
+  },
+  "enemy-icon-m-2086": {
+   "from": "game8/enemy-icon-m-2086.webp",
+   "site": "game8",
+   "alt": "いにしえの石像獣画像",
+   "url": "https://img.game8.jp/13138070/3aca865b7b7cee91f02cfec3a7f4bc7e.webp/original",
+   "title": "古代石像兽（いにしえの石像獣）· 敌人图标",
+   "page": "https://game8.jp/ffrs/821719"
+  },
+  "enemy-icon-m-2087": {
+   "from": "game8/enemy-icon-m-2087.webp",
+   "site": "game8",
+   "alt": "暴走魔導兵器画像",
+   "url": "https://img.game8.jp/13138027/b9fc15d03a70a52e7c4f84c5a727a4f6.webp/original",
+   "title": "失控魔导兵器（暴走魔導兵器）· 敌人图标",
+   "page": "https://game8.jp/ffrs/821719"
+  },
+  "enemy-icon-m-2088": {
+   "from": "game8/enemy-icon-m-2088.webp",
+   "site": "game8",
+   "alt": "シヴァのエレメンタル画像",
+   "url": "https://img.game8.jp/13138126/a39fc159efe5a5edf6880451f0563a90.webp/original",
+   "title": "希瓦的元素（シヴァのエレメンタル）· 敌人图标",
+   "page": "https://game8.jp/ffrs/821719"
+  },
+  "enemy-icon-m-21": {
+   "from": "game8/enemy-icon-m-21.webp",
+   "site": "game8",
+   "alt": "ホーネット画像",
+   "url": "https://img.game8.jp/13097147/fa0ac75938f25d6930e8fceb74bc6721.webp/original",
+   "title": "大黄蜂（ホーネット）· 敌人图标",
+   "page": "https://game8.jp/ffrs/821719"
+  },
+  "enemy-icon-m-210": {
+   "from": "game8/enemy-icon-m-210.webp",
+   "site": "game8",
+   "alt": "カースドレイドス画像",
+   "url": "https://img.game8.jp/13138119/6eed6b06a5dc53878261ae843c2d9d3f.webp/original",
+   "title": "诅咒雷多斯龙（カースドレイドス）· 敌人图标",
+   "page": "https://game8.jp/ffrs/821719"
+  },
+  "enemy-icon-m-211": {
+   "from": "game8/enemy-icon-m-211.webp",
+   "site": "game8",
+   "alt": "ファイアウィスプ画像",
+   "url": "https://img.game8.jp/13097140/29ffb308c413150ff4f464515f977ce0.webp/original",
+   "title": "火之幽光（ファイアウィスプ）· 敌人图标",
+   "page": "https://game8.jp/ffrs/821719"
+  },
+  "enemy-icon-m-212": {
+   "from": "game8/enemy-icon-m-212.webp",
+   "site": "game8",
+   "alt": "スパークウィスプ画像",
+   "url": "https://img.game8.jp/13138254/f9b47ec4de297c79a83852112fd854b6.webp/original",
+   "title": "电光幽光（スパークウィスプ）· 敌人图标",
+   "page": "https://game8.jp/ffrs/821719"
+  },
+  "enemy-icon-m-213": {
+   "from": "game8/enemy-icon-m-213.webp",
+   "site": "game8",
+   "alt": "ダークウィスプ画像",
+   "url": "https://img.game8.jp/13138306/aab32de05c4e9bef9ee3275c277f82d7.webp/original",
+   "title": "暗夜幽光（ダークウィスプ）· 敌人图标",
+   "page": "https://game8.jp/ffrs/821719"
+  },
+  "enemy-icon-m-214": {
+   "from": "game8/enemy-icon-m-214.webp",
+   "site": "game8",
+   "alt": "ダークエレメンタル画像",
+   "url": "https://img.game8.jp/13138236/0b72135629412d588f2044e68dae08ca.webp/original",
+   "title": "暗黑元素（ダークエレメンタル）· 敌人图标",
+   "page": "https://game8.jp/ffrs/821719"
+  },
+  "enemy-icon-m-215": {
+   "from": "game8/enemy-icon-m-215.webp",
+   "site": "game8",
+   "alt": "ホワイトエレメンタル画像",
+   "url": "https://img.game8.jp/13138422/7fb7d58e790ffb099f7e49bee782b503.webp/original",
+   "title": "辉白元素（ホワイトエレメンタル）· 敌人图标",
+   "page": "https://game8.jp/ffrs/821719"
+  },
+  "enemy-icon-m-216": {
+   "from": "game8/enemy-icon-m-216.webp",
+   "site": "game8",
+   "alt": "グリーンエレメンタル画像",
+   "url": "https://img.game8.jp/13138104/959b980c345adf8c689be0cba497b6f3.webp/original",
+   "title": "翠风元素（グリーンエレメンタル）· 敌人图标",
+   "page": "https://game8.jp/ffrs/821719"
+  },
+  "enemy-icon-m-217": {
+   "from": "game8/enemy-icon-m-217.webp",
+   "site": "game8",
+   "alt": "ブルーエレメンタル画像",
+   "url": "https://img.game8.jp/13138270/cfb325fd576dc83c38d8169ed5066319.webp/original",
+   "title": "冰蓝元素（ブルーエレメンタル）· 敌人图标",
+   "page": "https://game8.jp/ffrs/821719"
+  },
+  "enemy-icon-m-218": {
+   "from": "game8/enemy-icon-m-218.webp",
+   "site": "game8",
+   "alt": "アースエレメンタル画像",
+   "url": "https://img.game8.jp/13138044/63f01a12d22c30d7a4eed14c180c3bcb.webp/original",
+   "title": "大地元素（アースエレメンタル）· 敌人图标",
+   "page": "https://game8.jp/ffrs/821719"
+  },
+  "enemy-icon-m-219": {
+   "from": "game8/enemy-icon-m-219.webp",
+   "site": "game8",
+   "alt": "ダミアー画像",
+   "url": "https://img.game8.jp/13138199/4ada20f1ed46c4c98dc837ed18d58016.webp/original",
+   "title": "达米亚（ダミアー）· 敌人图标",
+   "page": "https://game8.jp/ffrs/821719"
+  },
+  "enemy-icon-m-22": {
+   "from": "game8/enemy-icon-m-22.webp",
+   "site": "game8",
+   "alt": "ワイルドラット画像",
+   "url": "https://img.game8.jp/13097145/ef1960f13b52fd3b55effcd3fdf4060d.webp/original",
+   "title": "狂野鼠（ワイルドラット）· 敌人图标",
+   "page": "https://game8.jp/ffrs/821719"
+  },
+  "enemy-icon-m-220": {
+   "from": "game8/enemy-icon-m-220.webp",
+   "site": "game8",
+   "alt": "スカディ画像",
+   "url": "https://img.game8.jp/13138117/dde8bc9a9bf4d66341df4f64e414a8c8.webp/original",
+   "title": "丝卡蒂（スカディ）· 敌人图标",
+   "page": "https://game8.jp/ffrs/821719"
+  },
+  "enemy-icon-m-221": {
+   "from": "game8/enemy-icon-m-221.webp",
+   "site": "game8",
+   "alt": "ハルワタート画像",
+   "url": "https://img.game8.jp/13138191/aaa61d680aa1d64466d17fda52508142.webp/original",
+   "title": "水晶石（ハルワタート）· 敌人图标",
+   "page": "https://game8.jp/ffrs/821719"
+  },
+  "enemy-icon-m-222": {
+   "from": "game8/enemy-icon-m-222.webp",
+   "site": "game8",
+   "alt": "アーダル画像",
+   "url": "https://img.game8.jp/13138028/49aa83cfc925541922d12687a0f32b75.webp/original",
+   "title": "火灵阿塔尔（アーダル）· 敌人图标",
+   "page": "https://game8.jp/ffrs/821719"
+  },
+  "enemy-icon-m-223": {
+   "from": "game8/enemy-icon-m-223.webp",
+   "site": "game8",
+   "alt": "ヘイムダル画像",
+   "url": "https://img.game8.jp/13138285/19b771ec189bf97c24a60d76e9399359.webp/original",
+   "title": "海姆达尔（ヘイムダル）· 敌人图标",
+   "page": "https://game8.jp/ffrs/821719"
+  },
+  "enemy-icon-m-224": {
+   "from": "game8/enemy-icon-m-224.webp",
+   "site": "game8",
+   "alt": "さまよえるもの画像",
+   "url": "https://img.game8.jp/13138128/6cfd9c658246c513c0dd49e19e981ac5.webp/original",
+   "title": "彷徨之物（さまよえるもの）· 敌人图标",
+   "page": "https://game8.jp/ffrs/821719"
+  },
+  "enemy-icon-m-225": {
+   "from": "game8/enemy-icon-m-225.webp",
+   "site": "game8",
+   "alt": "いまわしきもの画像",
+   "url": "https://img.game8.jp/13138061/fdb4d4937b2eb4248519b2768bb101ed.webp/original",
+   "title": "厌恶之物（いまわしきもの）· 敌人图标",
+   "page": "https://game8.jp/ffrs/821719"
+  },
+  "enemy-icon-m-226": {
+   "from": "game8/enemy-icon-m-226.webp",
+   "site": "game8",
+   "alt": "まがまがしきもの画像",
+   "url": "https://img.game8.jp/13138370/57f57614196307b545d4a8ce737cabb3.webp/original",
+   "title": "不祥之物（まがまがしきもの）· 敌人图标",
+   "page": "https://game8.jp/ffrs/821719"
+  },
+  "enemy-icon-m-227": {
+   "from": "game8/enemy-icon-m-227.webp",
+   "site": "game8",
+   "alt": "血をもとめしもの画像",
+   "url": "https://img.game8.jp/13138363/6edb488badf968916513ce4a46d0252e.webp/original",
+   "title": "求血之物（血をもとめしもの）· 敌人图标",
+   "page": "https://game8.jp/ffrs/821719"
+  },
+  "enemy-icon-m-229": {
+   "from": "game8/enemy-icon-m-229.webp",
+   "site": "game8",
+   "alt": "ハンタービー画像",
+   "url": "https://img.game8.jp/13138384/476e6abac579385375eed7a69cdf51a9.webp/original",
+   "title": "猎蜂（ハンタービー）· 敌人图标",
+   "page": "https://game8.jp/ffrs/821719"
+  },
+  "enemy-icon-m-23": {
+   "from": "game8/enemy-icon-m-23.webp",
+   "site": "game8",
+   "alt": "ウッドアイズ画像",
+   "url": "https://img.game8.jp/13138165/ed0e1ef2e1ca0f1cfef2b18517d7b48d.webp/original",
+   "title": "林眼树精（ウッドアイズ）· 敌人图标",
+   "page": "https://game8.jp/ffrs/821719"
+  },
+  "enemy-icon-m-230": {
+   "from": "game8/enemy-icon-m-230.webp",
+   "site": "game8",
+   "alt": "インセクトキマラ画像",
+   "url": "https://img.game8.jp/13138106/4d33ecece20f6795f56c19301f16c370.webp/original",
+   "title": "振翅螳螂（インセクトキマラ）· 敌人图标",
+   "page": "https://game8.jp/ffrs/821719"
+  },
+  "enemy-icon-m-231": {
+   "from": "game8/enemy-icon-m-231.webp",
+   "site": "game8",
+   "alt": "デスストーカー画像",
+   "url": "https://img.game8.jp/13138281/8c75791852994510d6d16d6b0fe975e0.webp/original",
+   "title": "死亡潜蝎（デスストーカー）· 敌人图标",
+   "page": "https://game8.jp/ffrs/821719"
+  },
+  "enemy-icon-m-232": {
+   "from": "game8/enemy-icon-m-232.webp",
+   "site": "game8",
+   "alt": "ブラッドウォーム画像",
+   "url": "https://img.game8.jp/13138374/d6462d93db6e6360f8da7dfeb42d10ac.webp/original",
+   "title": "鲜血巨虫（ブラッドウォーム）· 敌人图标",
+   "page": "https://game8.jp/ffrs/821719"
+  },
+  "enemy-icon-m-233": {
+   "from": "game8/enemy-icon-m-233.webp",
+   "site": "game8",
+   "alt": "ストライドウォーム画像",
+   "url": "https://img.game8.jp/13138164/aa2580ecceaa7c351ed699133b7fb2bf.webp/original",
+   "title": "滑行蠕虫（ストライドウォーム）· 敌人图标",
+   "page": "https://game8.jp/ffrs/821719"
+  },
+  "enemy-icon-m-234": {
+   "from": "game8/enemy-icon-m-234.webp",
+   "site": "game8",
+   "alt": "ワイルドマヌーバー画像",
+   "url": "https://img.game8.jp/13138404/329989e4ee49cf5bbff57969b1105b2a.webp/original",
+   "title": "野生冰原蚁狮（ワイルドマヌーバー）· 敌人图标",
+   "page": "https://game8.jp/ffrs/821719"
+  },
+  "enemy-icon-m-235": {
+   "from": "game8/enemy-icon-m-235.webp",
+   "site": "game8",
+   "alt": "ダークファング画像",
+   "url": "https://img.game8.jp/13138184/2046b25ee2dbc60bc58ad105e4a10e0d.webp/original",
+   "title": "黑牙（ダークファング）· 敌人图标",
+   "page": "https://game8.jp/ffrs/821719"
+  },
+  "enemy-icon-m-236": {
+   "from": "game8/enemy-icon-m-236.webp",
+   "site": "game8",
+   "alt": "デスマスク画像",
+   "url": "https://img.game8.jp/13138308/7d8ff2f401062abcfd6ebec04ad955d8.webp/original",
+   "title": "死亡面具（デスマスク）· 敌人图标",
+   "page": "https://game8.jp/ffrs/821719"
+  },
+  "enemy-icon-m-237": {
+   "from": "game8/enemy-icon-m-237.webp",
+   "site": "game8",
+   "alt": "ロゼッタ画像",
+   "url": "https://img.game8.jp/13138355/870e2800a851e39d8bf871aee5711bcb.webp/original",
+   "title": "罗塞塔（ロゼッタ）· 敌人图标",
+   "page": "https://game8.jp/ffrs/821719"
+  },
+  "enemy-icon-m-238": {
+   "from": "game8/enemy-icon-m-238.webp",
+   "site": "game8",
+   "alt": "呪いの石板画像",
+   "url": "https://img.game8.jp/13138351/ee4c06e03cec0512d48328ca0043f14f.webp/original",
+   "title": "诅咒石板（呪いの石板）· 敌人图标",
+   "page": "https://game8.jp/ffrs/821719"
+  },
+  "enemy-icon-m-239": {
+   "from": "game8/enemy-icon-m-239.webp",
+   "site": "game8",
+   "alt": "ブロンズ画像",
+   "url": "https://img.game8.jp/13138280/eefefc0f8d59d3ee452d14672f576b36.webp/original",
+   "title": "青铜（ブロンズ）· 敌人图标",
+   "page": "https://game8.jp/ffrs/821719"
+  },
+  "enemy-icon-m-24": {
+   "from": "game8/enemy-icon-m-24.webp",
+   "site": "game8",
+   "alt": "ボム画像",
+   "url": "https://img.game8.jp/13138391/632bc37ee6953e7e5b8153e07413dd30.webp/original",
+   "title": "炸弹（ボム）· 敌人图标",
+   "page": "https://game8.jp/ffrs/821719"
+  },
+  "enemy-icon-m-240": {
+   "from": "game8/enemy-icon-m-240.webp",
+   "site": "game8",
+   "alt": "氷の彫像画像",
+   "url": "https://img.game8.jp/13138004/2515fdc6a072c35240d66a1fa633d446.webp/original",
+   "title": "冰雕像（氷の彫像）· 敌人图标",
+   "page": "https://game8.jp/ffrs/821719"
+  },
+  "enemy-icon-m-241": {
+   "from": "game8/enemy-icon-m-241.webp",
+   "site": "game8",
+   "alt": "いにしえの石像画像",
+   "url": "https://img.game8.jp/13138064/5289eb24b57c56f8b9aeccb7ffdb42ac.webp/original",
+   "title": "古代石像（いにしえの石像）· 敌人图标",
+   "page": "https://game8.jp/ffrs/821719"
+  },
+  "enemy-icon-m-242": {
+   "from": "game8/enemy-icon-m-242.webp",
+   "site": "game8",
+   "alt": "ローパー画像",
+   "url": "https://img.game8.jp/13138337/533de9c34b8ba6c4ca9066717ac98629.webp/original",
+   "title": "触手妖（ローパー）· 敌人图标",
+   "page": "https://game8.jp/ffrs/821719"
+  },
+  "enemy-icon-m-243": {
+   "from": "game8/enemy-icon-m-243.webp",
+   "site": "game8",
+   "alt": "サドンローパー画像",
+   "url": "https://img.game8.jp/13138124/9b085227df94456e93643a0ede930787.webp/original",
+   "title": "突袭触手妖（サドンローパー）· 敌人图标",
+   "page": "https://game8.jp/ffrs/821719"
+  },
+  "enemy-icon-m-244": {
+   "from": "game8/enemy-icon-m-244.webp",
+   "site": "game8",
+   "alt": "ブルーローパー画像",
+   "url": "https://img.game8.jp/13138372/f615753f85055182370accf10cbd257f.webp/original",
+   "title": "蓝色触手妖（ブルーローパー）· 敌人图标",
+   "page": "https://game8.jp/ffrs/821719"
+  },
+  "enemy-icon-m-245": {
+   "from": "game8/enemy-icon-m-245.webp",
+   "site": "game8",
+   "alt": "レッドローパー画像",
+   "url": "https://img.game8.jp/13138395/9b6cf58b8fbca2db82dd183babcbc39a.webp/original",
+   "title": "红色触手妖（レッドローパー）· 敌人图标",
+   "page": "https://game8.jp/ffrs/821719"
+  },
+  "enemy-icon-m-246": {
+   "from": "game8/enemy-icon-m-246.webp",
+   "site": "game8",
+   "alt": "メタルローパー画像",
+   "url": "https://img.game8.jp/13142057/31e4032352e749c80239f604e4a0a83b.webp/original",
+   "title": "金属触手妖（メタルローパー）· 敌人图标",
+   "page": "https://game8.jp/ffrs/821719"
+  },
+  "enemy-icon-m-249": {
+   "from": "game8/enemy-icon-m-249.webp",
+   "site": "game8",
+   "alt": "ベルフェゴール画像",
+   "url": "https://img.game8.jp/13138231/92f9b5511fe119e2c60266d43824029d.webp/original",
+   "title": "贝尔芬格（ベルフェゴール）· 敌人图标",
+   "page": "https://game8.jp/ffrs/821719"
+  },
+  "enemy-icon-m-250": {
+   "from": "game8/enemy-icon-m-250.webp",
+   "site": "game8",
+   "alt": "ヤクハナティ画像",
+   "url": "https://img.game8.jp/13138265/8d4de862206e2dd1a21f888a52aa0ae6.webp/original",
+   "title": "锐牙魔石兽（ヤクハナティ）· 敌人图标",
+   "page": "https://game8.jp/ffrs/821719"
+  },
+  "enemy-icon-m-251": {
+   "from": "game8/enemy-icon-m-251.webp",
+   "site": "game8",
+   "alt": "ペトラリュコス画像",
+   "url": "https://img.game8.jp/13138267/e0747d5e6714da1f1c92bfc922284e9c.webp/original",
+   "title": "矿石狼犬（ペトラリュコス）· 敌人图标",
+   "page": "https://game8.jp/ffrs/821719"
+  },
+  "enemy-icon-m-252": {
+   "from": "game8/enemy-icon-m-252.webp",
+   "site": "game8",
+   "alt": "アイビー画像",
+   "url": "https://img.game8.jp/13097139/13c764c8396f3763a17c3a23537d342e.webp/original",
+   "title": "妖藤（アイビー）· 敌人图标",
+   "page": "https://game8.jp/ffrs/821719"
+  },
+  "enemy-icon-m-253": {
+   "from": "game8/enemy-icon-m-253.webp",
+   "site": "game8",
+   "alt": "アデニウム画像",
+   "url": "https://img.game8.jp/13138049/efef4549d481aaf5919a8cf35d956667.webp/original",
+   "title": "阿迪纽姆（アデニウム）· 敌人图标",
+   "page": "https://game8.jp/ffrs/821719"
+  },
+  "enemy-icon-m-254": {
+   "from": "game8/enemy-icon-m-254.webp",
+   "site": "game8",
+   "alt": "ピコチュー画像",
+   "url": "https://img.game8.jp/13138339/485d4a5c9dc9680cbe33dd0ff92c4b40.webp/original",
+   "title": "皮可大口花（ピコチュー）· 敌人图标",
+   "page": "https://game8.jp/ffrs/821719"
+  },
+  "enemy-icon-m-257": {
+   "from": "game8/enemy-icon-m-257.webp",
+   "site": "game8",
+   "alt": "モルボルドゥーム画像",
+   "url": "https://img.game8.jp/13138319/6a14d1c4d3e2ba24c4eac7d8f83f8b34.webp/original",
+   "title": "毁灭魔界花（モルボルドゥーム）· 敌人图标",
+   "page": "https://game8.jp/ffrs/821719"
+  },
+  "enemy-icon-m-258": {
+   "from": "game8/enemy-icon-m-258.webp",
+   "site": "game8",
+   "alt": "モルボルマーキス画像",
+   "url": "https://img.game8.jp/13138412/5e87d976ba81d4e03b16631b7d4786cc.webp/original",
+   "title": "魔界花侯爵（モルボルマーキス）· 敌人图标",
+   "page": "https://game8.jp/ffrs/821719"
+  },
+  "enemy-icon-m-259": {
+   "from": "game8/enemy-icon-m-259.webp",
+   "site": "game8",
+   "alt": "ドロセラ画像",
+   "url": "https://img.game8.jp/13138205/56d5c3f89818da4317d2e8cfcd4592f5.webp/original",
+   "title": "茅膏菜（ドロセラ）· 敌人图标",
+   "page": "https://game8.jp/ffrs/821719"
+  },
+  "enemy-icon-m-26": {
+   "from": "game8/enemy-icon-m-26.webp",
+   "site": "game8",
+   "alt": "パウポリウム画像",
+   "url": "https://img.game8.jp/13097142/d74c4769740f5d7b028ae401fdeff388.webp/original",
+   "title": "帕普病毒（パウポリウム）· 敌人图标",
+   "page": "https://game8.jp/ffrs/821719"
+  },
+  "enemy-icon-m-260": {
+   "from": "game8/enemy-icon-m-260.webp",
+   "site": "game8",
+   "alt": "ブラッドフラワ画像",
+   "url": "https://img.game8.jp/13138403/6f00a79292fa21187df0ecc6486545c9.webp/original",
+   "title": "鲜血之花（ブラッドフラワ）· 敌人图标",
+   "page": "https://game8.jp/ffrs/821719"
+  },
+  "enemy-icon-m-261": {
+   "from": "game8/enemy-icon-m-261.webp",
+   "site": "game8",
+   "alt": "コープスフラワー画像",
+   "url": "https://img.game8.jp/13138109/822351426347d65cf7df4b264ad44b9b.webp/original",
+   "title": "尸生花（コープスフラワー）· 敌人图标",
+   "page": "https://game8.jp/ffrs/821719"
+  },
+  "enemy-icon-m-262": {
+   "from": "game8/enemy-icon-m-262.webp",
+   "site": "game8",
+   "alt": "ドリームエビル画像",
+   "url": "https://img.game8.jp/13138206/7513ff3d4b1e5b16bd3652a1cdbeb767.webp/original",
+   "title": "梦魔（ドリームエビル）· 敌人图标",
+   "page": "https://game8.jp/ffrs/821719"
+  },
+  "enemy-icon-m-263": {
+   "from": "game8/enemy-icon-m-263.webp",
+   "site": "game8",
+   "alt": "レブナント画像",
+   "url": "https://img.game8.jp/13138335/313cbd41c4ebcec886ce73968a5f44a0.webp/original",
+   "title": "亡魂（レブナント）· 敌人图标",
+   "page": "https://game8.jp/ffrs/821719"
+  },
+  "enemy-icon-m-264": {
+   "from": "game8/enemy-icon-m-264.webp",
+   "site": "game8",
+   "alt": "ゾンビファイター画像",
+   "url": "https://img.game8.jp/13138162/56ef6d8e183de1e95366d9741fb77eb9.webp/original",
+   "title": "僵尸战士（ゾンビファイター）· 敌人图标",
+   "page": "https://game8.jp/ffrs/821719"
+  },
+  "enemy-icon-m-265": {
+   "from": "game8/enemy-icon-m-265.webp",
+   "site": "game8",
+   "alt": "スピリッツァー画像",
+   "url": "https://img.game8.jp/13138264/401626053321112729e70d5206337f73.webp/original",
+   "title": "飞灵（スピリッツァー）· 敌人图标",
+   "page": "https://game8.jp/ffrs/821719"
+  },
+  "enemy-icon-m-266": {
+   "from": "game8/enemy-icon-m-266.webp",
+   "site": "game8",
+   "alt": "シュト画像",
+   "url": "https://img.game8.jp/13138120/252c1f61b288267a893f3afa1748ff26.webp/original",
+   "title": "漩涡（シュト）· 敌人图标",
+   "page": "https://game8.jp/ffrs/821719"
+  },
+  "enemy-icon-m-269": {
+   "from": "game8/enemy-icon-m-269.webp",
+   "site": "game8",
+   "alt": "エンシェントドラゴン画像",
+   "url": "https://img.game8.jp/13138048/e68c03014749481088992305912bef44.webp/original",
+   "title": "古代龙（エンシェントドラゴン）· 敌人图标",
+   "page": "https://game8.jp/ffrs/821719"
+  },
+  "enemy-icon-m-27": {
+   "from": "game8/enemy-icon-m-27.webp",
+   "site": "game8",
+   "alt": "シャドウ画像",
+   "url": "https://img.game8.jp/13097136/5df5f80122d1579e23839056a7e98701.webp/original",
+   "title": "暗影（シャドウ）· 敌人图标",
+   "page": "https://game8.jp/ffrs/821719"
+  },
+  "enemy-icon-m-270": {
+   "from": "game8/enemy-icon-m-270.webp",
+   "site": "game8",
+   "alt": "アバドン画像",
+   "url": "https://img.game8.jp/13138008/ef9ccdc31c85320fab939ddfbae14fe5.webp/original",
+   "title": "狱蟾蜍（アバドン）· 敌人图标",
+   "page": "https://game8.jp/ffrs/821719"
+  },
+  "enemy-icon-m-275": {
+   "from": "game8/enemy-icon-m-275.webp",
+   "site": "game8",
+   "alt": "ピスコディーモン画像",
+   "url": "https://img.game8.jp/13138259/ab14a69d54c72a98e1ed1c66965a485e.webp/original",
+   "title": "夺灵魔（ピスコディーモン）· 敌人图标",
+   "page": "https://game8.jp/ffrs/821719"
+  },
+  "enemy-icon-m-276": {
+   "from": "game8/enemy-icon-m-276.webp",
+   "site": "game8",
+   "alt": "デモンスクイド画像",
+   "url": "https://img.game8.jp/13138211/ca597c7cadeb3267fd1e5ec0d6ec3997.webp/original",
+   "title": "恶魔乌贼（デモンスクイド）· 敌人图标",
+   "page": "https://game8.jp/ffrs/821719"
+  },
+  "enemy-icon-m-277": {
+   "from": "game8/enemy-icon-m-277.webp",
+   "site": "game8",
+   "alt": "精鋭剣闘兵画像",
+   "url": "https://img.game8.jp/13138444/1eb10b46bbc261816f47f324149785ac.webp/original",
+   "title": "精锐剑斗兵（精鋭剣闘兵）· 敌人图标",
+   "page": "https://game8.jp/ffrs/821719"
+  },
+  "enemy-icon-m-278": {
+   "from": "game8/enemy-icon-m-278.webp",
+   "site": "game8",
+   "alt": "突撃兵画像",
+   "url": "https://img.game8.jp/13138006/58eb39b4a6a5f80e9e336e88ec8e8d11.webp/original",
+   "title": "突击兵（突撃兵）· 敌人图标",
+   "page": "https://game8.jp/ffrs/821719"
+  },
+  "enemy-icon-m-279": {
+   "from": "game8/enemy-icon-m-279.webp",
+   "site": "game8",
+   "alt": "重砲兵画像",
+   "url": "https://img.game8.jp/13138408/e88d9eba2995d7ff774769986abaef60.webp/original",
+   "title": "重炮兵（重砲兵）· 敌人图标",
+   "page": "https://game8.jp/ffrs/821719"
+  },
+  "enemy-icon-m-28": {
+   "from": "game8/enemy-icon-m-28.webp",
+   "site": "game8",
+   "alt": "ミニドラゴン画像",
+   "url": "https://img.game8.jp/13138302/4990756f6e38b8fcc0c6845430a69510.webp/original",
+   "title": "迷你龙（ミニドラゴン）· 敌人图标",
+   "page": "https://game8.jp/ffrs/821719"
+  },
+  "enemy-icon-m-280": {
+   "from": "game8/enemy-icon-m-280.webp",
+   "site": "game8",
+   "alt": "エンバー画像",
+   "url": "https://img.game8.jp/13138144/7a6a98adeb91d375fb3b1b72d752cdd1.webp/original",
+   "title": "余烬龙（エンバー）· 敌人图标",
+   "page": "https://game8.jp/ffrs/821719"
+  },
+  "enemy-icon-m-282": {
+   "from": "game8/enemy-icon-m-282.webp",
+   "site": "game8",
+   "alt": "チック画像",
+   "url": "https://img.game8.jp/13097146/ee36adffea89324c311981bb0ca623e1.webp/original",
+   "title": "雏鸟（チック）· 敌人图标",
+   "page": "https://game8.jp/ffrs/821719"
+  },
+  "enemy-icon-m-283": {
+   "from": "game8/enemy-icon-m-283.webp",
+   "site": "game8",
+   "alt": "ホワイトピーク画像",
+   "url": "https://img.game8.jp/13138291/c3d577bb29b1c87e924e323cbd2c1b6b.webp/original",
+   "title": "白峰鸟（ホワイトピーク）· 敌人图标",
+   "page": "https://game8.jp/ffrs/821719"
+  },
+  "enemy-icon-m-284": {
+   "from": "game8/enemy-icon-m-284.webp",
+   "site": "game8",
+   "alt": "ペックチック画像",
+   "url": "https://img.game8.jp/13138417/f15f590d1c91c7378474fec604a2c6c6.webp/original",
+   "title": "坚喙雏鸟（ペックチック）· 敌人图标",
+   "page": "https://game8.jp/ffrs/821719"
+  },
+  "enemy-icon-m-287": {
+   "from": "game8/enemy-icon-m-287.webp",
+   "site": "game8",
+   "alt": "A式魔導アーマー改画像",
+   "url": "https://img.game8.jp/13138024/3f3aa0cee9ae21a6a778e5a95a999361.webp/original",
+   "title": "A式魔导装甲改（A式魔導アーマー改）· 敌人图标",
+   "page": "https://game8.jp/ffrs/821719"
+  },
+  "enemy-icon-m-288": {
+   "from": "game8/enemy-icon-m-288.webp",
+   "site": "game8",
+   "alt": "野戦型A式魔導アーマー画像",
+   "url": "https://img.game8.jp/13138062/e0df9dfb3d7973b86a4961f89d2d0384.webp/original",
+   "title": "野战型A式魔导装甲（野戦型A式魔導アーマー）· 敌人图标",
+   "page": "https://game8.jp/ffrs/821719"
+  },
+  "enemy-icon-m-289": {
+   "from": "game8/enemy-icon-m-289.webp",
+   "site": "game8",
+   "alt": "トンベリ画像",
+   "url": "https://img.game8.jp/13138209/7da1548cc551f1127ef06f7a50fb6ea3.webp/original",
+   "title": "提灯怪（トンベリ）· 敌人图标",
+   "page": "https://game8.jp/ffrs/821719"
+  },
+  "enemy-icon-m-29": {
+   "from": "game8/enemy-icon-m-29.webp",
+   "site": "game8",
+   "alt": "レッドエレメンタル画像",
+   "url": "https://img.game8.jp/13138419/770117edeb8fcfe604375a157f4c5f78.webp/original",
+   "title": "火红元素（レッドエレメンタル）· 敌人图标",
+   "page": "https://game8.jp/ffrs/821719"
+  },
+  "enemy-icon-m-290": {
+   "from": "game8/enemy-icon-m-290.webp",
+   "site": "game8",
+   "alt": "トンベリマスター画像",
+   "url": "https://img.game8.jp/13138171/35221ce4971d4a44ae680cd9e3b6ae81.webp/original",
+   "title": "提灯怪首领（トンベリマスター）· 敌人图标",
+   "page": "https://game8.jp/ffrs/821719"
+  },
+  "enemy-icon-m-293": {
+   "from": "game8/enemy-icon-m-293.webp",
+   "site": "game8",
+   "alt": "ミニギルガメ画像",
+   "url": "https://img.game8.jp/13138389/64dc4f819cb9f6e6a95105fc92e7dc90.webp/original",
+   "title": "小金币龟（ミニギルガメ）· 敌人图标",
+   "page": "https://game8.jp/ffrs/821719"
+  },
+  "enemy-icon-m-294": {
+   "from": "game8/enemy-icon-m-294.webp",
+   "site": "game8",
+   "alt": "ギルガメ画像",
+   "url": "https://img.game8.jp/13138101/c1abdab0debae061b7534a4a3854517b.webp/original",
+   "title": "金币龟（ギルガメ）· 敌人图标",
+   "page": "https://game8.jp/ffrs/821719"
+  },
+  "enemy-icon-m-295": {
+   "from": "game8/enemy-icon-m-295.webp",
+   "site": "game8",
+   "alt": "キングギルガメ画像",
+   "url": "https://img.game8.jp/13138086/a99dc1d5ba40645a85f1950afa04e39b.webp/original",
+   "title": "金币龟王（キングギルガメ）· 敌人图标",
+   "page": "https://game8.jp/ffrs/821719"
+  },
+  "enemy-icon-m-296": {
+   "from": "game8/enemy-icon-m-296.webp",
+   "site": "game8",
+   "alt": "メタルミニテン画像",
+   "url": "https://img.game8.jp/13138377/0a888dcff88c61e19ac67e7941aa0800.webp/original",
+   "title": "金属小仙人掌（メタルミニテン）· 敌人图标",
+   "page": "https://game8.jp/ffrs/821719"
+  },
+  "enemy-icon-m-297": {
+   "from": "game8/enemy-icon-m-297.webp",
+   "site": "game8",
+   "alt": "メタルサボテン画像",
+   "url": "https://img.game8.jp/13138255/be3db025b01e8161d73cf6dc182e797b.webp/original",
+   "title": "金属仙人掌（メタルサボテン）· 敌人图标",
+   "page": "https://game8.jp/ffrs/821719"
+  },
+  "enemy-icon-m-298": {
+   "from": "game8/enemy-icon-m-298.webp",
+   "site": "game8",
+   "alt": "メタルジャボテン画像",
+   "url": "https://img.game8.jp/13138369/16011d9832ab4b17c93a0e40bb35e7b0.webp/original",
+   "title": "金属巨型仙人掌（メタルジャボテン）· 敌人图标",
+   "page": "https://game8.jp/ffrs/821719"
+  },
+  "enemy-icon-m-299": {
+   "from": "game8/enemy-icon-m-299.webp",
+   "site": "game8",
+   "alt": "イエローポット画像",
+   "url": "https://img.game8.jp/13138014/9728a45075be203f22143464af60cb56.webp/original",
+   "title": "黄瓮（イエローポット）· 敌人图标",
+   "page": "https://game8.jp/ffrs/821719"
+  },
+  "enemy-icon-m-3": {
+   "from": "game8/enemy-icon-m-3.webp",
+   "site": "game8",
+   "alt": "ウェアラット画像",
+   "url": "https://img.game8.jp/13097127/d4a53883284b63d8fd2ebcccc8cf4151.webp/original",
+   "title": "变异鼠（ウェアラット）· 敌人图标",
+   "page": "https://game8.jp/ffrs/821719"
+  },
+  "enemy-icon-m-30": {
+   "from": "game8/enemy-icon-m-30.webp",
+   "site": "game8",
+   "alt": "ヴァルチャー画像",
+   "url": "https://img.game8.jp/13138029/91314283981124f500a6da12557678b3.webp/original",
+   "title": "兀鹫（ヴァルチャー）· 敌人图标",
+   "page": "https://game8.jp/ffrs/821719"
+  },
+  "enemy-icon-m-300": {
+   "from": "game8/enemy-icon-m-300.webp",
+   "site": "game8",
+   "alt": "グリーンポット画像",
+   "url": "https://img.game8.jp/13138081/12d6be1c1a01d7bab22b702d7743e60e.webp/original",
+   "title": "绿瓮（グリーンポット）· 敌人图标",
+   "page": "https://game8.jp/ffrs/821719"
+  },
+  "enemy-icon-m-301": {
+   "from": "game8/enemy-icon-m-301.webp",
+   "site": "game8",
+   "alt": "レッドポット画像",
+   "url": "https://img.game8.jp/13138324/68b86a03a96a585e93b7c94ad9140878.webp/original",
+   "title": "红瓮（レッドポット）· 敌人图标",
+   "page": "https://game8.jp/ffrs/821719"
+  },
+  "enemy-icon-m-302": {
+   "from": "game8/enemy-icon-m-302.webp",
+   "site": "game8",
+   "alt": "ブルーポット画像",
+   "url": "https://img.game8.jp/13138348/3525db37a4fde0520b0fef14d1b95af5.webp/original",
+   "title": "蓝瓮（ブルーポット）· 敌人图标",
+   "page": "https://game8.jp/ffrs/821719"
+  },
+  "enemy-icon-m-303": {
+   "from": "game8/enemy-icon-m-303.webp",
+   "site": "game8",
+   "alt": "パープルポット画像",
+   "url": "https://img.game8.jp/13138320/aff5a5c22450943fbe9968f3ef6a5594.webp/original",
+   "title": "紫瓮（パープルポット）· 敌人图标",
+   "page": "https://game8.jp/ffrs/821719"
+  },
+  "enemy-icon-m-304": {
+   "from": "game8/enemy-icon-m-304.webp",
+   "site": "game8",
+   "alt": "ホワイトポット画像",
+   "url": "https://img.game8.jp/13138423/4398f286d7732803d4c288259ca72758.webp/original",
+   "title": "白瓮（ホワイトポット）· 敌人图标",
+   "page": "https://game8.jp/ffrs/821719"
+  },
+  "enemy-icon-m-306": {
+   "from": "game8/enemy-icon-m-306.webp",
+   "site": "game8",
+   "alt": "ノヅチ画像",
+   "url": "https://img.game8.jp/13138229/682b984067248e15ef29417cf56754b3.webp/original",
+   "title": "地龙（ノヅチ）· 敌人图标",
+   "page": "https://game8.jp/ffrs/821719"
+  },
+  "enemy-icon-m-307": {
+   "from": "game8/enemy-icon-m-307.webp",
+   "site": "game8",
+   "alt": "オーガメイジ画像",
+   "url": "https://img.game8.jp/13138063/86d129d8cc0a1115389478f9f985143c.webp/original",
+   "title": "食人魔法师（オーガメイジ）· 敌人图标",
+   "page": "https://game8.jp/ffrs/821719"
+  },
+  "enemy-icon-m-31": {
+   "from": "game8/enemy-icon-m-31.webp",
+   "site": "game8",
+   "alt": "こそどろ画像",
+   "url": "https://img.game8.jp/13138203/950ff9b33fbcfa7061edf72f8edc915a.webp/original",
+   "title": "盗贼（こそどろ）· 敌人图标",
+   "page": "https://game8.jp/ffrs/821719"
+  },
+  "enemy-icon-m-32": {
+   "from": "game8/enemy-icon-m-32.webp",
+   "site": "game8",
+   "alt": "おかしら画像",
+   "url": "https://img.game8.jp/13138091/bc4ca0aeb82eda0836f5595607d2cfea.webp/original",
+   "title": "盗贼首领（おかしら）· 敌人图标",
+   "page": "https://game8.jp/ffrs/821719"
+  },
+  "enemy-icon-m-33": {
+   "from": "game8/enemy-icon-m-33.webp",
+   "site": "game8",
+   "alt": "サソリ画像",
+   "url": "https://img.game8.jp/13097125/77aed975e8384cdcea05b268e07e8e69.webp/original",
+   "title": "毒蝎（サソリ）· 敌人图标",
+   "page": "https://game8.jp/ffrs/821719"
+  },
+  "enemy-icon-m-34": {
+   "from": "game8/enemy-icon-m-34.webp",
+   "site": "game8",
+   "alt": "デザートサハギン画像",
+   "url": "https://img.game8.jp/13097141/119adcda6c8d02d32351582062f981f1.webp/original",
+   "title": "沙漠鱼人（デザートサハギン）· 敌人图标",
+   "page": "https://game8.jp/ffrs/821719"
+  },
+  "enemy-icon-m-35": {
+   "from": "game8/enemy-icon-m-35.webp",
+   "site": "game8",
+   "alt": "バジリスク画像",
+   "url": "https://img.game8.jp/13138381/1a028991cdcd9cdfe3b409afc70cc377.webp/original",
+   "title": "石化翼蜥（バジリスク）· 敌人图标",
+   "page": "https://game8.jp/ffrs/821719"
+  },
+  "enemy-icon-m-352": {
+   "from": "game8/enemy-icon-m-352.webp",
+   "site": "game8",
+   "alt": "ジャボテンダー画像",
+   "url": "https://img.game8.jp/13138130/136c551164e93adb4f6b096ed05f4640.webp/original",
+   "title": "仙人掌巨怪（ジャボテンダー）· 敌人图标",
+   "page": "https://game8.jp/ffrs/821719"
+  },
+  "enemy-icon-m-36": {
+   "from": "game8/enemy-icon-m-36.webp",
+   "site": "game8",
+   "alt": "クシファクティヌス画像",
+   "url": "https://img.game8.jp/13138167/f435b7cf00b4d5854651b7606952f536.webp/original",
+   "title": "剑射鱼（クシファクティヌス）· 敌人图标",
+   "page": "https://game8.jp/ffrs/821719"
+  },
+  "enemy-icon-m-37": {
+   "from": "game8/enemy-icon-m-37.webp",
+   "site": "game8",
+   "alt": "クロウラー画像",
+   "url": "https://img.game8.jp/13097115/eba2674d19cfc90556092cc0b282af72.webp/original",
+   "title": "爬虫（クロウラー）· 敌人图标",
+   "page": "https://game8.jp/ffrs/821719"
+  },
+  "enemy-icon-m-38": {
+   "from": "game8/enemy-icon-m-38.webp",
+   "site": "game8",
+   "alt": "サボテンダー画像",
+   "url": "https://img.game8.jp/13138110/3d933abb4e1c037a6d065061982d0247.webp/original",
+   "title": "仙人掌怪（サボテンダー）· 敌人图标",
+   "page": "https://game8.jp/ffrs/821719"
+  },
+  "enemy-icon-m-39": {
+   "from": "game8/enemy-icon-m-39.webp",
+   "site": "game8",
+   "alt": "ミニテンダー画像",
+   "url": "https://img.game8.jp/13097357/d84905521ba65aa3cc1f67309dd57b50.webp/original",
+   "title": "小仙人掌（ミニテンダー）· 敌人图标",
+   "page": "https://game8.jp/ffrs/821719"
+  },
+  "enemy-icon-m-40": {
+   "from": "game8/enemy-icon-m-40.webp",
+   "site": "game8",
+   "alt": "レッドマシュマロ画像",
+   "url": "https://img.game8.jp/13138328/242cd17915ebaf7a3e99cfe767e66270.webp/original",
+   "title": "红色果酱怪（レッドマシュマロ）· 敌人图标",
+   "page": "https://game8.jp/ffrs/821719"
+  },
+  "enemy-icon-m-4019": {
+   "from": "game8/enemy-icon-m-4019.webp",
+   "site": "game8",
+   "alt": "モルボルクイーン画像",
+   "url": "https://img.game8.jp/13138338/19b4b1d88ca77048c03c7a676131d59c.webp/original",
+   "title": "魔界花皇后（モルボルクイーン）· 敌人图标",
+   "page": "https://game8.jp/ffrs/821719"
+  },
+  "enemy-icon-m-402": {
+   "from": "game8/enemy-icon-m-402.webp",
+   "site": "game8",
+   "alt": "マーハディーバ画像",
+   "url": "https://img.game8.jp/13138358/f1b207829c7b626186ac4f13aca817f2.webp/original",
+   "title": "大天骸骨（マーハディーバ）· 敌人图标",
+   "page": "https://game8.jp/ffrs/821719"
+  },
+  "enemy-icon-m-405": {
+   "from": "game8/enemy-icon-m-405.webp",
+   "site": "game8",
+   "alt": "アリジゴク画像",
+   "url": "https://img.game8.jp/13138025/cb626fe8c0e24724cb4d21ba79f25748.webp/original",
+   "title": "蚁狮（アリジゴク）· 敌人图标",
+   "page": "https://game8.jp/ffrs/821719"
+  },
+  "enemy-icon-m-406": {
+   "from": "game8/enemy-icon-m-406.webp",
+   "site": "game8",
+   "alt": "ガーディアン画像",
+   "url": "https://img.game8.jp/13138080/a9758a7bea2d760d19527a48542e484a.webp/original",
+   "title": "守护者（ガーディアン）· 敌人图标",
+   "page": "https://game8.jp/ffrs/821719"
+  },
+  "enemy-icon-m-407": {
+   "from": "game8/enemy-icon-m-407.webp",
+   "site": "game8",
+   "alt": "アドラステア画像",
+   "url": "https://img.game8.jp/13138042/7465ba4930af6134541bf6b9ca37cc63.webp/original",
+   "title": "阿德剌斯特亚（アドラステア）· 敌人图标",
+   "page": "https://game8.jp/ffrs/821719"
+  },
+  "enemy-icon-m-409": {
+   "from": "game8/enemy-icon-m-409.webp",
+   "site": "game8",
+   "alt": "天風のヴェリアス［1戦目］画像",
+   "url": "https://img.game8.jp/13138430/ff189d34d5829823334902354b3a5124.webp/original",
+   "title": "天风之维利亚斯（天風のヴェリアス）· 敌人图标",
+   "page": "https://game8.jp/ffrs/821719"
+  },
+  "enemy-icon-m-41": {
+   "from": "game8/enemy-icon-m-41.webp",
+   "site": "game8",
+   "alt": "ルク画像",
+   "url": "https://img.game8.jp/13138279/cd99fb20f25e9cc890dbefae1e0d9d6c.webp/original",
+   "title": "鹏鸟（ルク）· 敌人图标",
+   "page": "https://game8.jp/ffrs/821719"
+  },
+  "enemy-icon-m-411": {
+   "from": "game8/enemy-icon-m-411.webp",
+   "site": "game8",
+   "alt": "水華のヴェリアス［1戦目］画像",
+   "url": "https://img.game8.jp/13138359/cbe89a84dda2184ac288fcba7181ca0d.webp/original",
+   "title": "水华之维利亚斯（水華のヴェリアス）· 敌人图标",
+   "page": "https://game8.jp/ffrs/821719"
+  },
+  "enemy-icon-m-413": {
+   "from": "game8/enemy-icon-m-413.webp",
+   "site": "game8",
+   "alt": "劫火のヴェリアス［2戦目］画像",
+   "url": "https://img.game8.jp/13138356/a16a6f4aa82a330431bcb8023699dd66.webp/original",
+   "title": "劫火之维利亚斯（劫火のヴェリアス）· 敌人图标",
+   "page": "https://game8.jp/ffrs/821719"
+  },
+  "enemy-icon-m-415": {
+   "from": "game8/enemy-icon-m-415.webp",
+   "site": "game8",
+   "alt": "ラザロフ画像",
+   "url": "https://img.game8.jp/13138398/c164c335868496f36cc7a71df9155646.webp/original",
+   "title": "拉扎罗夫（ラザロフ）· 敌人图标",
+   "page": "https://game8.jp/ffrs/821719"
+  },
+  "enemy-icon-m-416": {
+   "from": "game8/enemy-icon-m-416.webp",
+   "site": "game8",
+   "alt": "魔人フィーナ画像",
+   "url": "https://img.game8.jp/13138047/27e26754338f82d3458558416bd3ae8f.webp/original",
+   "title": "魔人菲娜（魔人フィーナ）· 敌人图标",
+   "page": "https://game8.jp/ffrs/821719"
+  },
+  "enemy-icon-m-417": {
+   "from": "game8/enemy-icon-m-417.webp",
+   "site": "game8",
+   "alt": "光輝のヴェリアス画像",
+   "url": "https://img.game8.jp/13138354/2fa97108cbf138fb55f906d611d7fe23.webp/original",
+   "title": "光辉之维利亚斯（光輝のヴェリアス）· 敌人图标",
+   "page": "https://game8.jp/ffrs/821719"
+  },
+  "enemy-icon-m-418": {
+   "from": "game8/enemy-icon-m-418.webp",
+   "site": "game8",
+   "alt": "エルダリート画像",
+   "url": "https://img.game8.jp/13138077/1578311015ba2e1a76a65133f88c2c1f.webp/original",
+   "title": "艾达利特（エルダリート）· 敌人图标",
+   "page": "https://game8.jp/ffrs/821719"
+  },
+  "enemy-icon-m-42": {
+   "from": "game8/enemy-icon-m-42.webp",
+   "site": "game8",
+   "alt": "ウェアドラゴン画像",
+   "url": "https://img.game8.jp/13138045/d51ebbe602ffa23cfb84014537a24916.webp/original",
+   "title": "变种龙（ウェアドラゴン）· 敌人图标",
+   "page": "https://game8.jp/ffrs/821719"
+  },
+  "enemy-icon-m-420": {
+   "from": "game8/enemy-icon-m-420.webp",
+   "site": "game8",
+   "alt": "氷刃のヴェリアス画像",
+   "url": "https://img.game8.jp/13138005/d2d825751da0661fc3f271b499488730.webp/original",
+   "title": "冰刃之维利亚斯（氷刃のヴェリアス）· 敌人图标",
+   "page": "https://game8.jp/ffrs/821719"
+  },
+  "enemy-icon-m-421": {
+   "from": "game8/enemy-icon-m-421.webp",
+   "site": "game8",
+   "alt": "王土のヴェリアス［2戦目］画像",
+   "url": "https://img.game8.jp/13138420/b2422b3f304d2ef0a6b650e8d5852795.webp/original",
+   "title": "王土之维利亚斯（王土のヴェリアス）· 敌人图标",
+   "page": "https://game8.jp/ffrs/821719"
+  },
+  "enemy-icon-m-423": {
+   "from": "game8/enemy-icon-m-423.webp",
+   "site": "game8",
+   "alt": "ソル［1戦目］画像",
+   "url": "https://img.game8.jp/13138131/6a1968f0dd89120fba61a2b2ea020fec.webp/original",
+   "title": "苏尔（ソル）· 敌人图标",
+   "page": "https://game8.jp/ffrs/821719"
+  },
+  "enemy-icon-m-426": {
+   "from": "game8/enemy-icon-m-426.webp",
+   "site": "game8",
+   "alt": "ゾルダード皇帝画像",
+   "url": "https://img.game8.jp/13138258/65d9aee3525ccf5a517c9ce443cd83e5.webp/original",
+   "title": "佐尔达多皇帝（ゾルダード皇帝）· 敌人图标",
+   "page": "https://game8.jp/ffrs/821719"
+  },
+  "enemy-icon-m-43": {
+   "from": "game8/enemy-icon-m-43.webp",
+   "site": "game8",
+   "alt": "ゴースト画像",
+   "url": "https://img.game8.jp/13097131/199c862bcddb8cd8327414501456ee23.webp/original",
+   "title": "游魂（ゴースト）· 敌人图标",
+   "page": "https://game8.jp/ffrs/821719"
+  },
+  "enemy-icon-m-431": {
+   "from": "game8/enemy-icon-m-431.webp",
+   "site": "game8",
+   "alt": "サンドウォーム画像",
+   "url": "https://img.game8.jp/13138114/90f51d919c2b2fb50f666469f56230c8.webp/original",
+   "title": "沙地巨虫（サンドウォーム）· 敌人图标",
+   "page": "https://game8.jp/ffrs/821719"
+  },
+  "enemy-icon-m-432": {
+   "from": "game8/enemy-icon-m-432.webp",
+   "site": "game8",
+   "alt": "ラウンドウォーム画像",
+   "url": "https://img.game8.jp/13138330/c59e3b157166739e52a7714c95101229.webp/original",
+   "title": "大地巨虫（ラウンドウォーム）· 敌人图标",
+   "page": "https://game8.jp/ffrs/821719"
+  },
+  "enemy-icon-m-434": {
+   "from": "game8/enemy-icon-m-434.webp",
+   "site": "game8",
+   "alt": "ピキチュー画像",
+   "url": "https://img.game8.jp/13138249/11c809b9418fc05441193b98be5323e9.webp/original",
+   "title": "比奇大口花（ピキチュー）· 敌人图标",
+   "page": "https://game8.jp/ffrs/821719"
+  },
+  "enemy-icon-m-436": {
+   "from": "game8/enemy-icon-m-436.webp",
+   "site": "game8",
+   "alt": "ねむれるしし画像",
+   "url": "https://img.game8.jp/13138218/958f44384753e9fec0ac08d3a7b3dc9b.webp/original",
+   "title": "沉睡狮（ねむれるしし）· 敌人图标",
+   "page": "https://game8.jp/ffrs/821719"
+  },
+  "enemy-icon-m-44": {
+   "from": "game8/enemy-icon-m-44.webp",
+   "site": "game8",
+   "alt": "サハギン画像",
+   "url": "https://img.game8.jp/13097117/30dba955e87a3a4b229582f34b1da0c4.webp/original",
+   "title": "鱼人（サハギン）· 敌人图标",
+   "page": "https://game8.jp/ffrs/821719"
+  },
+  "enemy-icon-m-440": {
+   "from": "game8/enemy-icon-m-440.webp",
+   "site": "game8",
+   "alt": "リクイドサンダー画像",
+   "url": "https://img.game8.jp/13138396/3c10d2afa4798ed469cf816af4338f02.webp/original",
+   "title": "液态雷电（リクイドサンダー）· 敌人图标",
+   "page": "https://game8.jp/ffrs/821719"
+  },
+  "enemy-icon-m-443": {
+   "from": "game8/enemy-icon-m-443.webp",
+   "site": "game8",
+   "alt": "ドラゴン画像",
+   "url": "https://img.game8.jp/13138313/63db1ea0fb02d0c3f25fa5385d6da3ba.webp/original",
+   "title": "巨龙（ドラゴン）· 敌人图标",
+   "page": "https://game8.jp/ffrs/821719"
+  },
+  "enemy-icon-m-446": {
+   "from": "game8/enemy-icon-m-446.webp",
+   "site": "game8",
+   "alt": "ファザーボム画像",
+   "url": "https://img.game8.jp/13138312/9fcb9f8591c48bd164eb18d67e4e3498.webp/original",
+   "title": "炸弹之父（ファザーボム）· 敌人图标",
+   "page": "https://game8.jp/ffrs/821719"
+  },
+  "enemy-icon-m-447": {
+   "from": "game8/enemy-icon-m-447.webp",
+   "site": "game8",
+   "alt": "マザーボム画像",
+   "url": "https://img.game8.jp/13138294/f6df0566049138b37b981bca86f9ead1.webp/original",
+   "title": "炸弹之母（マザーボム）· 敌人图标",
+   "page": "https://game8.jp/ffrs/821719"
+  },
+  "enemy-icon-m-448": {
+   "from": "game8/enemy-icon-m-448.webp",
+   "site": "game8",
+   "alt": "アルケオエイビス画像",
+   "url": "https://img.game8.jp/13138040/d7b39fa14ef3dca2b0ebc11a5691d3b6.webp/original",
+   "title": "上古壳龙（アルケオエイビス）· 敌人图标",
+   "page": "https://game8.jp/ffrs/821719"
+  },
+  "enemy-icon-m-451": {
+   "from": "game8/enemy-icon-m-451.webp",
+   "site": "game8",
+   "alt": "セイレーン画像",
+   "url": "https://img.game8.jp/13138266/f21f51bbfb8c78353a056e63aa1b2b1f.webp/original",
+   "title": "塞壬（セイレーン）· 敌人图标",
+   "page": "https://game8.jp/ffrs/821719"
+  },
+  "enemy-icon-m-452": {
+   "from": "game8/enemy-icon-m-452.webp",
+   "site": "game8",
+   "alt": "イフリート画像",
+   "url": "https://img.game8.jp/13138066/00b2657f346ca6e613028c9c56019b44.webp/original",
+   "title": "伊弗利特（イフリート）· 敌人图标",
+   "page": "https://game8.jp/ffrs/821719"
+  },
+  "enemy-icon-m-453": {
+   "from": "game8/enemy-icon-m-453.webp",
+   "site": "game8",
+   "alt": "シヴァ画像",
+   "url": "https://img.game8.jp/13138137/ec16999ab3a627b29c18f5127b1b3643.webp/original",
+   "title": "希瓦（シヴァ）· 敌人图标",
+   "page": "https://game8.jp/ffrs/821719"
+  },
+  "enemy-icon-m-454": {
+   "from": "game8/enemy-icon-m-454.webp",
+   "site": "game8",
+   "alt": "ラムウ画像",
+   "url": "https://img.game8.jp/13138437/c074e0934b87edbd7e57c552ecd48ca2.webp/original",
+   "title": "拉姆（ラムウ）· 敌人图标",
+   "page": "https://game8.jp/ffrs/821719"
+  },
+  "enemy-icon-m-456": {
+   "from": "game8/enemy-icon-m-456.webp",
+   "site": "game8",
+   "alt": "オーディンの幻影画像",
+   "url": "https://img.game8.jp/13138123/def194f0ca31b7a7746954886c193ee3.webp/original",
+   "title": "奥丁的幻影（オーディンの幻影）· 敌人图标",
+   "page": "https://game8.jp/ffrs/821719"
+  },
+  "enemy-icon-m-457": {
+   "from": "game8/enemy-icon-m-457.webp",
+   "site": "game8",
+   "alt": "タイタン画像",
+   "url": "https://img.game8.jp/13138253/03435476d91fc9fe4799f0ab07c1dd32.webp/original",
+   "title": "泰坦（タイタン）· 敌人图标",
+   "page": "https://game8.jp/ffrs/821719"
+  },
+  "enemy-icon-m-458": {
+   "from": "game8/enemy-icon-m-458.webp",
+   "site": "game8",
+   "alt": "バハムート画像",
+   "url": "https://img.game8.jp/13138220/f91107bf9b2ed9a5dacf489fa422315a.webp/original",
+   "title": "巴哈姆特（バハムート）· 敌人图标",
+   "page": "https://game8.jp/ffrs/821719"
+  },
+  "enemy-icon-m-459": {
+   "from": "game8/enemy-icon-m-459.webp",
+   "site": "game8",
+   "alt": "リヴァイアサン画像",
+   "url": "https://img.game8.jp/13138435/199bf346b132040fe761182aa582d7e4.webp/original",
+   "title": "利维亚桑（リヴァイアサン）· 敌人图标",
+   "page": "https://game8.jp/ffrs/821719"
+  },
+  "enemy-icon-m-46": {
+   "from": "game8/enemy-icon-m-46.webp",
+   "site": "game8",
+   "alt": "インプ画像",
+   "url": "https://img.game8.jp/13138043/e8cd04e12d078222310c453e913a8521.webp/original",
+   "title": "小魔精（インプ）· 敌人图标",
+   "page": "https://game8.jp/ffrs/821719"
+  },
+  "enemy-icon-m-47": {
+   "from": "game8/enemy-icon-m-47.webp",
+   "site": "game8",
+   "alt": "ソーサラー画像",
+   "url": "https://img.game8.jp/13138305/e8df754639be94924c4edba477a9a0f5.webp/original",
+   "title": "魔法师（ソーサラー）· 敌人图标",
+   "page": "https://game8.jp/ffrs/821719"
+  },
+  "enemy-icon-m-49": {
+   "from": "game8/enemy-icon-m-49.webp",
+   "site": "game8",
+   "alt": "アブトー画像",
+   "url": "https://img.game8.jp/13097123/c792301ab0d0c077f6afd5438f0f4aef.webp/original",
+   "title": "领航鱼（アブトー）· 敌人图标",
+   "page": "https://game8.jp/ffrs/821719"
+  },
+  "enemy-icon-m-5": {
+   "from": "game8/enemy-icon-m-5.webp",
+   "site": "game8",
+   "alt": "ゴブリン画像",
+   "url": "https://img.game8.jp/13097122/92ad6e715724d67b81e33d5ffd3f25c7.webp/original",
+   "title": "哥布林（ゴブリン）· 敌人图标",
+   "page": "https://game8.jp/ffrs/821719"
+  },
+  "enemy-icon-m-51": {
+   "from": "game8/enemy-icon-m-51.webp",
+   "site": "game8",
+   "alt": "アクアエレメンタル画像",
+   "url": "https://img.game8.jp/13097121/5d3ff817ee8a080f033659b4a764029d.webp/original",
+   "title": "碧水元素（アクアエレメンタル）· 敌人图标",
+   "page": "https://game8.jp/ffrs/821719"
+  },
+  "enemy-icon-m-52": {
+   "from": "game8/enemy-icon-m-52.webp",
+   "site": "game8",
+   "alt": "フロータイボール画像",
+   "url": "https://img.game8.jp/13097134/fe41a259293f6bf8bc5a90e0fa4d7bbc.webp/original",
+   "title": "浮游之眼（フロータイボール）· 敌人图标",
+   "page": "https://game8.jp/ffrs/821719"
+  },
+  "enemy-icon-m-53": {
+   "from": "game8/enemy-icon-m-53.webp",
+   "site": "game8",
+   "alt": "ムー画像",
+   "url": "https://img.game8.jp/13138365/ec7b207889fa5e0822c25cd40f56b553.webp/original",
+   "title": "亩鼠（ムー）· 敌人图标",
+   "page": "https://game8.jp/ffrs/821719"
+  },
+  "enemy-icon-m-54": {
+   "from": "game8/enemy-icon-m-54.webp",
+   "site": "game8",
+   "alt": "マモン画像",
+   "url": "https://img.game8.jp/13138293/c210ae10f7eefcc4303a1ba492704f55.webp/original",
+   "title": "玛门树精（マモン）· 敌人图标",
+   "page": "https://game8.jp/ffrs/821719"
+  },
+  "enemy-icon-m-55": {
+   "from": "game8/enemy-icon-m-55.webp",
+   "site": "game8",
+   "alt": "イプー画像",
+   "url": "https://img.game8.jp/13138055/38dd5422c200bf5f6773b460ba6bea23.webp/original",
+   "title": "异熊（イプー）· 敌人图标",
+   "page": "https://game8.jp/ffrs/821719"
+  },
+  "enemy-icon-m-56": {
+   "from": "game8/enemy-icon-m-56.webp",
+   "site": "game8",
+   "alt": "アルラウネ画像",
+   "url": "https://img.game8.jp/13097120/015990f7d53db05f275386e0528cd178.webp/original",
+   "title": "阿尔拉乌蕾（アルラウネ）· 敌人图标",
+   "page": "https://game8.jp/ffrs/821719"
+  },
+  "enemy-icon-m-57": {
+   "from": "game8/enemy-icon-m-57.webp",
+   "site": "game8",
+   "alt": "ゾンビー画像",
+   "url": "https://img.game8.jp/13138142/1a99ca08acad0104064f3759daa91e54.webp/original",
+   "title": "僵尸（ゾンビー）· 敌人图标",
+   "page": "https://game8.jp/ffrs/821719"
+  },
+  "enemy-icon-m-58": {
+   "from": "game8/enemy-icon-m-58.webp",
+   "site": "game8",
+   "alt": "グール画像",
+   "url": "https://img.game8.jp/13097124/9e336d627a69b0e841717674c921839d.webp/original",
+   "title": "尸鬼（グール）· 敌人图标",
+   "page": "https://game8.jp/ffrs/821719"
+  },
+  "enemy-icon-m-59": {
+   "from": "game8/enemy-icon-m-59.webp",
+   "site": "game8",
+   "alt": "ブロックス画像",
+   "url": "https://img.game8.jp/13138262/045e2a6cc865dc4e6104280937d8d99a.webp/original",
+   "title": "障碍石碑（ブロックス）· 敌人图标",
+   "page": "https://game8.jp/ffrs/821719"
+  },
+  "enemy-icon-m-595": {
+   "from": "game8/enemy-icon-m-595.webp",
+   "site": "game8",
+   "alt": "セフィロス画像",
+   "url": "https://img.game8.jp/13138225/06da1874b5275d147a271495b9b8b420.webp/original",
+   "title": "萨菲罗斯（セフィロス）· 敌人图标",
+   "page": "https://game8.jp/ffrs/821719"
+  },
+  "enemy-icon-m-596": {
+   "from": "game8/enemy-icon-m-596.webp",
+   "site": "game8",
+   "alt": "ギルガメッシュ［2戦目］画像",
+   "url": "https://img.game8.jp/13138174/21bd5ec352977300a50e15f7f2054386.webp/original",
+   "title": "吉尔伽美什（ギルガメッシュ）· 敌人图标",
+   "page": "https://game8.jp/ffrs/821719"
+  },
+  "enemy-icon-m-6": {
+   "from": "game8/enemy-icon-m-6.webp",
+   "site": "game8",
+   "alt": "ウルフ画像",
+   "url": "https://img.game8.jp/13138093/618e9a8eff3be2ad1427b826e562f952.webp/original",
+   "title": "狼（ウルフ）· 敌人图标",
+   "page": "https://game8.jp/ffrs/821719"
+  },
+  "enemy-icon-m-60": {
+   "from": "game8/enemy-icon-m-60.webp",
+   "site": "game8",
+   "alt": "アイズ画像",
+   "url": "https://img.game8.jp/13138058/77c86028f73d15d2f79e8bf2f4d3dcd5.webp/original",
+   "title": "监视眼（アイズ）· 敌人图标",
+   "page": "https://game8.jp/ffrs/821719"
+  },
+  "enemy-icon-m-61": {
+   "from": "game8/enemy-icon-m-61.webp",
+   "site": "game8",
+   "alt": "せきぞう画像",
+   "url": "https://img.game8.jp/13138150/3d08fba575d33227203c262bb599c818.webp/original",
+   "title": "石像（せきぞう）· 敌人图标",
+   "page": "https://game8.jp/ffrs/821719"
+  },
+  "enemy-icon-m-62": {
+   "from": "game8/enemy-icon-m-62.webp",
+   "site": "game8",
+   "alt": "スカルジャー画像",
+   "url": "https://img.game8.jp/13138244/1c072498b5dafab4791326d1af6c4678.webp/original",
+   "title": "骷髅战士（スカルジャー）· 敌人图标",
+   "page": "https://game8.jp/ffrs/821719"
+  },
+  "enemy-icon-m-63": {
+   "from": "game8/enemy-icon-m-63.webp",
+   "site": "game8",
+   "alt": "ギガース画像",
+   "url": "https://img.game8.jp/13138095/fa52fc7d4835fafff777d0bc7b9201a6.webp/original",
+   "title": "基迦巨人（ギガース）· 敌人图标",
+   "page": "https://game8.jp/ffrs/821719"
+  },
+  "enemy-icon-m-64": {
+   "from": "game8/enemy-icon-m-64.webp",
+   "site": "game8",
+   "alt": "アネット画像",
+   "url": "https://img.game8.jp/13138041/670af410769ed2429b315adb40cc6fe2.webp/original",
+   "title": "导向鱼（アネット）· 敌人图标",
+   "page": "https://game8.jp/ffrs/821719"
+  },
+  "enemy-icon-m-65": {
+   "from": "game8/enemy-icon-m-65.webp",
+   "site": "game8",
+   "alt": "ギガントード画像",
+   "url": "https://img.game8.jp/13097133/4a8d6b9106777b9fc83fe6294e3a759f.webp/original",
+   "title": "巨蟾蜍（ギガントード）· 敌人图标",
+   "page": "https://game8.jp/ffrs/821719"
+  },
+  "enemy-icon-m-66": {
+   "from": "game8/enemy-icon-m-66.webp",
+   "site": "game8",
+   "alt": "アダマンタイマイ画像",
+   "url": "https://img.game8.jp/13138074/8497e97f24654275869e61b4cb106a5c.webp/original",
+   "title": "精金龟（アダマンタイマイ）· 敌人图标",
+   "page": "https://game8.jp/ffrs/821719"
+  },
+  "enemy-icon-m-67": {
+   "from": "game8/enemy-icon-m-67.webp",
+   "site": "game8",
+   "alt": "うみサソリ画像",
+   "url": "https://img.game8.jp/13138022/e96d46ad6decc09e87f784d0ebf6545c.webp/original",
+   "title": "海蝎（うみサソリ）· 敌人图标",
+   "page": "https://game8.jp/ffrs/821719"
+  },
+  "enemy-icon-m-68": {
+   "from": "game8/enemy-icon-m-68.webp",
+   "site": "game8",
+   "alt": "シャーク画像",
+   "url": "https://img.game8.jp/13097150/5770f96f14a05101625d355d1786369f.webp/original",
+   "title": "鲨鱼（シャーク）· 敌人图标",
+   "page": "https://game8.jp/ffrs/821719"
+  },
+  "enemy-icon-m-69": {
+   "from": "game8/enemy-icon-m-69.webp",
+   "site": "game8",
+   "alt": "ビーネ画像",
+   "url": "https://img.game8.jp/13138362/f63cf96c1d1c474290b4ebbe51ae8763.webp/original",
+   "title": "巨蜂（ビーネ）· 敌人图标",
+   "page": "https://game8.jp/ffrs/821719"
+  },
+  "enemy-icon-m-690": {
+   "from": "game8/enemy-icon-m-690.webp",
+   "site": "game8",
+   "alt": "ねむれるしし画像",
+   "url": "https://img.game8.jp/13138218/958f44384753e9fec0ac08d3a7b3dc9b.webp/original",
+   "title": "愤怒的咆哮（憤怒のおたけび）· 敌人图标（复用 m-436（沉睡狮）的图标：混沌之暗第 2 形态的随从）",
+   "page": "https://game8.jp/ffrs/821719"
+  },
+  "enemy-icon-m-691": {
+   "from": "game8/enemy-icon-m-691.webp",
+   "site": "game8",
+   "alt": "アーリマン画像",
+   "url": "https://img.game8.jp/13138011/5e9befeb1c76ff76e2a282eb9553466c.webp/original",
+   "title": "嫉妒的凝视（嫉妬のまなざし）· 敌人图标（复用 m-152（冥鬼之眼）的图标：混沌之暗第 2 形态的随从）",
+   "page": "https://game8.jp/ffrs/821719"
+  },
+  "enemy-icon-m-693": {
+   "from": "game8/enemy-icon-m-693.webp",
+   "site": "game8",
+   "alt": "ズー画像",
+   "url": "https://img.game8.jp/13138152/26602bb19eeb9c4f7acc0eec40ad873b.webp/original",
+   "title": "贪婪的振翼（強欲のはばたき）· 敌人图标（复用 m-94（祖）的图标：混沌之暗第 2 形态的随从）",
+   "page": "https://game8.jp/ffrs/821719"
+  },
+  "enemy-icon-m-695": {
+   "from": "game8/enemy-icon-m-695.webp",
+   "site": "game8",
+   "alt": "サンドウォーム画像",
+   "url": "https://img.game8.jp/13138114/90f51d919c2b2fb50f666469f56230c8.webp/original",
+   "title": "饥饿之颚（飢えたるあぎと）· 敌人图标（复用 m-431（沙地巨虫）的图标：混沌之暗第 2 形态的随从）",
+   "page": "https://game8.jp/ffrs/821719"
+  },
+  "enemy-icon-m-696": {
+   "from": "game8/enemy-icon-m-696.webp",
+   "site": "game8",
+   "alt": "アルケニー画像",
+   "url": "https://img.game8.jp/13138076/74b20ede57e33e0f0fcb93792ff3a367.webp/original",
+   "title": "虚伪之爱（いつわりの愛）· 敌人图标（复用 m-169（阿剌克涅）的图标：混沌之暗第 2 形态的随从）",
+   "page": "https://game8.jp/ffrs/821719"
+  },
+  "enemy-icon-m-7": {
+   "from": "game8/enemy-icon-m-7.webp",
+   "site": "game8",
+   "alt": "スケルトン画像",
+   "url": "https://img.game8.jp/13097148/0e9918e8fd2fee6f431be647123b2156.webp/original",
+   "title": "骷髅怪（スケルトン）· 敌人图标",
+   "page": "https://game8.jp/ffrs/821719"
+  },
+  "enemy-icon-m-72": {
+   "from": "game8/enemy-icon-m-72.webp",
+   "site": "game8",
+   "alt": "サハギンチーフ画像",
+   "url": "https://img.game8.jp/13138155/9d17c67aee4b1af75494b2376bfade98.webp/original",
+   "title": "上级鱼人（サハギンチーフ）· 敌人图标",
+   "page": "https://game8.jp/ffrs/821719"
+  },
+  "enemy-icon-m-74": {
+   "from": "game8/enemy-icon-m-74.webp",
+   "site": "game8",
+   "alt": "スタナー画像",
+   "url": "https://img.game8.jp/13138228/e42a666ca2c28312782a86c9d134da59.webp/original",
+   "title": "强袭鼠（スタナー）· 敌人图标",
+   "page": "https://game8.jp/ffrs/821719"
+  },
+  "enemy-icon-m-75": {
+   "from": "game8/enemy-icon-m-75.webp",
+   "site": "game8",
+   "alt": "ギガースウォーム画像",
+   "url": "https://img.game8.jp/13138190/e3f4a2d9c1340ea69d6766858c6a5c66.webp/original",
+   "title": "巨型蠕虫（ギガースウォーム）· 敌人图标",
+   "page": "https://game8.jp/ffrs/821719"
+  },
+  "enemy-icon-m-76": {
+   "from": "game8/enemy-icon-m-76.webp",
+   "site": "game8",
+   "alt": "ゴブリンメイジ画像",
+   "url": "https://img.game8.jp/13138177/b9ba2e53e6e580a94a2a7abfca499aa3.webp/original",
+   "title": "哥布林法师（ゴブリンメイジ）· 敌人图标",
+   "page": "https://game8.jp/ffrs/821719"
+  },
+  "enemy-icon-m-77": {
+   "from": "game8/enemy-icon-m-77.webp",
+   "site": "game8",
+   "alt": "ゴールドイーグル画像",
+   "url": "https://img.game8.jp/13138118/34874997866de38da92e845ed3ea65b5.webp/original",
+   "title": "黄金鹰（ゴールドイーグル）· 敌人图标",
+   "page": "https://game8.jp/ffrs/821719"
+  },
+  "enemy-icon-m-78": {
+   "from": "game8/enemy-icon-m-78.webp",
+   "site": "game8",
+   "alt": "アイアンバット画像",
+   "url": "https://img.game8.jp/13138023/69e422b92e74c401a3f8de2e9f0b57e9.webp/original",
+   "title": "机械蝙蝠（アイアンバット）· 敌人图标",
+   "page": "https://game8.jp/ffrs/821719"
+  },
+  "enemy-icon-m-79": {
+   "from": "game8/enemy-icon-m-79.webp",
+   "site": "game8",
+   "alt": "トゥカッター画像",
+   "url": "https://img.game8.jp/13138278/a1be8be04752c1d85c4af04cfc910aae.webp/original",
+   "title": "剁足螳螂（トゥカッター）· 敌人图标",
+   "page": "https://game8.jp/ffrs/821719"
+  },
+  "enemy-icon-m-80": {
+   "from": "game8/enemy-icon-m-80.webp",
+   "site": "game8",
+   "alt": "ニンリル画像",
+   "url": "https://img.game8.jp/13138379/87e6627e62e2e984067176e4a73f5c9d.webp/original",
+   "title": "宁利勒（ニンリル）· 敌人图标",
+   "page": "https://game8.jp/ffrs/821719"
+  },
+  "enemy-icon-m-81": {
+   "from": "game8/enemy-icon-m-81.webp",
+   "site": "game8",
+   "alt": "スプリンター画像",
+   "url": "https://img.game8.jp/13138197/e24b0ec96964a1190ffe72e3fd850f0d.webp/original",
+   "title": "飞奔盗龙（スプリンター）· 敌人图标",
+   "page": "https://game8.jp/ffrs/821719"
+  },
+  "enemy-icon-m-82": {
+   "from": "game8/enemy-icon-m-82.webp",
+   "site": "game8",
+   "alt": "フリカムイ画像",
+   "url": "https://img.game8.jp/13138350/9490637c13466870df6d9d6dc32de322.webp/original",
+   "title": "福里神威（フリカムイ）· 敌人图标",
+   "page": "https://game8.jp/ffrs/821719"
+  },
+  "enemy-icon-m-83": {
+   "from": "game8/enemy-icon-m-83.webp",
+   "site": "game8",
+   "alt": "グリーンソウル画像",
+   "url": "https://img.game8.jp/13138217/ea70eb54eb5f7aed0d32f1415733f172.webp/original",
+   "title": "绿之魂（グリーンソウル）· 敌人图标",
+   "page": "https://game8.jp/ffrs/821719"
+  },
+  "enemy-icon-m-84": {
+   "from": "game8/enemy-icon-m-84.webp",
+   "site": "game8",
+   "alt": "バルーン画像",
+   "url": "https://img.game8.jp/13138192/c83d9a9c337532e94915d3c3edb758a3.webp/original",
+   "title": "气球怪（バルーン）· 敌人图标",
+   "page": "https://game8.jp/ffrs/821719"
+  },
+  "enemy-icon-m-86": {
+   "from": "game8/enemy-icon-m-86.webp",
+   "site": "game8",
+   "alt": "キャプテン画像",
+   "url": "https://img.game8.jp/13138094/30dfd04e45d81c6d8e8b7bbd60df4f5d.webp/original",
+   "title": "队长（キャプテン）· 敌人图标",
+   "page": "https://game8.jp/ffrs/821719"
+  },
+  "enemy-icon-m-87": {
+   "from": "game8/enemy-icon-m-87.webp",
+   "site": "game8",
+   "alt": "ウィザード画像",
+   "url": "https://img.game8.jp/13138107/4aca3e204ad8956e1078a6cef327adbb.webp/original",
+   "title": "巫师（ウィザード）· 敌人图标",
+   "page": "https://game8.jp/ffrs/821719"
+  },
+  "enemy-icon-m-88": {
+   "from": "game8/enemy-icon-m-88.webp",
+   "site": "game8",
+   "alt": "カースドスカル画像",
+   "url": "https://img.game8.jp/13138169/f7b0abf4061ee40a1506c151d9ce5ac0.webp/original",
+   "title": "诅咒骸骨（カースドスカル）· 敌人图标",
+   "page": "https://game8.jp/ffrs/821719"
+  },
+  "enemy-icon-m-89": {
+   "from": "game8/enemy-icon-m-89.webp",
+   "site": "game8",
+   "alt": "サーチャー画像",
+   "url": "https://img.game8.jp/13138182/5d816a967c517a7727177d2d4f435f81.webp/original",
+   "title": "侦察眼（サーチャー）· 敌人图标",
+   "page": "https://game8.jp/ffrs/821719"
+  },
+  "enemy-icon-m-9": {
+   "from": "game8/enemy-icon-m-9.webp",
+   "site": "game8",
+   "alt": "グリーンスライム画像",
+   "url": "https://img.game8.jp/13097114/0ccbcb8133d9491c09aa34895a5b136f.webp/original",
+   "title": "绿色史莱姆（グリーンスライム）· 敌人图标",
+   "page": "https://game8.jp/ffrs/821719"
+  },
+  "enemy-icon-m-91": {
+   "from": "game8/enemy-icon-m-91.webp",
+   "site": "game8",
+   "alt": "エピメテウス画像",
+   "url": "https://img.game8.jp/13138127/cfe19492ea416ae168bc694a2036154f.webp/original",
+   "title": "厄庇墨透斯（エピメテウス）· 敌人图标",
+   "page": "https://game8.jp/ffrs/821719"
+  },
+  "enemy-icon-m-92": {
+   "from": "game8/enemy-icon-m-92.webp",
+   "site": "game8",
+   "alt": "センチピード画像",
+   "url": "https://img.game8.jp/13138133/61e75c373ae2bd0e0cad067e492ca6c8.webp/original",
+   "title": "蜈蚣装甲（センチピード）· 敌人图标",
+   "page": "https://game8.jp/ffrs/821719"
+  },
+  "enemy-icon-m-93": {
+   "from": "game8/enemy-icon-m-93.webp",
+   "site": "game8",
+   "alt": "プアゾンイーグル画像",
+   "url": "https://img.game8.jp/13138263/0a7b91776bf838604bcdf37b96c7c600.webp/original",
+   "title": "烈毒鹰（プアゾンイーグル）· 敌人图标",
+   "page": "https://game8.jp/ffrs/821719"
+  },
+  "enemy-icon-m-94": {
+   "from": "game8/enemy-icon-m-94.webp",
+   "site": "game8",
+   "alt": "ズー画像",
+   "url": "https://img.game8.jp/13138152/26602bb19eeb9c4f7acc0eec40ad873b.webp/original",
+   "title": "祖（ズー）· 敌人图标",
+   "page": "https://game8.jp/ffrs/821719"
+  },
+  "enemy-icon-m-95": {
+   "from": "game8/enemy-icon-m-95.webp",
+   "site": "game8",
+   "alt": "ピットフィーンド画像",
+   "url": "https://img.game8.jp/13138222/a1c64f9e4bf2abbb018d31ace7c39ebf.webp/original",
+   "title": "小邪鬼（ピットフィーンド）· 敌人图标",
+   "page": "https://game8.jp/ffrs/821719"
+  },
+  "enemy-icon-m-96": {
+   "from": "game8/enemy-icon-m-96.webp",
+   "site": "game8",
+   "alt": "グランインセクト画像",
+   "url": "https://img.game8.jp/13138139/ecb57b1a313bbb7c2a54ccb07473d0c2.webp/original",
+   "title": "大螳螂（グランインセクト）· 敌人图标",
+   "page": "https://game8.jp/ffrs/821719"
+  },
+  "enemy-icon-m-97": {
+   "from": "game8/enemy-icon-m-97.webp",
+   "site": "game8",
+   "alt": "バラウール画像",
+   "url": "https://img.game8.jp/13138326/9e631dcd6009a6ce3f82590191ddb6c6.webp/original",
+   "title": "巴拉乌尔（バラウール）· 敌人图标",
+   "page": "https://game8.jp/ffrs/821719"
+  },
+  "enemy-icon-m-98": {
+   "from": "game8/enemy-icon-m-98.webp",
+   "site": "game8",
+   "alt": "ウォーグウルフ画像",
+   "url": "https://img.game8.jp/13138053/a43dad9eaeb664e98656d1f66d7b56d5.webp/original",
+   "title": "座狼（ウォーグウルフ）· 敌人图标",
+   "page": "https://game8.jp/ffrs/821719"
+  },
+  "enemy-icon-m-99": {
+   "from": "game8/enemy-icon-m-99.webp",
+   "site": "game8",
+   "alt": "リトルドラゴン画像",
+   "url": "https://img.game8.jp/13138416/85bb723d69e9344a43dd98ec52ae04dd.webp/original",
+   "title": "幼龙（リトルドラゴン）· 敌人图标",
+   "page": "https://game8.jp/ffrs/821719"
+  },
+  "enemy-shot-m-2046": {
+   "from": "game8/enemy-shot-m-2046.webp",
+   "site": "game8",
+   "alt": "モルボルバリエタス",
+   "url": "https://img.game8.jp/13127564/2ba38d28bb69ef1aa1cf7cf9cda00a0d.webp/original",
+   "title": "变异魔界花 · 战斗截图（モルボルバリエタス）",
+   "page": "https://game8.jp/ffrs/835815"
+  },
+  "enemy-shot-m-2047": {
+   "from": "game8/enemy-shot-m-2047.webp",
+   "site": "game8",
+   "alt": "タルタロサウルス",
+   "url": "https://img.game8.jp/13127662/ecfc01efd8926fa069da42087a9dddef.webp/original",
+   "title": "塔耳塔罗斯龙 · 战斗截图（タルタロサウルス）",
+   "page": "https://game8.jp/ffrs/835815"
+  },
+  "enemy-shot-m-2048": {
+   "from": "game8/enemy-shot-m-2048.webp",
+   "site": "game8",
+   "alt": "カタコンベ",
+   "url": "https://img.game8.jp/13127640/17991795be8a9ce3de883fa6cfb0f3d0.webp/original",
+   "title": "地下墓穴 · 战斗截图（カタコンベ）",
+   "page": "https://game8.jp/ffrs/835815"
+  },
+  "enemy-shot-m-2049": {
+   "from": "game8/enemy-shot-m-2049.webp",
+   "site": "game8",
+   "alt": "ネクロモナーク",
+   "url": "https://img.game8.jp/13127737/31eebb5cc652bd8c88382ea2faed049b.webp/original",
+   "title": "死冥爬虫 · 战斗截图（ネクロモナーク）",
+   "page": "https://game8.jp/ffrs/835815"
+  },
+  "enemy-shot-m-2050": {
+   "from": "game8/enemy-shot-m-2050.webp",
+   "site": "game8",
+   "alt": "フンババ",
+   "url": "https://img.game8.jp/13127738/e6a86637ff3694a7cdbd918750a0b7d9.webp/original",
+   "title": "恐惧巨人 · 战斗截图（フンババ）",
+   "page": "https://game8.jp/ffrs/835815"
+  },
+  "enemy-shot-m-2051": {
+   "from": "game8/enemy-shot-m-2051.webp",
+   "site": "game8",
+   "alt": "ティタノレイドス",
+   "url": "https://img.game8.jp/13127656/cc04219ab995e6fa4791cb3b80192ce4.webp/original",
+   "title": "巨型雷多斯龙 · 战斗截图（ティタノレイドス）",
+   "page": "https://game8.jp/ffrs/835815"
+  },
+  "enemy-shot-m-2052": {
+   "from": "game8/enemy-shot-m-2052.webp",
+   "site": "game8",
+   "alt": "モルボルメナス",
+   "url": "https://img.game8.jp/13127649/8a84d98422d760db01f17dfeb4dab476.webp/original",
+   "title": "威胁魔界花 · 战斗截图（モルボルメナス）",
+   "page": "https://game8.jp/ffrs/835815"
+  },
+  "enemy-shot-m-4014": {
+   "from": "game8/enemy-shot-m-4014.webp",
+   "site": "game8",
+   "alt": "ゾーンイーター画像",
+   "url": "https://img.game8.jp/13131213/96832614168b531db2ac313087c09e41.webp/original",
+   "title": "吞空巨虫 · 战斗截图（ゾーンイーター画像）",
+   "page": "https://game8.jp/ffrs/835824"
+  },
+  "enemy-shot-m-4015": {
+   "from": "game8/enemy-shot-m-4015.webp",
+   "site": "game8",
+   "alt": "ヒドゥン画像",
+   "url": "https://img.game8.jp/13131272/9f5f86b42860f8ea0bf4d8f13f739638.webp/original",
+   "title": "希登 · 战斗截图（ヒドゥン画像）",
+   "page": "https://game8.jp/ffrs/836332"
+  },
+  "enemy-shot-m-4016": {
+   "from": "game8/enemy-shot-m-4016.webp",
+   "site": "game8",
+   "alt": "ドンチュー画像",
+   "url": "https://img.game8.jp/13133548/ce9db7240e36c7858fb0a9e8a8c33f94.webp/original",
+   "title": "堂大口花 · 战斗截图（ドンチュー画像）",
+   "page": "https://game8.jp/ffrs/836417"
+  },
+  "enemy-shot-m-4017": {
+   "from": "game8/enemy-shot-m-4017.webp",
+   "site": "game8",
+   "alt": "デスマシーン画像",
+   "url": "https://img.game8.jp/13136312/23c3b200f8d5cf2ab9d5fc448d0a30e1.webp/original",
+   "title": "死亡机器 · 战斗截图（デスマシーン画像）",
+   "page": "https://game8.jp/ffrs/836819"
+  },
+  "enemy-shot-m-4018": {
+   "from": "game8/enemy-shot-m-4018.webp",
+   "site": "game8",
+   "alt": "超巨大ジャボテンダー画像",
+   "url": "https://img.game8.jp/13137756/65fc250a0110e799a1f1ce15b4a596fd.webp/original",
+   "title": "巨无霸仙人掌巨怪 · 战斗截图（超巨大ジャボテンダー画像）",
+   "page": "https://game8.jp/ffrs/836844"
+  },
+  "enemy-shot-m-4019": {
+   "from": "game8/enemy-shot-m-4019.webp",
+   "site": "game8",
+   "alt": "モルボルクイーン画像",
+   "url": "https://img.game8.jp/13141663/8b1b3cd00bc412878611fe2e5bdf709d.webp/original",
+   "title": "魔界花皇后 · 战斗截图（モルボルクイーン画像）",
+   "page": "https://game8.jp/ffrs/838143"
+  },
+  "enemy-shot-m-4020": {
+   "from": "game8/enemy-shot-m-4020.webp",
+   "site": "game8",
+   "alt": "ホーリードラゴン画像",
+   "url": "https://img.game8.jp/13145054/9bae10717d4c6020b0fa0f81e1a9e33c.webp/original",
+   "title": "圣龙 · 战斗截图（ホーリードラゴン画像）",
+   "page": "https://game8.jp/ffrs/839067"
+  },
+  "enemy-shot-m-4021": {
+   "from": "game8/enemy-shot-m-4021.webp",
+   "site": "game8",
+   "alt": "終焉の魔獣画像",
+   "url": "https://img.game8.jp/13146399/aa1c697be35a9fc20a7daaeda69389ef.webp/original",
+   "title": "终焉魔兽 · 战斗截图（終焉の魔獣画像）",
+   "page": "https://game8.jp/ffrs/839216"
+  },
+  "enemy-shot-m-4022": {
+   "from": "game8/enemy-shot-m-4022.webp",
+   "site": "game8",
+   "alt": "しんりゅう画像",
+   "url": "https://img.game8.jp/13132180/4734c96690bf62d362242f24d518b37e.webp/original",
+   "title": "神龙 · 战斗截图（しんりゅう画像）",
+   "page": "https://game8.jp/ffrs/836342"
+  },
+  "enemy-shot-m-4023": {
+   "from": "game8/enemy-shot-m-4023.webp",
+   "site": "game8",
+   "alt": "オメガ画像",
+   "url": "https://img.game8.jp/13137436/7d89ca1f0232b0e1dcd1065be09e7522.webp/original",
+   "title": "欧米茄 · 战斗截图（オメガ画像）",
+   "page": "https://game8.jp/ffrs/836560"
+  },
+  "enemy-shot-m-460": {
+   "from": "game8/enemy-shot-m-460.webp",
+   "site": "game8",
+   "alt": "魔法にカウンターで反撃しダークバハムートをブレイク",
+   "url": "https://img.game8.jp/13140647/95e903d519a43385c2195c83b58d422f.webp/original",
+   "title": "暗黑巴哈姆特 · 战斗截图（魔法にカウンターで反撃しダークバハムートをブレイク）",
+   "page": "https://game8.jp/ffrs/837694"
+  },
+  "enemy-shot-m-461": {
+   "from": "game8/enemy-shot-m-461.webp",
+   "site": "game8",
+   "alt": "エルナト 第1形態画像",
+   "url": "https://img.game8.jp/13133351/1dd9a554f5f86fd32f2a0b8363eee832.webp/original",
+   "title": "艾鲁那特 · 战斗截图（エルナト 第1形態画像）",
+   "page": "https://game8.jp/ffrs/836348"
+  },
+  "enemy-shot-m-471": {
+   "from": "game8/enemy-shot-m-471.webp",
+   "site": "game8",
+   "alt": "シャウラ 第1形態画像",
+   "url": "https://img.game8.jp/13139369/bb585fe9e05d7432ee4ad99f68873727.webp/original",
+   "title": "夏乌拉 · 战斗截图（シャウラ 第1形態画像）",
+   "page": "https://game8.jp/ffrs/837526"
+  },
+  "enemy-shot-m-481": {
+   "from": "game8/enemy-shot-m-481.webp",
+   "site": "game8",
+   "alt": "アルヘナ 第1形態画像",
+   "url": "https://img.game8.jp/13135381/c52bd1d6f69d5f04e7ecd7db3639abbf.webp/original",
+   "title": "阿尔赫那 · 战斗截图（アルヘナ 第1形態画像）",
+   "page": "https://game8.jp/ffrs/836442"
+  },
+  "enemy-shot-m-491": {
+   "from": "game8/enemy-shot-m-491.webp",
+   "site": "game8",
+   "alt": "ヴィンデミアトリックス 第1形態画像",
+   "url": "https://img.game8.jp/13145826/95221f0c48931cfc48214b3b3be0f1c1.webp/original",
+   "title": "温德米亚特里克斯 · 战斗截图（ヴィンデミアトリックス 第1形態画像）",
+   "page": "https://game8.jp/ffrs/839270"
+  },
+  "enemy-shot-m-592": {
+   "from": "game8/enemy-shot-m-592.webp",
+   "site": "game8",
+   "alt": "アルテマウェポン画像",
+   "url": "https://img.game8.jp/13133851/e4ecfca2b66b2d3ffe9a94d6d2bff02b.webp/original",
+   "title": "究极神兵 · 战斗截图（アルテマウェポン画像）",
+   "page": "https://game8.jp/ffrs/836534"
+  },
+  "enemy-shot-m-601": {
+   "from": "game8/enemy-shot-m-601.webp",
+   "site": "game8",
+   "alt": "ダビー 第1形態画像",
+   "url": "https://img.game8.jp/13129983/04fe6917f53defb58607409b777e392d.webp/original",
+   "title": "达比 · 战斗截图（ダビー 第1形態画像）",
+   "page": "https://game8.jp/ffrs/834241"
+  },
+  "enemy-shot-m-611": {
+   "from": "game8/enemy-shot-m-611.webp",
+   "site": "game8",
+   "alt": "テグミン 第1形態画像",
+   "url": "https://img.game8.jp/13131452/878abaed0bc05067ad994a13943382a8.webp/original",
+   "title": "特古明 · 战斗截图（テグミン 第1形態画像）",
+   "page": "https://game8.jp/ffrs/836309"
+  },
+  "enemy-shot-m-621": {
+   "from": "game8/enemy-shot-m-621.webp",
+   "site": "game8",
+   "alt": "ブラキウム 第1形態画像",
+   "url": "https://img.game8.jp/13144593/429876f9c515973521aeca5c75150f12.webp/original",
+   "title": "布拉奇乌姆 · 战斗截图（ブラキウム 第1形態画像）",
+   "page": "https://game8.jp/ffrs/839004"
+  },
+  "enemy-shot-m-631": {
+   "from": "game8/enemy-shot-m-631.webp",
+   "site": "game8",
+   "alt": "サダルスウド 第1形態画像",
+   "url": "https://img.game8.jp/13142115/02846cff1e92aaa0a7e695778e9ee8d5.webp/original",
+   "title": "萨达鲁丝德 · 战斗截图（サダルスウド 第1形態画像）",
+   "page": "https://game8.jp/ffrs/838167"
+  },
+  "enemy-shot-m-641": {
+   "from": "game8/enemy-shot-m-641.webp",
+   "site": "game8",
+   "alt": "シェラタン 第1形態画像",
+   "url": "https://img.game8.jp/13136146/646be71739b189313119e821531c95cf.webp/original",
+   "title": "榭拉坦 · 战斗截图（シェラタン 第1形態画像）",
+   "page": "https://game8.jp/ffrs/836813"
+  },
+  "enemy-shot-m-651": {
+   "from": "game8/enemy-shot-m-651.webp",
+   "site": "game8",
+   "alt": "アルフェーグ 第1形態画像",
+   "url": "https://img.game8.jp/13140931/d2d854e20484aeb3cc0bed25b9daefb0.webp/original",
+   "title": "阿尔菲戈 · 战斗截图（アルフェーグ 第1形態画像）",
+   "page": "https://game8.jp/ffrs/837706"
+  },
+  "enemy-shot-m-661": {
+   "from": "game8/enemy-shot-m-661.webp",
+   "site": "game8",
+   "alt": "アダフェラ 第1形態画像",
+   "url": "https://img.game8.jp/13131556/8ca750b05ee467b7514124bfd7287ce5.webp/original",
+   "title": "阿达非拉 · 战斗截图（アダフェラ 第1形態画像）",
+   "page": "https://game8.jp/ffrs/835828"
+  },
+  "enemy-shot-m-671": {
+   "from": "game8/enemy-shot-m-671.webp",
+   "site": "game8",
+   "alt": "ヌンキ 第1形態画像",
+   "url": "https://img.game8.jp/13137210/01ea1235d6b741d17cacea77a79c17a8.webp/original",
+   "title": "努奇 · 战斗截图（ヌンキ 第1形態画像）",
+   "page": "https://game8.jp/ffrs/836867"
+  },
   "esper-bahamut": {
    "from": "game8/esper-bahamut.webp",
    "site": "game8",

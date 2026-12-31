@@ -188,7 +188,8 @@ async function main() {
       }
     }
     if (!src) return;
-    if (known.size && !known.has(key)) { warn('「' + key + '」有图，但页面上现在没有这个图位（文件名拼错了，或页面还没导出图位清单），不会使用'); return; }
+    /* 怪物图鉴的 enemy-icon-* / enemy-shot-* 图位由页面运行时按图决定（没图时页面上没有 data-slot），第一次生成前不在 docs/image-slots.json 里，按格式放行；生成后跑 check/run.js --slots 就会补进去 */
+    if (known.size && !known.has(key) && !/^enemy-(icon|shot)-m-\d+$/.test(key)) { warn('「' + key + '」有图，但页面上现在没有这个图位（文件名拼错了，或页面还没导出图位清单），不会使用'); return; }
     jobs.push({ key, spec, src });
   });
   Object.keys(own).forEach(stem => { if (cfg.official[stem]) console.log('  图位「' + stem + '」映射表里有官方图，但 images/own/ 里有自己截的图，以自己截的为准'); });

@@ -66,7 +66,8 @@
       "key": "boss-belmodar",
       "size": "800×450",
       "pages": [
-        "chapter-1.html"
+        "chapter-1.html",
+        "monsters.html"
       ],
       "img": "images/external/game8/boss-belmodar.webp",
       "credit": "截图：game8.jp（日文界面）",
@@ -136,7 +137,8 @@
       "key": "boss-ch4-2",
       "size": "800×450",
       "pages": [
-        "chapter-4.html"
+        "chapter-4.html",
+        "monsters.html"
       ],
       "img": "images/external/gamersky/gk-p40-01-107.jpg",
       "credit": "截图：游民星空（英文界面）",
@@ -176,7 +178,8 @@
       "key": "boss-ch5-1",
       "size": "800×450",
       "pages": [
-        "chapter-5.html"
+        "chapter-5.html",
+        "monsters.html"
       ],
       "img": "images/external/game8/boss-ch5-1.webp",
       "credit": "截图：game8.jp（日文界面）",
@@ -186,7 +189,8 @@
       "key": "boss-ch5-2",
       "size": "800×450",
       "pages": [
-        "chapter-5.html"
+        "chapter-5.html",
+        "monsters.html"
       ],
       "img": "images/external/game8/boss-ch5-2.webp",
       "credit": "截图：game8.jp（日文界面）",
@@ -206,7 +210,8 @@
       "key": "boss-ch5-4",
       "size": "800×450",
       "pages": [
-        "chapter-5.html"
+        "chapter-5.html",
+        "monsters.html"
       ],
       "img": "images/external/game8/boss-ch5-4.webp",
       "credit": "截图：game8.jp（日文界面）",
@@ -216,7 +221,8 @@
       "key": "boss-ch5-5",
       "size": "800×450",
       "pages": [
-        "chapter-5.html"
+        "chapter-5.html",
+        "monsters.html"
       ],
       "img": "images/external/game8/boss-ch5-5.webp",
       "credit": "截图：game8.jp（日文界面）",
@@ -226,7 +232,8 @@
       "key": "boss-ch5-6",
       "size": "800×450",
       "pages": [
-        "chapter-5.html"
+        "chapter-5.html",
+        "monsters.html"
       ],
       "img": "images/external/game8/boss-ch5-6.webp",
       "credit": "截图：game8.jp（日文界面）",
@@ -316,7 +323,8 @@
       "key": "boss-ch8-3",
       "size": "800×450",
       "pages": [
-        "chapter-8.html"
+        "chapter-8.html",
+        "monsters.html"
       ],
       "img": "images/external/game8/boss-ch8-3.webp",
       "credit": "截图：game8.jp（日文界面）",
@@ -336,7 +344,8 @@
       "key": "boss-ch8-6",
       "size": "800×450",
       "pages": [
-        "chapter-8.html"
+        "chapter-8.html",
+        "monsters.html"
       ],
       "img": "images/external/game8/boss-ch8-6.webp",
       "credit": "截图：game8.jp（日文界面）",
@@ -346,7 +355,8 @@
       "key": "boss-ch8-7",
       "size": "800×450",
       "pages": [
-        "chapter-8.html"
+        "chapter-8.html",
+        "monsters.html"
       ],
       "img": "images/external/game8co/boss-ch8-7-right-hand.webp",
       "credit": "截图：Game8（英文界面）",
@@ -356,7 +366,8 @@
       "key": "boss-ch8-8",
       "size": "800×450",
       "pages": [
-        "chapter-8.html"
+        "chapter-8.html",
+        "monsters.html"
       ],
       "img": "images/external/game8/boss-ch8-8-left-hand.webp",
       "credit": "截图：game8.jp（日文界面）",
@@ -386,7 +397,8 @@
       "key": "boss-fake-soldier",
       "size": "800×450",
       "pages": [
-        "chapter-1.html"
+        "chapter-1.html",
+        "monsters.html"
       ],
       "img": "images/external/game8co/boss-fake-soldier.webp",
       "credit": "截图：Game8（英文界面）",
@@ -436,7 +448,8 @@
       "key": "boss-iron-giant-prologue",
       "size": "800×450",
       "pages": [
-        "chapter-1.html"
+        "chapter-1.html",
+        "monsters.html"
       ],
       "img": "images/external/game8/boss-iron-giant-prologue.webp",
       "credit": "截图：game8.jp（日文界面）",
@@ -446,7 +459,8 @@
       "key": "boss-lasswell-story",
       "size": "800×450",
       "pages": [
-        "chapter-6.html"
+        "chapter-6.html",
+        "monsters.html"
       ],
       "img": "images/external/game8/boss-lasswell-story.webp",
       "credit": "截图：game8.jp（日文界面）",
@@ -486,7 +500,8 @@
       "key": "boss-poison-flower",
       "size": "800×450",
       "pages": [
-        "chapter-1.html"
+        "chapter-1.html",
+        "monsters.html"
       ],
       "img": "images/external/game8co/boss-poison-flora.webp",
       "credit": "截图：Game8（英文界面）",
@@ -556,7 +571,8 @@
       "key": "boss-veritas-dark",
       "size": "800×450",
       "pages": [
-        "chapter-1.html"
+        "chapter-1.html",
+        "monsters.html"
       ],
       "img": "images/external/game8/boss-veritas-dark.webp",
       "credit": "截图：game8.jp（日文界面）",
@@ -3350,6 +3366,3626 @@
       "img": "images/external/game8/chest-8-1-11.webp",
       "credit": "截图：game8.jp（日文界面）",
       "where": "章节收集 · 水晶塔 第 11 个"
+    },
+    {
+      "key": "enemy-icon-m-1",
+      "size": "128×128",
+      "pages": [
+        "monsters.html"
+      ],
+      "img": "images/external/game8/enemy-icon-m-1.webp",
+      "credit": "截图：game8.jp（日文界面）",
+      "where": "怪物图鉴 · 士兵"
+    },
+    {
+      "key": "enemy-icon-m-2",
+      "size": "128×128",
+      "pages": [
+        "monsters.html"
+      ],
+      "img": "images/external/game8/enemy-icon-m-2.webp",
+      "credit": "截图：game8.jp（日文界面）",
+      "where": "怪物图鉴 · 钢蝠"
+    },
+    {
+      "key": "enemy-icon-m-3",
+      "size": "128×128",
+      "pages": [
+        "monsters.html"
+      ],
+      "img": "images/external/game8/enemy-icon-m-3.webp",
+      "credit": "截图：game8.jp（日文界面）",
+      "where": "怪物图鉴 · 变异鼠"
+    },
+    {
+      "key": "enemy-icon-m-5",
+      "size": "128×128",
+      "pages": [
+        "monsters.html"
+      ],
+      "img": "images/external/game8/enemy-icon-m-5.webp",
+      "credit": "截图：game8.jp（日文界面）",
+      "where": "怪物图鉴 · 哥布林"
+    },
+    {
+      "key": "enemy-icon-m-6",
+      "size": "128×128",
+      "pages": [
+        "monsters.html"
+      ],
+      "img": "images/external/game8/enemy-icon-m-6.webp",
+      "credit": "截图：game8.jp（日文界面）",
+      "where": "怪物图鉴 · 狼"
+    },
+    {
+      "key": "enemy-icon-m-7",
+      "size": "128×128",
+      "pages": [
+        "monsters.html"
+      ],
+      "img": "images/external/game8/enemy-icon-m-7.webp",
+      "credit": "截图：game8.jp（日文界面）",
+      "where": "怪物图鉴 · 骷髅怪"
+    },
+    {
+      "key": "enemy-icon-m-9",
+      "size": "128×128",
+      "pages": [
+        "monsters.html"
+      ],
+      "img": "images/external/game8/enemy-icon-m-9.webp",
+      "credit": "截图：game8.jp（日文界面）",
+      "where": "怪物图鉴 · 绿色史莱姆"
+    },
+    {
+      "key": "enemy-icon-m-10",
+      "size": "128×128",
+      "pages": [
+        "monsters.html"
+      ],
+      "img": "images/external/game8/enemy-icon-m-10.webp",
+      "credit": "截图：game8.jp（日文界面）",
+      "where": "怪物图鉴 · 曼陀罗"
+    },
+    {
+      "key": "enemy-icon-m-11",
+      "size": "128×128",
+      "pages": [
+        "monsters.html"
+      ],
+      "img": "images/external/game8/enemy-icon-m-11.webp",
+      "credit": "截图：game8.jp（日文界面）",
+      "where": "怪物图鉴 · 俯冲鹰"
+    },
+    {
+      "key": "enemy-icon-m-12",
+      "size": "128×128",
+      "pages": [
+        "monsters.html"
+      ],
+      "img": "images/external/game8/enemy-icon-m-12.webp",
+      "credit": "截图：game8.jp（日文界面）",
+      "where": "怪物图鉴 · 毒蛙"
+    },
+    {
+      "key": "enemy-icon-m-13",
+      "size": "128×128",
+      "pages": [
+        "monsters.html"
+      ],
+      "img": "images/external/game8/enemy-icon-m-13.webp",
+      "credit": "截图：game8.jp（日文界面）",
+      "where": "怪物图鉴 · 杀人螳螂"
+    },
+    {
+      "key": "enemy-icon-m-14",
+      "size": "128×128",
+      "pages": [
+        "monsters.html"
+      ],
+      "img": "images/external/game8/enemy-icon-m-14.webp",
+      "credit": "截图：game8.jp（日文界面）",
+      "where": "怪物图鉴 · 幽鬼兵"
+    },
+    {
+      "key": "enemy-icon-m-15",
+      "size": "128×128",
+      "pages": [
+        "monsters.html"
+      ],
+      "img": "images/external/game8/enemy-icon-m-15.webp",
+      "credit": "截图：game8.jp（日文界面）",
+      "where": "怪物图鉴 · 野狼"
+    },
+    {
+      "key": "enemy-icon-m-16",
+      "size": "128×128",
+      "pages": [
+        "monsters.html"
+      ],
+      "img": "images/external/game8/enemy-icon-m-16.webp",
+      "credit": "截图：game8.jp（日文界面）",
+      "where": "怪物图鉴 · 哥布林守卫"
+    },
+    {
+      "key": "enemy-icon-m-17",
+      "size": "128×128",
+      "pages": [
+        "monsters.html"
+      ],
+      "img": "images/external/game8/enemy-icon-m-17.webp",
+      "credit": "截图：game8.jp（日文界面）",
+      "where": "怪物图鉴 · 中士"
+    },
+    {
+      "key": "enemy-icon-m-18",
+      "size": "128×128",
+      "pages": [
+        "monsters.html"
+      ],
+      "img": "images/external/game8/enemy-icon-m-18.webp",
+      "credit": "截图：game8.jp（日文界面）",
+      "where": "怪物图鉴 · 小贼"
+    },
+    {
+      "key": "enemy-icon-m-19",
+      "size": "128×128",
+      "pages": [
+        "monsters.html"
+      ],
+      "img": "images/external/game8/enemy-icon-m-19.webp",
+      "credit": "截图：game8.jp（日文界面）",
+      "where": "怪物图鉴 · 食果花鼠"
+    },
+    {
+      "key": "enemy-icon-m-20",
+      "size": "128×128",
+      "pages": [
+        "monsters.html"
+      ],
+      "img": "images/external/game8/enemy-icon-m-20.webp",
+      "credit": "截图：game8.jp（日文界面）",
+      "where": "怪物图鉴 · 恶魔植物"
+    },
+    {
+      "key": "enemy-icon-m-21",
+      "size": "128×128",
+      "pages": [
+        "monsters.html"
+      ],
+      "img": "images/external/game8/enemy-icon-m-21.webp",
+      "credit": "截图：game8.jp（日文界面）",
+      "where": "怪物图鉴 · 大黄蜂"
+    },
+    {
+      "key": "enemy-icon-m-22",
+      "size": "128×128",
+      "pages": [
+        "monsters.html"
+      ],
+      "img": "images/external/game8/enemy-icon-m-22.webp",
+      "credit": "截图：game8.jp（日文界面）",
+      "where": "怪物图鉴 · 狂野鼠"
+    },
+    {
+      "key": "enemy-icon-m-23",
+      "size": "128×128",
+      "pages": [
+        "monsters.html"
+      ],
+      "img": "images/external/game8/enemy-icon-m-23.webp",
+      "credit": "截图：game8.jp（日文界面）",
+      "where": "怪物图鉴 · 林眼树精"
+    },
+    {
+      "key": "enemy-icon-m-24",
+      "size": "128×128",
+      "pages": [
+        "monsters.html"
+      ],
+      "img": "images/external/game8/enemy-icon-m-24.webp",
+      "credit": "截图：game8.jp（日文界面）",
+      "where": "怪物图鉴 · 炸弹"
+    },
+    {
+      "key": "enemy-icon-m-26",
+      "size": "128×128",
+      "pages": [
+        "monsters.html"
+      ],
+      "img": "images/external/game8/enemy-icon-m-26.webp",
+      "credit": "截图：game8.jp（日文界面）",
+      "where": "怪物图鉴 · 帕普病毒"
+    },
+    {
+      "key": "enemy-icon-m-27",
+      "size": "128×128",
+      "pages": [
+        "monsters.html"
+      ],
+      "img": "images/external/game8/enemy-icon-m-27.webp",
+      "credit": "截图：game8.jp（日文界面）",
+      "where": "怪物图鉴 · 暗影"
+    },
+    {
+      "key": "enemy-icon-m-28",
+      "size": "128×128",
+      "pages": [
+        "monsters.html"
+      ],
+      "img": "images/external/game8/enemy-icon-m-28.webp",
+      "credit": "截图：game8.jp（日文界面）",
+      "where": "怪物图鉴 · 迷你龙"
+    },
+    {
+      "key": "enemy-icon-m-29",
+      "size": "128×128",
+      "pages": [
+        "monsters.html"
+      ],
+      "img": "images/external/game8/enemy-icon-m-29.webp",
+      "credit": "截图：game8.jp（日文界面）",
+      "where": "怪物图鉴 · 火红元素"
+    },
+    {
+      "key": "enemy-icon-m-30",
+      "size": "128×128",
+      "pages": [
+        "monsters.html"
+      ],
+      "img": "images/external/game8/enemy-icon-m-30.webp",
+      "credit": "截图：game8.jp（日文界面）",
+      "where": "怪物图鉴 · 兀鹫"
+    },
+    {
+      "key": "enemy-icon-m-31",
+      "size": "128×128",
+      "pages": [
+        "monsters.html"
+      ],
+      "img": "images/external/game8/enemy-icon-m-31.webp",
+      "credit": "截图：game8.jp（日文界面）",
+      "where": "怪物图鉴 · 盗贼"
+    },
+    {
+      "key": "enemy-icon-m-32",
+      "size": "128×128",
+      "pages": [
+        "monsters.html"
+      ],
+      "img": "images/external/game8/enemy-icon-m-32.webp",
+      "credit": "截图：game8.jp（日文界面）",
+      "where": "怪物图鉴 · 盗贼首领"
+    },
+    {
+      "key": "enemy-icon-m-33",
+      "size": "128×128",
+      "pages": [
+        "monsters.html"
+      ],
+      "img": "images/external/game8/enemy-icon-m-33.webp",
+      "credit": "截图：game8.jp（日文界面）",
+      "where": "怪物图鉴 · 毒蝎"
+    },
+    {
+      "key": "enemy-icon-m-34",
+      "size": "128×128",
+      "pages": [
+        "monsters.html"
+      ],
+      "img": "images/external/game8/enemy-icon-m-34.webp",
+      "credit": "截图：game8.jp（日文界面）",
+      "where": "怪物图鉴 · 沙漠鱼人"
+    },
+    {
+      "key": "enemy-icon-m-35",
+      "size": "128×128",
+      "pages": [
+        "monsters.html"
+      ],
+      "img": "images/external/game8/enemy-icon-m-35.webp",
+      "credit": "截图：game8.jp（日文界面）",
+      "where": "怪物图鉴 · 石化翼蜥"
+    },
+    {
+      "key": "enemy-icon-m-36",
+      "size": "128×128",
+      "pages": [
+        "monsters.html"
+      ],
+      "img": "images/external/game8/enemy-icon-m-36.webp",
+      "credit": "截图：game8.jp（日文界面）",
+      "where": "怪物图鉴 · 剑射鱼"
+    },
+    {
+      "key": "enemy-icon-m-37",
+      "size": "128×128",
+      "pages": [
+        "monsters.html"
+      ],
+      "img": "images/external/game8/enemy-icon-m-37.webp",
+      "credit": "截图：game8.jp（日文界面）",
+      "where": "怪物图鉴 · 爬虫"
+    },
+    {
+      "key": "enemy-icon-m-38",
+      "size": "128×128",
+      "pages": [
+        "monsters.html"
+      ],
+      "img": "images/external/game8/enemy-icon-m-38.webp",
+      "credit": "截图：game8.jp（日文界面）",
+      "where": "怪物图鉴 · 仙人掌怪"
+    },
+    {
+      "key": "enemy-icon-m-39",
+      "size": "128×128",
+      "pages": [
+        "monsters.html"
+      ],
+      "img": "images/external/game8/enemy-icon-m-39.webp",
+      "credit": "截图：game8.jp（日文界面）",
+      "where": "怪物图鉴 · 小仙人掌"
+    },
+    {
+      "key": "enemy-icon-m-40",
+      "size": "128×128",
+      "pages": [
+        "monsters.html"
+      ],
+      "img": "images/external/game8/enemy-icon-m-40.webp",
+      "credit": "截图：game8.jp（日文界面）",
+      "where": "怪物图鉴 · 红色果酱怪"
+    },
+    {
+      "key": "enemy-icon-m-41",
+      "size": "128×128",
+      "pages": [
+        "monsters.html"
+      ],
+      "img": "images/external/game8/enemy-icon-m-41.webp",
+      "credit": "截图：game8.jp（日文界面）",
+      "where": "怪物图鉴 · 鹏鸟"
+    },
+    {
+      "key": "enemy-icon-m-42",
+      "size": "128×128",
+      "pages": [
+        "monsters.html"
+      ],
+      "img": "images/external/game8/enemy-icon-m-42.webp",
+      "credit": "截图：game8.jp（日文界面）",
+      "where": "怪物图鉴 · 变种龙"
+    },
+    {
+      "key": "enemy-icon-m-43",
+      "size": "128×128",
+      "pages": [
+        "monsters.html"
+      ],
+      "img": "images/external/game8/enemy-icon-m-43.webp",
+      "credit": "截图：game8.jp（日文界面）",
+      "where": "怪物图鉴 · 游魂"
+    },
+    {
+      "key": "enemy-icon-m-44",
+      "size": "128×128",
+      "pages": [
+        "monsters.html"
+      ],
+      "img": "images/external/game8/enemy-icon-m-44.webp",
+      "credit": "截图：game8.jp（日文界面）",
+      "where": "怪物图鉴 · 鱼人"
+    },
+    {
+      "key": "enemy-icon-m-46",
+      "size": "128×128",
+      "pages": [
+        "monsters.html"
+      ],
+      "img": "images/external/game8/enemy-icon-m-46.webp",
+      "credit": "截图：game8.jp（日文界面）",
+      "where": "怪物图鉴 · 小魔精"
+    },
+    {
+      "key": "enemy-icon-m-47",
+      "size": "128×128",
+      "pages": [
+        "monsters.html"
+      ],
+      "img": "images/external/game8/enemy-icon-m-47.webp",
+      "credit": "截图：game8.jp（日文界面）",
+      "where": "怪物图鉴 · 魔法师"
+    },
+    {
+      "key": "enemy-icon-m-49",
+      "size": "128×128",
+      "pages": [
+        "monsters.html"
+      ],
+      "img": "images/external/game8/enemy-icon-m-49.webp",
+      "credit": "截图：game8.jp（日文界面）",
+      "where": "怪物图鉴 · 领航鱼"
+    },
+    {
+      "key": "enemy-icon-m-51",
+      "size": "128×128",
+      "pages": [
+        "monsters.html"
+      ],
+      "img": "images/external/game8/enemy-icon-m-51.webp",
+      "credit": "截图：game8.jp（日文界面）",
+      "where": "怪物图鉴 · 碧水元素"
+    },
+    {
+      "key": "enemy-icon-m-52",
+      "size": "128×128",
+      "pages": [
+        "monsters.html"
+      ],
+      "img": "images/external/game8/enemy-icon-m-52.webp",
+      "credit": "截图：game8.jp（日文界面）",
+      "where": "怪物图鉴 · 浮游之眼"
+    },
+    {
+      "key": "enemy-icon-m-53",
+      "size": "128×128",
+      "pages": [
+        "monsters.html"
+      ],
+      "img": "images/external/game8/enemy-icon-m-53.webp",
+      "credit": "截图：game8.jp（日文界面）",
+      "where": "怪物图鉴 · 亩鼠"
+    },
+    {
+      "key": "enemy-icon-m-54",
+      "size": "128×128",
+      "pages": [
+        "monsters.html"
+      ],
+      "img": "images/external/game8/enemy-icon-m-54.webp",
+      "credit": "截图：game8.jp（日文界面）",
+      "where": "怪物图鉴 · 玛门树精"
+    },
+    {
+      "key": "enemy-icon-m-55",
+      "size": "128×128",
+      "pages": [
+        "monsters.html"
+      ],
+      "img": "images/external/game8/enemy-icon-m-55.webp",
+      "credit": "截图：game8.jp（日文界面）",
+      "where": "怪物图鉴 · 异熊"
+    },
+    {
+      "key": "enemy-icon-m-56",
+      "size": "128×128",
+      "pages": [
+        "monsters.html"
+      ],
+      "img": "images/external/game8/enemy-icon-m-56.webp",
+      "credit": "截图：game8.jp（日文界面）",
+      "where": "怪物图鉴 · 阿尔拉乌蕾"
+    },
+    {
+      "key": "enemy-icon-m-57",
+      "size": "128×128",
+      "pages": [
+        "monsters.html"
+      ],
+      "img": "images/external/game8/enemy-icon-m-57.webp",
+      "credit": "截图：game8.jp（日文界面）",
+      "where": "怪物图鉴 · 僵尸"
+    },
+    {
+      "key": "enemy-icon-m-58",
+      "size": "128×128",
+      "pages": [
+        "monsters.html"
+      ],
+      "img": "images/external/game8/enemy-icon-m-58.webp",
+      "credit": "截图：game8.jp（日文界面）",
+      "where": "怪物图鉴 · 尸鬼"
+    },
+    {
+      "key": "enemy-icon-m-59",
+      "size": "128×128",
+      "pages": [
+        "monsters.html"
+      ],
+      "img": "images/external/game8/enemy-icon-m-59.webp",
+      "credit": "截图：game8.jp（日文界面）",
+      "where": "怪物图鉴 · 障碍石碑"
+    },
+    {
+      "key": "enemy-icon-m-60",
+      "size": "128×128",
+      "pages": [
+        "monsters.html"
+      ],
+      "img": "images/external/game8/enemy-icon-m-60.webp",
+      "credit": "截图：game8.jp（日文界面）",
+      "where": "怪物图鉴 · 监视眼"
+    },
+    {
+      "key": "enemy-icon-m-61",
+      "size": "128×128",
+      "pages": [
+        "monsters.html"
+      ],
+      "img": "images/external/game8/enemy-icon-m-61.webp",
+      "credit": "截图：game8.jp（日文界面）",
+      "where": "怪物图鉴 · 石像"
+    },
+    {
+      "key": "enemy-icon-m-62",
+      "size": "128×128",
+      "pages": [
+        "monsters.html"
+      ],
+      "img": "images/external/game8/enemy-icon-m-62.webp",
+      "credit": "截图：game8.jp（日文界面）",
+      "where": "怪物图鉴 · 骷髅战士"
+    },
+    {
+      "key": "enemy-icon-m-63",
+      "size": "128×128",
+      "pages": [
+        "monsters.html"
+      ],
+      "img": "images/external/game8/enemy-icon-m-63.webp",
+      "credit": "截图：game8.jp（日文界面）",
+      "where": "怪物图鉴 · 基迦巨人"
+    },
+    {
+      "key": "enemy-icon-m-64",
+      "size": "128×128",
+      "pages": [
+        "monsters.html"
+      ],
+      "img": "images/external/game8/enemy-icon-m-64.webp",
+      "credit": "截图：game8.jp（日文界面）",
+      "where": "怪物图鉴 · 导向鱼"
+    },
+    {
+      "key": "enemy-icon-m-65",
+      "size": "128×128",
+      "pages": [
+        "monsters.html"
+      ],
+      "img": "images/external/game8/enemy-icon-m-65.webp",
+      "credit": "截图：game8.jp（日文界面）",
+      "where": "怪物图鉴 · 巨蟾蜍"
+    },
+    {
+      "key": "enemy-icon-m-66",
+      "size": "128×128",
+      "pages": [
+        "monsters.html"
+      ],
+      "img": "images/external/game8/enemy-icon-m-66.webp",
+      "credit": "截图：game8.jp（日文界面）",
+      "where": "怪物图鉴 · 精金龟"
+    },
+    {
+      "key": "enemy-icon-m-67",
+      "size": "128×128",
+      "pages": [
+        "monsters.html"
+      ],
+      "img": "images/external/game8/enemy-icon-m-67.webp",
+      "credit": "截图：game8.jp（日文界面）",
+      "where": "怪物图鉴 · 海蝎"
+    },
+    {
+      "key": "enemy-icon-m-68",
+      "size": "128×128",
+      "pages": [
+        "monsters.html"
+      ],
+      "img": "images/external/game8/enemy-icon-m-68.webp",
+      "credit": "截图：game8.jp（日文界面）",
+      "where": "怪物图鉴 · 鲨鱼"
+    },
+    {
+      "key": "enemy-icon-m-69",
+      "size": "128×128",
+      "pages": [
+        "monsters.html"
+      ],
+      "img": "images/external/game8/enemy-icon-m-69.webp",
+      "credit": "截图：game8.jp（日文界面）",
+      "where": "怪物图鉴 · 巨蜂"
+    },
+    {
+      "key": "enemy-icon-m-72",
+      "size": "128×128",
+      "pages": [
+        "monsters.html"
+      ],
+      "img": "images/external/game8/enemy-icon-m-72.webp",
+      "credit": "截图：game8.jp（日文界面）",
+      "where": "怪物图鉴 · 上级鱼人"
+    },
+    {
+      "key": "enemy-icon-m-74",
+      "size": "128×128",
+      "pages": [
+        "monsters.html"
+      ],
+      "img": "images/external/game8/enemy-icon-m-74.webp",
+      "credit": "截图：game8.jp（日文界面）",
+      "where": "怪物图鉴 · 强袭鼠"
+    },
+    {
+      "key": "enemy-icon-m-75",
+      "size": "128×128",
+      "pages": [
+        "monsters.html"
+      ],
+      "img": "images/external/game8/enemy-icon-m-75.webp",
+      "credit": "截图：game8.jp（日文界面）",
+      "where": "怪物图鉴 · 巨型蠕虫"
+    },
+    {
+      "key": "enemy-icon-m-76",
+      "size": "128×128",
+      "pages": [
+        "monsters.html"
+      ],
+      "img": "images/external/game8/enemy-icon-m-76.webp",
+      "credit": "截图：game8.jp（日文界面）",
+      "where": "怪物图鉴 · 哥布林法师"
+    },
+    {
+      "key": "enemy-icon-m-77",
+      "size": "128×128",
+      "pages": [
+        "monsters.html"
+      ],
+      "img": "images/external/game8/enemy-icon-m-77.webp",
+      "credit": "截图：game8.jp（日文界面）",
+      "where": "怪物图鉴 · 黄金鹰"
+    },
+    {
+      "key": "enemy-icon-m-78",
+      "size": "128×128",
+      "pages": [
+        "monsters.html"
+      ],
+      "img": "images/external/game8/enemy-icon-m-78.webp",
+      "credit": "截图：game8.jp（日文界面）",
+      "where": "怪物图鉴 · 机械蝙蝠"
+    },
+    {
+      "key": "enemy-icon-m-79",
+      "size": "128×128",
+      "pages": [
+        "monsters.html"
+      ],
+      "img": "images/external/game8/enemy-icon-m-79.webp",
+      "credit": "截图：game8.jp（日文界面）",
+      "where": "怪物图鉴 · 剁足螳螂"
+    },
+    {
+      "key": "enemy-icon-m-80",
+      "size": "128×128",
+      "pages": [
+        "monsters.html"
+      ],
+      "img": "images/external/game8/enemy-icon-m-80.webp",
+      "credit": "截图：game8.jp（日文界面）",
+      "where": "怪物图鉴 · 宁利勒"
+    },
+    {
+      "key": "enemy-icon-m-81",
+      "size": "128×128",
+      "pages": [
+        "monsters.html"
+      ],
+      "img": "images/external/game8/enemy-icon-m-81.webp",
+      "credit": "截图：game8.jp（日文界面）",
+      "where": "怪物图鉴 · 飞奔盗龙"
+    },
+    {
+      "key": "enemy-icon-m-82",
+      "size": "128×128",
+      "pages": [
+        "monsters.html"
+      ],
+      "img": "images/external/game8/enemy-icon-m-82.webp",
+      "credit": "截图：game8.jp（日文界面）",
+      "where": "怪物图鉴 · 福里神威"
+    },
+    {
+      "key": "enemy-icon-m-83",
+      "size": "128×128",
+      "pages": [
+        "monsters.html"
+      ],
+      "img": "images/external/game8/enemy-icon-m-83.webp",
+      "credit": "截图：game8.jp（日文界面）",
+      "where": "怪物图鉴 · 绿之魂"
+    },
+    {
+      "key": "enemy-icon-m-84",
+      "size": "128×128",
+      "pages": [
+        "monsters.html"
+      ],
+      "img": "images/external/game8/enemy-icon-m-84.webp",
+      "credit": "截图：game8.jp（日文界面）",
+      "where": "怪物图鉴 · 气球怪"
+    },
+    {
+      "key": "enemy-icon-m-86",
+      "size": "128×128",
+      "pages": [
+        "monsters.html"
+      ],
+      "img": "images/external/game8/enemy-icon-m-86.webp",
+      "credit": "截图：game8.jp（日文界面）",
+      "where": "怪物图鉴 · 队长"
+    },
+    {
+      "key": "enemy-icon-m-87",
+      "size": "128×128",
+      "pages": [
+        "monsters.html"
+      ],
+      "img": "images/external/game8/enemy-icon-m-87.webp",
+      "credit": "截图：game8.jp（日文界面）",
+      "where": "怪物图鉴 · 巫师"
+    },
+    {
+      "key": "enemy-icon-m-88",
+      "size": "128×128",
+      "pages": [
+        "monsters.html"
+      ],
+      "img": "images/external/game8/enemy-icon-m-88.webp",
+      "credit": "截图：game8.jp（日文界面）",
+      "where": "怪物图鉴 · 诅咒骸骨"
+    },
+    {
+      "key": "enemy-icon-m-89",
+      "size": "128×128",
+      "pages": [
+        "monsters.html"
+      ],
+      "img": "images/external/game8/enemy-icon-m-89.webp",
+      "credit": "截图：game8.jp（日文界面）",
+      "where": "怪物图鉴 · 侦察眼"
+    },
+    {
+      "key": "enemy-icon-m-91",
+      "size": "128×128",
+      "pages": [
+        "monsters.html"
+      ],
+      "img": "images/external/game8/enemy-icon-m-91.webp",
+      "credit": "截图：game8.jp（日文界面）",
+      "where": "怪物图鉴 · 厄庇墨透斯"
+    },
+    {
+      "key": "enemy-icon-m-92",
+      "size": "128×128",
+      "pages": [
+        "monsters.html"
+      ],
+      "img": "images/external/game8/enemy-icon-m-92.webp",
+      "credit": "截图：game8.jp（日文界面）",
+      "where": "怪物图鉴 · 蜈蚣装甲"
+    },
+    {
+      "key": "enemy-icon-m-93",
+      "size": "128×128",
+      "pages": [
+        "monsters.html"
+      ],
+      "img": "images/external/game8/enemy-icon-m-93.webp",
+      "credit": "截图：game8.jp（日文界面）",
+      "where": "怪物图鉴 · 烈毒鹰"
+    },
+    {
+      "key": "enemy-icon-m-94",
+      "size": "128×128",
+      "pages": [
+        "monsters.html"
+      ],
+      "img": "images/external/game8/enemy-icon-m-94.webp",
+      "credit": "截图：game8.jp（日文界面）",
+      "where": "怪物图鉴 · 祖"
+    },
+    {
+      "key": "enemy-icon-m-95",
+      "size": "128×128",
+      "pages": [
+        "monsters.html"
+      ],
+      "img": "images/external/game8/enemy-icon-m-95.webp",
+      "credit": "截图：game8.jp（日文界面）",
+      "where": "怪物图鉴 · 小邪鬼"
+    },
+    {
+      "key": "enemy-icon-m-96",
+      "size": "128×128",
+      "pages": [
+        "monsters.html"
+      ],
+      "img": "images/external/game8/enemy-icon-m-96.webp",
+      "credit": "截图：game8.jp（日文界面）",
+      "where": "怪物图鉴 · 大螳螂"
+    },
+    {
+      "key": "enemy-icon-m-97",
+      "size": "128×128",
+      "pages": [
+        "monsters.html"
+      ],
+      "img": "images/external/game8/enemy-icon-m-97.webp",
+      "credit": "截图：game8.jp（日文界面）",
+      "where": "怪物图鉴 · 巴拉乌尔"
+    },
+    {
+      "key": "enemy-icon-m-98",
+      "size": "128×128",
+      "pages": [
+        "monsters.html"
+      ],
+      "img": "images/external/game8/enemy-icon-m-98.webp",
+      "credit": "截图：game8.jp（日文界面）",
+      "where": "怪物图鉴 · 座狼"
+    },
+    {
+      "key": "enemy-icon-m-99",
+      "size": "128×128",
+      "pages": [
+        "monsters.html"
+      ],
+      "img": "images/external/game8/enemy-icon-m-99.webp",
+      "credit": "截图：game8.jp（日文界面）",
+      "where": "怪物图鉴 · 幼龙"
+    },
+    {
+      "key": "enemy-icon-m-100",
+      "size": "128×128",
+      "pages": [
+        "monsters.html"
+      ],
+      "img": "images/external/game8/enemy-icon-m-100.webp",
+      "credit": "截图：game8.jp（日文界面）",
+      "where": "怪物图鉴 · 钢铁装甲"
+    },
+    {
+      "key": "enemy-icon-m-101",
+      "size": "128×128",
+      "pages": [
+        "monsters.html"
+      ],
+      "img": "images/external/game8/enemy-icon-m-101.webp",
+      "credit": "截图：game8.jp（日文界面）",
+      "where": "怪物图鉴 · 树精"
+    },
+    {
+      "key": "enemy-icon-m-102",
+      "size": "128×128",
+      "pages": [
+        "monsters.html"
+      ],
+      "img": "images/external/game8/enemy-icon-m-102.webp",
+      "credit": "截图：game8.jp（日文界面）",
+      "where": "怪物图鉴 · 石卒"
+    },
+    {
+      "key": "enemy-icon-m-103",
+      "size": "128×128",
+      "pages": [
+        "monsters.html"
+      ],
+      "img": "images/external/game8/enemy-icon-m-103.webp",
+      "credit": "截图：game8.jp（日文界面）",
+      "where": "怪物图鉴 · 朱庇特"
+    },
+    {
+      "key": "enemy-icon-m-104",
+      "size": "128×128",
+      "pages": [
+        "monsters.html"
+      ],
+      "img": "images/external/game8/enemy-icon-m-104.webp",
+      "credit": "截图：game8.jp（日文界面）",
+      "where": "怪物图鉴 · 吸血草"
+    },
+    {
+      "key": "enemy-icon-m-105",
+      "size": "128×128",
+      "pages": [
+        "monsters.html"
+      ],
+      "img": "images/external/game8/enemy-icon-m-105.webp",
+      "credit": "截图：game8.jp（日文界面）",
+      "where": "怪物图鉴 · 石像兽"
+    },
+    {
+      "key": "enemy-icon-m-107",
+      "size": "128×128",
+      "pages": [
+        "monsters.html"
+      ],
+      "img": "images/external/game8/enemy-icon-m-107.webp",
+      "credit": "截图：game8.jp（日文界面）",
+      "where": "怪物图鉴 · 梅杜莎"
+    },
+    {
+      "key": "enemy-icon-m-108",
+      "size": "128×128",
+      "pages": [
+        "monsters.html"
+      ],
+      "img": "images/external/game8/enemy-icon-m-108.webp",
+      "credit": "截图：game8.jp（日文界面）",
+      "where": "怪物图鉴 · 黄之魂"
+    },
+    {
+      "key": "enemy-icon-m-109",
+      "size": "128×128",
+      "pages": [
+        "monsters.html"
+      ],
+      "img": "images/external/game8/enemy-icon-m-109.webp",
+      "credit": "截图：game8.jp（日文界面）",
+      "where": "怪物图鉴 · 妖鬼"
+    },
+    {
+      "key": "enemy-icon-m-110",
+      "size": "128×128",
+      "pages": [
+        "monsters.html"
+      ],
+      "img": "images/external/game8/enemy-icon-m-110.webp",
+      "credit": "截图：game8.jp（日文界面）",
+      "where": "怪物图鉴 · 黑暗骸骨"
+    },
+    {
+      "key": "enemy-icon-m-111",
+      "size": "128×128",
+      "pages": [
+        "monsters.html"
+      ],
+      "img": "images/external/game8/enemy-icon-m-111.webp",
+      "credit": "截图：game8.jp（日文界面）",
+      "where": "怪物图鉴 · 小精怪"
+    },
+    {
+      "key": "enemy-icon-m-112",
+      "size": "128×128",
+      "pages": [
+        "monsters.html"
+      ],
+      "img": "images/external/game8/enemy-icon-m-112.webp",
+      "credit": "截图：game8.jp（日文界面）",
+      "where": "怪物图鉴 · 大蜥蜴"
+    },
+    {
+      "key": "enemy-icon-m-113",
+      "size": "128×128",
+      "pages": [
+        "monsters.html"
+      ],
+      "img": "images/external/game8/enemy-icon-m-113.webp",
+      "credit": "截图：game8.jp（日文界面）",
+      "where": "怪物图鉴 · 饿鬼"
+    },
+    {
+      "key": "enemy-icon-m-115",
+      "size": "128×128",
+      "pages": [
+        "monsters.html"
+      ],
+      "img": "images/external/game8/enemy-icon-m-115.webp",
+      "credit": "截图：game8.jp（日文界面）",
+      "where": "怪物图鉴 · 古辛"
+    },
+    {
+      "key": "enemy-icon-m-117",
+      "size": "128×128",
+      "pages": [
+        "monsters.html"
+      ],
+      "img": "images/external/game8/enemy-icon-m-117.webp",
+      "credit": "截图：game8.jp（日文界面）",
+      "where": "怪物图鉴 · 噬魂者"
+    },
+    {
+      "key": "enemy-icon-m-118",
+      "size": "128×128",
+      "pages": [
+        "monsters.html"
+      ],
+      "img": "images/external/game8/enemy-icon-m-118.webp",
+      "credit": "截图：game8.jp（日文界面）",
+      "where": "怪物图鉴 · 皇帝狼"
+    },
+    {
+      "key": "enemy-icon-m-119",
+      "size": "128×128",
+      "pages": [
+        "monsters.html"
+      ],
+      "img": "images/external/game8/enemy-icon-m-119.webp",
+      "credit": "截图：game8.jp（日文界面）",
+      "where": "怪物图鉴 · 破坏魔"
+    },
+    {
+      "key": "enemy-icon-m-120",
+      "size": "128×128",
+      "pages": [
+        "monsters.html"
+      ],
+      "img": "images/external/game8/enemy-icon-m-120.webp",
+      "credit": "截图：game8.jp（日文界面）",
+      "where": "怪物图鉴 · 疯狂的暴君"
+    },
+    {
+      "key": "enemy-icon-m-121",
+      "size": "128×128",
+      "pages": [
+        "monsters.html"
+      ],
+      "img": "images/external/game8/enemy-icon-m-121.webp",
+      "credit": "截图：game8.jp（日文界面）",
+      "where": "怪物图鉴 · 大熊"
+    },
+    {
+      "key": "enemy-icon-m-122",
+      "size": "128×128",
+      "pages": [
+        "monsters.html"
+      ],
+      "img": "images/external/game8/enemy-icon-m-122.webp",
+      "credit": "截图：game8.jp（日文界面）",
+      "where": "怪物图鉴 · 恶魔熊"
+    },
+    {
+      "key": "enemy-icon-m-123",
+      "size": "128×128",
+      "pages": [
+        "monsters.html"
+      ],
+      "img": "images/external/game8/enemy-icon-m-123.webp",
+      "credit": "截图：game8.jp（日文界面）",
+      "where": "怪物图鉴 · 长须豹"
+    },
+    {
+      "key": "enemy-icon-m-124",
+      "size": "128×128",
+      "pages": [
+        "monsters.html"
+      ],
+      "img": "images/external/game8/enemy-icon-m-124.webp",
+      "credit": "截图：game8.jp（日文界面）",
+      "where": "怪物图鉴 · 斑攫豹"
+    },
+    {
+      "key": "enemy-icon-m-125",
+      "size": "128×128",
+      "pages": [
+        "monsters.html"
+      ],
+      "img": "images/external/game8/enemy-icon-m-125.webp",
+      "credit": "截图：game8.jp（日文界面）",
+      "where": "怪物图鉴 · 隐形长须豹"
+    },
+    {
+      "key": "enemy-icon-m-126",
+      "size": "128×128",
+      "pages": [
+        "monsters.html"
+      ],
+      "img": "images/external/game8/enemy-icon-m-126.webp",
+      "credit": "截图：game8.jp（日文界面）",
+      "where": "怪物图鉴 · 奇美拉"
+    },
+    {
+      "key": "enemy-icon-m-127",
+      "size": "128×128",
+      "pages": [
+        "monsters.html"
+      ],
+      "img": "images/external/game8/enemy-icon-m-127.webp",
+      "credit": "截图：game8.jp（日文界面）",
+      "where": "怪物图鉴 · 智化奇美拉"
+    },
+    {
+      "key": "enemy-icon-m-128",
+      "size": "128×128",
+      "pages": [
+        "monsters.html"
+      ],
+      "img": "images/external/game8/enemy-icon-m-128.webp",
+      "credit": "截图：game8.jp（日文界面）",
+      "where": "怪物图鉴 · 死化奇美拉"
+    },
+    {
+      "key": "enemy-icon-m-131",
+      "size": "128×128",
+      "pages": [
+        "monsters.html"
+      ],
+      "img": "images/external/game8/enemy-icon-m-131.webp",
+      "credit": "截图：game8.jp（日文界面）",
+      "where": "怪物图鉴 · 阿班达"
+    },
+    {
+      "key": "enemy-icon-m-132",
+      "size": "128×128",
+      "pages": [
+        "monsters.html"
+      ],
+      "img": "images/external/game8/enemy-icon-m-132.webp",
+      "credit": "截图：game8.jp（日文界面）",
+      "where": "怪物图鉴 · 蛇鸡兽"
+    },
+    {
+      "key": "enemy-icon-m-133",
+      "size": "128×128",
+      "pages": [
+        "monsters.html"
+      ],
+      "img": "images/external/game8/enemy-icon-m-133.webp",
+      "credit": "截图：game8.jp（日文界面）",
+      "where": "怪物图鉴 · 西牟鸟"
+    },
+    {
+      "key": "enemy-icon-m-134",
+      "size": "128×128",
+      "pages": [
+        "monsters.html"
+      ],
+      "img": "images/external/game8/enemy-icon-m-134.webp",
+      "credit": "截图：game8.jp（日文界面）",
+      "where": "怪物图鉴 · 巨鸟"
+    },
+    {
+      "key": "enemy-icon-m-135",
+      "size": "128×128",
+      "pages": [
+        "monsters.html"
+      ],
+      "img": "images/external/game8/enemy-icon-m-135.webp",
+      "credit": "截图：game8.jp（日文界面）",
+      "where": "怪物图鉴 · 恐鹤"
+    },
+    {
+      "key": "enemy-icon-m-137",
+      "size": "128×128",
+      "pages": [
+        "monsters.html"
+      ],
+      "img": "images/external/game8/enemy-icon-m-137.webp",
+      "credit": "截图：game8.jp（日文界面）",
+      "where": "怪物图鉴 · 巨型怪鸟"
+    },
+    {
+      "key": "enemy-icon-m-138",
+      "size": "128×128",
+      "pages": [
+        "monsters.html"
+      ],
+      "img": "images/external/game8/enemy-icon-m-138.webp",
+      "credit": "截图：game8.jp（日文界面）",
+      "where": "怪物图鉴 · 夏塔克鸟"
+    },
+    {
+      "key": "enemy-icon-m-139",
+      "size": "128×128",
+      "pages": [
+        "monsters.html"
+      ],
+      "img": "images/external/game8/enemy-icon-m-139.webp",
+      "credit": "截图：game8.jp（日文界面）",
+      "where": "怪物图鉴 · 生化蛙"
+    },
+    {
+      "key": "enemy-icon-m-140",
+      "size": "128×128",
+      "pages": [
+        "monsters.html"
+      ],
+      "img": "images/external/game8/enemy-icon-m-140.webp",
+      "credit": "截图：game8.jp（日文界面）",
+      "where": "怪物图鉴 · 黄色胶质怪"
+    },
+    {
+      "key": "enemy-icon-m-141",
+      "size": "128×128",
+      "pages": [
+        "monsters.html"
+      ],
+      "img": "images/external/game8/enemy-icon-m-141.webp",
+      "credit": "截图：game8.jp（日文界面）",
+      "where": "怪物图鉴 · 黑色软糊怪"
+    },
+    {
+      "key": "enemy-icon-m-142",
+      "size": "128×128",
+      "pages": [
+        "monsters.html"
+      ],
+      "img": "images/external/game8/enemy-icon-m-142.webp",
+      "credit": "截图：game8.jp（日文界面）",
+      "where": "怪物图鉴 · 布丁公主"
+    },
+    {
+      "key": "enemy-icon-m-143",
+      "size": "128×128",
+      "pages": [
+        "monsters.html"
+      ],
+      "img": "images/external/game8/enemy-icon-m-143.webp",
+      "credit": "截图：game8.jp（日文界面）",
+      "where": "怪物图鉴 · 白色慕斯怪"
+    },
+    {
+      "key": "enemy-icon-m-144",
+      "size": "128×128",
+      "pages": [
+        "monsters.html"
+      ],
+      "img": "images/external/game8/enemy-icon-m-144.webp",
+      "credit": "截图：game8.jp（日文界面）",
+      "where": "怪物图鉴 · 狂怒鱼龙"
+    },
+    {
+      "key": "enemy-icon-m-145",
+      "size": "128×128",
+      "pages": [
+        "monsters.html"
+      ],
+      "img": "images/external/game8/enemy-icon-m-145.webp",
+      "credit": "截图：game8.jp（日文界面）",
+      "where": "怪物图鉴 · 半鱼人"
+    },
+    {
+      "key": "enemy-icon-m-146",
+      "size": "128×128",
+      "pages": [
+        "monsters.html"
+      ],
+      "img": "images/external/game8/enemy-icon-m-146.webp",
+      "credit": "截图：game8.jp（日文界面）",
+      "where": "怪物图鉴 · 黑鲨"
+    },
+    {
+      "key": "enemy-icon-m-147",
+      "size": "128×128",
+      "pages": [
+        "monsters.html"
+      ],
+      "img": "images/external/game8/enemy-icon-m-147.webp",
+      "credit": "截图：game8.jp（日文界面）",
+      "where": "怪物图鉴 · 巨齿鲨"
+    },
+    {
+      "key": "enemy-icon-m-148",
+      "size": "128×128",
+      "pages": [
+        "monsters.html"
+      ],
+      "img": "images/external/game8/enemy-icon-m-148.webp",
+      "credit": "截图：game8.jp（日文界面）",
+      "where": "怪物图鉴 · 熔岩龟"
+    },
+    {
+      "key": "enemy-icon-m-150",
+      "size": "128×128",
+      "pages": [
+        "monsters.html"
+      ],
+      "img": "images/external/game8/enemy-icon-m-150.webp",
+      "credit": "截图：game8.jp（日文界面）",
+      "where": "怪物图鉴 · 变形虫"
+    },
+    {
+      "key": "enemy-icon-m-151",
+      "size": "128×128",
+      "pages": [
+        "monsters.html"
+      ],
+      "img": "images/external/game8/enemy-icon-m-151.webp",
+      "credit": "截图：game8.jp（日文界面）",
+      "where": "怪物图鉴 · 侵蚀变形虫"
+    },
+    {
+      "key": "enemy-icon-m-152",
+      "size": "128×128",
+      "pages": [
+        "monsters.html"
+      ],
+      "img": "images/external/game8/enemy-icon-m-152.webp",
+      "credit": "截图：game8.jp（日文界面）",
+      "where": "怪物图鉴 · 冥鬼之眼"
+    },
+    {
+      "key": "enemy-icon-m-153",
+      "size": "128×128",
+      "pages": [
+        "monsters.html"
+      ],
+      "img": "images/external/game8/enemy-icon-m-153.webp",
+      "credit": "截图：game8.jp（日文界面）",
+      "where": "怪物图鉴 · 灾祸之瞳"
+    },
+    {
+      "key": "enemy-icon-m-154",
+      "size": "128×128",
+      "pages": [
+        "monsters.html"
+      ],
+      "img": "images/external/game8/enemy-icon-m-154.webp",
+      "credit": "截图：game8.jp（日文界面）",
+      "where": "怪物图鉴 · 血色眼"
+    },
+    {
+      "key": "enemy-icon-m-155",
+      "size": "128×128",
+      "pages": [
+        "monsters.html"
+      ],
+      "img": "images/external/game8/enemy-icon-m-155.webp",
+      "credit": "截图：game8.jp（日文界面）",
+      "where": "怪物图鉴 · 小恶魔"
+    },
+    {
+      "key": "enemy-icon-m-156",
+      "size": "128×128",
+      "pages": [
+        "monsters.html"
+      ],
+      "img": "images/external/game8/enemy-icon-m-156.webp",
+      "credit": "截图：game8.jp（日文界面）",
+      "where": "怪物图鉴 · 榴弹怪"
+    },
+    {
+      "key": "enemy-icon-m-157",
+      "size": "128×128",
+      "pages": [
+        "monsters.html"
+      ],
+      "img": "images/external/game8/enemy-icon-m-157.webp",
+      "credit": "截图：game8.jp（日文界面）",
+      "where": "怪物图鉴 · 痛楚炸弹"
+    },
+    {
+      "key": "enemy-icon-m-158",
+      "size": "128×128",
+      "pages": [
+        "monsters.html"
+      ],
+      "img": "images/external/game8/enemy-icon-m-158.webp",
+      "credit": "截图：game8.jp（日文界面）",
+      "where": "怪物图鉴 · 爆破怪"
+    },
+    {
+      "key": "enemy-icon-m-159",
+      "size": "128×128",
+      "pages": [
+        "monsters.html"
+      ],
+      "img": "images/external/game8/enemy-icon-m-159.webp",
+      "credit": "截图：game8.jp（日文界面）",
+      "where": "怪物图鉴 · 地狱骑士"
+    },
+    {
+      "key": "enemy-icon-m-160",
+      "size": "128×128",
+      "pages": [
+        "monsters.html"
+      ],
+      "img": "images/external/game8/enemy-icon-m-160.webp",
+      "credit": "截图：game8.jp（日文界面）",
+      "where": "怪物图鉴 · 试炼骑士"
+    },
+    {
+      "key": "enemy-icon-m-161",
+      "size": "128×128",
+      "pages": [
+        "monsters.html"
+      ],
+      "img": "images/external/game8/enemy-icon-m-161.webp",
+      "credit": "截图：game8.jp（日文界面）",
+      "where": "怪物图鉴 · 但丁"
+    },
+    {
+      "key": "enemy-icon-m-162",
+      "size": "128×128",
+      "pages": [
+        "monsters.html"
+      ],
+      "img": "images/external/game8/enemy-icon-m-162.webp",
+      "credit": "截图：game8.jp（日文界面）",
+      "where": "怪物图鉴 · 深渊恶魔"
+    },
+    {
+      "key": "enemy-icon-m-163",
+      "size": "128×128",
+      "pages": [
+        "monsters.html"
+      ],
+      "img": "images/external/game8/enemy-icon-m-163.webp",
+      "credit": "截图：game8.jp（日文界面）",
+      "where": "怪物图鉴 · 贪食者"
+    },
+    {
+      "key": "enemy-icon-m-164",
+      "size": "128×128",
+      "pages": [
+        "monsters.html"
+      ],
+      "img": "images/external/game8/enemy-icon-m-164.webp",
+      "credit": "截图：game8.jp（日文界面）",
+      "where": "怪物图鉴 · 寒冰蜥蜴"
+    },
+    {
+      "key": "enemy-icon-m-166",
+      "size": "128×128",
+      "pages": [
+        "monsters.html"
+      ],
+      "img": "images/external/game8/enemy-icon-m-166.webp",
+      "credit": "截图：game8.jp（日文界面）",
+      "where": "怪物图鉴 · 火蜥蜴"
+    },
+    {
+      "key": "enemy-icon-m-167",
+      "size": "128×128",
+      "pages": [
+        "monsters.html"
+      ],
+      "img": "images/external/game8/enemy-icon-m-167.webp",
+      "credit": "截图：game8.jp（日文界面）",
+      "where": "怪物图鉴 · 戈莫莉"
+    },
+    {
+      "key": "enemy-icon-m-168",
+      "size": "128×128",
+      "pages": [
+        "monsters.html"
+      ],
+      "img": "images/external/game8/enemy-icon-m-168.webp",
+      "credit": "截图：game8.jp（日文界面）",
+      "where": "怪物图鉴 · 大地梅杜莎"
+    },
+    {
+      "key": "enemy-icon-m-169",
+      "size": "128×128",
+      "pages": [
+        "monsters.html"
+      ],
+      "img": "images/external/game8/enemy-icon-m-169.webp",
+      "credit": "截图：game8.jp（日文界面）",
+      "where": "怪物图鉴 · 阿剌克涅"
+    },
+    {
+      "key": "enemy-icon-m-170",
+      "size": "128×128",
+      "pages": [
+        "monsters.html"
+      ],
+      "img": "images/external/game8/enemy-icon-m-170.webp",
+      "credit": "截图：game8.jp（日文界面）",
+      "where": "怪物图鉴 · 美狄亚"
+    },
+    {
+      "key": "enemy-icon-m-171",
+      "size": "128×128",
+      "pages": [
+        "monsters.html"
+      ],
+      "img": "images/external/game8/enemy-icon-m-171.webp",
+      "credit": "截图：game8.jp（日文界面）",
+      "where": "怪物图鉴 · 梅萨里娜"
+    },
+    {
+      "key": "enemy-icon-m-172",
+      "size": "128×128",
+      "pages": [
+        "monsters.html"
+      ],
+      "img": "images/external/game8/enemy-icon-m-172.webp",
+      "credit": "截图：game8.jp（日文界面）",
+      "where": "怪物图鉴 · 哥布林王子"
+    },
+    {
+      "key": "enemy-icon-m-173",
+      "size": "128×128",
+      "pages": [
+        "monsters.html"
+      ],
+      "img": "images/external/game8/enemy-icon-m-173.webp",
+      "credit": "截图：game8.jp（日文界面）",
+      "where": "怪物图鉴 · 黑暗巫师"
+    },
+    {
+      "key": "enemy-icon-m-174",
+      "size": "128×128",
+      "pages": [
+        "monsters.html"
+      ],
+      "img": "images/external/game8/enemy-icon-m-174.webp",
+      "credit": "截图：game8.jp（日文界面）",
+      "where": "怪物图鉴 · 暗黑魔道师"
+    },
+    {
+      "key": "enemy-icon-m-175",
+      "size": "128×128",
+      "pages": [
+        "monsters.html"
+      ],
+      "img": "images/external/game8/enemy-icon-m-175.webp",
+      "credit": "截图：game8.jp（日文界面）",
+      "where": "怪物图鉴 · 鬼怪"
+    },
+    {
+      "key": "enemy-icon-m-177",
+      "size": "128×128",
+      "pages": [
+        "monsters.html"
+      ],
+      "img": "images/external/game8/enemy-icon-m-177.webp",
+      "credit": "截图：game8.jp（日文界面）",
+      "where": "怪物图鉴 · 强化幽鬼兵"
+    },
+    {
+      "key": "enemy-icon-m-178",
+      "size": "128×128",
+      "pages": [
+        "monsters.html"
+      ],
+      "img": "images/external/game8/enemy-icon-m-178.webp",
+      "credit": "截图：game8.jp（日文界面）",
+      "where": "怪物图鉴 · 佐尔达多士兵"
+    },
+    {
+      "key": "enemy-icon-m-179",
+      "size": "128×128",
+      "pages": [
+        "monsters.html"
+      ],
+      "img": "images/external/game8/enemy-icon-m-179.webp",
+      "credit": "截图：game8.jp（日文界面）",
+      "where": "怪物图鉴 · 中尉"
+    },
+    {
+      "key": "enemy-icon-m-180",
+      "size": "128×128",
+      "pages": [
+        "monsters.html"
+      ],
+      "img": "images/external/game8/enemy-icon-m-180.webp",
+      "credit": "截图：game8.jp（日文界面）",
+      "where": "怪物图鉴 · 惩罚者"
+    },
+    {
+      "key": "enemy-icon-m-182",
+      "size": "128×128",
+      "pages": [
+        "monsters.html"
+      ],
+      "img": "images/external/game8/enemy-icon-m-182.webp",
+      "credit": "截图：game8.jp（日文界面）",
+      "where": "怪物图鉴 · 上级食人魔"
+    },
+    {
+      "key": "enemy-icon-m-183",
+      "size": "128×128",
+      "pages": [
+        "monsters.html"
+      ],
+      "img": "images/external/game8/enemy-icon-m-183.webp",
+      "credit": "截图：game8.jp（日文界面）",
+      "where": "怪物图鉴 · 狂暴食人魔"
+    },
+    {
+      "key": "enemy-icon-m-184",
+      "size": "128×128",
+      "pages": [
+        "monsters.html"
+      ],
+      "img": "images/external/game8/enemy-icon-m-184.webp",
+      "credit": "截图：game8.jp（日文界面）",
+      "where": "怪物图鉴 · 卡布拉冈"
+    },
+    {
+      "key": "enemy-icon-m-185",
+      "size": "128×128",
+      "pages": [
+        "monsters.html"
+      ],
+      "img": "images/external/game8/enemy-icon-m-185.webp",
+      "credit": "截图：game8.jp（日文界面）",
+      "where": "怪物图鉴 · 山丘基迦巨人"
+    },
+    {
+      "key": "enemy-icon-m-186",
+      "size": "128×128",
+      "pages": [
+        "monsters.html"
+      ],
+      "img": "images/external/game8/enemy-icon-m-186.webp",
+      "credit": "截图：game8.jp（日文界面）",
+      "where": "怪物图鉴 · 雷电基迦巨人"
+    },
+    {
+      "key": "enemy-icon-m-187",
+      "size": "128×128",
+      "pages": [
+        "monsters.html"
+      ],
+      "img": "images/external/game8/enemy-icon-m-187.webp",
+      "credit": "截图：game8.jp（日文界面）",
+      "where": "怪物图鉴 · 杰克尔图"
+    },
+    {
+      "key": "enemy-icon-m-188",
+      "size": "128×128",
+      "pages": [
+        "monsters.html"
+      ],
+      "img": "images/external/game8/enemy-icon-m-188.webp",
+      "credit": "截图：game8.jp（日文界面）",
+      "where": "怪物图鉴 · 看守者"
+    },
+    {
+      "key": "enemy-icon-m-189",
+      "size": "128×128",
+      "pages": [
+        "monsters.html"
+      ],
+      "img": "images/external/game8/enemy-icon-m-189.webp",
+      "credit": "截图：game8.jp（日文界面）",
+      "where": "怪物图鉴 · 迷失搜寻者"
+    },
+    {
+      "key": "enemy-icon-m-191",
+      "size": "128×128",
+      "pages": [
+        "monsters.html"
+      ],
+      "img": "images/external/game8/enemy-icon-m-191.webp",
+      "credit": "截图：game8.jp（日文界面）",
+      "where": "怪物图鉴 · 土卫二十一"
+    },
+    {
+      "key": "enemy-icon-m-192",
+      "size": "128×128",
+      "pages": [
+        "monsters.html"
+      ],
+      "img": "images/external/game8/enemy-icon-m-192.webp",
+      "credit": "截图：game8.jp（日文界面）",
+      "where": "怪物图鉴 · 奥伯龙"
+    },
+    {
+      "key": "enemy-icon-m-193",
+      "size": "128×128",
+      "pages": [
+        "monsters.html"
+      ],
+      "img": "images/external/game8/enemy-icon-m-193.webp",
+      "credit": "截图：game8.jp（日文界面）",
+      "where": "怪物图鉴 · 伊俄"
+    },
+    {
+      "key": "enemy-icon-m-194",
+      "size": "128×128",
+      "pages": [
+        "monsters.html"
+      ],
+      "img": "images/external/game8/enemy-icon-m-194.webp",
+      "credit": "截图：game8.jp（日文界面）",
+      "where": "怪物图鉴 · 欧罗巴"
+    },
+    {
+      "key": "enemy-icon-m-195",
+      "size": "128×128",
+      "pages": [
+        "monsters.html"
+      ],
+      "img": "images/external/game8/enemy-icon-m-195.webp",
+      "credit": "截图：game8.jp（日文界面）",
+      "where": "怪物图鉴 · 掘地装甲"
+    },
+    {
+      "key": "enemy-icon-m-196",
+      "size": "128×128",
+      "pages": [
+        "monsters.html"
+      ],
+      "img": "images/external/game8/enemy-icon-m-196.webp",
+      "credit": "截图：game8.jp（日文界面）",
+      "where": "怪物图鉴 · 木卫三"
+    },
+    {
+      "key": "enemy-icon-m-198",
+      "size": "128×128",
+      "pages": [
+        "monsters.html"
+      ],
+      "img": "images/external/game8/enemy-icon-m-198.webp",
+      "credit": "截图：game8.jp（日文界面）",
+      "where": "怪物图鉴 · 飞龙"
+    },
+    {
+      "key": "enemy-icon-m-199",
+      "size": "128×128",
+      "pages": [
+        "monsters.html"
+      ],
+      "img": "images/external/game8/enemy-icon-m-199.webp",
+      "credit": "截图：game8.jp（日文界面）",
+      "where": "怪物图鉴 · 小型罗普罗斯"
+    },
+    {
+      "key": "enemy-icon-m-200",
+      "size": "128×128",
+      "pages": [
+        "monsters.html"
+      ],
+      "img": "images/external/game8/enemy-icon-m-200.webp",
+      "credit": "截图：game8.jp（日文界面）",
+      "where": "怪物图鉴 · 白金龙"
+    },
+    {
+      "key": "enemy-icon-m-201",
+      "size": "128×128",
+      "pages": [
+        "monsters.html"
+      ],
+      "img": "images/external/game8/enemy-icon-m-201.webp",
+      "credit": "截图：game8.jp（日文界面）",
+      "where": "怪物图鉴 · 异龙"
+    },
+    {
+      "key": "enemy-icon-m-203",
+      "size": "128×128",
+      "pages": [
+        "monsters.html"
+      ],
+      "img": "images/external/game8/enemy-icon-m-203.webp",
+      "credit": "截图：game8.jp（日文界面）",
+      "where": "怪物图鉴 · 混沌龙"
+    },
+    {
+      "key": "enemy-icon-m-204",
+      "size": "128×128",
+      "pages": [
+        "monsters.html"
+      ],
+      "img": "images/external/game8/enemy-icon-m-204.webp",
+      "credit": "截图：game8.jp（日文界面）",
+      "where": "怪物图鉴 · 熔龙"
+    },
+    {
+      "key": "enemy-icon-m-205",
+      "size": "128×128",
+      "pages": [
+        "monsters.html"
+      ],
+      "img": "images/external/game8/enemy-icon-m-205.webp",
+      "credit": "截图：game8.jp（日文界面）",
+      "where": "怪物图鉴 · 多头巨蛇"
+    },
+    {
+      "key": "enemy-icon-m-207",
+      "size": "128×128",
+      "pages": [
+        "monsters.html"
+      ],
+      "img": "images/external/game8/enemy-icon-m-207.webp",
+      "credit": "截图：game8.jp（日文界面）",
+      "where": "怪物图鉴 · 弥祁"
+    },
+    {
+      "key": "enemy-icon-m-210",
+      "size": "128×128",
+      "pages": [
+        "monsters.html"
+      ],
+      "img": "images/external/game8/enemy-icon-m-210.webp",
+      "credit": "截图：game8.jp（日文界面）",
+      "where": "怪物图鉴 · 诅咒雷多斯龙"
+    },
+    {
+      "key": "enemy-icon-m-211",
+      "size": "128×128",
+      "pages": [
+        "monsters.html"
+      ],
+      "img": "images/external/game8/enemy-icon-m-211.webp",
+      "credit": "截图：game8.jp（日文界面）",
+      "where": "怪物图鉴 · 火之幽光"
+    },
+    {
+      "key": "enemy-icon-m-212",
+      "size": "128×128",
+      "pages": [
+        "monsters.html"
+      ],
+      "img": "images/external/game8/enemy-icon-m-212.webp",
+      "credit": "截图：game8.jp（日文界面）",
+      "where": "怪物图鉴 · 电光幽光"
+    },
+    {
+      "key": "enemy-icon-m-213",
+      "size": "128×128",
+      "pages": [
+        "monsters.html"
+      ],
+      "img": "images/external/game8/enemy-icon-m-213.webp",
+      "credit": "截图：game8.jp（日文界面）",
+      "where": "怪物图鉴 · 暗夜幽光"
+    },
+    {
+      "key": "enemy-icon-m-214",
+      "size": "128×128",
+      "pages": [
+        "monsters.html"
+      ],
+      "img": "images/external/game8/enemy-icon-m-214.webp",
+      "credit": "截图：game8.jp（日文界面）",
+      "where": "怪物图鉴 · 暗黑元素"
+    },
+    {
+      "key": "enemy-icon-m-215",
+      "size": "128×128",
+      "pages": [
+        "monsters.html"
+      ],
+      "img": "images/external/game8/enemy-icon-m-215.webp",
+      "credit": "截图：game8.jp（日文界面）",
+      "where": "怪物图鉴 · 辉白元素"
+    },
+    {
+      "key": "enemy-icon-m-216",
+      "size": "128×128",
+      "pages": [
+        "monsters.html"
+      ],
+      "img": "images/external/game8/enemy-icon-m-216.webp",
+      "credit": "截图：game8.jp（日文界面）",
+      "where": "怪物图鉴 · 翠风元素"
+    },
+    {
+      "key": "enemy-icon-m-217",
+      "size": "128×128",
+      "pages": [
+        "monsters.html"
+      ],
+      "img": "images/external/game8/enemy-icon-m-217.webp",
+      "credit": "截图：game8.jp（日文界面）",
+      "where": "怪物图鉴 · 冰蓝元素"
+    },
+    {
+      "key": "enemy-icon-m-218",
+      "size": "128×128",
+      "pages": [
+        "monsters.html"
+      ],
+      "img": "images/external/game8/enemy-icon-m-218.webp",
+      "credit": "截图：game8.jp（日文界面）",
+      "where": "怪物图鉴 · 大地元素"
+    },
+    {
+      "key": "enemy-icon-m-219",
+      "size": "128×128",
+      "pages": [
+        "monsters.html"
+      ],
+      "img": "images/external/game8/enemy-icon-m-219.webp",
+      "credit": "截图：game8.jp（日文界面）",
+      "where": "怪物图鉴 · 达米亚"
+    },
+    {
+      "key": "enemy-icon-m-220",
+      "size": "128×128",
+      "pages": [
+        "monsters.html"
+      ],
+      "img": "images/external/game8/enemy-icon-m-220.webp",
+      "credit": "截图：game8.jp（日文界面）",
+      "where": "怪物图鉴 · 丝卡蒂"
+    },
+    {
+      "key": "enemy-icon-m-221",
+      "size": "128×128",
+      "pages": [
+        "monsters.html"
+      ],
+      "img": "images/external/game8/enemy-icon-m-221.webp",
+      "credit": "截图：game8.jp（日文界面）",
+      "where": "怪物图鉴 · 水晶石"
+    },
+    {
+      "key": "enemy-icon-m-222",
+      "size": "128×128",
+      "pages": [
+        "monsters.html"
+      ],
+      "img": "images/external/game8/enemy-icon-m-222.webp",
+      "credit": "截图：game8.jp（日文界面）",
+      "where": "怪物图鉴 · 火灵阿塔尔"
+    },
+    {
+      "key": "enemy-icon-m-223",
+      "size": "128×128",
+      "pages": [
+        "monsters.html"
+      ],
+      "img": "images/external/game8/enemy-icon-m-223.webp",
+      "credit": "截图：game8.jp（日文界面）",
+      "where": "怪物图鉴 · 海姆达尔"
+    },
+    {
+      "key": "enemy-icon-m-224",
+      "size": "128×128",
+      "pages": [
+        "monsters.html"
+      ],
+      "img": "images/external/game8/enemy-icon-m-224.webp",
+      "credit": "截图：game8.jp（日文界面）",
+      "where": "怪物图鉴 · 彷徨之物"
+    },
+    {
+      "key": "enemy-icon-m-225",
+      "size": "128×128",
+      "pages": [
+        "monsters.html"
+      ],
+      "img": "images/external/game8/enemy-icon-m-225.webp",
+      "credit": "截图：game8.jp（日文界面）",
+      "where": "怪物图鉴 · 厌恶之物"
+    },
+    {
+      "key": "enemy-icon-m-226",
+      "size": "128×128",
+      "pages": [
+        "monsters.html"
+      ],
+      "img": "images/external/game8/enemy-icon-m-226.webp",
+      "credit": "截图：game8.jp（日文界面）",
+      "where": "怪物图鉴 · 不祥之物"
+    },
+    {
+      "key": "enemy-icon-m-227",
+      "size": "128×128",
+      "pages": [
+        "monsters.html"
+      ],
+      "img": "images/external/game8/enemy-icon-m-227.webp",
+      "credit": "截图：game8.jp（日文界面）",
+      "where": "怪物图鉴 · 求血之物"
+    },
+    {
+      "key": "enemy-icon-m-229",
+      "size": "128×128",
+      "pages": [
+        "monsters.html"
+      ],
+      "img": "images/external/game8/enemy-icon-m-229.webp",
+      "credit": "截图：game8.jp（日文界面）",
+      "where": "怪物图鉴 · 猎蜂"
+    },
+    {
+      "key": "enemy-icon-m-230",
+      "size": "128×128",
+      "pages": [
+        "monsters.html"
+      ],
+      "img": "images/external/game8/enemy-icon-m-230.webp",
+      "credit": "截图：game8.jp（日文界面）",
+      "where": "怪物图鉴 · 振翅螳螂"
+    },
+    {
+      "key": "enemy-icon-m-231",
+      "size": "128×128",
+      "pages": [
+        "monsters.html"
+      ],
+      "img": "images/external/game8/enemy-icon-m-231.webp",
+      "credit": "截图：game8.jp（日文界面）",
+      "where": "怪物图鉴 · 死亡潜蝎"
+    },
+    {
+      "key": "enemy-icon-m-232",
+      "size": "128×128",
+      "pages": [
+        "monsters.html"
+      ],
+      "img": "images/external/game8/enemy-icon-m-232.webp",
+      "credit": "截图：game8.jp（日文界面）",
+      "where": "怪物图鉴 · 鲜血巨虫"
+    },
+    {
+      "key": "enemy-icon-m-233",
+      "size": "128×128",
+      "pages": [
+        "monsters.html"
+      ],
+      "img": "images/external/game8/enemy-icon-m-233.webp",
+      "credit": "截图：game8.jp（日文界面）",
+      "where": "怪物图鉴 · 滑行蠕虫"
+    },
+    {
+      "key": "enemy-icon-m-234",
+      "size": "128×128",
+      "pages": [
+        "monsters.html"
+      ],
+      "img": "images/external/game8/enemy-icon-m-234.webp",
+      "credit": "截图：game8.jp（日文界面）",
+      "where": "怪物图鉴 · 野生冰原蚁狮"
+    },
+    {
+      "key": "enemy-icon-m-235",
+      "size": "128×128",
+      "pages": [
+        "monsters.html"
+      ],
+      "img": "images/external/game8/enemy-icon-m-235.webp",
+      "credit": "截图：game8.jp（日文界面）",
+      "where": "怪物图鉴 · 黑牙"
+    },
+    {
+      "key": "enemy-icon-m-236",
+      "size": "128×128",
+      "pages": [
+        "monsters.html"
+      ],
+      "img": "images/external/game8/enemy-icon-m-236.webp",
+      "credit": "截图：game8.jp（日文界面）",
+      "where": "怪物图鉴 · 死亡面具"
+    },
+    {
+      "key": "enemy-icon-m-237",
+      "size": "128×128",
+      "pages": [
+        "monsters.html"
+      ],
+      "img": "images/external/game8/enemy-icon-m-237.webp",
+      "credit": "截图：game8.jp（日文界面）",
+      "where": "怪物图鉴 · 罗塞塔"
+    },
+    {
+      "key": "enemy-icon-m-238",
+      "size": "128×128",
+      "pages": [
+        "monsters.html"
+      ],
+      "img": "images/external/game8/enemy-icon-m-238.webp",
+      "credit": "截图：game8.jp（日文界面）",
+      "where": "怪物图鉴 · 诅咒石板"
+    },
+    {
+      "key": "enemy-icon-m-239",
+      "size": "128×128",
+      "pages": [
+        "monsters.html"
+      ],
+      "img": "images/external/game8/enemy-icon-m-239.webp",
+      "credit": "截图：game8.jp（日文界面）",
+      "where": "怪物图鉴 · 青铜"
+    },
+    {
+      "key": "enemy-icon-m-240",
+      "size": "128×128",
+      "pages": [
+        "monsters.html"
+      ],
+      "img": "images/external/game8/enemy-icon-m-240.webp",
+      "credit": "截图：game8.jp（日文界面）",
+      "where": "怪物图鉴 · 冰雕像"
+    },
+    {
+      "key": "enemy-icon-m-241",
+      "size": "128×128",
+      "pages": [
+        "monsters.html"
+      ],
+      "img": "images/external/game8/enemy-icon-m-241.webp",
+      "credit": "截图：game8.jp（日文界面）",
+      "where": "怪物图鉴 · 古代石像"
+    },
+    {
+      "key": "enemy-icon-m-242",
+      "size": "128×128",
+      "pages": [
+        "monsters.html"
+      ],
+      "img": "images/external/game8/enemy-icon-m-242.webp",
+      "credit": "截图：game8.jp（日文界面）",
+      "where": "怪物图鉴 · 触手妖"
+    },
+    {
+      "key": "enemy-icon-m-243",
+      "size": "128×128",
+      "pages": [
+        "monsters.html"
+      ],
+      "img": "images/external/game8/enemy-icon-m-243.webp",
+      "credit": "截图：game8.jp（日文界面）",
+      "where": "怪物图鉴 · 突袭触手妖"
+    },
+    {
+      "key": "enemy-icon-m-244",
+      "size": "128×128",
+      "pages": [
+        "monsters.html"
+      ],
+      "img": "images/external/game8/enemy-icon-m-244.webp",
+      "credit": "截图：game8.jp（日文界面）",
+      "where": "怪物图鉴 · 蓝色触手妖"
+    },
+    {
+      "key": "enemy-icon-m-245",
+      "size": "128×128",
+      "pages": [
+        "monsters.html"
+      ],
+      "img": "images/external/game8/enemy-icon-m-245.webp",
+      "credit": "截图：game8.jp（日文界面）",
+      "where": "怪物图鉴 · 红色触手妖"
+    },
+    {
+      "key": "enemy-icon-m-246",
+      "size": "128×128",
+      "pages": [
+        "monsters.html"
+      ],
+      "img": "images/external/game8/enemy-icon-m-246.webp",
+      "credit": "截图：game8.jp（日文界面）",
+      "where": "怪物图鉴 · 金属触手妖"
+    },
+    {
+      "key": "enemy-icon-m-249",
+      "size": "128×128",
+      "pages": [
+        "monsters.html"
+      ],
+      "img": "images/external/game8/enemy-icon-m-249.webp",
+      "credit": "截图：game8.jp（日文界面）",
+      "where": "怪物图鉴 · 贝尔芬格"
+    },
+    {
+      "key": "enemy-icon-m-250",
+      "size": "128×128",
+      "pages": [
+        "monsters.html"
+      ],
+      "img": "images/external/game8/enemy-icon-m-250.webp",
+      "credit": "截图：game8.jp（日文界面）",
+      "where": "怪物图鉴 · 锐牙魔石兽"
+    },
+    {
+      "key": "enemy-icon-m-251",
+      "size": "128×128",
+      "pages": [
+        "monsters.html"
+      ],
+      "img": "images/external/game8/enemy-icon-m-251.webp",
+      "credit": "截图：game8.jp（日文界面）",
+      "where": "怪物图鉴 · 矿石狼犬"
+    },
+    {
+      "key": "enemy-icon-m-252",
+      "size": "128×128",
+      "pages": [
+        "monsters.html"
+      ],
+      "img": "images/external/game8/enemy-icon-m-252.webp",
+      "credit": "截图：game8.jp（日文界面）",
+      "where": "怪物图鉴 · 妖藤"
+    },
+    {
+      "key": "enemy-icon-m-253",
+      "size": "128×128",
+      "pages": [
+        "monsters.html"
+      ],
+      "img": "images/external/game8/enemy-icon-m-253.webp",
+      "credit": "截图：game8.jp（日文界面）",
+      "where": "怪物图鉴 · 阿迪纽姆"
+    },
+    {
+      "key": "enemy-icon-m-254",
+      "size": "128×128",
+      "pages": [
+        "monsters.html"
+      ],
+      "img": "images/external/game8/enemy-icon-m-254.webp",
+      "credit": "截图：game8.jp（日文界面）",
+      "where": "怪物图鉴 · 皮可大口花"
+    },
+    {
+      "key": "enemy-icon-m-257",
+      "size": "128×128",
+      "pages": [
+        "monsters.html"
+      ],
+      "img": "images/external/game8/enemy-icon-m-257.webp",
+      "credit": "截图：game8.jp（日文界面）",
+      "where": "怪物图鉴 · 毁灭魔界花"
+    },
+    {
+      "key": "enemy-icon-m-258",
+      "size": "128×128",
+      "pages": [
+        "monsters.html"
+      ],
+      "img": "images/external/game8/enemy-icon-m-258.webp",
+      "credit": "截图：game8.jp（日文界面）",
+      "where": "怪物图鉴 · 魔界花侯爵"
+    },
+    {
+      "key": "enemy-icon-m-259",
+      "size": "128×128",
+      "pages": [
+        "monsters.html"
+      ],
+      "img": "images/external/game8/enemy-icon-m-259.webp",
+      "credit": "截图：game8.jp（日文界面）",
+      "where": "怪物图鉴 · 茅膏菜"
+    },
+    {
+      "key": "enemy-icon-m-260",
+      "size": "128×128",
+      "pages": [
+        "monsters.html"
+      ],
+      "img": "images/external/game8/enemy-icon-m-260.webp",
+      "credit": "截图：game8.jp（日文界面）",
+      "where": "怪物图鉴 · 鲜血之花"
+    },
+    {
+      "key": "enemy-icon-m-261",
+      "size": "128×128",
+      "pages": [
+        "monsters.html"
+      ],
+      "img": "images/external/game8/enemy-icon-m-261.webp",
+      "credit": "截图：game8.jp（日文界面）",
+      "where": "怪物图鉴 · 尸生花"
+    },
+    {
+      "key": "enemy-icon-m-262",
+      "size": "128×128",
+      "pages": [
+        "monsters.html"
+      ],
+      "img": "images/external/game8/enemy-icon-m-262.webp",
+      "credit": "截图：game8.jp（日文界面）",
+      "where": "怪物图鉴 · 梦魔"
+    },
+    {
+      "key": "enemy-icon-m-263",
+      "size": "128×128",
+      "pages": [
+        "monsters.html"
+      ],
+      "img": "images/external/game8/enemy-icon-m-263.webp",
+      "credit": "截图：game8.jp（日文界面）",
+      "where": "怪物图鉴 · 亡魂"
+    },
+    {
+      "key": "enemy-icon-m-264",
+      "size": "128×128",
+      "pages": [
+        "monsters.html"
+      ],
+      "img": "images/external/game8/enemy-icon-m-264.webp",
+      "credit": "截图：game8.jp（日文界面）",
+      "where": "怪物图鉴 · 僵尸战士"
+    },
+    {
+      "key": "enemy-icon-m-265",
+      "size": "128×128",
+      "pages": [
+        "monsters.html"
+      ],
+      "img": "images/external/game8/enemy-icon-m-265.webp",
+      "credit": "截图：game8.jp（日文界面）",
+      "where": "怪物图鉴 · 飞灵"
+    },
+    {
+      "key": "enemy-icon-m-266",
+      "size": "128×128",
+      "pages": [
+        "monsters.html"
+      ],
+      "img": "images/external/game8/enemy-icon-m-266.webp",
+      "credit": "截图：game8.jp（日文界面）",
+      "where": "怪物图鉴 · 漩涡"
+    },
+    {
+      "key": "enemy-icon-m-269",
+      "size": "128×128",
+      "pages": [
+        "monsters.html"
+      ],
+      "img": "images/external/game8/enemy-icon-m-269.webp",
+      "credit": "截图：game8.jp（日文界面）",
+      "where": "怪物图鉴 · 古代龙"
+    },
+    {
+      "key": "enemy-icon-m-270",
+      "size": "128×128",
+      "pages": [
+        "monsters.html"
+      ],
+      "img": "images/external/game8/enemy-icon-m-270.webp",
+      "credit": "截图：game8.jp（日文界面）",
+      "where": "怪物图鉴 · 狱蟾蜍"
+    },
+    {
+      "key": "enemy-icon-m-275",
+      "size": "128×128",
+      "pages": [
+        "monsters.html"
+      ],
+      "img": "images/external/game8/enemy-icon-m-275.webp",
+      "credit": "截图：game8.jp（日文界面）",
+      "where": "怪物图鉴 · 夺灵魔"
+    },
+    {
+      "key": "enemy-icon-m-276",
+      "size": "128×128",
+      "pages": [
+        "monsters.html"
+      ],
+      "img": "images/external/game8/enemy-icon-m-276.webp",
+      "credit": "截图：game8.jp（日文界面）",
+      "where": "怪物图鉴 · 恶魔乌贼"
+    },
+    {
+      "key": "enemy-icon-m-277",
+      "size": "128×128",
+      "pages": [
+        "monsters.html"
+      ],
+      "img": "images/external/game8/enemy-icon-m-277.webp",
+      "credit": "截图：game8.jp（日文界面）",
+      "where": "怪物图鉴 · 精锐剑斗兵"
+    },
+    {
+      "key": "enemy-icon-m-278",
+      "size": "128×128",
+      "pages": [
+        "monsters.html"
+      ],
+      "img": "images/external/game8/enemy-icon-m-278.webp",
+      "credit": "截图：game8.jp（日文界面）",
+      "where": "怪物图鉴 · 突击兵"
+    },
+    {
+      "key": "enemy-icon-m-279",
+      "size": "128×128",
+      "pages": [
+        "monsters.html"
+      ],
+      "img": "images/external/game8/enemy-icon-m-279.webp",
+      "credit": "截图：game8.jp（日文界面）",
+      "where": "怪物图鉴 · 重炮兵"
+    },
+    {
+      "key": "enemy-icon-m-280",
+      "size": "128×128",
+      "pages": [
+        "monsters.html"
+      ],
+      "img": "images/external/game8/enemy-icon-m-280.webp",
+      "credit": "截图：game8.jp（日文界面）",
+      "where": "怪物图鉴 · 余烬龙"
+    },
+    {
+      "key": "enemy-icon-m-282",
+      "size": "128×128",
+      "pages": [
+        "monsters.html"
+      ],
+      "img": "images/external/game8/enemy-icon-m-282.webp",
+      "credit": "截图：game8.jp（日文界面）",
+      "where": "怪物图鉴 · 雏鸟"
+    },
+    {
+      "key": "enemy-icon-m-283",
+      "size": "128×128",
+      "pages": [
+        "monsters.html"
+      ],
+      "img": "images/external/game8/enemy-icon-m-283.webp",
+      "credit": "截图：game8.jp（日文界面）",
+      "where": "怪物图鉴 · 白峰鸟"
+    },
+    {
+      "key": "enemy-icon-m-284",
+      "size": "128×128",
+      "pages": [
+        "monsters.html"
+      ],
+      "img": "images/external/game8/enemy-icon-m-284.webp",
+      "credit": "截图：game8.jp（日文界面）",
+      "where": "怪物图鉴 · 坚喙雏鸟"
+    },
+    {
+      "key": "enemy-icon-m-287",
+      "size": "128×128",
+      "pages": [
+        "monsters.html"
+      ],
+      "img": "images/external/game8/enemy-icon-m-287.webp",
+      "credit": "截图：game8.jp（日文界面）",
+      "where": "怪物图鉴 · A式魔导装甲改"
+    },
+    {
+      "key": "enemy-icon-m-288",
+      "size": "128×128",
+      "pages": [
+        "monsters.html"
+      ],
+      "img": "images/external/game8/enemy-icon-m-288.webp",
+      "credit": "截图：game8.jp（日文界面）",
+      "where": "怪物图鉴 · 野战型A式魔导装甲"
+    },
+    {
+      "key": "enemy-icon-m-289",
+      "size": "128×128",
+      "pages": [
+        "monsters.html"
+      ],
+      "img": "images/external/game8/enemy-icon-m-289.webp",
+      "credit": "截图：game8.jp（日文界面）",
+      "where": "怪物图鉴 · 提灯怪"
+    },
+    {
+      "key": "enemy-icon-m-290",
+      "size": "128×128",
+      "pages": [
+        "monsters.html"
+      ],
+      "img": "images/external/game8/enemy-icon-m-290.webp",
+      "credit": "截图：game8.jp（日文界面）",
+      "where": "怪物图鉴 · 提灯怪首领"
+    },
+    {
+      "key": "enemy-icon-m-293",
+      "size": "128×128",
+      "pages": [
+        "monsters.html"
+      ],
+      "img": "images/external/game8/enemy-icon-m-293.webp",
+      "credit": "截图：game8.jp（日文界面）",
+      "where": "怪物图鉴 · 小金币龟"
+    },
+    {
+      "key": "enemy-icon-m-294",
+      "size": "128×128",
+      "pages": [
+        "monsters.html"
+      ],
+      "img": "images/external/game8/enemy-icon-m-294.webp",
+      "credit": "截图：game8.jp（日文界面）",
+      "where": "怪物图鉴 · 金币龟"
+    },
+    {
+      "key": "enemy-icon-m-295",
+      "size": "128×128",
+      "pages": [
+        "monsters.html"
+      ],
+      "img": "images/external/game8/enemy-icon-m-295.webp",
+      "credit": "截图：game8.jp（日文界面）",
+      "where": "怪物图鉴 · 金币龟王"
+    },
+    {
+      "key": "enemy-icon-m-296",
+      "size": "128×128",
+      "pages": [
+        "monsters.html"
+      ],
+      "img": "images/external/game8/enemy-icon-m-296.webp",
+      "credit": "截图：game8.jp（日文界面）",
+      "where": "怪物图鉴 · 金属小仙人掌"
+    },
+    {
+      "key": "enemy-icon-m-297",
+      "size": "128×128",
+      "pages": [
+        "monsters.html"
+      ],
+      "img": "images/external/game8/enemy-icon-m-297.webp",
+      "credit": "截图：game8.jp（日文界面）",
+      "where": "怪物图鉴 · 金属仙人掌"
+    },
+    {
+      "key": "enemy-icon-m-298",
+      "size": "128×128",
+      "pages": [
+        "monsters.html"
+      ],
+      "img": "images/external/game8/enemy-icon-m-298.webp",
+      "credit": "截图：game8.jp（日文界面）",
+      "where": "怪物图鉴 · 金属巨型仙人掌"
+    },
+    {
+      "key": "enemy-icon-m-299",
+      "size": "128×128",
+      "pages": [
+        "monsters.html"
+      ],
+      "img": "images/external/game8/enemy-icon-m-299.webp",
+      "credit": "截图：game8.jp（日文界面）",
+      "where": "怪物图鉴 · 黄瓮"
+    },
+    {
+      "key": "enemy-icon-m-300",
+      "size": "128×128",
+      "pages": [
+        "monsters.html"
+      ],
+      "img": "images/external/game8/enemy-icon-m-300.webp",
+      "credit": "截图：game8.jp（日文界面）",
+      "where": "怪物图鉴 · 绿瓮"
+    },
+    {
+      "key": "enemy-icon-m-301",
+      "size": "128×128",
+      "pages": [
+        "monsters.html"
+      ],
+      "img": "images/external/game8/enemy-icon-m-301.webp",
+      "credit": "截图：game8.jp（日文界面）",
+      "where": "怪物图鉴 · 红瓮"
+    },
+    {
+      "key": "enemy-icon-m-302",
+      "size": "128×128",
+      "pages": [
+        "monsters.html"
+      ],
+      "img": "images/external/game8/enemy-icon-m-302.webp",
+      "credit": "截图：game8.jp（日文界面）",
+      "where": "怪物图鉴 · 蓝瓮"
+    },
+    {
+      "key": "enemy-icon-m-303",
+      "size": "128×128",
+      "pages": [
+        "monsters.html"
+      ],
+      "img": "images/external/game8/enemy-icon-m-303.webp",
+      "credit": "截图：game8.jp（日文界面）",
+      "where": "怪物图鉴 · 紫瓮"
+    },
+    {
+      "key": "enemy-icon-m-304",
+      "size": "128×128",
+      "pages": [
+        "monsters.html"
+      ],
+      "img": "images/external/game8/enemy-icon-m-304.webp",
+      "credit": "截图：game8.jp（日文界面）",
+      "where": "怪物图鉴 · 白瓮"
+    },
+    {
+      "key": "enemy-icon-m-306",
+      "size": "128×128",
+      "pages": [
+        "monsters.html"
+      ],
+      "img": "images/external/game8/enemy-icon-m-306.webp",
+      "credit": "截图：game8.jp（日文界面）",
+      "where": "怪物图鉴 · 地龙"
+    },
+    {
+      "key": "enemy-icon-m-307",
+      "size": "128×128",
+      "pages": [
+        "monsters.html"
+      ],
+      "img": "images/external/game8/enemy-icon-m-307.webp",
+      "credit": "截图：game8.jp（日文界面）",
+      "where": "怪物图鉴 · 食人魔法师"
+    },
+    {
+      "key": "enemy-icon-m-352",
+      "size": "128×128",
+      "pages": [
+        "monsters.html"
+      ],
+      "img": "images/external/game8/enemy-icon-m-352.webp",
+      "credit": "截图：game8.jp（日文界面）",
+      "where": "怪物图鉴 · 仙人掌巨怪"
+    },
+    {
+      "key": "enemy-icon-m-402",
+      "size": "128×128",
+      "pages": [
+        "monsters.html"
+      ],
+      "img": "images/external/game8/enemy-icon-m-402.webp",
+      "credit": "截图：game8.jp（日文界面）",
+      "where": "怪物图鉴 · 大天骸骨"
+    },
+    {
+      "key": "enemy-icon-m-405",
+      "size": "128×128",
+      "pages": [
+        "monsters.html"
+      ],
+      "img": "images/external/game8/enemy-icon-m-405.webp",
+      "credit": "截图：game8.jp（日文界面）",
+      "where": "怪物图鉴 · 蚁狮"
+    },
+    {
+      "key": "enemy-icon-m-406",
+      "size": "128×128",
+      "pages": [
+        "monsters.html"
+      ],
+      "img": "images/external/game8/enemy-icon-m-406.webp",
+      "credit": "截图：game8.jp（日文界面）",
+      "where": "怪物图鉴 · 守护者"
+    },
+    {
+      "key": "enemy-icon-m-407",
+      "size": "128×128",
+      "pages": [
+        "monsters.html"
+      ],
+      "img": "images/external/game8/enemy-icon-m-407.webp",
+      "credit": "截图：game8.jp（日文界面）",
+      "where": "怪物图鉴 · 阿德剌斯特亚"
+    },
+    {
+      "key": "enemy-icon-m-409",
+      "size": "128×128",
+      "pages": [
+        "monsters.html"
+      ],
+      "img": "images/external/game8/enemy-icon-m-409.webp",
+      "credit": "截图：game8.jp（日文界面）",
+      "where": "怪物图鉴 · 天风之维利亚斯"
+    },
+    {
+      "key": "enemy-icon-m-411",
+      "size": "128×128",
+      "pages": [
+        "monsters.html"
+      ],
+      "img": "images/external/game8/enemy-icon-m-411.webp",
+      "credit": "截图：game8.jp（日文界面）",
+      "where": "怪物图鉴 · 水华之维利亚斯"
+    },
+    {
+      "key": "enemy-icon-m-413",
+      "size": "128×128",
+      "pages": [
+        "monsters.html"
+      ],
+      "img": "images/external/game8/enemy-icon-m-413.webp",
+      "credit": "截图：game8.jp（日文界面）",
+      "where": "怪物图鉴 · 劫火之维利亚斯"
+    },
+    {
+      "key": "enemy-icon-m-415",
+      "size": "128×128",
+      "pages": [
+        "monsters.html"
+      ],
+      "img": "images/external/game8/enemy-icon-m-415.webp",
+      "credit": "截图：game8.jp（日文界面）",
+      "where": "怪物图鉴 · 拉扎罗夫"
+    },
+    {
+      "key": "enemy-icon-m-416",
+      "size": "128×128",
+      "pages": [
+        "monsters.html"
+      ],
+      "img": "images/external/game8/enemy-icon-m-416.webp",
+      "credit": "截图：game8.jp（日文界面）",
+      "where": "怪物图鉴 · 魔人菲娜"
+    },
+    {
+      "key": "enemy-icon-m-417",
+      "size": "128×128",
+      "pages": [
+        "monsters.html"
+      ],
+      "img": "images/external/game8/enemy-icon-m-417.webp",
+      "credit": "截图：game8.jp（日文界面）",
+      "where": "怪物图鉴 · 光辉之维利亚斯"
+    },
+    {
+      "key": "enemy-icon-m-418",
+      "size": "128×128",
+      "pages": [
+        "monsters.html"
+      ],
+      "img": "images/external/game8/enemy-icon-m-418.webp",
+      "credit": "截图：game8.jp（日文界面）",
+      "where": "怪物图鉴 · 艾达利特"
+    },
+    {
+      "key": "enemy-icon-m-420",
+      "size": "128×128",
+      "pages": [
+        "monsters.html"
+      ],
+      "img": "images/external/game8/enemy-icon-m-420.webp",
+      "credit": "截图：game8.jp（日文界面）",
+      "where": "怪物图鉴 · 冰刃之维利亚斯"
+    },
+    {
+      "key": "enemy-icon-m-421",
+      "size": "128×128",
+      "pages": [
+        "monsters.html"
+      ],
+      "img": "images/external/game8/enemy-icon-m-421.webp",
+      "credit": "截图：game8.jp（日文界面）",
+      "where": "怪物图鉴 · 王土之维利亚斯"
+    },
+    {
+      "key": "enemy-icon-m-423",
+      "size": "128×128",
+      "pages": [
+        "monsters.html"
+      ],
+      "img": "images/external/game8/enemy-icon-m-423.webp",
+      "credit": "截图：game8.jp（日文界面）",
+      "where": "怪物图鉴 · 苏尔"
+    },
+    {
+      "key": "enemy-icon-m-426",
+      "size": "128×128",
+      "pages": [
+        "monsters.html"
+      ],
+      "img": "images/external/game8/enemy-icon-m-426.webp",
+      "credit": "截图：game8.jp（日文界面）",
+      "where": "怪物图鉴 · 佐尔达多皇帝"
+    },
+    {
+      "key": "enemy-icon-m-431",
+      "size": "128×128",
+      "pages": [
+        "monsters.html"
+      ],
+      "img": "images/external/game8/enemy-icon-m-431.webp",
+      "credit": "截图：game8.jp（日文界面）",
+      "where": "怪物图鉴 · 沙地巨虫"
+    },
+    {
+      "key": "enemy-icon-m-432",
+      "size": "128×128",
+      "pages": [
+        "monsters.html"
+      ],
+      "img": "images/external/game8/enemy-icon-m-432.webp",
+      "credit": "截图：game8.jp（日文界面）",
+      "where": "怪物图鉴 · 大地巨虫"
+    },
+    {
+      "key": "enemy-icon-m-434",
+      "size": "128×128",
+      "pages": [
+        "monsters.html"
+      ],
+      "img": "images/external/game8/enemy-icon-m-434.webp",
+      "credit": "截图：game8.jp（日文界面）",
+      "where": "怪物图鉴 · 比奇大口花"
+    },
+    {
+      "key": "enemy-icon-m-436",
+      "size": "128×128",
+      "pages": [
+        "monsters.html"
+      ],
+      "img": "images/external/game8/enemy-icon-m-436.webp",
+      "credit": "截图：game8.jp（日文界面）",
+      "where": "怪物图鉴 · 沉睡狮"
+    },
+    {
+      "key": "enemy-icon-m-440",
+      "size": "128×128",
+      "pages": [
+        "monsters.html"
+      ],
+      "img": "images/external/game8/enemy-icon-m-440.webp",
+      "credit": "截图：game8.jp（日文界面）",
+      "where": "怪物图鉴 · 液态雷电"
+    },
+    {
+      "key": "enemy-icon-m-443",
+      "size": "128×128",
+      "pages": [
+        "monsters.html"
+      ],
+      "img": "images/external/game8/enemy-icon-m-443.webp",
+      "credit": "截图：game8.jp（日文界面）",
+      "where": "怪物图鉴 · 巨龙"
+    },
+    {
+      "key": "enemy-icon-m-446",
+      "size": "128×128",
+      "pages": [
+        "monsters.html"
+      ],
+      "img": "images/external/game8/enemy-icon-m-446.webp",
+      "credit": "截图：game8.jp（日文界面）",
+      "where": "怪物图鉴 · 炸弹之父"
+    },
+    {
+      "key": "enemy-icon-m-447",
+      "size": "128×128",
+      "pages": [
+        "monsters.html"
+      ],
+      "img": "images/external/game8/enemy-icon-m-447.webp",
+      "credit": "截图：game8.jp（日文界面）",
+      "where": "怪物图鉴 · 炸弹之母"
+    },
+    {
+      "key": "enemy-icon-m-448",
+      "size": "128×128",
+      "pages": [
+        "monsters.html"
+      ],
+      "img": "images/external/game8/enemy-icon-m-448.webp",
+      "credit": "截图：game8.jp（日文界面）",
+      "where": "怪物图鉴 · 上古壳龙"
+    },
+    {
+      "key": "enemy-icon-m-451",
+      "size": "128×128",
+      "pages": [
+        "monsters.html"
+      ],
+      "img": "images/external/game8/enemy-icon-m-451.webp",
+      "credit": "截图：game8.jp（日文界面）",
+      "where": "怪物图鉴 · 塞壬"
+    },
+    {
+      "key": "enemy-icon-m-452",
+      "size": "128×128",
+      "pages": [
+        "monsters.html"
+      ],
+      "img": "images/external/game8/enemy-icon-m-452.webp",
+      "credit": "截图：game8.jp（日文界面）",
+      "where": "怪物图鉴 · 伊弗利特"
+    },
+    {
+      "key": "enemy-icon-m-453",
+      "size": "128×128",
+      "pages": [
+        "monsters.html"
+      ],
+      "img": "images/external/game8/enemy-icon-m-453.webp",
+      "credit": "截图：game8.jp（日文界面）",
+      "where": "怪物图鉴 · 希瓦"
+    },
+    {
+      "key": "enemy-icon-m-454",
+      "size": "128×128",
+      "pages": [
+        "monsters.html"
+      ],
+      "img": "images/external/game8/enemy-icon-m-454.webp",
+      "credit": "截图：game8.jp（日文界面）",
+      "where": "怪物图鉴 · 拉姆"
+    },
+    {
+      "key": "enemy-icon-m-456",
+      "size": "128×128",
+      "pages": [
+        "monsters.html"
+      ],
+      "img": "images/external/game8/enemy-icon-m-456.webp",
+      "credit": "截图：game8.jp（日文界面）",
+      "where": "怪物图鉴 · 奥丁的幻影"
+    },
+    {
+      "key": "enemy-icon-m-457",
+      "size": "128×128",
+      "pages": [
+        "monsters.html"
+      ],
+      "img": "images/external/game8/enemy-icon-m-457.webp",
+      "credit": "截图：game8.jp（日文界面）",
+      "where": "怪物图鉴 · 泰坦"
+    },
+    {
+      "key": "enemy-icon-m-458",
+      "size": "128×128",
+      "pages": [
+        "monsters.html"
+      ],
+      "img": "images/external/game8/enemy-icon-m-458.webp",
+      "credit": "截图：game8.jp（日文界面）",
+      "where": "怪物图鉴 · 巴哈姆特"
+    },
+    {
+      "key": "enemy-icon-m-459",
+      "size": "128×128",
+      "pages": [
+        "monsters.html"
+      ],
+      "img": "images/external/game8/enemy-icon-m-459.webp",
+      "credit": "截图：game8.jp（日文界面）",
+      "where": "怪物图鉴 · 利维亚桑"
+    },
+    {
+      "key": "enemy-icon-m-595",
+      "size": "128×128",
+      "pages": [
+        "monsters.html"
+      ],
+      "img": "images/external/game8/enemy-icon-m-595.webp",
+      "credit": "截图：game8.jp（日文界面）",
+      "where": "怪物图鉴 · 萨菲罗斯"
+    },
+    {
+      "key": "enemy-icon-m-596",
+      "size": "128×128",
+      "pages": [
+        "monsters.html"
+      ],
+      "img": "images/external/game8/enemy-icon-m-596.webp",
+      "credit": "截图：game8.jp（日文界面）",
+      "where": "怪物图鉴 · 吉尔伽美什"
+    },
+    {
+      "key": "enemy-icon-m-690",
+      "size": "128×128",
+      "pages": [
+        "monsters.html"
+      ],
+      "img": "images/external/game8/enemy-icon-m-690.webp",
+      "credit": "截图：game8.jp（日文界面）",
+      "where": "怪物图鉴 · 愤怒的咆哮"
+    },
+    {
+      "key": "enemy-icon-m-691",
+      "size": "128×128",
+      "pages": [
+        "monsters.html"
+      ],
+      "img": "images/external/game8/enemy-icon-m-691.webp",
+      "credit": "截图：game8.jp（日文界面）",
+      "where": "怪物图鉴 · 嫉妒的凝视"
+    },
+    {
+      "key": "enemy-icon-m-693",
+      "size": "128×128",
+      "pages": [
+        "monsters.html"
+      ],
+      "img": "images/external/game8/enemy-icon-m-693.webp",
+      "credit": "截图：game8.jp（日文界面）",
+      "where": "怪物图鉴 · 贪婪的振翼"
+    },
+    {
+      "key": "enemy-icon-m-695",
+      "size": "128×128",
+      "pages": [
+        "monsters.html"
+      ],
+      "img": "images/external/game8/enemy-icon-m-695.webp",
+      "credit": "截图：game8.jp（日文界面）",
+      "where": "怪物图鉴 · 饥饿之颚"
+    },
+    {
+      "key": "enemy-icon-m-696",
+      "size": "128×128",
+      "pages": [
+        "monsters.html"
+      ],
+      "img": "images/external/game8/enemy-icon-m-696.webp",
+      "credit": "截图：game8.jp（日文界面）",
+      "where": "怪物图鉴 · 虚伪之爱"
+    },
+    {
+      "key": "enemy-icon-m-2004",
+      "size": "128×128",
+      "pages": [
+        "monsters.html"
+      ],
+      "img": "images/external/game8/enemy-icon-m-2004.webp",
+      "credit": "截图：game8.jp（日文界面）",
+      "where": "怪物图鉴 · 饿鬼Ver2"
+    },
+    {
+      "key": "enemy-icon-m-2005",
+      "size": "128×128",
+      "pages": [
+        "monsters.html"
+      ],
+      "img": "images/external/game8/enemy-icon-m-2005.webp",
+      "credit": "截图：game8.jp（日文界面）",
+      "where": "怪物图鉴 · 天风的手下"
+    },
+    {
+      "key": "enemy-icon-m-2006",
+      "size": "128×128",
+      "pages": [
+        "monsters.html"
+      ],
+      "img": "images/external/game8/enemy-icon-m-2006.webp",
+      "credit": "截图：game8.jp（日文界面）",
+      "where": "怪物图鉴 · 天风的守护者"
+    },
+    {
+      "key": "enemy-icon-m-2007",
+      "size": "128×128",
+      "pages": [
+        "monsters.html"
+      ],
+      "img": "images/external/game8/enemy-icon-m-2007.webp",
+      "credit": "截图：game8.jp（日文界面）",
+      "where": "怪物图鉴 · 水晶核"
+    },
+    {
+      "key": "enemy-icon-m-2012",
+      "size": "128×128",
+      "pages": [
+        "monsters.html"
+      ],
+      "img": "images/external/game8/enemy-icon-m-2012.webp",
+      "credit": "截图：game8.jp（日文界面）",
+      "where": "怪物图鉴 · 水龙"
+    },
+    {
+      "key": "enemy-icon-m-2013",
+      "size": "128×128",
+      "pages": [
+        "monsters.html"
+      ],
+      "img": "images/external/game8/enemy-icon-m-2013.webp",
+      "credit": "截图：game8.jp（日文界面）",
+      "where": "怪物图鉴 · 海浪罗普罗斯"
+    },
+    {
+      "key": "enemy-icon-m-2014",
+      "size": "128×128",
+      "pages": [
+        "monsters.html"
+      ],
+      "img": "images/external/game8/enemy-icon-m-2014.webp",
+      "credit": "截图：game8.jp（日文界面）",
+      "where": "怪物图鉴 · 蓝色尖齿鱼"
+    },
+    {
+      "key": "enemy-icon-m-2015",
+      "size": "128×128",
+      "pages": [
+        "monsters.html"
+      ],
+      "img": "images/external/game8/enemy-icon-m-2015.webp",
+      "credit": "截图：game8.jp（日文界面）",
+      "where": "怪物图鉴 · 光之石"
+    },
+    {
+      "key": "enemy-icon-m-2018",
+      "size": "128×128",
+      "pages": [
+        "monsters.html"
+      ],
+      "img": "images/external/game8/enemy-icon-m-2018.webp",
+      "credit": "截图：game8.jp（日文界面）",
+      "where": "怪物图鉴 · 陆栖尖齿鱼"
+    },
+    {
+      "key": "enemy-icon-m-2019",
+      "size": "128×128",
+      "pages": [
+        "monsters.html"
+      ],
+      "img": "images/external/game8/enemy-icon-m-2019.webp",
+      "credit": "截图：game8.jp（日文界面）",
+      "where": "怪物图鉴 · 劫掠者"
+    },
+    {
+      "key": "enemy-icon-m-2020",
+      "size": "128×128",
+      "pages": [
+        "monsters.html"
+      ],
+      "img": "images/external/game8/enemy-icon-m-2020.webp",
+      "credit": "截图：game8.jp（日文界面）",
+      "where": "怪物图鉴 · 修格斯"
+    },
+    {
+      "key": "enemy-icon-m-2025",
+      "size": "128×128",
+      "pages": [
+        "monsters.html"
+      ],
+      "img": "images/external/game8/enemy-icon-m-2025.webp",
+      "credit": "截图：game8.jp（日文界面）",
+      "where": "怪物图鉴 · 近卫幽鬼兵"
+    },
+    {
+      "key": "enemy-icon-m-2026",
+      "size": "128×128",
+      "pages": [
+        "monsters.html"
+      ],
+      "img": "images/external/game8/enemy-icon-m-2026.webp",
+      "credit": "截图：game8.jp（日文界面）",
+      "where": "怪物图鉴 · 鲁克鸟"
+    },
+    {
+      "key": "enemy-icon-m-2028",
+      "size": "128×128",
+      "pages": [
+        "monsters.html"
+      ],
+      "img": "images/external/game8/enemy-icon-m-2028.webp",
+      "credit": "截图：game8.jp（日文界面）",
+      "where": "怪物图鉴 · 夺心魔"
+    },
+    {
+      "key": "enemy-icon-m-2029",
+      "size": "128×128",
+      "pages": [
+        "monsters.html"
+      ],
+      "img": "images/external/game8/enemy-icon-m-2029.webp",
+      "credit": "截图：game8.jp（日文界面）",
+      "where": "怪物图鉴 · 饿鬼Ver5"
+    },
+    {
+      "key": "enemy-icon-m-2030",
+      "size": "128×128",
+      "pages": [
+        "monsters.html"
+      ],
+      "img": "images/external/game8/enemy-icon-m-2030.webp",
+      "credit": "截图：game8.jp（日文界面）",
+      "where": "怪物图鉴 · 实验体9号"
+    },
+    {
+      "key": "enemy-icon-m-2031",
+      "size": "128×128",
+      "pages": [
+        "monsters.html"
+      ],
+      "img": "images/external/game8/enemy-icon-m-2031.webp",
+      "credit": "截图：game8.jp（日文界面）",
+      "where": "怪物图鉴 · 999号"
+    },
+    {
+      "key": "enemy-icon-m-2032",
+      "size": "128×128",
+      "pages": [
+        "monsters.html"
+      ],
+      "img": "images/external/game8/enemy-icon-m-2032.webp",
+      "credit": "截图：game8.jp（日文界面）",
+      "where": "怪物图鉴 · 炎蝮蛇"
+    },
+    {
+      "key": "enemy-icon-m-2033",
+      "size": "128×128",
+      "pages": [
+        "monsters.html"
+      ],
+      "img": "images/external/game8/enemy-icon-m-2033.webp",
+      "credit": "截图：game8.jp（日文界面）",
+      "where": "怪物图鉴 · 歌革玛各"
+    },
+    {
+      "key": "enemy-icon-m-2044",
+      "size": "128×128",
+      "pages": [
+        "monsters.html"
+      ],
+      "img": "images/external/game8/enemy-icon-m-2044.webp",
+      "credit": "截图：game8.jp（日文界面）",
+      "where": "怪物图鉴 · 莎乐美"
+    },
+    {
+      "key": "enemy-icon-m-2045",
+      "size": "128×128",
+      "pages": [
+        "monsters.html"
+      ],
+      "img": "images/external/game8/enemy-icon-m-2045.webp",
+      "credit": "截图：game8.jp（日文界面）",
+      "where": "怪物图鉴 · 霜巨人"
+    },
+    {
+      "key": "enemy-icon-m-2056",
+      "size": "128×128",
+      "pages": [
+        "monsters.html"
+      ],
+      "img": "images/external/game8/enemy-icon-m-2056.webp",
+      "credit": "截图：game8.jp（日文界面）",
+      "where": "怪物图鉴 · 巨人"
+    },
+    {
+      "key": "enemy-icon-m-2058",
+      "size": "128×128",
+      "pages": [
+        "monsters.html"
+      ],
+      "img": "images/external/game8/enemy-icon-m-2058.webp",
+      "credit": "截图：game8.jp（日文界面）",
+      "where": "怪物图鉴 · 方舟石像鬼"
+    },
+    {
+      "key": "enemy-icon-m-2061",
+      "size": "128×128",
+      "pages": [
+        "monsters.html"
+      ],
+      "img": "images/external/game8/enemy-icon-m-2061.webp",
+      "credit": "截图：game8.jp（日文界面）",
+      "where": "怪物图鉴 · 魔界花"
+    },
+    {
+      "key": "enemy-icon-m-2075",
+      "size": "128×128",
+      "pages": [
+        "monsters.html"
+      ],
+      "img": "images/external/game8/enemy-icon-m-2075.webp",
+      "credit": "截图：game8.jp（日文界面）",
+      "where": "怪物图鉴 · 心灵元素"
+    },
+    {
+      "key": "enemy-icon-m-2086",
+      "size": "128×128",
+      "pages": [
+        "monsters.html"
+      ],
+      "img": "images/external/game8/enemy-icon-m-2086.webp",
+      "credit": "截图：game8.jp（日文界面）",
+      "where": "怪物图鉴 · 古代石像兽"
+    },
+    {
+      "key": "enemy-icon-m-2087",
+      "size": "128×128",
+      "pages": [
+        "monsters.html"
+      ],
+      "img": "images/external/game8/enemy-icon-m-2087.webp",
+      "credit": "截图：game8.jp（日文界面）",
+      "where": "怪物图鉴 · 失控魔导兵器"
+    },
+    {
+      "key": "enemy-icon-m-2088",
+      "size": "128×128",
+      "pages": [
+        "monsters.html"
+      ],
+      "img": "images/external/game8/enemy-icon-m-2088.webp",
+      "credit": "截图：game8.jp（日文界面）",
+      "where": "怪物图鉴 · 希瓦的元素"
+    },
+    {
+      "key": "enemy-icon-m-4019",
+      "size": "128×128",
+      "pages": [
+        "monsters.html"
+      ],
+      "img": "images/external/game8/enemy-icon-m-4019.webp",
+      "credit": "截图：game8.jp（日文界面）",
+      "where": "怪物图鉴 · 魔界花皇后"
+    },
+    {
+      "key": "enemy-shot-m-460",
+      "size": "640×360",
+      "pages": [
+        "monsters.html"
+      ],
+      "img": "images/external/game8/enemy-shot-m-460.webp",
+      "credit": "截图：game8.jp（日文界面）",
+      "where": "怪物图鉴 · 暗黑巴哈姆特"
+    },
+    {
+      "key": "enemy-shot-m-461",
+      "size": "640×360",
+      "pages": [
+        "monsters.html"
+      ],
+      "img": "images/external/game8/enemy-shot-m-461.webp",
+      "credit": "截图：game8.jp（日文界面）",
+      "where": "怪物图鉴 · 艾鲁那特"
+    },
+    {
+      "key": "enemy-shot-m-471",
+      "size": "640×360",
+      "pages": [
+        "monsters.html"
+      ],
+      "img": "images/external/game8/enemy-shot-m-471.webp",
+      "credit": "截图：game8.jp（日文界面）",
+      "where": "怪物图鉴 · 夏乌拉"
+    },
+    {
+      "key": "enemy-shot-m-481",
+      "size": "640×360",
+      "pages": [
+        "monsters.html"
+      ],
+      "img": "images/external/game8/enemy-shot-m-481.webp",
+      "credit": "截图：game8.jp（日文界面）",
+      "where": "怪物图鉴 · 阿尔赫那"
+    },
+    {
+      "key": "enemy-shot-m-491",
+      "size": "640×360",
+      "pages": [
+        "monsters.html"
+      ],
+      "img": "images/external/game8/enemy-shot-m-491.webp",
+      "credit": "截图：game8.jp（日文界面）",
+      "where": "怪物图鉴 · 温德米亚特里克斯"
+    },
+    {
+      "key": "enemy-shot-m-592",
+      "size": "640×360",
+      "pages": [
+        "monsters.html"
+      ],
+      "img": "images/external/game8/enemy-shot-m-592.webp",
+      "credit": "截图：game8.jp（日文界面）",
+      "where": "怪物图鉴 · 究极神兵"
+    },
+    {
+      "key": "enemy-shot-m-601",
+      "size": "640×360",
+      "pages": [
+        "monsters.html"
+      ],
+      "img": "images/external/game8/enemy-shot-m-601.webp",
+      "credit": "截图：game8.jp（日文界面）",
+      "where": "怪物图鉴 · 达比"
+    },
+    {
+      "key": "enemy-shot-m-611",
+      "size": "640×360",
+      "pages": [
+        "monsters.html"
+      ],
+      "img": "images/external/game8/enemy-shot-m-611.webp",
+      "credit": "截图：game8.jp（日文界面）",
+      "where": "怪物图鉴 · 特古明"
+    },
+    {
+      "key": "enemy-shot-m-621",
+      "size": "640×360",
+      "pages": [
+        "monsters.html"
+      ],
+      "img": "images/external/game8/enemy-shot-m-621.webp",
+      "credit": "截图：game8.jp（日文界面）",
+      "where": "怪物图鉴 · 布拉奇乌姆"
+    },
+    {
+      "key": "enemy-shot-m-631",
+      "size": "640×360",
+      "pages": [
+        "monsters.html"
+      ],
+      "img": "images/external/game8/enemy-shot-m-631.webp",
+      "credit": "截图：game8.jp（日文界面）",
+      "where": "怪物图鉴 · 萨达鲁丝德"
+    },
+    {
+      "key": "enemy-shot-m-641",
+      "size": "640×360",
+      "pages": [
+        "monsters.html"
+      ],
+      "img": "images/external/game8/enemy-shot-m-641.webp",
+      "credit": "截图：game8.jp（日文界面）",
+      "where": "怪物图鉴 · 榭拉坦"
+    },
+    {
+      "key": "enemy-shot-m-651",
+      "size": "640×360",
+      "pages": [
+        "monsters.html"
+      ],
+      "img": "images/external/game8/enemy-shot-m-651.webp",
+      "credit": "截图：game8.jp（日文界面）",
+      "where": "怪物图鉴 · 阿尔菲戈"
+    },
+    {
+      "key": "enemy-shot-m-661",
+      "size": "640×360",
+      "pages": [
+        "monsters.html"
+      ],
+      "img": "images/external/game8/enemy-shot-m-661.webp",
+      "credit": "截图：game8.jp（日文界面）",
+      "where": "怪物图鉴 · 阿达非拉"
+    },
+    {
+      "key": "enemy-shot-m-671",
+      "size": "640×360",
+      "pages": [
+        "monsters.html"
+      ],
+      "img": "images/external/game8/enemy-shot-m-671.webp",
+      "credit": "截图：game8.jp（日文界面）",
+      "where": "怪物图鉴 · 努奇"
+    },
+    {
+      "key": "enemy-shot-m-2046",
+      "size": "640×360",
+      "pages": [
+        "monsters.html"
+      ],
+      "img": "images/external/game8/enemy-shot-m-2046.webp",
+      "credit": "截图：game8.jp（日文界面）",
+      "where": "怪物图鉴 · 变异魔界花"
+    },
+    {
+      "key": "enemy-shot-m-2047",
+      "size": "640×360",
+      "pages": [
+        "monsters.html"
+      ],
+      "img": "images/external/game8/enemy-shot-m-2047.webp",
+      "credit": "截图：game8.jp（日文界面）",
+      "where": "怪物图鉴 · 塔耳塔罗斯龙"
+    },
+    {
+      "key": "enemy-shot-m-2048",
+      "size": "640×360",
+      "pages": [
+        "monsters.html"
+      ],
+      "img": "images/external/game8/enemy-shot-m-2048.webp",
+      "credit": "截图：game8.jp（日文界面）",
+      "where": "怪物图鉴 · 地下墓穴"
+    },
+    {
+      "key": "enemy-shot-m-2049",
+      "size": "640×360",
+      "pages": [
+        "monsters.html"
+      ],
+      "img": "images/external/game8/enemy-shot-m-2049.webp",
+      "credit": "截图：game8.jp（日文界面）",
+      "where": "怪物图鉴 · 死冥爬虫"
+    },
+    {
+      "key": "enemy-shot-m-2050",
+      "size": "640×360",
+      "pages": [
+        "monsters.html"
+      ],
+      "img": "images/external/game8/enemy-shot-m-2050.webp",
+      "credit": "截图：game8.jp（日文界面）",
+      "where": "怪物图鉴 · 恐惧巨人"
+    },
+    {
+      "key": "enemy-shot-m-2051",
+      "size": "640×360",
+      "pages": [
+        "monsters.html"
+      ],
+      "img": "images/external/game8/enemy-shot-m-2051.webp",
+      "credit": "截图：game8.jp（日文界面）",
+      "where": "怪物图鉴 · 巨型雷多斯龙"
+    },
+    {
+      "key": "enemy-shot-m-2052",
+      "size": "640×360",
+      "pages": [
+        "monsters.html"
+      ],
+      "img": "images/external/game8/enemy-shot-m-2052.webp",
+      "credit": "截图：game8.jp（日文界面）",
+      "where": "怪物图鉴 · 威胁魔界花"
+    },
+    {
+      "key": "enemy-shot-m-4014",
+      "size": "640×360",
+      "pages": [
+        "monsters.html"
+      ],
+      "img": "images/external/game8/enemy-shot-m-4014.webp",
+      "credit": "截图：game8.jp（日文界面）",
+      "where": "怪物图鉴 · 吞空巨虫"
+    },
+    {
+      "key": "enemy-shot-m-4015",
+      "size": "640×360",
+      "pages": [
+        "monsters.html"
+      ],
+      "img": "images/external/game8/enemy-shot-m-4015.webp",
+      "credit": "截图：game8.jp（日文界面）",
+      "where": "怪物图鉴 · 希登"
+    },
+    {
+      "key": "enemy-shot-m-4016",
+      "size": "640×360",
+      "pages": [
+        "monsters.html"
+      ],
+      "img": "images/external/game8/enemy-shot-m-4016.webp",
+      "credit": "截图：game8.jp（日文界面）",
+      "where": "怪物图鉴 · 堂大口花"
+    },
+    {
+      "key": "enemy-shot-m-4017",
+      "size": "640×360",
+      "pages": [
+        "monsters.html"
+      ],
+      "img": "images/external/game8/enemy-shot-m-4017.webp",
+      "credit": "截图：game8.jp（日文界面）",
+      "where": "怪物图鉴 · 死亡机器"
+    },
+    {
+      "key": "enemy-shot-m-4018",
+      "size": "640×360",
+      "pages": [
+        "monsters.html"
+      ],
+      "img": "images/external/game8/enemy-shot-m-4018.webp",
+      "credit": "截图：game8.jp（日文界面）",
+      "where": "怪物图鉴 · 巨无霸仙人掌巨怪"
+    },
+    {
+      "key": "enemy-shot-m-4020",
+      "size": "640×360",
+      "pages": [
+        "monsters.html"
+      ],
+      "img": "images/external/game8/enemy-shot-m-4020.webp",
+      "credit": "截图：game8.jp（日文界面）",
+      "where": "怪物图鉴 · 圣龙"
+    },
+    {
+      "key": "enemy-shot-m-4021",
+      "size": "640×360",
+      "pages": [
+        "monsters.html"
+      ],
+      "img": "images/external/game8/enemy-shot-m-4021.webp",
+      "credit": "截图：game8.jp（日文界面）",
+      "where": "怪物图鉴 · 终焉魔兽"
+    },
+    {
+      "key": "enemy-shot-m-4022",
+      "size": "640×360",
+      "pages": [
+        "monsters.html"
+      ],
+      "img": "images/external/game8/enemy-shot-m-4022.webp",
+      "credit": "截图：game8.jp（日文界面）",
+      "where": "怪物图鉴 · 神龙"
+    },
+    {
+      "key": "enemy-shot-m-4023",
+      "size": "640×360",
+      "pages": [
+        "monsters.html"
+      ],
+      "img": "images/external/game8/enemy-shot-m-4023.webp",
+      "credit": "截图：game8.jp（日文界面）",
+      "where": "怪物图鉴 · 欧米茄"
     },
     {
       "key": "equipment-menu",

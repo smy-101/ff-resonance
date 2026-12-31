@@ -6,7 +6,7 @@
  * （tools/build-images.js 会读它生成 images/dist 与 manifest）。
  * PS Store 官方截图另生成编号总览 images/external/ps/contact-sheet-*.png（供人工挑选图位）。
  *
- * 用法：node tools/fetch-images.js [--only=chars,fextra,visions,steps,bosses,espers,ps,pslots,g8extra,gamersky,round13,slateshots,chestshots] [--fresh]
+ * 用法：node tools/fetch-images.js [--only=chars,fextra,visions,steps,bosses,espers,ps,pslots,g8extra,gamersky,round13,slateshots,chestshots,enemies] [--fresh]
  *   --fresh  忽略 HTML 缓存（/tmp/ffrs-imgcache）重新抓页面
  * 依赖：Node ≥ 22（fetch）、tools/lib/chrome.js（截图总览）。需要联网。
  * 来源与许可：research/00-来源与术语.md §一（2026-12-21 更新）；ffresonance.wiki 图片禁用。
@@ -97,6 +97,8 @@ function loadData() {
 const D = loadData();
 const SLOTS = JSON.parse(fs.readFileSync(path.join(ROOT, 'docs/image-slots.json'), 'utf8')).slots;
 const SLOT_KEYS = new Set(SLOTS.map(s => s.key));
+/* 怪物图鉴的 enemy-icon-* / enemy-shot-* 图位由页面运行时按图决定（没图时页面上没有 data-slot），不在 docs/image-slots.json 里，按格式放行 */
+const ENEMY_SLOT = /^enemy-(icon|shot)-m-\d+$/;
 const slotWhere = k => (SLOTS.find(s => s.key === k) || {}).where || '';
 const NAMES = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/raw/indietome/names.json'), 'utf8'));
 const V4 = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/raw/indietome/04.visions.json'), 'utf8'));
@@ -125,7 +127,7 @@ const entries = EXT_JSON.entries;
 const stats = { kept: new Set() };
 const KEEP_OFFICIAL = new Set(['boss-gilgamesh']); // 已有官方过的图位保留官方图（Steam 过场）
 function put(slot, e) {
-  if (!SLOT_KEYS.has(slot)) { log('  ! 不是图位 key，跳过：' + slot); return; }
+  if (!(SLOT_KEYS.has(slot) || ENEMY_SLOT.test(slot))) { log('  ! 不是图位 key，跳过：' + slot); return; }
   if (KEEP_OFFICIAL.has(slot)) { delete entries[slot]; return; }
   entries[slot] = e;
   stats.kept.add(slot);
@@ -710,13 +712,43 @@ async function doChestShots() {
   }
   log('  配入 ' + ok + ' / ' + list.length);
 }
+/* ================= 13. 第二十四轮：怪物图鉴的敌人图标与首领截图（tools/image-match.json 的 enemyIcons / enemyShots） =================
+   图标（enemy-icon-m-*）与截图（enemy-shot-m-*）的图位由怪物图鉴在运行时按图决定要不要渲染（没有图就没有 data-slot），
+   所以不查 docs/image-slots.json 的 SLOT_KEYS，改查 slot 格式与怪物组 key 是否在 gen/db-enemies.js 的 groups 里。 */
+function enemyGroupKeys() {
+  const sb = { window: {} };
+  vm.runInNewContext(fs.readFileSync(path.join(ROOT, 'assets/data/gen/db-enemies.js'), 'utf8'), sb);
+  return new Set(((sb.window.FFRS_DATA || {}).dbEnemies.groups || []).map(g => g.k));
+}
+async function doEnemyImages(kind) {
+  const step = kind === 'icon' ? 'enemyicons' : 'enemyshots', name = kind === 'icon' ? 'enemyicons' : 'enemyshots';
+  if (!want(step)) return;
+  const list = (MATCH[kind === 'icon' ? 'enemyIcons' : 'enemyShots'] || {}).items || [];
+  log('\n== 第二十四轮 怪物图鉴' + (kind === 'icon' ? '图标' : '首领截图') + '（' + list.length + ' 条） ==');
+  const keys = enemyGroupKeys(); const re = new RegExp('^enemy-' + kind + '-m-\\d+$');
+  const seen = {}; let ok = 0;
+  for (const it of list) {
+    if (seen[it.slot]) { log('  ! ' + it.slot + ' 在清单里出现两次，只用第一条'); continue; }
+    seen[it.slot] = 1;
+    if (!re.test(it.slot) || !keys.has(it.slot.replace(/^enemy-(icon|shot)-/, ''))) { log('  ✗ ' + it.slot + ' 不是图鉴怪物的图位 key（或怪物组不存在）'); continue; }
+    if (FORBIDDEN.test(it.src || '') || FORBIDDEN.test(it.page || '')) { log('  ✗ ' + it.slot + ' 指向禁用来源'); continue; }
+    delete entries[it.slot];
+    let abs;
+    try { abs = saveFile(it.file, it.src, it.page || ''); } catch (e) { log('  ✗ ' + it.slot + '：' + e.message); continue; }
+    const dim = imgDims(abs);
+    if (dim[0] < (it.minW || 600)) { log('  ✗ ' + it.slot + '：原图 ' + dim[0] + '×' + dim[1] + ' 小于 ' + (it.minW || 600)); continue; }
+    put(it.slot, { from: it.file, site: it.site, alt: it.alt || '', url: it.src, title: it.title || '', page: it.page || '', fit: it.fit });
+    ok++;
+  }
+  log('  配入 ' + ok + ' / ' + list.length);
+}
 function extSitesOf(key) { return (require('./images.config').externalSites || {})[key] || null; }
 
 /* ================= 主流程 ================= */
 (async () => {
   const t0 = Date.now();
   if (ARGS.includes('--sheets-only')) { await doPS(); return; }
-  const order = ['chars', 'fextra', 'visions', 'bosses', 'steps', 'espers', 'ps', 'pslots', 'g8extra', 'gamersky', 'round13', 'slateshots', 'chestshots'];
+  const order = ['chars', 'fextra', 'visions', 'bosses', 'steps', 'espers', 'ps', 'pslots', 'g8extra', 'gamersky', 'round13', 'slateshots', 'chestshots', 'enemyicons', 'enemyshots'];
   for (const step of order) {
     if (step === 'chars') await doChars();
     else if (step === 'fextra') await doFextra();
@@ -731,11 +763,14 @@ function extSitesOf(key) { return (require('./images.config').externalSites || {
     else if (step === 'round13') await doRound13();
     else if (step === 'slateshots') await doSlateShots();
     else if (step === 'chestshots') await doChestShots();
+    else if (step === 'enemyicons') await doEnemyImages('icon');
+    else if (step === 'enemyshots') await doEnemyImages('shot');
   }
   // 落盘：只保留仍是图位的条目，按 key 排序；保留上一轮 _bossDone 以免 --only=steps 时丢 BOSS 配图
   if (EXT_JSON._bossDone) for (const [k, v] of Object.entries(EXT_JSON._bossDone)) if (!entries[k] && SLOT_KEYS.has(k)) entries[k] = v;
   const outEntries = {};
-  Object.keys(entries).sort().forEach(k => { if (SLOT_KEYS.has(k)) outEntries[k] = entries[k]; });
+  /* 怪物图鉴的 enemy-icon-* / enemy-shot-* 图位由页面运行时按图决定（没图时页面上没有 data-slot），不在 docs/image-slots.json 里，这里按格式放行 */
+  Object.keys(entries).sort().forEach(k => { if (SLOT_KEYS.has(k) || ENEMY_SLOT.test(k)) outEntries[k] = entries[k]; });
   const res = {
     _note: '由 tools/fetch-images.js 生成（外部配图 → 图位映射）。from 相对 images/external/；url 为原图 URL；alt 为来源页 alt 原文。规则见 tools/image-match.json。不要手改本文件。',
     generated: new Date().toISOString().slice(0, 10),
